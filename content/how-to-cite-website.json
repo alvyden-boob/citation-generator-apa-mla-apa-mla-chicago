@@ -1,0 +1,113 @@
+{
+  "title": "How to Cite a Website in APA, MLA & Chicago",
+  "description": "Learn how to cite a website in APA 7, MLA 9 and Chicago, with real before-and-after examples — then generate your citation free, no signup.",
+  "h1": "How to Cite a Website",
+  "heroText": "A website citation has five parts — author, page title, site name, date and URL — in an order each style fixes. Here is a webpage citation our generator produced in APA 7, from a pasted URL:\n\nHayes, T. (2024, March 12). How tidal marshes store carbon. Coastal Ecology Today. https://coastalecologytoday.org/tidal-marshes-carbon\n\nPaste your source into the free generator and you'll have yours in seconds — no signup.",
+  "ctas": [
+    {
+      "label": "Paste your URL and get the citation",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "APA generator",
+      "href": "/#generator"
+    }
+  ],
+  "sections": [
+    {
+      "id": "format-templates",
+      "title": "The website citation format in each style",
+      "body": "All three styles use the same ingredients. What changes is the order, the punctuation and which parts go in quotation marks or italics. These are the templates the generator fills for you:",
+      "items": [
+        {
+          "title": "APA 7",
+          "body": "Author, A. A. (Year, Month Day). Title of page. Site Name. URL — the page title is not in quotes, the site name is italicised, and the URL ends the entry with no period after it."
+        },
+        {
+          "title": "MLA 9",
+          "body": "Author. \"Title of Page.\" Site Name, Day Month Year, URL — the page title goes in quotation marks, the site name is italicised, and the URL appears without https://."
+        },
+        {
+          "title": "Chicago (notes-bibliography)",
+          "body": "Author. \"Title of Page.\" Site Name. Month Day, Year. URL — a bibliography entry; in notes style you add an access date only if the page has no publication date."
+        }
+      ]
+    },
+    {
+      "id": "in-text-citations",
+      "title": "In-text citations for websites",
+      "body": "The reference list entry is only half the job. In the body of your paper, each style points the reader back differently:",
+      "items": [
+        {
+          "title": "APA: author and year in parentheses",
+          "body": "(Hayes, 2024) — or narrative form: Hayes (2024) found that… If the page has no date, use n.d. in its place: (Hayes, n.d.)."
+        },
+        {
+          "title": "MLA: author and page in prose or parentheses",
+          "body": "(Hayes) — webpages rarely have page numbers, so the author alone usually suffices. With no author, move the shortened page title into the parentheses: (\"Tidal Marshes\")."
+        },
+        {
+          "title": "Chicago: footnote or author-date",
+          "body": "In notes style, the citation lives in a numbered footnote the first time you cite the page. In author-date style it mirrors APA: (Hayes 2024)."
+        },
+        {
+          "title": "When there is no author in APA or MLA",
+          "body": "Start the entry with the page title instead, and alphabetise the reference-list entry by the first significant word of that title. Never substitute the site name for the author unless you are actually citing the site as a whole."
+        }
+      ]
+    },
+    {
+      "id": "before-and-after",
+      "title": "From pasted URL to finished citation",
+      "body": "This is the same source, before and after — with the field-confidence panel the generator shows alongside every result, so you can see exactly which details it found and which it had to assume:",
+      "items": [
+        {
+          "title": "What you paste",
+          "body": "https://coastalecologytoday.org/tidal-marshes-carbon"
+        },
+        {
+          "title": "What you get",
+          "body": "Hayes, T. (2024, March 12). How tidal marshes store carbon. Coastal Ecology Today. https://coastalecologytoday.org/tidal-marshes-carbon\n\nField panel — found: author, page title, site name, date. Assumed: none. Missing: none. When a field can't be read from the page, the panel marks it assumed or missing instead of filling it silently, and every field stays editable before you copy."
+        }
+      ]
+    },
+    {
+      "id": "three-steps",
+      "title": "Cite a website in three steps",
+      "body": "The generator works the same way on every device, in your browser:",
+      "items": [
+        {
+          "title": "1. Paste the source",
+          "body": "Drop in the webpage's URL — or a DOI, ISBN or partial title if that's what you have."
+        },
+        {
+          "title": "2. Review the fields",
+          "body": "The generator fills author, title, site name and date, and shows you which fields were found and which need your attention. Edit anything inline."
+        },
+        {
+          "title": "3. Choose a style and copy",
+          "body": "Switch between APA, MLA and Chicago on the same source, then copy the citation or add it to your reference list."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cite a webpage with no author?",
+      "answer": "Begin the entry with the page title. In MLA it then sits inside quotation marks at the front of the citation; in APA the title takes the author position and the in-text citation uses a shortened title instead of a name."
+    },
+    {
+      "question": "What if the page has no date?",
+      "answer": "In APA, write n.d. where the year would go — in both the reference entry and the in-text citation. In MLA, omit the date from the entry. In Chicago, add an access date to the note or bibliography entry."
+    },
+    {
+      "question": "Can I cite a whole website instead of a single page?",
+      "answer": "Only when your argument is about the site itself, not one page. Cite the site name in the author position, and in APA include the site's homepage URL. For anything you read on a specific page, cite that page."
+    },
+    {
+      "question": "When should a DOI be used instead of the URL?",
+      "answer": "When the source has a DOI, use it — even for content you reached through a website. Journal articles with DOIs should be cited as journal articles, not webpages; the DOI replaces the URL at the end of the entry."
+    }
+  ]
+}

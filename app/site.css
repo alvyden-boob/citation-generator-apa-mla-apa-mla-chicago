@@ -1212,3 +1212,29 @@ select.field.select {
       "export";
   }
 }
+
+/* ---------- guide pages (/how-to-cite/website/) ---------- */
+/* The guide reuses the home section system whole: hero, styles-section,
+   style-cards, steps-grid, faq-section, closing-section. Two additions of
+   its own, both borrowed from the tool's result look: the sample-citation
+   block (paper fill, accent edge, serif) and long-URL wrapping in cards. */
+.citation-sample {
+  margin: 14px 0;
+  padding: 12px 14px;
+  background: var(--paper, var(--surface));
+  border-left: 3px solid var(--accent);
+}
+.citation-sample p {
+  margin: 0;
+  font-family: var(--font-heading, serif);
+  font-size: 16.5px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.style-card p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 880px) {
+  .hero .citation-sample { order: 3; margin-top: 12px; }
+}

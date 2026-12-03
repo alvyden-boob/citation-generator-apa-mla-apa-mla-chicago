@@ -127,12 +127,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/how-to-cite/website/",
+      "contentKey": "how-to-cite-website",
+      "role": "guide",
+      "title": "How to Cite a Website in APA, MLA & Chicago",
+      "description": "Learn how to cite a website in APA 7, MLA 9 and Chicago, with real before-and-after examples — then generate your citation free, no signup.",
+      "index": true,
+      "navLabel": "Cite a Website",
+      "lastModified": "2026-12-03",
+      "canonical": "/how-to-cite/website/"
     }
   ],
   "nav": [
     {
       "label": "How it works",
       "href": "/#how-it-works"
+    },
+    {
+      "label": "Cite a Website",
+      "href": "/how-to-cite/website/"
     },
     {
       "label": "Contact",
@@ -1087,6 +1102,10 @@
         {
           "label": "How it works",
           "href": "/"
+        },
+        {
+          "label": "Cite a Website",
+          "href": "/how-to-cite/website/"
         }
       ]
     },
@@ -1113,5 +1132,12 @@
       ]
     }
   ],
-  "footerNote": "An independent free site run by its owner, not affiliated with the APA, MLA or Chicago style authorities or any citation-service company. Citations are a formatting aid — check every field against your source before you submit."
+  "footerNote": "An independent free site run by its owner, not affiliated with the APA, MLA or Chicago style authorities or any citation-service company. Citations are a formatting aid — check every field against your source before you submit.",
+  "analyticsTags": {
+    "ga4": "G-7K67MZQZ42",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "citationgeneratoronline.com"
+    }
+  }
 }

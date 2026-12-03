@@ -11,7 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-03 · Never put CJK or any non-English text in lib/site-config.json brandName (or any attribute-only string such as manifest name/short_name): it replicates invisibly site-wide into SiteChrome aria-label, og:site_name, JSON-LD — why: Owner request orq_rw6afzq167 / QA qa-11uxhxd: 261 CJK chars in 45 hidden-attribute runs came from one bilingual brandName; fixed by making brandName plain "Citation Generator (APA/MLA)" (shortBrand cuts at " — ", so the visible wordmark stayed byte-identical). (from run_522c3921-cc2)
 
 ## Product decisions
 - 2026-12-03 · Maker chose build: On the citation generator tool (route-1 / home), a first-time visitor can paste a URL, DOI, ISBN or partial title alone, press the one generate button, and get — why: QA blocked ver_3a23430b-c7c with 9 blockers that all sit in the built tool component, not in any plan or copy decision: the generate gate checks title before running the lookup the PRD promises (P23, D01, D07(1)); Export has no Blob/anchor (from run_3a23430b-c7c-infra-qa)
@@ -23,6 +23,7 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-03 · Leftover CJK in source is dead code, not a defect: lib/content.ts comments + evidence-marker regexes, lib/site-config.ts LANGUAGE_LABELS (only read for locales entries; locales is []), not-found.tsx zh/ja dicts (language — why: Grep-level source sweeps flag these every round; translating them would touch visible copy and template logic the site never renders. (from run_522c3921-cc2)
 - 2026-12-03 · CitationWorkbench.onGenerate must run the identifier lookup before any field validation: a pasted DOI/URL/ISBN alone starts the Crossref/Open Library lookup, and a title is required only when the lookup returns none. Als — why: QA run_3a23430b-c7c blocked the version: the title-first gate refused every pasted identifier before lookup (zero network requests), and Export saved no file in Chromium or WebKit. Both were build defects, not plan gaps. (from run_3a23430b-c7c-infra-qa)
 - 2026-12-03 · Hydration takes ~1.5s after networkidle before programmatic fills stick in Playwright; scripts must wait, then fill, then press (see .cache/shot7.mjs pattern). — why: Early clicks on the generate button timed out with "element is not enabled" in several turns before this was measured. (from run_3a23430b-c7c)
 - 2026-12-03 · The generate button carries readiness as data-ready="true|false", never aria-disabled. — why: The acceptance driver treats an aria-disabled button as not enabled and the press times out; data-ready keeps it pressable while the not-ready look and label still show. (from run_3a23430b-c7c)
