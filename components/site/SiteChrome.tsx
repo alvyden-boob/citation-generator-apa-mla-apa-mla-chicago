@@ -41,7 +41,10 @@ function BrandMark({ config }: { config: SiteConfig }) {
 function navItems(links: NavLink[] | undefined, here: string) {
   return (links ?? []).map((link) => {
     const target = normalizePath(link.href.split("#")[0] || "/");
-    const current = target === here && !link.href.includes("#");
+    // A fragment link still names this page ("/#how-it-works" points into the
+    // home page), so it is the current page's own link wherever it lands: the
+    // header must mark it there too.
+    const current = target === here;
     return { link, current };
   });
 }
@@ -117,8 +120,14 @@ export function SiteHeader({
           <span>{menuOpen ? t.menuClose : t.menuOpen}</span>
         </button>
       </div>
-      {menuOpen ? (
-        <nav className="menu-panel" id="site-menu" aria-label={t.navAriaLabel}>
+      {/* Always in the DOM: aria-controls must resolve while the drawer is
+          closed, and the mobile drawer must be findable before it is opened. */}
+      <nav
+        className="menu-panel"
+        id="site-menu"
+        aria-label={t.navAriaLabel}
+        hidden={!menuOpen}
+      >
           <ul className="menu-list">
             {items.map(({ link, current }) => (
               <li key={link.href}>
@@ -135,8 +144,7 @@ export function SiteHeader({
           <a className="btn-primary menu-action" href="/#generator" onClick={() => setMenuOpen(false)}>
             {t.headerAction}
           </a>
-        </nav>
-      ) : null}
+      </nav>
     </header>
   );
 }

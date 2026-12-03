@@ -91,7 +91,7 @@
   "faq": [
     {
       "question": "Is this citation generator really free?",
-      "answer": "Yes. Every citation, every supported source type and all three styles are free, with no signup and no export cap. The generator runs in your browser; the only requests it makes are the public metadata lookups themselves."
+      "answer": "Yes. Every citation, every supported source type and all three styles are free, with no signup and no export cap. The generator runs in your browser — what you paste and what it produces never leave your device. The only network calls besides the public metadata lookups are this site's own anonymous counters: that a page was viewed and that a job started or finished, never any citation content."
     },
     {
       "question": "What kinds of sources can I cite?",
@@ -99,7 +99,7 @@
     },
     {
       "question": "Where is my reference list saved?",
-      "answer": "In your own browser's storage, on your own device. Nothing about your list is sent to or kept on this site's servers, and clearing your browser data deletes it for good."
+      "answer": "In your own browser's storage, on your own device. The list's contents are never sent to this site's servers — the counters record only that a job ran, with nothing from the list itself — and clearing your browser data deletes it for good."
     },
     {
       "question": "Can I export my references to other tools?",

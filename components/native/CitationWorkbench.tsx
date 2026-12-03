@@ -672,9 +672,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               <div className="capability-actions">
                 <button
                   type="button"
-                  className="btn-secondary primary export-btn"
+                  className="btn-secondary export-btn"
                   data-tool-action="export-list"
-                  aria-disabled={list.length ? undefined : "true"}
+                  data-ready={list.length ? "true" : "false"}
                   onClick={() => void onExport()}
                 >
                   {list.length ? t.exportReady : t.exportNotReady}

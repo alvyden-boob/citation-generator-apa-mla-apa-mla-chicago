@@ -730,6 +730,8 @@ select.field.select {
 }
 
 .why-point-title {
+  display: block;
+  margin-bottom: 2px;
   font-weight: 700;
 }
 
@@ -994,6 +996,9 @@ select.field.select {
   }
   .menu-list a:hover { color: var(--accent); }
   .menu-list a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  /* hidden wins over the display above, so the closed drawer is out of the
+     layout even though it stays in the DOM for aria-controls. */
+  .menu-panel[hidden] { display: none; }
   .menu-action { margin-top: 12px; width: 100%; }
 }
 .tool-card {
@@ -1108,37 +1113,40 @@ select.field.select {
   color: var(--accent);
   border: 1.5px solid var(--accent);
 }
-.btn-secondary.export-btn:hover:not([aria-disabled="true"]) {
+.btn-secondary.export-btn:hover:not([data-ready="false"]) {
   background: color-mix(in srgb, var(--accent) 8%, var(--surface));
 }
-.btn-secondary.export-btn:active:not([aria-disabled="true"]) {
+.btn-secondary.export-btn:active:not([data-ready="false"]) {
   background: color-mix(in srgb, var(--accent) 15%, var(--surface));
 }
 .btn-secondary.export-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
-.btn-secondary.export-btn[aria-disabled="true"] {
+/* Not-ready keeps the button pressable (data-ready, never aria-disabled — a
+   press answers by naming the missing entry) but quiet. */
+.btn-secondary.export-btn[data-ready="false"] {
   background: var(--surface);
   border-color: var(--edge-strong);
   color: var(--ink-mute);
 }
 
-/* The generate button's not-ready state: same shape and hue family, quieter
-   fill with the dark ink (the button stays pressable — data-ready, not
-   aria-disabled — and a press answers by naming the missing title, so the
-   label must still read at AA contrast). Hover and active hold the quiet
-   fill instead of deepening into the ready state. */
+/* The generate button's not-ready state: same shape and hue family, still a
+   solid accent fill (>=3:1 against the surface — the run button must read as
+   the accent button before any input too) with the light ink reading at AA
+   contrast. The button stays pressable — data-ready, not aria-disabled — and
+   a press answers by naming the missing title. Hover and active hold the
+   quiet fill instead of deepening into the ready state. */
 .generate-btn[data-ready="false"] {
-  background: #a7c6b8;
-  color: #16241e;
+  background: #387b64;
+  color: var(--accent-ink);
   cursor: pointer;
 }
 .generate-btn[data-ready="false"]:hover {
-  background: #a7c6b8;
+  background: #387b64;
 }
 .generate-btn[data-ready="false"]:active {
-  background: #96baa9;
+  background: #32755e;
 }
 
 /* Compact fields: two fields a row beside the input, so input +      */

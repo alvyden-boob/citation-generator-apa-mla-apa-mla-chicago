@@ -87,7 +87,7 @@
         },
         {
           "title": "2. Review the fields",
-          "body": "The generator fills author, title, site name and date, and shows you which fields were found and which need your attention. Edit anything inline."
+          "body": "Paste a webpage address and the generator fills the title and site name from it, shows which fields it found, which it assumed and which you typed, and leaves author and date for you to confirm or add. Edit anything inline."
         },
         {
           "title": "3. Choose a style and copy",
@@ -103,7 +103,7 @@
     },
     {
       "question": "What if the page has no date?",
-      "answer": "In APA, write n.d. where the year would go — in both the reference entry and the in-text citation. In MLA, omit the date from the entry. In Chicago, add an access date to the note or bibliography entry."
+      "answer": "In APA, write n.d. where the year would go — in both the reference entry and the in-text citation. In MLA, omit the date from the entry. In Chicago, an access date belongs in the note or bibliography entry only when the page has no publication date — type it into the Year field yourself and it joins the entry."
     },
     {
       "question": "Can I cite a whole website instead of a single page?",
