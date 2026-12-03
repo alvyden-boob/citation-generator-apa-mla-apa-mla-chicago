@@ -15,7 +15,7 @@ export default function HomePage({
   config,
 }: {
   content: PageContent;
-  route: { path: string };
+  route: { path: string; lastModified?: string };
   config: SiteConfig;
 }) {
   const t = uiStringsFor(config.language);
@@ -157,7 +157,7 @@ export default function HomePage({
           </div>
         </section>
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={route.lastModified} />
     </>
   );
 }

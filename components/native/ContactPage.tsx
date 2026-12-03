@@ -63,7 +63,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
           </section>
         )}
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={route.lastModified} />
     </>
   );
 }

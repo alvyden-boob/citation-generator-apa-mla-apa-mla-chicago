@@ -6,6 +6,7 @@
 // collapses into one menu button whose panel sits under the bar.
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 import { PageViewTracker } from "./PageViewTracker";
@@ -63,7 +64,10 @@ export function SiteHeader({
 }) {
   const t = uiStringsFor(config.language);
   const [menuOpen, setMenuOpen] = useState(false);
-  const here = normalizePath(currentPath ?? "/");
+  // aria-current must not depend on each page passing currentPath: the
+  // router's own path is the source of truth; the prop only overrides it.
+  const pathname = usePathname();
+  const here = normalizePath(currentPath ?? pathname ?? "/");
   const items = navItems(config.nav, here);
 
   return (
@@ -137,8 +141,25 @@ export function SiteHeader({
   );
 }
 
-export function SiteFooter({ config }: { config: SiteConfig }) {
+export function SiteFooter({
+  config,
+  updated,
+}: {
+  config: SiteConfig;
+  /** The page's last content change (YYYY-MM-DD); renders the footer's freshness line. */
+  updated?: string;
+}) {
+  const t = uiStringsFor(config.language);
   const year = new Date().getFullYear();
+  const updatedDate = updated ? new Date(updated) : null;
+  const updatedText =
+    updatedDate && !Number.isNaN(updatedDate.getTime())
+      ? new Intl.DateTimeFormat(config.language === "en" ? "en-GB" : config.language, {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        }).format(updatedDate)
+      : null;
   return (
     <footer className="site-footer">
       <div className="shell">
@@ -164,6 +185,12 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         </div>
         <p className="footer-smallprint">
           © {year} {shortBrand(config.brandName)}
+          {updatedText ? (
+            <>
+              {". "}
+              {t.lastUpdatedLabel} <time dateTime={updated}>{updatedText}</time>.
+            </>
+          ) : null}
         </p>
       </div>
       <PageViewTracker />

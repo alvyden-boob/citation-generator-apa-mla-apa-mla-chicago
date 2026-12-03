@@ -33,7 +33,7 @@ export default function LegalPage({ route, content, config }: NativeRouteProps) 
         ))}
         </article>
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={route.lastModified} />
     </>
   );
 }

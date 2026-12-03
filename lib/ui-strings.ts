@@ -20,6 +20,7 @@ const primary = {
   navAriaLabel: "Site",
   headerAction: "Open the generator",
   footerColophon: "© {year} {brand}. Free to use, no account, nothing to install.",
+  lastUpdatedLabel: "Content last updated",
 
   // Citation lookup — inputs
   instrumentLabel: "Citation generator",
