@@ -86,6 +86,27 @@ export function httpsRedirectFor(requestUrl) {
   return url.toString();
 }
 
+// - A production Worker keeps its *.workers.dev address even once the site
+//   serves its own domain, and every visitor, crawler and old link that
+//   reaches the workers.dev host would split the site's history and ranking
+//   across two names. The production release precondition requires that host
+//   to move permanently to the domain (run_ecceb537-1d1): same path and
+//   query, protocol https, status from httpsRedirectStatus (301 for
+//   GET/HEAD, 308 for everything else). A preview deployment lives only on
+//   its workers.dev URL — the QA browsers open preview workers.dev URLs —
+//   so a preview never redirects; neither does unparsable input, a local
+//   host, workers.dev itself, or any host that is already the site's own.
+export function workersDevRedirectFor(requestUrl, env) {
+  if (env?.SHIPSITE_ENVIRONMENT === "preview") return null;
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  if (!host.endsWith(".workers.dev")) return null;
+  url.protocol = "https:";
+  url.hostname = "citationgeneratoronline.com";
+  return url.toString();
+}
+
 // - A page or crawler request is moved with 301. Any other method (a
 //   webhook or form POST sent to http) gets 308, because a 301 lets the
 //   client resend it as a GET without its body.
@@ -112,6 +133,11 @@ export function cacheControlFor(pathname, status) {
 
 export default {
   async fetch(request, env) {
+    // A workers.dev request is already https, so httpsRedirectFor would pass
+    // it through untouched: the workers.dev -> domain redirect is checked
+    // first, and answers exactly like the http -> https one does.
+    const domainUrl = workersDevRedirectFor(request.url, env);
+    if (domainUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: domainUrl, "Cache-Control": "public, max-age=3600" } });
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const siteUrl = new URL(request.url);
