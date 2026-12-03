@@ -500,6 +500,21 @@ select.field.select {
   color: #56685c;
 }
 
+/* A field the lookup did not fill stays visible as the quiet end of the
+ * audit trail: no card background, muted ink — the annotated-card identity's
+ * third state, beside the green "found" and amber "assumed". */
+.prov-missing {
+  background: transparent;
+}
+
+.prov-missing .prov-label {
+  color: var(--ink-mute);
+}
+
+.prov-tick {
+  color: var(--accent);
+}
+
 /* ---------- reference list card ---------- */
 
 .list-card {

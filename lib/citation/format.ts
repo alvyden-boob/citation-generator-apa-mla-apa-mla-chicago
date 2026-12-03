@@ -96,12 +96,15 @@ function joinRuns(runs: Run[]): string {
 
 function appendUrl(runs: Run[], url: string): void {
   if (!url) return;
-  const joined = joinRuns(runs);
-  if (joined.endsWith(".")) {
-    const last = runs[runs.length - 1];
-    last.text = last.text.replace(/[.\s]+$/, "");
+  // The element before a DOI/URL closes with its sentence period — APA 7 and
+  // Chicago both print "… 357-362. https://doi.org/…". Never strip a period
+  // that is already there, and never glue the URL onto an unclosed element.
+  const last = runs[runs.length - 1];
+  if (last) {
+    const trimmed = last.text.replace(/\s+$/, "");
+    last.text = /[.!?]$/.test(trimmed) ? `${trimmed} ` : `${trimmed}. `;
   }
-  runs.push({ text: ` ${url}` });
+  runs.push({ text: url });
 }
 
 export function formatCitation(fields: SourceFields, style: StyleKey, sourceType: SourceTypeKey): FormattedCitation {
@@ -154,7 +157,9 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
     appendUrl(runs, url);
   } else if (style === "mla") {
     const authorPart = authorsMla(authors);
-    if (authorPart) pushPlain(runs, `${authorPart}. `);
+    // "et al." (3+ authors, authorsMla) already ends in its own period; a
+    // second one would paste a malformed "et al.." into the paper.
+    if (authorPart) pushPlain(runs, authorPart.endsWith(".") ? `${authorPart} ` : `${authorPart}. `);
     if (sourceType === "book") {
       pushItalic(runs, title);
       pushPlain(runs, ".");

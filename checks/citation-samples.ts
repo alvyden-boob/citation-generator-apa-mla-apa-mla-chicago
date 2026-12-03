@@ -5,6 +5,7 @@
 import { formatCitation, parseAuthorLines } from "../lib/citation/format";
 import { recognizeQuery } from "../lib/citation/recognize";
 import { exportList } from "../lib/citation/export";
+import { dedupeByIdentity, sameSource, sourceIdentity, upsertEntry } from "../lib/citation/store";
 import type { ListEntry, SourceFields } from "../lib/citation/types";
 
 let failed = 0;
@@ -143,6 +144,103 @@ const bookEntry: ListEntry = {
 const cslBook = exportList([bookEntry], "csljson");
 check("csljson: 'Cities of Glass'", cslBook.includes("Cities of Glass"), cslBook);
 check("bibtex: '@book' for book source", exportList([bookEntry], "bibtex").includes("@book"), exportList([bookEntry], "bibtex"));
+
+// repair round: the list is keyed by source identity — the same source cited
+// in another style folds into its existing row, stored duplicates collapse,
+// and BibTeX entry keys stay unique across the export.
+const smithApa: ListEntry = {
+  id: "r1",
+  style: "apa",
+  sourceType: "journal",
+  fields: fields({
+    authors: parseAuthorLines("Smith, Jane"),
+    title: "Reading in public",
+    container: "Journal of Media Studies",
+    year: "2020",
+    volume: "12",
+    issue: "3",
+    pages: "357-362",
+    urlDoi: "https://doi.org/10.1000/abc-123",
+  }),
+  provenance: {},
+  addedAt: 1,
+};
+const smithMla: ListEntry = { ...smithApa, id: "r2", style: "mla", addedAt: 2 };
+check("identity: same DOI is the same source across styles", sameSource(smithApa, smithMla));
+const folded = upsertEntry([smithApa], smithMla);
+check(
+  "identity: regenerating folds into the existing row",
+  folded.length === 1 && folded[0].id === "r1" && folded[0].style === "mla",
+  folded.map((e) => [e.id, e.style]),
+);
+check(
+  "identity: a stored list holding both styles collapses to one",
+  dedupeByIdentity([smithApa, smithMla]).length === 1,
+);
+const bibDup = exportList([smithApa, smithMla], "bibtex");
+const bibKeys = [...bibDup.matchAll(/^@\w+\{([^,]+),/gm)].map((m) => m[1]);
+check(
+  "bibtex: repeated source yields unique entry keys",
+  bibKeys.length === 2 && new Set(bibKeys).size === 2,
+  bibKeys,
+);
+check("bibtex: first key keeps its natural form", bibKeys[0] === "smith2020", bibKeys);
+check(
+  "identity: one address, with and without scheme and trailing slash",
+  sourceIdentity(fields({ title: "Harbor lights", urlDoi: "https://harbor.example/lights" })) ===
+    sourceIdentity(fields({ title: "Harbor lights", urlDoi: "http://harbor.example/lights/" })),
+);
+check(
+  "identity: different DOIs are different sources",
+  sourceIdentity(fields({ urlDoi: "10.1000/abc" })) !== sourceIdentity(fields({ urlDoi: "10.2000/def" })),
+);
+
+// repair round — paste-ready punctuation
+const numpy = {
+  authors: parseAuthorLines("Oliphant, T. E."),
+  title: "Array programming with NumPy",
+  container: "Nature",
+  year: "2020",
+  volume: "585",
+  issue: "7825",
+  pages: "357-362",
+  urlDoi: "https://doi.org/10.1038/s41586-020-2649-2",
+};
+const apaNumpy = formatCitation(numpy, "apa", "journal");
+check(
+  "apa: sentence period before the DOI",
+  apaNumpy.text.includes("357-362. https://doi.org/10.1038/s41586-020-2649-2"),
+  apaNumpy.text,
+);
+const chiNumpy = formatCitation(numpy, "chicago", "journal");
+check(
+  "chicago: sentence period before the DOI",
+  chiNumpy.text.includes("357-362. https://doi.org/10.1038/s41586-020-2649-2"),
+  chiNumpy.text,
+);
+const mlaThree = formatCitation(
+  fields({
+    authors: [
+      { family: "Harris", given: "Charles R." },
+      { family: "Millman", given: "K. J." },
+      { family: "Van der Walt", given: "Stefan" },
+    ],
+    title: "Array programming with NumPy",
+    container: "Nature",
+    year: "2020",
+    volume: "585",
+    issue: "7825",
+    pages: "357-362",
+    urlDoi: "https://doi.org/10.1038/s41586-020-2649-2",
+  }),
+  "mla",
+  "journal",
+);
+check(
+  "mla: one period after 'et al.'",
+  mlaThree.text.includes("et al. \u201C") && !mlaThree.text.includes("et al.."),
+  mlaThree.text,
+);
 
 // recogniser
 check("recognise: bare DOI", recognizeQuery("10.1000/xyz-123").kind === "doi");

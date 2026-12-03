@@ -50,10 +50,26 @@ function bibField(name: string, value: string): string {
   return value ? `  ${name} = {${value}},\n` : "";
 }
 
+// BibTeX rejects a file whose entry keys repeat (the same source exported
+// twice, or two Smiths in one year), so every key is made unique across the
+// export: smith2020, smith2020a, smith2020b, …
+function uniqueBibtexKey(base: string, used: Set<string>): string {
+  if (!used.has(base)) return base;
+  for (const letter of "abcdefghijklmnopqrstuvwxyz") {
+    if (!used.has(`${base}${letter}`)) return `${base}${letter}`;
+  }
+  let n = 1;
+  while (used.has(`${base}${n + 1}`)) n += 1;
+  return `${base}${n + 1}`;
+}
+
 export function exportBibtex(entries: ListEntry[]): string {
+  const used = new Set<string>();
   return (
     alphabetized(entries)
       .map((entry) => {
+        const key = uniqueBibtexKey(bibtexKey(entry), used);
+        used.add(key);
         let body = "";
         body += bibField("author", bibtexAuthors(entry));
         body += bibField("title", entry.fields.title);
@@ -70,7 +86,7 @@ export function exportBibtex(entries: ListEntry[]): string {
         body += bibField("doi", doi);
         body += bibField("url", entry.fields.urlDoi.startsWith("http") ? entry.fields.urlDoi : "");
         const trimmed = body.replace(/,\n$/, "\n");
-        return `@${bibtexType(entry)}{${bibtexKey(entry)},\n${trimmed}}`;
+        return `@${bibtexType(entry)}{${key},\n${trimmed}}`;
       })
       .join("\n\n") + "\n"
   );

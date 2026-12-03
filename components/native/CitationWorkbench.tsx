@@ -14,7 +14,7 @@ import { authorsToRaw } from "../../lib/citation/parse";
 import { lookupSource, stageKeyFor, type LookupResult } from "../../lib/citation/lookup";
 import { recognizeQuery } from "../../lib/citation/recognize";
 import { exportList } from "../../lib/citation/export";
-import { loadList, newListEntry, saveList, sameSource } from "../../lib/citation/store";
+import { loadList, newListEntry, saveList, sameSource, sourceIdentity, upsertEntry } from "../../lib/citation/store";
 import { newAttemptId, recordEvent } from "../../lib/analytics";
 import type {
   FieldKey,
@@ -290,14 +290,15 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     reportComplete();
     setNote(lookup.noteKey);
     const candidate = newListEntry({ style, sourceType, fields: entryFields, provenance: nextProv });
-    if (listRef.current.some((e) => sameSource(e, candidate))) {
-      setNote("noteAlreadyListed");
-    } else {
-      const nextList = [...listRef.current, candidate];
-      listRef.current = nextList;
-      setList(nextList);
-      saveList(nextList);
-    }
+    const already = listRef.current.some((e) => sameSource(e, candidate));
+    // The list is keyed by source identity (DOI / ISBN / address): the same
+    // source regenerated in another style updates its row in place, so the
+    // list holds each source once and no export carries a duplicate.
+    const nextList = upsertEntry(listRef.current, candidate);
+    listRef.current = nextList;
+    setList(nextList);
+    saveList(nextList);
+    if (already) setNote("noteListUpdated");
   }
 
   function onSettingChange(next: string, which: "style" | "type") {
@@ -313,6 +314,18 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
         setNote(null);
         setState("success");
         reportComplete();
+        // A source already in the list re-renders in the new style here too —
+        // its row updates in place, never a second entry.
+        const key = sourceIdentity(f);
+        if (listRef.current.some((e) => sourceIdentity(e.fields) === key)) {
+          const nextList = upsertEntry(
+            listRef.current,
+            newListEntry({ style: st, sourceType: ty, fields: f, provenance: prov }),
+          );
+          listRef.current = nextList;
+          setList(nextList);
+          saveList(nextList);
+        }
       }
     }
   }
@@ -645,12 +658,24 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             <div className="provenance">
               <h4 className="prov-heading">{t.provenanceHeading}</h4>
               <ul className="prov-list">
-                {FIELD_KEYS.filter((k) => isFilled(result.fields, k)).map((k) => {
-                  const p: Provenance = result.provenance[k] ?? "manual";
+                {FIELD_KEYS.map((k) => {
+                  const filled = isFilled(result.fields, k);
+                  const p: Provenance | "missing" = filled ? (result.provenance[k] ?? "manual") : "missing";
                   return (
                     <li key={k} className={`prov-chip prov-${p}`}>
                       <span className="prov-field">{fieldLabel[k]}</span>
-                      <span className="prov-label">{p === "found" ? t.provFound : p === "assumed" ? t.provAssumed : t.provManual}</span>
+                      {filled ? (
+                        <span className="prov-label">
+                          {p === "found" && (
+                            <span aria-hidden="true" className="prov-tick">
+                              ✓{" "}
+                            </span>
+                          )}
+                          {p === "found" ? t.provFound : p === "assumed" ? t.provAssumed : t.provManual}
+                        </span>
+                      ) : (
+                        <span className="prov-label">{t.provMissing}</span>
+                      )}
                     </li>
                   );
                 })}

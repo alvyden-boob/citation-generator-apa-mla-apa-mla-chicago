@@ -63,7 +63,7 @@ export type NoteKey =
   | "noteTitleMatch"
   | "noteLongPaste"
   | "noteLookupUnavailable"
-  | "noteAlreadyListed"
+  | "noteListUpdated"
   | "errorTitleMissing";
 
 export type StageKey =

@@ -77,6 +77,7 @@ const primary = {
   provFound: "found",
   provAssumed: "assumed",
   provManual: "you typed",
+  provMissing: "not found",
   fieldNameAuthors: "Author(s)",
   fieldNameTitle: "Title",
   fieldNameContainer: "Publisher / site / journal",
@@ -94,7 +95,7 @@ const primary = {
   noteTitleMatch: "This is the closest Crossref record for that title — check it is your exact source.",
   noteLongPaste: "That was a long paste — its first line became the title.",
   noteLookupUnavailable: "The lookup service could not be reached just now — the citation is built from the fields below.",
-  noteAlreadyListed: "Already in your list — nothing added twice.",
+  noteListUpdated: "Your list already had this source — its entry is updated, never duplicated.",
   lookupFailed: "The lookup did not finish — the citation is built from the fields below.",
 
   // Reference list & export
