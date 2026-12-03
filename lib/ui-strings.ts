@@ -12,13 +12,125 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Chrome
+  skipToContent: "Skip to content",
+  navAriaLabel: "Site",
+  headerAction: "Open the generator",
+  footerColophon: "© {year} {brand}. Free to use, no account, nothing to install.",
+
+  // Citation lookup — inputs
+  instrumentLabel: "Citation generator",
+  queryLabel: "The source to cite",
+  queryPlaceholder: "https://…, 10.1000/xyz, 9780140328721, or a few title words",
+  styleLabel: "Style",
+  styleApa: "APA 7",
+  styleMla: "MLA 9",
+  styleChicago: "Chicago",
+  sourceTypeLabel: "Source type",
+  sourceWebsite: "Website",
+  sourceBook: "Book",
+  sourceJournal: "Journal article",
+  authorsLabel: "Author(s)",
+  authorsPlaceholder: "One per line — Smith, Jane",
+  authorsHelp: "One name per line, family name first (or just as printed).",
+  titleLabel: "Title",
+  titlePlaceholder: "The title as printed",
+  containerLabel: "Publisher / site / journal",
+  containerPlaceholder: "e.g. Riverhead Press",
+  yearLabel: "Year",
+  yearPlaceholder: "2020",
+  volumeLabel: "Volume",
+  volumePlaceholder: "12",
+  issueLabel: "Issue",
+  issuePlaceholder: "3",
+  pagesLabel: "Pages",
+  pagesPlaceholder: "45-58",
+  urlDoiLabel: "URL / DOI",
+  urlDoiPlaceholder: "https://… or 10.1000/xyz",
+  exportFormatLabel: "Export format",
+
+  // Citation lookup — the one button, its states
+  generateReady: "Generate & add to list",
+  generateNotReady: "Add a title",
+
+  // Citation lookup — progress
+  progressLabel: "Looking up your source",
+  stageCrossrefDoi: "Looking up the DOI in Crossref…",
+  stageCrossrefTitle: "Searching Crossref for that title…",
+  stageOpenLibrary: "Checking the Open Library for that ISBN…",
+  stageAddress: "Reading the address…",
+
+  // Citation lookup — result
+  resultHeading: "Your citation",
+  resultInText: "In-text",
+  copyButton: "Copy",
+  copiedButton: "Copied",
+  provenanceHeading: "Where each field came from",
+  provFound: "found",
+  provAssumed: "assumed",
+  provManual: "you typed",
+  fieldNameAuthors: "Author(s)",
+  fieldNameTitle: "Title",
+  fieldNameContainer: "Publisher / site / journal",
+  fieldNameYear: "Year",
+  fieldNameVolume: "Volume",
+  fieldNameIssue: "Issue",
+  fieldNamePages: "Pages",
+  fieldNameUrlDoi: "URL / DOI",
+
+  // Citation lookup — notes and errors
+  errorTitleMissing: "Add a title — it is the one field every citation needs. Type it above and generate again.",
+  noteNoDoiRecord: "Crossref has no record for this DOI, so the citation uses the DOI as you pasted it, marked assumed below.",
+  noteNoIsbnRecord: "No Open Library record for this ISBN — check the number, or fill the details by hand.",
+  noteFromAddress: "Filled from the address only — check the page itself and correct anything below.",
+  noteTitleMatch: "This is the closest Crossref record for that title — check it is your exact source.",
+  noteLongPaste: "That was a long paste — its first line became the title.",
+  noteLookupUnavailable: "The lookup service could not be reached just now — the citation is built from the fields below.",
+  noteAlreadyListed: "Already in your list — nothing added twice.",
+  lookupFailed: "The lookup did not finish — the citation is built from the fields below.",
+
+  // Reference list & export
+  listHeading: "Your reference list",
+  listEmpty: "Nothing here yet.",
+  listCountLabel: "{count} entries",
+  exportFormatPlain: "Plain text",
+  exportFormatClipboard: "Clipboard text",
+  exportFormatBibtex: "BibTeX (.bib)",
+  exportFormatCsljson: "CSL JSON (.json)",
+  exportReady: "Export the list",
+  exportNotReady: "Add an entry first",
+  exportCopiedStatus: "Copied to your clipboard.",
+  exportBlockLabel: "Export output",
+  exportCopy: "Copy",
+  exportCopied: "Copied",
+  removeEntry: "Remove",
+  removeEntryLabel: "Remove from the list",
+  clearList: "Clear the list",
+
+  // Contact form
+  contactMessageLabel: "Your message",
+  contactMessagePlaceholder: "What you pasted, what you expected, what happened…",
+  contactEmailLabel: "Your email, for the reply",
+  contactEmailPlaceholder: "you@example.edu",
+  contactSubmit: "Send message",
+  contactStatusSending: "Sending…",
+  contactStatusSent: "Thank you — your message reached us and we will reply by email.",
+  contactStatusError: "That did not go through — please try again in a moment.",
+  contactStatusMissing: "Write a few words so we can act on it.",
+  contactCharCount: "{count} characters",
+  faqHeading: "Frequently asked questions",
+  contactFormHeading: "Write to us",
+  contactNameLabel: "Your name (optional)",
+  contactStatusInvalid: "Add your reply address and a message, then send it again.",
+  contactPrivacyNote: "This form stores your message and your reply address so the owner can answer you. Nothing else is collected on this site.",
+  whyImageAlt: "A university reading room: the desks and open books this generator is built for",
+  menuOpen: "Menu",
+  menuClose: "Close",
+  manualFieldsHeading: "Fill in anything the lookup missed",
+  closingLine: "The next source on your list is one paste away.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +140,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
@@ -41,14 +152,4 @@ export function uiStringsFor(language: string): UiStrings {
 /** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }

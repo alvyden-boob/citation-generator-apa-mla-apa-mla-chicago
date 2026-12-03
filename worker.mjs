@@ -114,6 +114,10 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const siteUrl = new URL(request.url);
+    const siteApi = await handleSiteApi(request, env, siteUrl);
+    if (siteApi) return siteApi;
+
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -154,3 +158,122 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+
+// ---- The site's own API: contact form + anonymous first-party events. ----
+// GETs on these addresses redirect to /contact/ (a visitor who opens one
+// gets a page, not raw JSON); POSTs are the JSON contract the pages call.
+
+const SITE_API_HEADERS = {
+  "content-type": "application/json; charset=utf-8",
+  "cache-control": "no-store",
+  "x-robots-tag": "noindex, nofollow",
+};
+
+function siteJson(data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: SITE_API_HEADERS });
+}
+
+function siteId(prefix) {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  return prefix + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+const SITE_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SITE_EVENT_RE = /^[a-z][a-z0-9_]{1,39}$/;
+
+function visitorKeyOf(request) {
+  return (request.headers.get("x-shipsite-qa-visit") || "").slice(0, 100);
+}
+
+function cleanText(value, max) {
+  return String(value ?? "").trim().slice(0, max);
+}
+
+async function handleSiteApi(request, env, url) {
+  const pathname = url.pathname.replace(/\/+$/, "") || "/";
+  if (pathname !== "/api/_site/contact" && pathname !== "/api/_site/events") return null;
+  if (request.method === "GET" || request.method === "HEAD") {
+    return new Response(null, {
+      status: 303,
+      headers: { location: new URL("/contact/", url.origin).toString(), "x-robots-tag": "noindex, nofollow" },
+    });
+  }
+  if (request.method !== "POST") return siteJson({ ok: false, error: "method_not_allowed" }, 405);
+  if (!env.DB) return siteJson({ ok: false, error: "storage_unavailable" }, 503);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return siteJson({ ok: false, error: "invalid_body" }, 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return siteJson({ ok: false, error: "invalid_body" }, 400);
+  try {
+    // await: handleEventPost/handleContactPost are async, so an un-awaited
+    // Promise escapes this catch and the request 500s instead of dropping.
+    return await (pathname === "/api/_site/contact" ? handleContactPost(request, env, body) : handleEventPost(request, env, body));
+  } catch (err) {
+    // Analytics must never fail the page: if storage is unavailable or the
+    // tables are not migrated yet in a fresh environment, an event is simply
+    // dropped and the request still succeeds. The contact form, whose whole
+    // job is storing the message, reports the storage failure honestly.
+    if (pathname === "/api/_site/events") return new Response(null, { status: 204 });
+    return siteJson({ ok: false, error: "storage_unavailable" }, 503);
+  }
+}
+
+async function handleContactPost(request, env, body) {
+  const name = cleanText(body.name, 200);
+  const email = cleanText(body.email, 300);
+  const message = cleanText(body.message, 10000);
+  const path = cleanText(body.path, 300);
+  if (!SITE_EMAIL_RE.test(email)) return siteJson({ ok: false, error: "invalid_email" }, 400);
+  if (!message) return siteJson({ ok: false, error: "missing_message" }, 400);
+  const vk = visitorKeyOf(request) || email;
+  const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+  const recent = await env.DB
+    .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE created_at > ?1 AND json_extract(payload, '$.vk') = ?2")
+    .bind(since, vk)
+    .first();
+  if (recent && Number(recent.n) >= 5) return siteJson({ ok: false, error: "rate_limited" }, 429);
+  const id = siteId("msg_");
+  const payload = JSON.stringify({ name, email, message, vk, path });
+  await env.DB
+    .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?1, ?2, ?3, ?4)")
+    .bind(id, path, payload, new Date().toISOString())
+    .run();
+  return siteJson({ ok: true, id });
+}
+
+async function handleEventPost(request, env, body) {
+  const name = String(body.name ?? "");
+  if (!SITE_EVENT_RE.test(name)) return siteJson({ ok: false, error: "invalid_name" }, 400);
+  const sid = visitorKeyOf(request);
+  if (sid) {
+    const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+    const recent = await env.DB
+      .prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE occurred_at > ?1 AND sid = ?2")
+      .bind(since, sid)
+      .first();
+    if (recent && Number(recent.n) >= 400) return siteJson({ ok: false, error: "rate_limited" }, 429);
+  }
+  const raw = body.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const props = {};
+  for (const [key, value] of Object.entries(raw).slice(0, 12)) {
+    if (value === null || value === undefined) continue;
+    const k = key.slice(0, 40);
+    if (typeof value === "string") props[k] = value.slice(0, 300);
+    else if (typeof value === "number" && Number.isFinite(value)) props[k] = value;
+    else if (typeof value === "boolean") props[k] = value;
+  }
+  const id = siteId("evt_");
+  await env.DB
+    .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
+    .bind(id, name, cleanText(body.path, 300), JSON.stringify(props), new Date().toISOString(), sid)
+    .run();
+  if (Math.random() < 0.05) {
+    const cutoff = new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString();
+    await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?1").bind(cutoff).run();
+  }
+  return siteJson({ ok: true });
+}

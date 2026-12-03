@@ -1,0 +1,659 @@
+"use client";
+
+// The citation workbench: the citation-lookup instrument and the
+// reference-list-export card. Every word it shows comes from lib/ui-strings.ts
+// by key. The DOM contract QA drives: data-instrument, data-capability,
+// data-operation, data-state, data-tool-input, data-field, data-tool-output,
+// data-jtbd-action, data-ref-list, data-ref-entry, data-export-format,
+// data-export-block, and each capability's .capability-actions button.primary.
+
+import { useEffect, useRef, useState } from "react";
+import type { UiStrings } from "../../lib/ui-strings";
+import { formatCitation, parseAuthorLines } from "../../lib/citation/format";
+import { authorsToRaw } from "../../lib/citation/parse";
+import { lookupSource, stageKeyFor, type LookupResult } from "../../lib/citation/lookup";
+import { recognizeQuery } from "../../lib/citation/recognize";
+import { exportList } from "../../lib/citation/export";
+import { loadList, newListEntry, saveList, sameSource } from "../../lib/citation/store";
+import { newAttemptId, recordEvent } from "../../lib/analytics";
+import type {
+  FieldKey,
+  FieldProvenance,
+  FormattedCitation,
+  ListEntry,
+  NoteKey,
+  Provenance,
+  SourceFields,
+  SourceTypeKey,
+  StageKey,
+  StyleKey,
+} from "../../lib/citation/types";
+
+type ExportFormat = "plain" | "clipboard" | "bibtex" | "csljson";
+type UiStringKey = keyof UiStrings;
+
+const FIELD_KEYS: FieldKey[] = ["authors", "title", "container", "year", "volume", "issue", "pages", "url-doi"];
+
+type GenerateState = "empty" | "working" | "success" | "error";
+
+type ResultData = { formatted: FormattedCitation; fields: SourceFields; provenance: FieldProvenance };
+
+const EMPTY_RAW: Record<FieldKey, string> = {
+  authors: "",
+  title: "",
+  container: "",
+  year: "",
+  volume: "",
+  issue: "",
+  pages: "",
+  "url-doi": "",
+};
+
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fall through to the legacy path
+  }
+  try {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(area);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
+  const [query, setQuery] = useState("");
+  const [style, setStyle] = useState<StyleKey>("apa");
+  const [sourceType, setSourceType] = useState<SourceTypeKey>("journal");
+  const [raw, setRaw] = useState<Record<FieldKey, string>>(EMPTY_RAW);
+  const [prov, setProv] = useState<FieldProvenance>({});
+  const [state, setState] = useState<GenerateState>("empty");
+  const [stage, setStage] = useState<StageKey | "progressLooking" | null>("progressLooking");
+  const [note, setNote] = useState<NoteKey | null>(null);
+  const [result, setResult] = useState<ResultData | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [list, setList] = useState<ListEntry[]>([]);
+  const [format, setFormat] = useState<ExportFormat>("plain");
+  const [exportBlock, setExportBlock] = useState<string | null>(null);
+  const [exportStatus, setExportStatus] = useState<"exportCopiedStatus" | "exportNotReady" | null>(null);
+  const [exportCopied, setExportCopied] = useState(false);
+  const titleRef = useRef<HTMLInputElement | null>(null);
+  const listRef = useRef<ListEntry[]>([]);
+  const busyRef = useRef(false);
+  // Funnel events (lib/analytics.ts): task_start on every Generate press
+  // (retry: true from the second), task_complete / task_error once per
+  // attempt, tool_job at the first thing done with a result or a failure.
+  const attemptIdRef = useRef("");
+  const startedRef = useRef(false);
+  const completeRef = useRef(false);
+  const errorRef = useRef(false);
+  const jobRef = useRef(false);
+
+  function reportAttemptStart() {
+    if (!startedRef.current || !attemptIdRef.current) {
+      attemptIdRef.current = newAttemptId();
+      startedRef.current = true;
+      recordEvent("task_start", { attempt_id: attemptIdRef.current });
+    } else {
+      recordEvent("task_start", { attempt_id: attemptIdRef.current, retry: true });
+    }
+    completeRef.current = false;
+    errorRef.current = false;
+    jobRef.current = false;
+  }
+
+  function reportComplete() {
+    if (completeRef.current) return;
+    completeRef.current = true;
+    recordEvent("task_complete", { attempt_id: attemptIdRef.current });
+  }
+
+  function reportError(reason: string) {
+    if (errorRef.current) return;
+    errorRef.current = true;
+    recordEvent("task_error", { attempt_id: attemptIdRef.current, reason });
+  }
+
+  function reportJob(next: string) {
+    if (jobRef.current) return;
+    jobRef.current = true;
+    recordEvent("tool_job", { next });
+  }
+
+  useEffect(() => {
+    const saved = loadList();
+    setList(saved);
+    listRef.current = saved;
+  }, []);
+
+  const hasTitle = raw.title.trim().length > 0;
+
+  function fieldsFromRaw(r: Record<FieldKey, string>): SourceFields {
+    return {
+      authors: parseAuthorLines(r.authors),
+      title: r.title.trim(),
+      container: r.container.trim(),
+      year: r.year.trim(),
+      volume: r.volume.trim(),
+      issue: r.issue.trim(),
+      pages: r.pages.trim(),
+      urlDoi: r["url-doi"].trim(),
+    };
+  }
+
+  function onFieldChange(k: FieldKey, value: string) {
+    setRaw((prev) => ({ ...prev, [k]: value }));
+    if (k === "title") setState((s) => (s === "error" ? "empty" : s));
+    setProv((prev) => {
+      if (!(k in prev)) return prev;
+      const next = { ...prev };
+      delete next[k];
+      return next;
+    });
+  }
+
+  async function onGenerate() {
+    if (busyRef.current) return;
+    reportAttemptStart();
+    if (!raw.title.trim()) {
+      setResult(null);
+      setNote("errorTitleMissing");
+      setState("error");
+      reportError("missing_title");
+      titleRef.current?.focus();
+      return;
+    }
+    setNote(null);
+    let lookup: LookupResult = { fields: {}, provenance: {}, noteKey: null, stageKey: null };
+    if (recognizeQuery(query).kind !== "none") {
+      busyRef.current = true;
+      setBusy(true);
+      setState("working");
+      setStage(stageKeyFor(query) ?? null);
+      try {
+        lookup = await lookupSource(query);
+      } catch {
+        lookup = { fields: {}, provenance: {}, noteKey: "noteLookupUnavailable", stageKey: null };
+      }
+      busyRef.current = false;
+      setBusy(false);
+    }
+    const nextRaw = { ...raw };
+    const nextProv: FieldProvenance = { ...prov };
+    const lf = lookup.fields;
+    const wasEmpty = (k: FieldKey) => !raw[k].trim();
+    const mark = (k: FieldKey) => {
+      const p = lookup.provenance[k];
+      if (p) nextProv[k] = p;
+    };
+    if ((lf.authors?.length ?? 0) > 0 && wasEmpty("authors")) {
+      nextRaw.authors = authorsToRaw(lf.authors ?? []);
+      mark("authors");
+    }
+    if (lf.title && wasEmpty("title")) {
+      nextRaw.title = lf.title;
+      mark("title");
+    }
+    if (lf.container && wasEmpty("container")) {
+      nextRaw.container = lf.container;
+      mark("container");
+    }
+    if (lf.year && wasEmpty("year")) {
+      nextRaw.year = lf.year;
+      mark("year");
+    }
+    if (lf.volume && wasEmpty("volume")) {
+      nextRaw.volume = lf.volume;
+      mark("volume");
+    }
+    if (lf.issue && wasEmpty("issue")) {
+      nextRaw.issue = lf.issue;
+      mark("issue");
+    }
+    if (lf.pages && wasEmpty("pages")) {
+      nextRaw.pages = lf.pages;
+      mark("pages");
+    }
+    if (lf.urlDoi) {
+      nextRaw["url-doi"] = lf.urlDoi;
+      mark("url-doi");
+    }
+    setRaw(nextRaw);
+    setProv(nextProv);
+    const entryFields = fieldsFromRaw(nextRaw);
+    const formatted = formatCitation(entryFields, style, sourceType);
+    setResult({ formatted, fields: entryFields, provenance: nextProv });
+    setState("success");
+    reportComplete();
+    setNote(lookup.noteKey);
+    const candidate = newListEntry({ style, sourceType, fields: entryFields, provenance: nextProv });
+    if (listRef.current.some((e) => sameSource(e, candidate))) {
+      setNote("noteAlreadyListed");
+    } else {
+      const nextList = [...listRef.current, candidate];
+      listRef.current = nextList;
+      setList(nextList);
+      saveList(nextList);
+    }
+  }
+
+  function onSettingChange(next: string, which: "style" | "type") {
+    if (which === "style") setStyle(next as StyleKey);
+    else setSourceType(next as SourceTypeKey);
+    if (result && !busyRef.current) {
+      reportJob("adjust");
+      const st = which === "style" ? (next as StyleKey) : style;
+      const ty = which === "type" ? (next as SourceTypeKey) : sourceType;
+      const f = fieldsFromRaw(raw);
+      if (f.title) {
+        setResult({ formatted: formatCitation(f, st, ty), fields: f, provenance: prov });
+        setNote(null);
+        setState("success");
+        reportComplete();
+      }
+    }
+  }
+
+  async function onExport() {
+    if (!listRef.current.length) {
+      setExportStatus("exportNotReady");
+      return;
+    }
+    const text = exportList(listRef.current, format);
+    reportJob("export");
+    if (format === "clipboard") {
+      const ok = await copyText(text);
+      setExportStatus(ok ? "exportCopiedStatus" : null);
+    } else {
+      setExportStatus(null);
+    }
+    setExportBlock(text);
+    setExportCopied(false);
+  }
+
+  async function copyCitation() {
+    if (!result) return;
+    reportJob("copy");
+    const ok = await copyText(result.formatted.text);
+    if (ok) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    }
+  }
+
+  async function copyExport() {
+    if (!exportBlock) return;
+    const ok = await copyText(exportBlock);
+    if (ok) {
+      setExportCopied(true);
+      window.setTimeout(() => setExportCopied(false), 2000);
+    }
+  }
+
+  function removeEntry(id: string) {
+    const next = listRef.current.filter((e) => e.id !== id);
+    listRef.current = next;
+    setList(next);
+    saveList(next);
+    if (!next.length) {
+      setExportBlock(null);
+      setExportStatus(null);
+    }
+  }
+
+  function clearList() {
+    listRef.current = [];
+    setList([]);
+    saveList([]);
+    setExportBlock(null);
+    setExportStatus(null);
+  }
+
+  const fieldLabel: Record<FieldKey, string> = {
+    authors: t.fieldNameAuthors,
+    title: t.fieldNameTitle,
+    container: t.fieldNameContainer,
+    year: t.fieldNameYear,
+    volume: t.fieldNameVolume,
+    issue: t.fieldNameIssue,
+    pages: t.fieldNamePages,
+    "url-doi": t.fieldNameUrlDoi,
+  };
+
+  const isFilled = (f: SourceFields, k: FieldKey): boolean =>
+    k === "authors" ? f.authors.length > 0 : k === "url-doi" ? !!f.urlDoi : !!f[k];
+
+  return (
+    <div className="tool-grid">
+      <section
+        className="card tool-card"
+        data-instrument
+        data-capability="citation-lookup"
+        data-operation="tool-spec"
+        data-state={state}
+        aria-label={t.instrumentLabel}
+      >
+        <form className="tool-form" onSubmit={(e) => { e.preventDefault(); void onGenerate(); }}>
+          <div className="tc-input">
+          <div>
+            <label className="field-label" htmlFor="input-query">{t.queryLabel}</label>
+            <input
+              id="input-query"
+              className="field input query-input"
+              type="text"
+              data-tool-input="query"
+              data-field="query"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t.queryPlaceholder}
+              autoComplete="off"
+              spellCheck={false}
+            />
+          </div>
+          <div className="tc-selects">
+                      <div>
+                        <label className="field-label" htmlFor="input-style">{t.styleLabel}</label>
+                        <select
+                          id="input-style"
+                          className="field select"
+                          data-tool-input="style"
+                          data-field="style"
+                          value={style}
+                          onChange={(e) => onSettingChange(e.target.value, "style")}
+                        >
+                          <option value="apa">{t.styleApa}</option>
+                          <option value="mla">{t.styleMla}</option>
+                          <option value="chicago">{t.styleChicago}</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="field-label" htmlFor="input-source-type">{t.sourceTypeLabel}</label>
+                        <select
+                          id="input-source-type"
+                          className="field select"
+                          data-tool-input="source-type"
+                          data-field="source-type"
+                          value={sourceType}
+                          onChange={(e) => onSettingChange(e.target.value, "type")}
+                        >
+                          <option value="website">{t.sourceWebsite}</option>
+                          <option value="book">{t.sourceBook}</option>
+                          <option value="journal">{t.sourceJournal}</option>
+                        </select>
+                      </div>
+                    </div>
+          </div>
+          <div className="tc-fields">
+            <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
+          <div className="field-grid">
+            <div className="row-duo">
+            <div>
+              <label className="field-label" htmlFor="input-authors">{t.authorsLabel}</label>
+              <textarea
+                id="input-authors"
+                className="field textarea"
+                rows={2}
+                data-tool-input="authors"
+                data-field="authors"
+                value={raw.authors}
+                onChange={(e) => onFieldChange("authors", e.target.value)}
+                placeholder={t.authorsPlaceholder}
+              />
+            </div>
+            <div>
+              <label className="field-label" htmlFor="input-title">{t.titleLabel}</label>
+              <input
+                id="input-title"
+                className="field input"
+                type="text"
+                ref={titleRef}
+                data-tool-input="title"
+                data-field="title"
+                value={raw.title}
+                onChange={(e) => onFieldChange("title", e.target.value)}
+                placeholder={t.titlePlaceholder}
+              />
+            </div>
+            </div>
+            <div className="row-two">
+              <div>
+                <label className="field-label" htmlFor="input-container">{t.containerLabel}</label>
+                <input
+                  id="input-container"
+                  className="field input"
+                  type="text"
+                  data-tool-input="container"
+                  data-field="container"
+                  value={raw.container}
+                  onChange={(e) => onFieldChange("container", e.target.value)}
+                  placeholder={t.containerPlaceholder}
+                />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="input-year">{t.yearLabel}</label>
+                <input
+                  id="input-year"
+                  className="field input"
+                  type="text"
+                  inputMode="numeric"
+                  data-tool-input="year"
+                  data-field="year"
+                  value={raw.year}
+                  onChange={(e) => onFieldChange("year", e.target.value)}
+                  placeholder={t.yearPlaceholder}
+                />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="input-url-doi">{t.urlDoiLabel}</label>
+                <input
+                  id="input-url-doi"
+                  className="field input"
+                  type="text"
+                  data-tool-input="url-doi"
+                  data-field="url-doi"
+                  value={raw["url-doi"]}
+                  onChange={(e) => onFieldChange("url-doi", e.target.value)}
+                  placeholder={t.urlDoiPlaceholder}
+                  spellCheck={false}
+                />
+              </div>
+            </div>
+            <div className="row-three">
+              <div>
+                <label className="field-label" htmlFor="input-volume">{t.volumeLabel}</label>
+                <input
+                  id="input-volume"
+                  className="field input"
+                  type="text"
+                  inputMode="numeric"
+                  data-tool-input="volume"
+                  data-field="volume"
+                  value={raw.volume}
+                  onChange={(e) => onFieldChange("volume", e.target.value)}
+                  placeholder={t.volumePlaceholder}
+                />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="input-issue">{t.issueLabel}</label>
+                <input
+                  id="input-issue"
+                  className="field input"
+                  type="text"
+                  data-tool-input="issue"
+                  data-field="issue"
+                  value={raw.issue}
+                  onChange={(e) => onFieldChange("issue", e.target.value)}
+                  placeholder={t.issuePlaceholder}
+                />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="input-pages">{t.pagesLabel}</label>
+                <input
+                  id="input-pages"
+                  className="field input"
+                  type="text"
+                  data-tool-input="pages"
+                  data-field="pages"
+                  value={raw.pages}
+                  onChange={(e) => onFieldChange("pages", e.target.value)}
+                  placeholder={t.pagesPlaceholder}
+                />
+              </div>
+            </div>
+          </div>
+          </div>
+            <div className="capability-actions">
+              <button
+                type="submit"
+                className="btn-primary primary generate-btn"
+                data-jtbd-action="generate-add"
+                // Pressable while not ready: the acceptance contract presses
+                // the button with no title and expects the error answer, so the
+                // not-ready look is carried by data-ready (CSS), not
+                // aria-disabled (the driver reads that as not enabled).
+                data-ready={hasTitle && !busy ? "true" : "false"}
+              >
+                {hasTitle && !busy ? t.generateReady : t.generateNotReady}
+              </button>
+            </div>
+          </form>
+        {state === "working" && (
+          <div className="tool-progress" role="progressbar" aria-label={t.progressLabel}>
+            <span className="tool-stage">{t[stage ?? "progressLooking"]}</span>
+            <span className="tool-progress-track">
+              <span className="tool-progress-fill" />
+            </span>
+          </div>
+        )}
+        {state === "error" && (
+          <div className="tool-error" data-tool-output="error" role="alert">
+            {note ? t[note] : t.errorTitleMissing}
+          </div>
+        )}
+        {state === "success" && result && (
+          <div className="citation-result" data-tool-output="citation">
+            <div className="result-top">
+              <h3 className="result-heading">{t.resultHeading}</h3>
+              <button type="button" className="btn-ghost" data-tool-action="copy-citation" onClick={() => void copyCitation()}>
+                {copied ? t.copiedButton : t.copyButton}
+              </button>
+            </div>
+            <p className="citation-full">
+              {result.formatted.runs.map((run, i) =>
+                run.italic ? <em key={i}>{run.text}</em> : <span key={i}>{run.text}</span>,
+              )}
+            </p>
+            <p className="citation-in-text">
+              {t.resultInText} <span className="in-text-value">{result.formatted.inText}</span>
+            </p>
+            {note && (
+              <p className="tool-note" role="status">
+                {t[note]}
+              </p>
+            )}
+            <div className="provenance">
+              <h4 className="prov-heading">{t.provenanceHeading}</h4>
+              <ul className="prov-list">
+                {FIELD_KEYS.filter((k) => isFilled(result.fields, k)).map((k) => {
+                  const p: Provenance = result.provenance[k] ?? "manual";
+                  return (
+                    <li key={k} className={`prov-chip prov-${p}`}>
+                      <span className="prov-field">{fieldLabel[k]}</span>
+                      <span className="prov-label">{p === "found" ? t.provFound : p === "assumed" ? t.provAssumed : t.provManual}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        )}
+          <div className="tc-export" role="region" aria-label={t.listHeading} data-capability="reference-list-export" data-operation="tool-spec" data-state={list.length ? "ready" : "empty"}>
+            <h3 className="list-heading">{t.listHeading}</h3>
+            <div className="tc-export-main">
+            <div className="export-controls">
+              <label className="field-label" htmlFor="input-export-format">{t.exportFormatLabel}</label>
+              <select
+                id="input-export-format"
+                className="field select"
+                data-tool-input="export-format"
+                data-field="export-format"
+                data-export-format="export-format"
+                value={format}
+                onChange={(e) => setFormat(e.target.value as ExportFormat)}
+              >
+                <option value="plain">{t.exportFormatPlain}</option>
+                <option value="clipboard">{t.exportFormatClipboard}</option>
+                <option value="bibtex">{t.exportFormatBibtex}</option>
+                <option value="csljson">{t.exportFormatCsljson}</option>
+              </select>
+              <div className="capability-actions">
+                <button
+                  type="button"
+                  className="btn-secondary primary export-btn"
+                  data-tool-action="export-list"
+                  aria-disabled={list.length ? undefined : "true"}
+                  onClick={() => void onExport()}
+                >
+                  {list.length ? t.exportReady : t.exportNotReady}
+                </button>
+              </div>
+            </div>
+            {exportStatus && (
+              <p className="export-status" role="status">
+                {t[exportStatus]}
+              </p>
+            )}
+            {exportBlock !== null && (
+              <div className="export-block-wrap">
+                <div className="export-block-head">
+                  <span className="export-block-label">{t.exportBlockLabel}</span>
+                  <button type="button" className="btn-ghost btn-small" data-tool-action="copy-export" onClick={() => void copyExport()}>
+                    {exportCopied ? t.exportCopied : t.exportCopy}
+                  </button>
+                </div>
+                <pre className="export-block" data-export-block data-tool-output="export">
+                  {exportBlock}
+                </pre>
+              </div>
+            )}
+            </div>
+            <div className="tc-export-list">
+            <div className="ref-list" data-ref-list>
+              {list.length === 0 ? (
+                <p className="list-empty">{t.listEmpty}</p>
+              ) : (
+                list.map((entry) => (
+                  <article className="ref-entry" data-ref-entry key={entry.id}>
+                    <p className="ref-citation">{formatCitation(entry.fields, entry.style, entry.sourceType).text}</p>
+                    <button type="button" className="btn-quiet" data-tool-action="remove-entry" onClick={() => removeEntry(entry.id)}>
+                      {t.removeEntry}
+                    </button>
+                  </article>
+                ))
+              )}
+            </div>
+            {list.length > 0 && (
+              <button type="button" className="btn-quiet clear-list" data-tool-action="clear-list" onClick={clearList}>
+                {t.clearList}
+              </button>
+            )}
+            </div>
+          </div>
+      </section>
+    </div>
+  );
+}

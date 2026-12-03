@@ -1,0 +1,164 @@
+/* Legal pages (privacy, terms) and the contact page, layered on the site
+   system in app/site.css: one reading column, one form card in the tool's
+   visual language (surface fill, green top tab, fields with a visible edge). */
+
+.legal-hero {
+  padding: clamp(2.5rem, 6vw, 4rem) 0 1.25rem;
+}
+
+.legal-title {
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+}
+
+.legal-lede {
+  max-width: 62ch;
+}
+
+.legal-section {
+  padding: 1.5rem 0;
+}
+
+.legal-col {
+  max-width: 72ch;
+  margin-inline: auto;
+}
+
+.legal-col .section-h2 {
+  margin-top: 0;
+}
+
+.legal-body {
+  text-wrap: pretty;
+}
+
+.contact-hero {
+  padding: clamp(2.5rem, 6vw, 4rem) 0 1.5rem;
+}
+
+.contact-lede {
+  max-width: 62ch;
+}
+
+.contact-main {
+  padding-bottom: 2rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.contact-form-card {
+  background: var(--surface, #fbfaf7);
+  border: 1px solid var(--edge, #c9cec4);
+  border-top: 3px solid var(--accent, #1d6a50);
+  border-radius: 10px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.form-heading {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  margin: 0 0 1.25rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-row {
+  display: grid;
+  gap: 6px;
+}
+
+.form-input {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--edge-strong, #6e7d73);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text, #16241e);
+  min-height: 44px;
+}
+
+.form-textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-input:focus-visible {
+  outline: 2px solid var(--accent, #1d6a50);
+  outline-offset: 1px;
+  border-color: var(--accent, #1d6a50);
+}
+
+.form-status {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.form-status[data-kind="ok"] {
+  color: var(--accent, #1d6a50);
+  font-weight: 600;
+}
+
+.form-status[data-kind="error"] {
+  color: var(--annotation, #8a6a00);
+  font-weight: 600;
+}
+
+.form-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-soft, #435146);
+}
+
+.contact-guides .section-h2 {
+  margin-top: 0;
+}
+
+.guide-list {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.guide-list li {
+  display: grid;
+  gap: 2px;
+}
+
+.guide-list strong {
+  font-weight: 650;
+}
+
+.guide-list span {
+  color: var(--text-soft, #435146);
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* turn-4 tuning: one section rhythm with the home page, calmer guide lists */
+
+.legal-section { padding: 44px 0 10px; }
+.guide-list li { line-height: 1.5; }
+.guide-list strong { line-height: 1.35; }
+.guide-list span { line-height: 1.5; }

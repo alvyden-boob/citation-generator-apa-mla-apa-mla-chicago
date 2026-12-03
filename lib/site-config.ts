@@ -165,6 +165,7 @@ export type SiteConfig = {
     accent: string;
     font: string;
   };
+  analyticsTags?: unknown;
   visual: VisualSystem;
   composition?: CompositionTree;
   routeCompositions?: Record<string, CompositionTree>;
