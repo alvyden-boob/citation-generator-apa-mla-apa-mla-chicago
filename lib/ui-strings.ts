@@ -108,6 +108,7 @@ const primary = {
   exportReady: "Export the list",
   exportNotReady: "Add an entry first",
   exportCopiedStatus: "Copied to your clipboard.",
+  exportCopiedSaved: "Copied to your clipboard, and saved reference-list.txt to your downloads.",
   exportSavedTxt: "Saved reference-list.txt to your downloads.",
   exportSavedBib: "Saved reference-list.bib to your downloads.",
   exportSavedJson: "Saved reference-list-csl.json to your downloads.",

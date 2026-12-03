@@ -163,13 +163,14 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
     } else {
       pushPlain(runs, `\u201C${title}.\u201D `);
       if (container) pushItalic(runs, container);
-      pushPlain(
-        runs,
-        `${volume ? `, vol. ${volume}` : ""}${issue ? `, no. ${issue}` : ""}${
-          year ? `, ${year}` : ""
-        }${pages ? `, pp. ${pages}` : ""}.`,
-      );
-      if (url) runs.push({ text: `, ${url}.` });
+      const notes = `${volume ? `, vol. ${volume}` : ""}${issue ? `, no. ${issue}` : ""}${
+        year ? `, ${year}` : ""
+      }${pages ? `, pp. ${pages}` : ""}`;
+      // The period closes the entry; a following URL gets its own comma.
+      pushPlain(runs, url ? notes : `${notes}.`);
+      // MLA 9 omits the scheme from URLs (MLA Handbook, URLs and DOIs); the
+      // how-to page promises "the URL appears without https://".
+      if (url) runs.push({ text: `, ${url.replace(/^https?:\/\//i, "")}.` });
     }
   } else {
     // Chicago note style: the form pasted into a footnote.

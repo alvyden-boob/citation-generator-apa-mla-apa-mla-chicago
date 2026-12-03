@@ -121,7 +121,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   const [format, setFormat] = useState<ExportFormat>("plain");
   const [exportBlock, setExportBlock] = useState<string | null>(null);
   const [exportStatus, setExportStatus] = useState<
-    "exportCopiedStatus" | "exportNotReady" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
+    "exportCopiedStatus" | "exportCopiedSaved" | "exportNotReady" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
   >(null);
   const [exportCopied, setExportCopied] = useState(false);
   // Which example record the next click fills — the two alternate.
@@ -325,8 +325,16 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     const text = exportList(listRef.current, format);
     reportJob("export");
     if (format === "clipboard") {
+      // Every press of Export saves a kept file too, whichever format is
+      // chosen: clipboard writes the same .txt beside the copy (D02). The
+      // download fires before the clipboard write so the user gesture is
+      // still live in engines that spend it on clipboard access.
+      const file = EXPORT_FILES.plain;
+      const saved = downloadTextFile(text, file.filename, file.mime);
       const ok = await copyText(text);
-      setExportStatus(ok ? "exportCopiedStatus" : null);
+      setExportStatus(
+        saved ? (ok ? "exportCopiedSaved" : "exportSavedTxt") : ok ? "exportCopiedStatus" : null,
+      );
     } else {
       // A real file save per format (D02): Blob + anchor download, beside the
       // visible export block that stays on the page.
@@ -672,7 +680,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               <div className="capability-actions">
                 <button
                   type="button"
-                  className="btn-secondary export-btn"
+                  className="btn-primary primary export-btn"
                   data-tool-action="export-list"
                   data-ready={list.length ? "true" : "false"}
                   onClick={() => void onExport()}

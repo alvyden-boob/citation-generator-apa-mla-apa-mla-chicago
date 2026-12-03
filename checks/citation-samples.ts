@@ -61,6 +61,35 @@ const mlaBook = formatCitation(
 check("mla: starts 'Okoro, Amara.'", mlaBook.text.startsWith("Okoro, Amara."), mlaBook.text);
 check("mla: 'Riverhead Press, 2019'", mlaBook.text.includes("Riverhead Press, 2019"), mlaBook.text);
 
+// mla-website-manual (QA claim probe): title in quotation marks, site name
+// italicised, URL without the https:// scheme
+const mlaWeb = formatCitation(
+  fields({
+    authors: parseAuthorLines("Reyes, Ana"),
+    title: "Harbor Lights",
+    container: "Harbor Quarterly",
+    urlDoi: "https://harbors.example/lights",
+  }),
+  "mla",
+  "website",
+);
+check("mla website: title in quotation marks", mlaWeb.text.includes("\u201CHarbor Lights.\u201D"), mlaWeb.text);
+check(
+  "mla website: container in italic runs",
+  mlaWeb.runs.some((r) => r.italic && r.text.includes("Harbor Quarterly")),
+  mlaWeb.runs,
+);
+check(
+  "mla website: URL without scheme",
+  mlaWeb.text.includes("harbors.example/lights") && !mlaWeb.text.includes("https://"),
+  mlaWeb.text,
+);
+check(
+  "mla website: no stray period before the URL",
+  !mlaWeb.text.includes(".,") && mlaWeb.text.includes(", harbors.example/lights."),
+  mlaWeb.text,
+);
+
 // chicago-website-manual
 const chiWeb = formatCitation(
   fields({
