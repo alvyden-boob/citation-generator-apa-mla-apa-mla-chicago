@@ -2,7 +2,7 @@
   "title": "How to Cite a Website in APA, MLA & Chicago",
   "description": "Learn how to cite a website in APA 7, MLA 9 and Chicago, with real before-and-after examples — then generate your citation free, no signup.",
   "h1": "How to Cite a Website",
-  "heroText": "A website citation has five parts — author, page title, site name, date and URL — in an order each style fixes. Here is a webpage citation our generator produced in APA 7, from a pasted URL:\n\nHayes, T. (2024, March 12). How tidal marshes store carbon. Coastal Ecology Today. https://coastalecologytoday.org/tidal-marshes-carbon\n\nPaste your source into the free generator and you'll have yours in seconds — no signup.",
+  "heroText": "A website citation has five parts — author, page title, site name, date and URL — in an order each style fixes. Paste your source into the free generator and you'll have yours in seconds — no signup. A real paste is worked through below, so you can see which parts the generator fills and which parts stay yours.",
   "ctas": [
     {
       "label": "Paste your URL and get the citation",
@@ -60,15 +60,19 @@
     {
       "id": "before-and-after",
       "title": "From pasted URL to finished citation",
-      "body": "This is the same source, before and after — with the field-confidence panel the generator shows alongside every result, so you can see exactly which details it found and which it had to assume:",
+      "body": "One real source, before and after — with the \"Where each field came from\" panel the generator shows beside every result, so you can see which details it knew, which it guessed and which it left for you:",
       "items": [
         {
           "title": "What you paste",
-          "body": "https://coastalecologytoday.org/tidal-marshes-carbon"
+          "body": "The article's address, copied from the browser's address bar: https://coastalecologytoday.org/tidal-marshes-carbon — nothing else is needed."
         },
         {
-          "title": "What you get",
-          "body": "Hayes, T. (2024, March 12). How tidal marshes store carbon. Coastal Ecology Today. https://coastalecologytoday.org/tidal-marshes-carbon\n\nField panel — found: author, page title, site name, date. Assumed: none. Missing: none. When a field can't be read from the page, the panel marks it assumed or missing instead of filling it silently, and every field stays editable before you copy."
+          "title": "What the generator fills",
+          "body": "From the address alone it assumes the title \"Tidal Marshes Carbon\" (read from the URL's slug) and the site name \"Coastalecologytoday\" (read from the host), and it keeps the address for the entry. A pasted page is never opened and scraped, so all three fields are marked assumed, and author and date are left empty for you."
+        },
+        {
+          "title": "What you add and get",
+          "body": "You type the author (Hayes, T.) and the date (2024, March 12) into the manual fields — the panel marks them you typed — and the finished APA 7 entry reads:\n\nHayes, T. (2024, March 12). Tidal Marshes Carbon. Coastalecologytoday. https://coastalecologytoday.org/tidal-marshes-carbon\n\nEvery field stays editable until you copy, and the note under the result repeats the advice: this entry was filled from the address only, so check it against the page itself."
         }
       ]
     },
