@@ -1,0 +1,26 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-03 · Every route renders "Content last updated <time>" in the footer smallprint from the route's lastModified (strategy commits show_last_updated). — why: The build check's content-freshness key blocked the version until this rendered on /, /contact/, /privacy/ and /terms/. (from run_3a23430b-c7c)
+- 2026-12-03 · Backend policy: /api/_site/events answers 204 even when D1 storage fails; /api/_site/contact answers 503 storage_unavailable. Two separate D1 databases, one bound as DB per environment in wrangler.toml. — why: Analytics must never fail a page; contact honesty does. Separate DBs keep QA's test rows out of visitor data. (from run_3a23430b-c7c)
+- 2026-12-03 · Tool reality (long copy rewritten to this): paste URL/DOI/ISBN/title → Crossref (DOI + title search) / Open Library (ISBN) lookup; fields labelled found / assumed / "you typed" in a "Where each field came from" panel; ti — why: QA's copy-fact check reads the page copy against what the tool actually does; the draft was written before the engine existed. (from run_3a23430b-c7c)
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-03 · Hydration takes ~1.5s after networkidle before programmatic fills stick in Playwright; scripts must wait, then fill, then press (see .cache/shot7.mjs pattern). — why: Early clicks on the generate button timed out with "element is not enabled" in several turns before this was measured. (from run_3a23430b-c7c)
+- 2026-12-03 · The generate button carries readiness as data-ready="true|false", never aria-disabled. — why: The acceptance driver treats an aria-disabled button as not enabled and the press times out; data-ready keeps it pressable while the not-ready look and label still show. (from run_3a23430b-c7c)

@@ -718,22 +718,10 @@ select.field.select {
   margin-top: 24px;
 }
 
-.accuracy-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 32px;
-  align-items: center;
-}
-
 .accuracy-prose p {
   max-width: 65ch;
   margin: 0;
   font-size: 17px;
-}
-
-.accuracy-action {
-  display: flex;
-  justify-content: flex-end;
 }
 
 .faq-section {
@@ -831,8 +819,7 @@ select.field.select {
 
 @media (max-width: 960px) {
   .tool-grid,
-  .why-grid,
-  .accuracy-grid {
+  .why-grid {
     grid-template-columns: 1fr;
   }
 
@@ -848,9 +835,6 @@ select.field.select {
     grid-template-columns: 1fr 1fr;
   }
 
-  .accuracy-action {
-    justify-content: flex-start;
-  }
 }
 
 @media (max-width: 640px) {

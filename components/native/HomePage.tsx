@@ -110,24 +110,21 @@ export default function HomePage({
               case "accuracy":
                 return (
                   <section className="accuracy-section" id={section.id} key={section.id}>
-                    <div className="accuracy-grid">
-                      <div className="accuracy-prose">
-                        <h2 className="section-h2">{section.title}</h2>
-                        <p>{renderCopy(section.body)}</p>
-                      </div>
-                      <div className="accuracy-action">
-                        {primaryCta ? (
-                          <a className="btn-primary" href="#generator">
-                            {primaryCta.label}
-                          </a>
-                        ) : null}
-                      </div>
+                    <div className="accuracy-prose">
+                      <h2 className="section-h2">{section.title}</h2>
+                      <p>{renderCopy(section.body)}</p>
                     </div>
                   </section>
                 );
               default:
                 return (
-                  <section className="section generator-section" id={section.id} key={section.id}>
+                  /* The tool section already owns the `generator` anchor; this copy
+                     block sits right below it, so it must not take a second id. */
+                  <section
+                    className="section generator-section"
+                    id={section.id === "generator" ? undefined : section.id}
+                    key={section.id}
+                  >
                     <h2 className="section-h2">{section.title}</h2>
                     <p className="section-body">{renderCopy(section.body)}</p>
                   </section>
@@ -149,11 +146,10 @@ export default function HomePage({
         <section className="closing-section" aria-label={t.closingLine}>
           <div className="shell closing-row">
             <p className="closing-line">{t.closingLine}</p>
-            {primaryCta ? (
-              <a className="btn-primary" href="#generator">
-                {primaryCta.label}
-              </a>
-            ) : null}
+            {/* The page's last action: the tool's own verb, pointing at the tool. */}
+            <a className="btn-primary" href="#generator">
+              {t.closingCta}
+            </a>
           </div>
         </section>
       </main>

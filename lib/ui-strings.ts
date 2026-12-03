@@ -132,6 +132,7 @@ const primary = {
   menuClose: "Close",
   manualFieldsHeading: "Fill in anything the lookup missed",
   closingLine: "The next source on your list is one paste away.",
+  closingCta: "Generate your next citation",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
