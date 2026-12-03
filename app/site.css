@@ -368,11 +368,24 @@ select.field.select {
 .tool-error {
   margin-top: 16px;
   padding: 12px 16px;
+  border-left: 3px solid var(--amber-deep);
   border-radius: var(--radius-control, 6px);
   background: var(--amber-wash);
   color: var(--amber-deep);
   font-size: 15px;
   font-weight: 500;
+}
+.tool-error::before {
+  content: "⚠ ";
+}
+
+/* A refused press marks the missing field as invalid: amber border, amber
+   focus ring — distinct from the normal green focus state. */
+.input[aria-invalid="true"] {
+  border-color: var(--amber-deep);
+}
+.input[aria-invalid="true"]:focus-visible {
+  outline-color: var(--amber-deep);
 }
 
 /* result */
@@ -1157,8 +1170,14 @@ select.field.select {
   color: var(--accent-ink);
   cursor: pointer;
 }
+/* Hover must read as a state change in both ready and not-ready states:
+   ready gains a soft shadow, not-ready deepens one step (same hue family,
+   still quiet). */
+.generate-btn:not([data-ready="false"]):hover {
+  box-shadow: 0 1px 6px rgba(31, 84, 66, 0.3);
+}
 .generate-btn[data-ready="false"]:hover {
-  background: #387b64;
+  background: #32755e;
 }
 .generate-btn[data-ready="false"]:active {
   background: #32755e;

@@ -55,7 +55,7 @@ const primary = {
 
   // Citation lookup — the one button, its states
   generateReady: "Generate & add to list",
-  generateNotReady: "Add a title",
+  generateNotReady: "Generate & add to list",
 
   // Citation lookup — the one-click example (real public records)
   exampleButton: "Try a real example",

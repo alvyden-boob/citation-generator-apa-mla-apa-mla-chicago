@@ -91,7 +91,7 @@
   "faq": [
     {
       "question": "Is this citation generator really free?",
-      "answer": "Yes. Every citation, every supported source type and all three styles are free, with no signup and no export cap. The generator runs in your browser — what you paste and what it produces never leave your device. The only network calls besides the public metadata lookups are this site's own anonymous counters: that a page was viewed and that a job started or finished, never any citation content."
+      "answer": "Yes. Every citation, every supported source type and all three styles are free, with no signup and no export cap. The citation is built in your browser and your reference list is stored only in your browser's storage: this site's servers never receive what you paste or generate. The one call that carries anything from your paste is the lookup itself, which asks public catalogues such as Crossref and the Open Library for the source's details. The only other network calls are this site's own anonymous counters: that a page was viewed and that a job started or finished, never any citation content."
     },
     {
       "question": "What kinds of sources can I cite?",

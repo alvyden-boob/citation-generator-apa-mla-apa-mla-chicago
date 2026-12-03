@@ -511,6 +511,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                 className="field input"
                 type="text"
                 ref={titleRef}
+                aria-invalid={state === "error" && note === "errorTitleMissing" ? true : undefined}
                 data-tool-input="title"
                 data-field="title"
                 value={raw.title}
@@ -656,7 +657,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               </p>
             )}
             <div className="provenance">
-              <h4 className="prov-heading">{t.provenanceHeading}</h4>
+              <h3 className="prov-heading">{t.provenanceHeading}</h3>
               <ul className="prov-list">
                 {FIELD_KEYS.map((k) => {
                   const filled = isFilled(result.fields, k);
@@ -705,7 +706,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               <div className="capability-actions">
                 <button
                   type="button"
-                  className="btn-primary primary export-btn"
+                  className="btn-secondary export-btn"
                   data-tool-action="export-list"
                   data-ready={list.length ? "true" : "false"}
                   onClick={() => void onExport()}
