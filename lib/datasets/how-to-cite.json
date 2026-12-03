@@ -1,0 +1,287 @@
+{
+ "collection": "how-to-cite",
+ "observedAt": "2026-12-02T19:08:00.632Z",
+ "recordCount": 26,
+ "records": [
+  {
+   "name": "Book by One Author",
+   "fields": {
+    "category": "Books",
+    "citation-type": "book",
+    "number-of-authors": "one",
+    "example-author": "Mantel, Hilary",
+    "example-title": "Wolf Hall",
+    "example-publisher": "Picador",
+    "example-year": "2010"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "Book by an Unknown Author",
+   "fields": {
+    "category": "Books",
+    "citation-type": "book",
+    "author": "unknown",
+    "example-title": "Beowulf",
+    "example-translators": "Alan Sullivan and Timothy Murphy",
+    "example-editor": "Sarah Anderson",
+    "example-publisher": "Pearson",
+    "example-year": "2004"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "An Edited Book",
+   "fields": {
+    "category": "Books",
+    "citation-type": "edited book",
+    "example-editor": "Sánchez Prado, Ignacio M.",
+    "example-title": "Mexican Literature in Theory",
+    "example-publisher": "Bloomsbury",
+    "example-year": "2018"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "Article on a Website",
+   "fields": {
+    "category": "Online Works",
+    "citation-type": "article on a website",
+    "example-author": "Deresiewicz, William",
+    "example-title": "The Death of the Artist—and the Birth of the Creative Entrepreneur",
+    "example-website": "The Atlantic",
+    "example-date": "28 Dec. 2014"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "Book on a Website",
+   "fields": {
+    "category": "Online Works",
+    "citation-type": "book on a website",
+    "example-author": "Poe, Edgar Allan",
+    "example-title": "The Masque of the Red Death",
+    "example-container": "The Complete Works of Edgar Allan Poe",
+    "example-editor": "James A. Harrison",
+    "example-volume": "vol. 4",
+    "example-publisher": "Thomas Y. Crowell",
+    "example-year": "1902",
+    "example-pages": "250-58",
+    "example-online-library": "HathiTrust Digital Library"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "Journal Article in a Database",
+   "fields": {
+    "category": "Online Works",
+    "citation-type": "journal article in a database",
+    "example-author": "Goldman, Anne",
+    "example-title": "Questions of Transport: Reading Primo Levi Reading Dante",
+    "example-journal": "The Georgia Review",
+    "example-volume": "vol. 64, no. 1",
+    "example-date": "spring 2010",
+    "example-pages": "69-88",
+    "example-database": "JSTOR"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "Song from an Album",
+   "fields": {
+    "category": "Songs, Recordings, and Performances",
+    "citation-type": "song from an album",
+    "example-artist": "Snail Mail",
+    "example-song-title": "Thinning",
+    "example-album": "Habit",
+    "example-label": "Sister Polygon Records",
+    "example-year": "2016",
+    "example-medium": "Vinyl EP"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "Song on a Website",
+   "fields": {
+    "category": "Songs, Recordings, and Performances",
+    "citation-type": "song on a website",
+    "example-artist": "Snail Mail",
+    "example-song-title": "Thinning",
+    "example-website": "Bandcamp"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "Concert Attended in Person",
+   "fields": {
+    "category": "Songs, Recordings, and Performances",
+    "citation-type": "concert attended in person",
+    "example-performer": "Beyoncé",
+    "example-tour": "The Formation World Tour",
+    "example-date": "14 May 2016",
+    "example-venue": "Rose Bowl",
+    "example-city": "Los Angeles"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "A Movie Viewed in Person",
+   "fields": {
+    "category": "Movies, Videos, and Television Shows",
+    "citation-type": "movie viewed in person",
+    "example-title": "Opening Night",
+    "example-director": "John Cassavetes",
+    "example-distributor": "Faces Distribution",
+    "example-year": "1977"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "A Movie Viewed Online",
+   "fields": {
+    "category": "Movies, Videos, and Television Shows",
+    "citation-type": "movie viewed online",
+    "example-director": "Richardson, Tony",
+    "example-title": "Sanctuary",
+    "example-screenplay": "James Poe",
+    "example-studio": "Twentieth Century Fox",
+    "example-year": "1961",
+    "example-website": "YouTube",
+    "example-uploaded-by": "LostCinemaChannel",
+    "example-upload-date": "17 July 2014"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "A Television Show Episode Viewed on Physical Media",
+   "fields": {
+    "category": "Movies, Videos, and Television Shows",
+    "citation-type": "television show viewed on physical media",
+    "example-episode-title": "Hush",
+    "example-episode-year": "1999",
+    "example-series": "Buffy the Vampire Slayer: The Complete Fourth Season",
+    "example-creator": "Joss Whedon",
+    "example-episode-number": "episode 10",
+    "example-production-companies": "Mutant Enemy / Twentieth Century Fox",
+    "example-release-year": "2003",
+    "example-medium": "DVD, disc 3"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "A Photograph Viewed in Person",
+   "fields": {
+    "category": "Images",
+    "citation-type": "photograph viewed in person",
+    "example-photographer": "Cameron, Julia Margaret",
+    "example-title": "Alfred, Lord Tennyson",
+    "example-year": "1866",
+    "example-institution": "Metropolitan Museum of Art",
+    "example-location": "New York City"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "A Painting Viewed Online",
+   "fields": {
+    "category": "Images",
+    "citation-type": "painting viewed online",
+    "example-artist": "Bearden, Romare",
+    "example-title": "The Train",
+    "example-year": "1975",
+    "example-institution": "MOMA"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": "An Untitled Image from a Print Magazine",
+   "fields": {
+    "category": "Images",
+    "citation-type": "untitled image from a print magazine",
+    "example-creator": "Karasik, Paul",
+    "example-image-type": "Cartoon",
+    "example-magazine": "The New Yorker",
+    "example-date": "14 Apr. 2008",
+    "example-page": "49"
+   },
+   "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+  },
+  {
+   "name": ".github/ workflows",
+   "fields": {
+    "name": ".github/ workflows"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "build",
+   "fields": {
+    "name": "build"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "samples",
+   "fields": {
+    "name": "samples"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "src",
+   "fields": {
+    "name": "src"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": ".gitignore",
+   "fields": {
+    "name": ".gitignore"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "Dockerfile",
+   "fields": {
+    "name": "Dockerfile"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "LICENSE",
+   "fields": {
+    "name": "LICENSE"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "Makefile",
+   "fields": {
+    "name": "Makefile"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "README.md",
+   "fields": {
+    "name": "README.md"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "compile.sh",
+   "fields": {
+    "name": "compile.sh"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "logo.png",
+   "fields": {
+    "name": "logo.png"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  }
+ ]
+}

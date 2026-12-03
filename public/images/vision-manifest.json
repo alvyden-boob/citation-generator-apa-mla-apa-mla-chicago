@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-02T18:57:42.205Z",
+  "assets": {
+    "/images/hero-study-desk.png": {
+      "path": "/images/hero-study-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A woman working at a laptop in a library at night, with a coffee cup, printed pages, notes and pens spread across the desk and bookshelves behind her.",
+      "subjectTags": [
+        "library",
+        "study",
+        "laptop",
+        "desk",
+        "night",
+        "student"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:57:42.205Z",
+      "sourceEtag": "ee81bc6efd8319cabe0ad86310063123"
+    },
+    "/images/how-it-works-cards.png": {
+      "path": "/images/how-it-works-cards.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Two hands placing a small white card among many printed index cards arranged in rows on a wooden table, each card containing handwritten-style text.",
+      "subjectTags": [
+        "index-cards",
+        "hands",
+        "wooden-table",
+        "notes",
+        "planning"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:57:42.205Z",
+      "sourceEtag": "b81422277884ff1965605e3269588d91"
+    },
+    "/images/styles-shelf.png": {
+      "path": "/images/styles-shelf.png",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Rows of colorful books filling dark wooden library shelves with built-in lighting, a carpeted aisle at left.",
+      "subjectTags": [
+        "library",
+        "bookshelf",
+        "books",
+        "shelves",
+        "interior"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:57:42.205Z",
+      "sourceEtag": "bd19afbc145ae6123416b084f3333ee0"
+    },
+    "/images/why-this-reading-room.png": {
+      "path": "/images/why-this-reading-room.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Elevated view of a large library reading room with long wooden tables, green lamps, and many people studying with laptops and papers.",
+      "subjectTags": [
+        "reading-room",
+        "library",
+        "students",
+        "tables",
+        "lamps",
+        "study"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:57:42.205Z",
+      "sourceEtag": "a1d13a15a343b49f30cc99b42bb5fafc"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-02T18:57:42.205Z"
+  }
+}

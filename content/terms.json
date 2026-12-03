@@ -1,0 +1,40 @@
+{
+  "title": "Terms of Use | Free Citation Generator (APA, MLA & Chicago)",
+  "description": "Terms for using this free citation generator: acceptable use, the accuracy boundary you should know before submitting, and the limits of our responsibility.",
+  "h1": "Terms of Use",
+  "heroText": "These terms cover your use of this free citation generator. The short version: use it honestly, check its output before you rely on it, and remember it is a formatting aid, not a guarantee.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Using this site",
+      "body": "You may use the generator for your own coursework and research. Do not attempt to disrupt the site, abuse the public metadata services it relies on, or misrepresent the tool as your own product."
+    },
+    {
+      "id": "accuracy-boundary",
+      "title": "Accuracy of the output",
+      "body": "The citations this tool produces are a formatting aid. Fields filled by lookup are labelled as found or assumed, and you remain responsible for verifying every field against your actual source before submitting work. This site offers no warranty that a citation is correct or complete."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "What this site is not",
+      "body": "This site is an independent free tool run by its owner. It is not affiliated with, endorsed by or connected to the APA, MLA or Chicago style authorities, or any citation-service company."
+    },
+    {
+      "id": "liability",
+      "title": "Limits of responsibility",
+      "body": "The site is provided as is. To the fullest extent the law allows, its owner is not liable for lost marks, academic penalties or other losses arising from citations you did not verify."
+    },
+    {
+      "id": "termination",
+      "title": "Ending your access",
+      "body": "You can stop using the site at any time; deleting your browser data removes everything of yours. The owner may limit or end access to the site for abuse of the terms above."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "url": "https://site.example/terms/"
+  }
+}

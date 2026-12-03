@@ -1,0 +1,16 @@
+{
+  "name": "Citation Generator (APA/MLA) — 为学生和研究者生成 APA/MLA/Chicago 格式引用的免费工具，支持网站/书籍/期刊多来源",
+  "short_name": "Citation Generator (APA/",
+  "description": "Turn a URL, DOI, ISBN or title into a paste-ready APA 7, MLA 9 or Chicago citation. Free, no account, and no ads before your result.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ecefe9",
+  "theme_color": "#ecefe9",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

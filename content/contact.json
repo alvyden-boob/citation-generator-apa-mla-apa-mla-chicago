@@ -1,0 +1,39 @@
+{
+  "title": "Contact | Free Citation Generator (APA, MLA & Chicago)",
+  "description": "Found a citation that looks wrong, or missing a feature? Write to us through the form. Tell us what you pasted and what you expected so we can act on it.",
+  "h1": "Contact",
+  "heroText": "This generator is built and run by its owner as an independent free site. If something looks wrong or a source type you need is missing, write through the form below and we will read it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "The form reaches the site's owner directly. Include what we need to act on your message.",
+      "items": [
+        {
+          "title": "A citation that looks wrong",
+          "body": "Paste the URL, DOI or ISBN you used and the citation you expected. We will check what the lookup returned."
+        },
+        {
+          "title": "A source type or style you need",
+          "body": "Tell us the source type and the style, and what fields it should carry."
+        },
+        {
+          "title": "A privacy question or deletion request",
+          "body": "Say what you want removed. Your reference list is on your device, so most requests are answered by clearing your browser data."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "This site formats citations only. We cannot check your paper for copied text, give writing or grammar feedback, or tell you which style your course requires — ask your instructor for that. We are also not connected to the APA, MLA or Chicago style authorities and cannot speak for them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact",
+    "url": "https://site.example/contact/"
+  }
+}

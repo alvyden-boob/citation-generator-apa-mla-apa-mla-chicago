@@ -1,0 +1,142 @@
+{
+  "title": "Free Citation Generator – APA, MLA & Chicago | No Signup",
+  "description": "Paste a URL, DOI, ISBN or title and get a ready citation in APA 7, MLA 9 or Chicago. Free, no signup, and your reference list stays in your own browser.",
+  "h1": "Free Citation Generator for APA, MLA & Chicago",
+  "heroText": "Paste a link, DOI, ISBN or a few title words and get a finished citation in APA 7, MLA 9 or Chicago style. It is free and needs no account. The generator fills in what it can look up, shows you which fields it found and which it had to assume, and keeps your reference list in your own browser so nothing about your work sits on our servers.",
+  "ctas": [
+    {
+      "label": "Generate a citation now",
+      "href": "/#generator",
+      "primary": true
+    },
+    {
+      "label": "How the generator works",
+      "href": "/#how-it-works",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "generator",
+      "title": "Cite a source",
+      "body": "The generator is the first thing on this page. Give it a website address, a DOI, an ISBN or part of a title, pick APA, MLA or Chicago, and copy the finished citation straight into your assignment. If a lookup comes back with gaps, you can fill the missing fields yourself."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four steps, no account in any of them.",
+      "steps": [
+        {
+          "title": "Paste your source",
+          "body": "A URL, DOI, ISBN or a few words of the title is enough. The tool checks what you pasted and looks up the missing details in public metadata records, such as [Crossref's](https://api.crossref.org/) for journal articles."
+        },
+        {
+          "title": "Check the fields it found",
+          "body": "Each filled field is labelled as found or assumed, so you can see what came from a lookup and what you should confirm. Manual entry is always there as the fallback."
+        },
+        {
+          "title": "Pick your style",
+          "body": "The output follows the current edition of APA, MLA or Chicago, with the in-text citation form shown alongside the full reference."
+        },
+        {
+          "title": "Build your reference list",
+          "body": "Each citation joins a list kept in your browser storage, ready to export when the assignment is done."
+        }
+      ]
+    },
+    {
+      "id": "styles",
+      "title": "Three styles, current editions",
+      "body": "Pick the style your assignment names. Each one follows its current edition.",
+      "items": [
+        {
+          "title": "APA 7",
+          "body": "Used in psychology, education and the social sciences. In-text citations carry the author and year, and the full references sit in a reference list at the end."
+        },
+        {
+          "title": "MLA 9",
+          "body": "Used in literature, languages and other humanities fields. Short in-text citations point to a works cited list, with hanging indents on every entry."
+        },
+        {
+          "title": "Chicago",
+          "body": "Used in history and parts of the social sciences. Chicago's notes-bibliography system cites with numbered footnotes; its author-date variant works like APA."
+        }
+      ]
+    },
+    {
+      "id": "why-this-one",
+      "title": "Why use this one",
+      "body": "Free, open about its guesses, and it keeps your work on your device.",
+      "items": [
+        {
+          "title": "It shows its work",
+          "body": "Autocite tools such as [Scribbr](https://www.scribbr.com/citation/generator/) and [MyBib](https://www.mybib.com/) look up your source by title, URL, DOI or ISBN and fill the fields for you (as of 2 Dec 2026). This generator does the same lookup and then labels every field as found or assumed, so a wrong guess cannot slip through unnoticed."
+        },
+        {
+          "title": "Nothing to sign up for",
+          "body": "There is no account, no trial and no export cap. Every citation and all three styles are free."
+        },
+        {
+          "title": "Your list stays yours",
+          "body": "The reference list lives in your browser's storage on your own device, never on a server. Clearing your browser data removes it. See the [privacy policy](/privacy/) for exactly what leaves your browser."
+        }
+      ]
+    },
+    {
+      "id": "accuracy",
+      "title": "Check before you hand it in",
+      "body": "A generator is a formatting aid, not a guarantee. Metadata records have gaps and style rules have exceptions, so read the found-versus-assumed panel and check every filled field against your source before you submit. The [Terms of Use](/terms/) spell out that boundary. Spotted a citation that looks wrong? Tell us on the [contact page](/contact/) with the source you pasted and what you expected."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this citation generator really free?",
+      "answer": "Yes. Every citation, every supported source type and all three styles are free, with no signup and no export cap. The page runs in your browser, so using it costs you nothing but the visit."
+    },
+    {
+      "question": "What kinds of sources can I cite?",
+      "answer": "Websites, books and journal articles are the built-in source types. A pasted URL, DOI, ISBN or partial title fills the fields automatically; anything the lookup misses you can type in yourself before copying the result."
+    },
+    {
+      "question": "Where is my reference list saved?",
+      "answer": "In your own browser's storage, on your own device. Nothing about your list is sent to or kept on this site's servers, and clearing your browser data deletes it for good."
+    },
+    {
+      "question": "Can I export my references to other tools?",
+      "answer": "Yes. Export the whole list as plain text, BibTeX or CSL JSON when it is ready. CSL JSON imports into reference tools such as Zotero; BibTeX drops into LaTeX editors such as Overleaf."
+    },
+    {
+      "question": "What happens to what I paste?",
+      "answer": "The identifier you paste is used to fetch public bibliographic metadata, for example from Crossref, so the citation fields fill in. This site keeps no server-side copy of it and stores nothing that ties it to you."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "Organization",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "APA 7 citations",
+          "MLA 9 citations",
+          "Chicago citations",
+          "BibTeX and CSL JSON export"
+        ]
+      }
+    ]
+  }
+}
