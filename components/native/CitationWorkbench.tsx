@@ -74,6 +74,37 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
+const EXPORT_FILES: Record<"plain" | "bibtex" | "csljson", { filename: string; mime: string }> = {
+  plain: { filename: "reference-list.txt", mime: "text/plain;charset=utf-8" },
+  bibtex: { filename: "reference-list.bib", mime: "application/x-bibtex" },
+  csljson: { filename: "reference-list-csl.json", mime: "application/json" },
+};
+
+// A real file save per export format (D02): Blob + object URL + anchor
+// click, the same path a visitor's browser treats as a download.
+function downloadTextFile(text: string, filename: string, mime: string): boolean {
+  try {
+    const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.rel = "noopener";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// The one-click example (D07): two real public records, alternating on each
+// click so both lookup engines are shown — a Nature paper read in Crossref
+// by DOI, and a Penguin book read in the Open Library by ISBN.
+const EXAMPLE_QUERIES = ["10.1038/nature12373", "9780140328721"];
+
 export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   const [query, setQuery] = useState("");
   const [style, setStyle] = useState<StyleKey>("apa");
@@ -89,8 +120,12 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   const [list, setList] = useState<ListEntry[]>([]);
   const [format, setFormat] = useState<ExportFormat>("plain");
   const [exportBlock, setExportBlock] = useState<string | null>(null);
-  const [exportStatus, setExportStatus] = useState<"exportCopiedStatus" | "exportNotReady" | null>(null);
+  const [exportStatus, setExportStatus] = useState<
+    "exportCopiedStatus" | "exportNotReady" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
+  >(null);
   const [exportCopied, setExportCopied] = useState(false);
+  // Which example record the next click fills — the two alternate.
+  const [exampleIx, setExampleIx] = useState(0);
   const titleRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<ListEntry[]>([]);
   const busyRef = useRef(false);
@@ -166,26 +201,29 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     });
   }
 
-  async function onGenerate() {
+  function onExample() {
+    if (busyRef.current) return;
+    const value = EXAMPLE_QUERIES[exampleIx % EXAMPLE_QUERIES.length];
+    setExampleIx(exampleIx + 1);
+    setQuery(value);
+    void onGenerate(value);
+  }
+
+  async function onGenerate(overrideQuery?: string) {
     if (busyRef.current) return;
     reportAttemptStart();
-    if (!raw.title.trim()) {
-      setResult(null);
-      setNote("errorTitleMissing");
-      setState("error");
-      reportError("missing_title");
-      titleRef.current?.focus();
-      return;
-    }
     setNote(null);
+    const queryText = overrideQuery ?? query;
+    // D01: the lookup runs before any validation — a pasted DOI, URL, ISBN or
+    // title exists precisely to fill the fields, so it gets its chance first.
     let lookup: LookupResult = { fields: {}, provenance: {}, noteKey: null, stageKey: null };
-    if (recognizeQuery(query).kind !== "none") {
+    if (recognizeQuery(queryText).kind !== "none") {
       busyRef.current = true;
       setBusy(true);
       setState("working");
-      setStage(stageKeyFor(query) ?? null);
+      setStage(stageKeyFor(queryText) ?? null);
       try {
-        lookup = await lookupSource(query);
+        lookup = await lookupSource(queryText);
       } catch {
         lookup = { fields: {}, provenance: {}, noteKey: "noteLookupUnavailable", stageKey: null };
       }
@@ -234,6 +272,17 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     }
     setRaw(nextRaw);
     setProv(nextProv);
+    // The title is required only when the lookup returned none (D01): an
+    // identifier the recogniser cannot read, or a record without a title,
+    // is what asks the visitor to type one.
+    if (!nextRaw.title.trim()) {
+      setResult(null);
+      setNote("errorTitleMissing");
+      setState("error");
+      reportError("missing_title");
+      titleRef.current?.focus();
+      return;
+    }
     const entryFields = fieldsFromRaw(nextRaw);
     const formatted = formatCitation(entryFields, style, sourceType);
     setResult({ formatted, fields: entryFields, provenance: nextProv });
@@ -279,7 +328,19 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
       const ok = await copyText(text);
       setExportStatus(ok ? "exportCopiedStatus" : null);
     } else {
-      setExportStatus(null);
+      // A real file save per format (D02): Blob + anchor download, beside the
+      // visible export block that stays on the page.
+      const file = EXPORT_FILES[format];
+      const saved = downloadTextFile(text, file.filename, file.mime);
+      setExportStatus(
+        saved
+          ? format === "plain"
+            ? "exportSavedTxt"
+            : format === "bibtex"
+              ? "exportSavedBib"
+              : "exportSavedJson"
+          : null,
+      );
     }
     setExportBlock(text);
     setExportCopied(false);
@@ -363,6 +424,14 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               autoComplete="off"
               spellCheck={false}
             />
+            <div className="tc-example">
+              <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
+                {t.exampleButton}
+              </button>
+              <p className="example-credit" data-shipsite-example-credit>
+                {t.exampleCredit}
+              </p>
+            </div>
           </div>
           <div className="tc-selects">
                       <div>

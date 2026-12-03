@@ -57,6 +57,10 @@ const primary = {
   generateReady: "Generate & add to list",
   generateNotReady: "Add a title",
 
+  // Citation lookup — the one-click example (real public records)
+  exampleButton: "Try a real example",
+  exampleCredit: "Example metadata: Crossref / Open Library public records — a Nature paper by DOI, a Penguin book by ISBN.",
+
   // Citation lookup — progress
   progressLabel: "Looking up your source",
   stageCrossrefDoi: "Looking up the DOI in Crossref…",
@@ -104,6 +108,9 @@ const primary = {
   exportReady: "Export the list",
   exportNotReady: "Add an entry first",
   exportCopiedStatus: "Copied to your clipboard.",
+  exportSavedTxt: "Saved reference-list.txt to your downloads.",
+  exportSavedBib: "Saved reference-list.bib to your downloads.",
+  exportSavedJson: "Saved reference-list-csl.json to your downloads.",
   exportBlockLabel: "Export output",
   exportCopy: "Copy",
   exportCopied: "Copied",

@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-03 · Maker chose build: On the citation generator tool (route-1 / home), a first-time visitor can paste a URL, DOI, ISBN or partial title alone, press the one generate button, and get — why: QA blocked ver_3a23430b-c7c with 9 blockers that all sit in the built tool component, not in any plan or copy decision: the generate gate checks title before running the lookup the PRD promises (P23, D01, D07(1)); Export has no Blob/anchor (from run_3a23430b-c7c-infra-qa)
 - 2026-12-03 · Every route renders "Content last updated <time>" in the footer smallprint from the route's lastModified (strategy commits show_last_updated). — why: The build check's content-freshness key blocked the version until this rendered on /, /contact/, /privacy/ and /terms/. (from run_3a23430b-c7c)
 - 2026-12-03 · Backend policy: /api/_site/events answers 204 even when D1 storage fails; /api/_site/contact answers 503 storage_unavailable. Two separate D1 databases, one bound as DB per environment in wrangler.toml. — why: Analytics must never fail a page; contact honesty does. Separate DBs keep QA's test rows out of visitor data. (from run_3a23430b-c7c)
 - 2026-12-03 · Tool reality (long copy rewritten to this): paste URL/DOI/ISBN/title → Crossref (DOI + title search) / Open Library (ISBN) lookup; fields labelled found / assumed / "you typed" in a "Where each field came from" panel; ti — why: QA's copy-fact check reads the page copy against what the tool actually does; the draft was written before the engine existed. (from run_3a23430b-c7c)
@@ -22,5 +23,6 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-03 · CitationWorkbench.onGenerate must run the identifier lookup before any field validation: a pasted DOI/URL/ISBN alone starts the Crossref/Open Library lookup, and a title is required only when the lookup returns none. Als — why: QA run_3a23430b-c7c blocked the version: the title-first gate refused every pasted identifier before lookup (zero network requests), and Export saved no file in Chromium or WebKit. Both were build defects, not plan gaps. (from run_3a23430b-c7c-infra-qa)
 - 2026-12-03 · Hydration takes ~1.5s after networkidle before programmatic fills stick in Playwright; scripts must wait, then fill, then press (see .cache/shot7.mjs pattern). — why: Early clicks on the generate button timed out with "element is not enabled" in several turns before this was measured. (from run_3a23430b-c7c)
 - 2026-12-03 · The generate button carries readiness as data-ready="true|false", never aria-disabled. — why: The acceptance driver treats an aria-disabled button as not enabled and the press times out; data-ready keeps it pressable while the not-ready look and label still show. (from run_3a23430b-c7c)

@@ -518,6 +518,46 @@ select.field.select {
   margin: 2px 0 0;
 }
 
+/* The one-click example (D07): a quiet link-style control directly under
+   the query field it fills, so the tool keeps one main path — the generate
+   button stays the only accent-filled start control. The credit names the
+   public metadata sources the example reads. */
+.tc-example {
+  margin-top: 4px;
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+}
+
+.example-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 2px;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font: 500 14px var(--font-body, sans-serif);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.example-btn:hover {
+  text-decoration-thickness: 2px;
+}
+
+.example-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.example-credit {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ink-mute);
+}
+
 .export-controls {
   display: grid;
   gap: 10px;
