@@ -25,7 +25,7 @@ const primary = {
   // Citation lookup — inputs
   instrumentLabel: "Citation generator",
   queryLabel: "The source to cite",
-  queryPlaceholder: "https://…, 10.1000/xyz, 9780140328721, or a few title words",
+  queryPlaceholder: "https://…, DOI, ISBN, or a few title words",
   styleLabel: "Style",
   styleApa: "APA 7",
   styleMla: "MLA 9",
@@ -38,9 +38,9 @@ const primary = {
   authorsPlaceholder: "One per line — Smith, Jane",
   authorsHelp: "One name per line, family name first (or just as printed).",
   titleLabel: "Title",
-  titlePlaceholder: "The title as printed",
+  titlePlaceholder: "As printed",
   containerLabel: "Publisher / site / journal",
-  containerPlaceholder: "e.g. Riverhead Press",
+  containerPlaceholder: "e.g. Nature",
   yearLabel: "Year",
   yearPlaceholder: "2020",
   volumeLabel: "Volume",
@@ -59,7 +59,7 @@ const primary = {
 
   // Citation lookup — the one-click example (real public records)
   exampleButton: "Try a real example",
-  exampleCredit: "Example metadata: Crossref / Open Library public records — a Nature paper by DOI, a Penguin book by ISBN.",
+  exampleCredit: "Real records: a Nature paper by DOI, a Penguin book by ISBN.",
 
   // Citation lookup — progress
   progressLabel: "Looking up your source",
@@ -86,6 +86,20 @@ const primary = {
   fieldNamePages: "Pages",
   fieldNameUrlDoi: "URL / DOI",
 
+  // Accuracy section — the hand-in check table: the tool's provenance panel,
+  // turned into what to verify before the list goes in
+  checkTableLead: "The four things citation checkers catch most:",
+  checkTableHeadCheck: "What to check",
+  checkTableHeadWhy: "Why it matters",
+  checkRow1Label: "Title, spelled as the source prints it",
+  checkRow1Why: "Every style needs the title first; a typo here is the most common hand-in error.",
+  checkRow2Label: "Author names, in the order the source prints them",
+  checkRow2Why: "The citation keeps the source's own order — a swapped order reads as a different source.",
+  checkRow3Label: "The year: copyright year, not a site's latest post date",
+  checkRow3Why: "APA and Chicago put the year early, so a wrong year runs through the whole citation.",
+  checkRow4Label: "The DOI or URL, opened in a new tab",
+  checkRow4Why: "It should land on the source itself; a dead link fails an automated checker.",
+
   // Citation lookup — notes and errors
   errorTitleMissing: "Add a title — it is the one field every citation needs. Type it above and generate again.",
   noteNoDoiRecord: "Crossref has no record for this DOI, so the citation uses the DOI as you pasted it, marked assumed below.",
@@ -106,7 +120,7 @@ const primary = {
   exportFormatBibtex: "BibTeX (.bib)",
   exportFormatCsljson: "CSL JSON (.json)",
   exportReady: "Export the list",
-  exportNotReady: "Add an entry first",
+  exportNotReady: "No entries yet",
   exportCopiedStatus: "Copied to your clipboard.",
   exportSavedTxt: "Saved reference-list.txt to your downloads.",
   exportSavedBib: "Saved reference-list.bib to your downloads.",
@@ -139,7 +153,7 @@ const primary = {
   menuClose: "Close",
   manualFieldsHeading: "Fill in anything the lookup missed",
   closingLine: "The next source on your list is one paste away.",
-  closingCta: "Generate your next citation",
+  closingCta: "Generate & add your next citation",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

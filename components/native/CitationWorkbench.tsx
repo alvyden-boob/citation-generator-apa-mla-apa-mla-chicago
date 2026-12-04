@@ -400,14 +400,15 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
 
   return (
     <div className="tool-grid">
-      <section
-        className="card tool-card"
-        data-instrument
-        data-capability="citation-lookup"
-        data-operation="tool-spec"
-        data-state={state}
-        aria-label={t.instrumentLabel}
-      >
+      <div className="card tool-card">
+        <section
+          className="tc-lookup"
+          data-instrument
+          data-capability="citation-lookup"
+          data-operation="tool-spec"
+          data-state={state}
+          aria-label={t.instrumentLabel}
+        >
         <form className="tool-form" onSubmit={(e) => { e.preventDefault(); void onGenerate(); }}>
           <div className="tc-input">
           <div>
@@ -650,7 +651,8 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             </div>
           </div>
         )}
-          <div className="tc-export" role="region" aria-label={t.listHeading} data-capability="reference-list-export" data-operation="tool-spec" data-state={list.length ? "ready" : "empty"}>
+        </section>
+        <section className="tc-export" aria-label={t.listHeading} data-instrument data-capability="reference-list-export" data-operation="tool-spec" data-state={exportBlock ? "success" : list.length ? "ready" : "empty"}>
             <h3 className="list-heading">{t.listHeading}</h3>
             <div className="tc-export-main">
             <div className="export-controls">
@@ -721,8 +723,8 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               </button>
             )}
             </div>
-          </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

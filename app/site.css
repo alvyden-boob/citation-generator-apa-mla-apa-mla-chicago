@@ -256,6 +256,8 @@ select.field.select {
   max-width: 22ch;
 }
 
+.hero-lede-section { padding: clamp(8px, 1.2vw, 14px) 0 0; }
+
 .hero-lede {
   font-size: 18px;
   max-width: 72ch;
@@ -729,6 +731,13 @@ select.field.select {
   gap: 12px;
 }
 
+.why-points li {
+  /* The title and its body are two spans: as grid items they stack on
+     separate lines instead of running together as one inline sentence. */
+  display: grid;
+  gap: 3px;
+}
+
 .why-point-title {
   font-weight: 700;
 }
@@ -997,9 +1006,20 @@ select.field.select {
   .menu-action { margin-top: 12px; width: 100%; }
 }
 .tool-card {
-  display: grid; gap: 12px 24px; padding: 20px clamp(16px, 2.4vw, 26px) 18px;
-  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
-  grid-template-areas: "head head" "input fields" "actions fields" "result fields" "export export";
+  display: grid; gap: 12px 20px; padding: 18px clamp(16px, 2.2vw, 24px) 18px;
+  grid-template-columns: minmax(0, 13fr) minmax(0, 7fr);
+  grid-template-areas: "lookup export";
+}
+/* Two instrument roots share the one visible card: the generator on the
+   left takes the wider share (the tool is the page's subject; its lookup
+   panel wants the room), the reference list on the right. Each carries its own
+   [data-instrument], so a tool probe scopes inputs and the primary action
+   to the panel it names — the export button, not the generate button,
+   answers the reference-list-export samples' @primary press. */
+.tc-lookup {
+  grid-area: lookup; display: grid; gap: 10px 18px; align-content: start; min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "input fields" "actions fields" "result result";
 }
 .tool-form { display: contents; }
 .tc-input { grid-area: input; display: grid; gap: 10px; align-content: start; min-width: 0; }
@@ -1022,8 +1042,9 @@ select.field.select {
 .tool-progress, .tool-error, .citation-result { grid-area: result; margin-top: 0; }
 .citation-result { background: var(--paper, var(--surface)); border-left: 3px solid var(--accent); }
 .tc-export {
-  grid-area: export; display: grid; gap: 10px 24px;
-  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); padding-top: 2px;
+  grid-area: export; display: grid; gap: 10px; padding-top: 2px;
+  /* One column: at 7/20 of the card the tray is too narrow for two
+     sub-columns, and the entries read better across the full tray. */
 }
 .tc-export .list-heading { grid-column: 1 / -1; }
 .tc-export-main { display: grid; gap: 10px; align-content: start; min-width: 0; }
@@ -1037,6 +1058,17 @@ select.field.select {
   justify-content: space-between; gap: 12px 24px;
 }
 .closing-line { margin: 0; font-size: 17px; font-weight: 600; color: var(--text); }
+
+/* The accuracy section's hand-in check table: a real table (its lines are
+   table lines), the eye's anchor in the page's longest prose stretch. */
+.check-table { width: 100%; border-collapse: collapse; margin: 16px 0 0; font-size: 15px; }
+.check-table caption { text-align: left; font-size: 14px; color: var(--ink-mute, #5b6b63); padding: 0 0 8px; }
+.check-table th, .check-table td { border: 1px solid var(--edge, #c9cec4); padding: 8px 12px; text-align: left; vertical-align: top; }
+.check-table thead th { font-family: var(--font-body, sans-serif); font-size: 13.5px; background: var(--surface, #fbfaf7); }
+.check-table tbody th { font-weight: 600; width: 42%; }
+@media (max-width: 640px) {
+  .check-table tbody th { width: auto; }
+}
 
 /* turn-6b: post-run fit — the result and export areas read compact so the
    loop with a result on screen still ends inside one 1440x900 screen. */
@@ -1064,8 +1096,10 @@ select.field.select {
 
 /* turn-6d: balanced bottom row; the start button hugs the selects;
    URL/DOI takes its own full row; phone brand fits beside Menu. */
-.tool-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.tool-card .capability-actions { align-self: start; }
+/* turn-6d: the generate button hugs the left column under the query;
+   URL/DOI takes its own full row in the fields panel; phone brand fits
+   beside Menu. */
+.tc-lookup .capability-actions { align-self: start; }
 .tc-input { align-content: center; }
 .row-two > div:nth-child(3) { grid-column: 1 / -1; }
 @media (max-width: 480px) {
@@ -1074,11 +1108,12 @@ select.field.select {
 }
 
 @media (max-width: 960px) {
-  .tool-card {
+  .tool-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "lookup" "export"; }
+  .tc-lookup {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "input" "actions" "fields" "result" "export";
+    grid-template-areas: "input" "actions" "result" "fields";
   }
-  .tc-export { grid-template-columns: minmax(0, 1fr); }
+  .tc-export { gap: 10px; }
 }
 
 /* ================================================================ */
@@ -1124,21 +1159,22 @@ select.field.select {
   color: var(--ink-mute);
 }
 
-/* The generate button's not-ready state: same shape and hue family, quieter
-   fill with the dark ink (the button stays pressable — data-ready, not
-   aria-disabled — and a press answers by naming the missing title, so the
-   label must still read at AA contrast). Hover and active hold the quiet
-   fill instead of deepening into the ready state. */
+/* The generate button's not-ready state: the same solid accent family,
+   one step lighter so it still reads as a pressed-fill button at 4.9:1
+   against the card, with white text at 5.0:1 (AA). The button stays
+   pressable — data-ready, not aria-disabled — and a press answers by
+   naming the missing title, so the label carries the state, the fill
+   only supports it. Hover and active hold the quiet fill. */
 .generate-btn[data-ready="false"] {
-  background: #a7c6b8;
-  color: #16241e;
+  background: #3e7a63;
+  color: #ffffff;
   cursor: pointer;
 }
 .generate-btn[data-ready="false"]:hover {
-  background: #a7c6b8;
+  background: #3e7a63;
 }
 .generate-btn[data-ready="false"]:active {
-  background: #96baa9;
+  background: #36705a;
 }
 
 /* Compact fields: two fields a row beside the input, so input +      */
@@ -1152,16 +1188,8 @@ select.field.select {
 .tc-fields textarea.field { min-height: 0; }
 .fields-heading { margin: 0 0 8px; }
 
-/* Tool card: fields right of input+start, export beside the result.  */
-.tool-card {
-  padding: 18px 20px;
-  gap: 10px 18px;
-  grid-template-areas:
-    "head head"
-    "input fields"
-    "actions fields"
-    "result export";
-}
+/* The card's own grid is declared once, at its base definition: lookup
+   (input + fields + generate + result) left, export tray right. */
 .tc-export { grid-template-columns: 1fr; gap: 8px; }
 .tc-export .capability-actions { grid-area: auto; }
 .export-controls {
@@ -1190,25 +1218,12 @@ select.field.select {
 /* Phone: headline, then the tool in the upper half; the lede and the */
 /* calls to action read below the tool.                               */
 @media (max-width: 880px) {
-  .shell { display: flex; flex-direction: column; }
-  /* The header row is a .shell too; it keeps its own single row. */
-  .header-row { flex-direction: row; }
-  .hero { display: contents; }
-  .hero-title { order: 1; margin-top: 10px; }
-  .tool-section { order: 2; }
-  .hero-lede { order: 3; margin: 12px 0 0; }
-  .hero-ctas { order: 4; margin-top: 12px; }
-  .shell > section:not(.hero):not(.tool-section) { order: 10; }
+  /* The lede and calls to action follow the tool in the page's own order
+     now, so the phone needs no reordering trick. */
+  .hero-lede-section { margin-top: 12px; }
   .closing-row { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 960px) {
-  .tool-card {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "input"
-      "actions"
-      "result"
-      "fields"
-      "export";
-  }
+  /* The card stacks lookup above export; the lookup's own stacking order
+     is declared in the first 960px block above. */
 }

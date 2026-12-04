@@ -59,7 +59,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-a17b5611-664-citation-genera.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://citationgeneratoronline.com"
 SHIPSITE_ENVIRONMENT = "production"
 
 # The site's own D1: contact messages and first-party events (migrations/).

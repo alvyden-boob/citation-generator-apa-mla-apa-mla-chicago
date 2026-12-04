@@ -3,6 +3,17 @@
 // owns <html>/<head>, but Next 16 hoists imported stylesheets into the
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
+// Self-hosted fonts (previously remote Google Fonts css2 links): the same
+// two families, served from this origin with hashed immutable URLs, so page
+// load makes no third-party request.
+import "@fontsource/public-sans/latin-400.css";
+import "@fontsource/public-sans/latin-400-italic.css";
+import "@fontsource/public-sans/latin-600.css";
+import "@fontsource/public-sans/latin-700.css";
+import "@fontsource/newsreader/latin-400.css";
+import "@fontsource/newsreader/latin-400-italic.css";
+import "@fontsource/newsreader/latin-600.css";
+import "@fontsource/newsreader/latin-700.css";
 import "./globals.css";
 import "./site.css";
 import "./legal-contact.css";

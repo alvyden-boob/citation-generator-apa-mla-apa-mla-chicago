@@ -136,8 +136,11 @@
 }
 
 .guide-list li {
-  display: grid;
-  gap: 2px;
+  /* The lead-in and its explanation read as one paragraph: inline flow,
+     not stacked blocks — the grid + gap variant made the li's lines drift
+     apart past a 2.2 line height (reading-rhythm). */
+  display: block;
+  line-height: 1.5;
 }
 
 .guide-list strong {
@@ -146,7 +149,7 @@
 
 .guide-list span {
   color: var(--text-soft, #435146);
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 @media (max-width: 900px) {

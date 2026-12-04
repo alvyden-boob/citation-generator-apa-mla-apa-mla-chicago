@@ -5,10 +5,11 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 
-// The home page: the approved first screen (headline, lede, the two calls to
-// action), the citation workbench as the page's subject, then the approved
-// sections in content.sections order, the questions, and one closing line
-// back to the tool. Body prose renders through the shared copy renderer.
+// The home page: the headline, then the citation workbench as the page's
+// subject (the first screen is the tool), then the approved lede and the two
+// calls to action, the approved sections in content.sections order, the
+// questions, and one closing line back to the tool. Body prose renders
+// through the shared copy renderer.
 export default function HomePage({
   content,
   route,
@@ -30,6 +31,14 @@ export default function HomePage({
         <div className="shell">
           <section className="hero">
             <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
+          </section>
+          <section className="tool-section" id="generator" aria-label={t.instrumentLabel}>
+            <CitationWorkbench strings={t} />
+          </section>
+          {/* The approved lede and calls to action read below the tool: the
+              first screen is the headline and the working generator alone,
+              with no paragraph competing for the visitor's first look. */}
+          <section className="hero-lede-section">
             <p className="hero-lede">{renderCopy(content.heroText)}</p>
             <div className="hero-ctas">
               {primaryCta ? (
@@ -43,9 +52,6 @@ export default function HomePage({
                 </a>
               ) : null}
             </div>
-          </section>
-          <section className="tool-section" id="generator" aria-label={t.instrumentLabel}>
-            <CitationWorkbench strings={t} />
           </section>
           {content.sections.map((section) => {
             switch (section.id) {
@@ -113,6 +119,26 @@ export default function HomePage({
                     <div className="accuracy-prose">
                       <h2 className="section-h2">{section.title}</h2>
                       <p>{renderCopy(section.body)}</p>
+                      {/* The tool's own provenance panel, turned into the check
+                          a visitor runs before handing the list in: a real
+                          table, the anchor this stretch of prose needs. */}
+                      <table className="check-table">
+                        <caption className="check-table-lead">{t.checkTableLead}</caption>
+                        <thead>
+                          <tr>
+                            <th scope="col">{t.checkTableHeadCheck}</th>
+                            <th scope="col">{t.checkTableHeadWhy}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {([1, 2, 3, 4] as const).map((n) => (
+                            <tr key={n}>
+                              <th scope="row">{t[`checkRow${n}Label`]}</th>
+                              <td>{t[`checkRow${n}Why`]}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
                     </div>
                   </section>
                 );
