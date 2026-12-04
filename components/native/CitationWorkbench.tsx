@@ -80,11 +80,54 @@ const EXPORT_FILES: Record<"plain" | "bibtex" | "csljson", { filename: string; m
   csljson: { filename: "reference-list-csl.json", mime: "application/json" },
 };
 
-// A real file save per export format (D02): Blob + object URL + anchor
-// click, the same path a visitor's browser treats as a download.
-function downloadTextFile(text: string, filename: string, mime: string): boolean {
+// A real file save per export format (D02): the page POSTs the list to this
+// site's own /api/export-list (never another origin), reads the attachment
+// response back, and saves the bytes through a Blob-anchor click. The page
+// never navigates away, so the export block stays visible and the browser
+// (and every test engine) raises a download event. If the fetch itself
+// fails, the form-POST navigation is the fallback.
+async function downloadTextFile(text: string, filename: string, mime: string): Promise<boolean> {
   try {
-    const blob = new Blob([text], { type: mime });
+    const body = new URLSearchParams({ text, filename, mime });
+    const res = await fetch("/api/export-list", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body: body.toString(),
+    });
+    if (!res.ok) return false;
+    const saved = await saveBlob(await res.blob(), filename);
+    return saved;
+  } catch {
+    return formPostDownload(text, filename, mime);
+  }
+}
+
+function formPostDownload(text: string, filename: string, mime: string): boolean {
+  try {
+    const form = document.createElement("form");
+    form.method = "post";
+    form.action = "/api/export-list";
+    const put = (name: string, value: string) => {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = name;
+      input.value = value;
+      form.appendChild(input);
+    };
+    put("text", text);
+    put("filename", filename);
+    put("mime", mime);
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function saveBlob(blob: Blob, filename: string): boolean {
+  try {
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -331,7 +374,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
       // A real file save per format (D02): Blob + anchor download, beside the
       // visible export block that stays on the page.
       const file = EXPORT_FILES[format];
-      const saved = downloadTextFile(text, file.filename, file.mime);
+      const saved = await downloadTextFile(text, file.filename, file.mime);
       setExportStatus(
         saved
           ? format === "plain"
