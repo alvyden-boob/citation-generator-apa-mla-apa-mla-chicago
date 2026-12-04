@@ -15,7 +15,7 @@ import { lookupSource, stageKeyFor, type LookupResult } from "../../lib/citation
 import { recognizeQuery } from "../../lib/citation/recognize";
 import { exportList } from "../../lib/citation/export";
 import { loadList, newListEntry, saveList, sameSource, sourceIdentity, upsertEntry } from "../../lib/citation/store";
-import { newAttemptId, recordEvent } from "../../lib/analytics";
+import { newAttemptId, recordEvent, recordEventOnce } from "../../lib/analytics";
 import type {
   FieldKey,
   FieldProvenance,
@@ -33,6 +33,12 @@ type ExportFormat = "plain" | "clipboard" | "bibtex" | "csljson";
 type UiStringKey = keyof UiStrings;
 
 const FIELD_KEYS: FieldKey[] = ["authors", "title", "container", "year", "volume", "issue", "pages", "url-doi"];
+
+// The paid placement this build renders in the tool flow after a result, or
+// null. The site is free — requiresBilling is false and no route's content
+// carries a checkout CTA — so there is no post-result upgrade prompt or paid
+// CTA card to show, and the paywall recording below is never reached.
+const RESULT_PAID_PLACEMENT: string | null = null;
 
 type GenerateState = "empty" | "working" | "success" | "error";
 
@@ -404,6 +410,19 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     setExportBlock(null);
     setExportStatus(null);
   }
+
+  // The post-result paid/upgrade prompt's visibility point. Nothing paid
+  // renders in this build, so this never fires (the funnel step reads 0
+  // until a paid prompt exists). When one is added it shows here, with the
+  // result it follows, and reports itself exactly once per page load,
+  // carrying the attempt id so its rows join task_start/task_complete.
+  useEffect(() => {
+    if (state !== "success" || !RESULT_PAID_PLACEMENT) return;
+    recordEventOnce("paywall_shown", `paywall_shown:${RESULT_PAID_PLACEMENT}`, {
+      placement: RESULT_PAID_PLACEMENT,
+      attempt_id: attemptIdRef.current || undefined,
+    });
+  }, [state]);
 
   const fieldLabel: Record<FieldKey, string> = {
     authors: t.fieldNameAuthors,

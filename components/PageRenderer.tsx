@@ -5,6 +5,7 @@ import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
 import { shareCard } from "../lib/share-card";
+import { CheckoutFunnelWatcher } from "./site/CheckoutFunnelWatcher";
 // Static import by construction: the registry template always ships (empty by
 // default), so a static export can resolve it at build time. The native
 // authoring agent registers its route components there; this platform file
@@ -372,6 +373,19 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const pageGraph = mergeJsonLdGraph(ownSchema, [faqSchema, organizationSchema, websiteSchema, breadcrumbSchema]
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
+  // The two funnel picks' page-level points, recorded through lib/analytics.ts
+  // by components/site/CheckoutFunnelWatcher.tsx. paywall_shown: the page
+  // renders a paid CTA card — a content CTA with action "checkout"
+  // (lib/content.ts PageCta). No route's content declares one in this build,
+  // so this stays null. checkout_completed: that checkout flow's
+  // confirmed-success point (a real flow sets it where its payment is
+  // confirmed), carrying the CTA's product as the plan; with no checkout path
+  // there is nothing confirmed. Both stay null here, so neither recording
+  // fires — the funnel rows read 0 until those paths exist.
+  const checkoutCta = content.ctas.find((cta) => cta.action === "checkout") ?? null;
+  const paidCtaPlacement = checkoutCta ? `cta-card:${normalizeRoutePath(route.path)}` : null;
+  const confirmedCheckoutPlacement: string | null = null;
+  const confirmedCheckoutPlan: string | null = checkoutCta?.product ?? null;
   return (
     <html lang={pageLanguage}>
       <head>
@@ -418,6 +432,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
+        {/* The funnel picks' page-level recorder (paywall_shown when a
+            checkout CTA card renders, checkout_completed at that flow's
+            confirmed success). Renders nothing. */}
+        <CheckoutFunnelWatcher paidPlacement={paidCtaPlacement} confirmedPlacement={confirmedCheckoutPlacement} planId={confirmedCheckoutPlan} />
       </body>
     </html>
   );

@@ -42,3 +42,15 @@ export function recordEvent(name: string, props: EventProps = {}): void {
 export function newAttemptId(): string {
   return `att_${Math.random().toString(16).slice(2, 10)}${Date.now().toString(16).slice(-4)}`;
 }
+
+// One recording per page load, for funnel steps that happen once when a
+// surface becomes visible or a flow confirms (a paywall shown, a checkout
+// completed). The guard is in-memory on the page: a reload starts a fresh
+// page load and may record again.
+const onceKeys = typeof window === "undefined" ? null : new Set<string>();
+
+export function recordEventOnce(name: string, key: string, props: EventProps = {}): void {
+  if (!onceKeys || onceKeys.has(key)) return;
+  onceKeys.add(key);
+  recordEvent(name, props);
+}

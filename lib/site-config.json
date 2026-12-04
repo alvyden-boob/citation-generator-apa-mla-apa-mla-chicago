@@ -904,7 +904,7 @@
             },
             {
               "do": "click",
-              "target": "@primary"
+              "target": "[data-tool-action='export-list']"
             },
             {
               "do": "assert-text",
@@ -956,7 +956,7 @@
             },
             {
               "do": "click",
-              "target": "@primary"
+              "target": "[data-tool-action='export-list']"
             },
             {
               "do": "assert-text",
