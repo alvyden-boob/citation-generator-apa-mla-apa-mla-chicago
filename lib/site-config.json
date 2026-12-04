@@ -2,7 +2,7 @@
   "title": "Citation Generator (APA/MLA) — Free APA, MLA & Chicago Citations",
   "description": "Turn a URL, DOI, ISBN or title into a paste-ready APA 7, MLA 9 or Chicago citation. Free, no account, and no ads before your result.",
   "brandName": "Citation Generator (APA/MLA)",
-  "domain": "citation-generator-apa-mla-apa-mla-chicago.shipsite-preview.dev",
+  "domain": "citationgeneratoronline.com",
   "language": "en",
   "locales": [],
   "routes": [
@@ -1113,5 +1113,13 @@
       ]
     }
   ],
-  "footerNote": "An independent free site run by its owner, not affiliated with the APA, MLA or Chicago style authorities or any citation-service company. Citations are a formatting aid — check every field against your source before you submit."
+  "footerNote": "An independent free site run by its owner, not affiliated with the APA, MLA or Chicago style authorities or any citation-service company. Citations are a formatting aid — check every field against your source before you submit.",
+  "analyticsTags": {
+    "ga4": "G-7K67MZQZ42",
+    "clarity": "znlxd4mp7j",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "citationgeneratoronline.com"
+    }
+  }
 }
