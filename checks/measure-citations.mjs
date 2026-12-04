@@ -38,8 +38,8 @@ const CASES = [
     name: "book chicago",
     fields: { authors: "Umberto Eco", title: "The Name of the Rose", container: "", year: "1983", volume: "", issue: "", pages: "", "url-doi": "" },
     style: "chicago", type: "book",
-    expect: "Eco, Umberto. The Name of the Rose. 1983.",
-    bounds: "author-date reference form; exact after normalisation",
+    expect: "Umberto Eco, The Name of the Rose (1983).",
+    bounds: "Chicago note form (the site's Chicago contract, note style; the frozen Chicago samples pin it); publisher omitted from input so none may be invented; exact after normalisation",
   },
 ];
 

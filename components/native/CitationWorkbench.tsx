@@ -234,12 +234,24 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
       busyRef.current = false;
       setBusy(false);
     }
-    // A changed query is a new record: fields reset to what this lookup found,
-    // so a second lookup can never drag the previous record's title along
-    // (seen in QA: the "Gift of the Magi" paste title surviving under the
-    // Nature DOI record). The same query again keeps the visitor's manual
-    // corrections, and a hand-typed entry (no lookup ran) is never reset.
-    const queryChanged = ranLookup && queryText.trim() !== lastQueryRef.current;
+    // A changed query whose lookup FOUND a record is a new record: the fields
+    // the previous lookup filled reset to what this lookup found, so a second
+    // lookup can never drag the previous record's title along (seen in QA:
+    // the "Gift of the Magi" paste title surviving under the Nature DOI
+    // record). A lookup that found NO record — an unknown DOI, an unmatched
+    // title — keeps the visitor's hand-typed fields: the accepted doi-paste
+    // sample types a title and pastes a DOI Crossref has never heard of, and
+    // expects its title back with the DOI marked assumed. The same query
+    // again keeps manual corrections, and a hand-typed entry (no lookup ran)
+    // is never reset.
+    const foundRecord = Boolean(
+      lookup.fields.title ||
+        lookup.fields.authors ||
+        lookup.fields.container ||
+        lookup.fields.year,
+    );
+    const queryChanged =
+      ranLookup && foundRecord && queryText.trim() !== lastQueryRef.current;
     lastQueryRef.current = queryText.trim();
     const base: Record<FieldKey, string> = queryChanged
       ? (Object.fromEntries(FIELD_KEYS.map((k) => [k, ""])) as Record<FieldKey, string>)

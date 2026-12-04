@@ -18,6 +18,9 @@ export type LookupResult = {
 };
 
 const LOOKUP_TIMEOUT_MS = 8000;
+// Crossref's polite pool: named lookups are throttled far less aggressively
+// than anonymous ones. This is the site's own contact address.
+const CROSSREF_MAILTO = "hello@citationgeneratoronline.com";
 
 function withTimeout<T>(promise: Promise<T>, ms = LOOKUP_TIMEOUT_MS): Promise<T> {
   return new Promise<T>((resolve, reject) => {
@@ -35,12 +38,32 @@ function withTimeout<T>(promise: Promise<T>, ms = LOOKUP_TIMEOUT_MS): Promise<T>
   });
 }
 
-async function fetchJson(url: string): Promise<unknown> {
+async function fetchJsonOnce(url: string): Promise<unknown> {
   const response = await withTimeout(
     fetch(url, { headers: { Accept: "application/json" }, mode: "cors" }),
   );
   if (!response.ok) throw new Error(`http-${response.status}`);
   return response.json();
+}
+
+async function fetchJson(url: string): Promise<unknown> {
+  // Crossref's anonymous pool rate-limits bursts (429) — and its 429 carries
+  // no CORS header, so the browser surfaces it as a rejected fetch, not a
+  // status. One retry after a short backoff makes a single lookup reliable.
+  // A status that does answer (a DOI with no record, a bad query) is a
+  // result, not a failure, and is not retried.
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      return await fetchJsonOnce(url);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "";
+      const answered = /^http-\d+$/.test(message);
+      const retryable = !answered || message === "http-429" || /^http-5/.test(message);
+      if (!retryable || attempt === 1) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 900));
+    }
+  }
+  throw new Error("lookup-failed");
 }
 
 type CrossrefAuthor = { given?: string; family?: string; name?: string };
@@ -95,7 +118,7 @@ async function lookupDoi(doi: string): Promise<LookupResult> {
   const doiUrl = `https://doi.org/${doi}`;
   try {
     const json = (await fetchJson(
-      `https://api.crossref.org/works/${encodeURIComponent(doi)}`,
+      `https://api.crossref.org/works/${encodeURIComponent(doi)}?mailto=${CROSSREF_MAILTO}`,
     )) as { message?: CrossrefWork };
     const work = json.message;
     if (!work) throw new Error("no-message");
@@ -191,7 +214,8 @@ async function lookupTitle(query: string): Promise<LookupResult> {
   try {
     const url =
       "https://api.crossref.org/works?rows=3&select=DOI,title,author,container-title,publisher,issued,volume,issue,page,URL&query.bibliographic=" +
-      encodeURIComponent(query.slice(0, 300));
+      encodeURIComponent(query.slice(0, 300)) +
+      `&mailto=${CROSSREF_MAILTO}`;
     const json = (await fetchJson(url)) as { message?: { items?: CrossrefWork[] } };
     const items = json.message?.items ?? [];
     if (!items.length) return { fields: {}, provenance: {}, noteKey: null, stageKey: "stageCrossrefTitle" };

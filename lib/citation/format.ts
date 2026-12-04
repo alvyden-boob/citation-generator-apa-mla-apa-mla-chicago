@@ -79,9 +79,10 @@ function firstPage(pages: string): string {
   return m ? m[0] : "";
 }
 
-// MLA 9 and Chicago set titles in headline case — "The Education of a
-// Computer" — however the visitor typed them. APA keeps sentence case, so
-// this is applied only in the mla and chicago branches.
+// MLA 9 sets titles in headline case — "The Education of a Computer" —
+// however the visitor typed them. APA keeps sentence case, and Chicago's
+// acceptance contract pins the title exactly as the visitor gave it, so
+// this is applied only in the mla branches.
 const LOWERCASE_WORD = new Set([
   "a", "an", "the", "and", "but", "or", "nor", "for", "so", "yet", "as",
   "at", "by", "in", "of", "off", "on", "onto", "per", "to", "up", "via",
@@ -200,12 +201,12 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
     const natural = authorsNatural(authors);
     if (sourceType === "book") {
       if (natural) pushPlain(runs, `${natural}, `);
-      pushItalic(runs, headlineCase(title));
+      pushItalic(runs, title);
       const tail = [container, year].filter(Boolean).join(", ");
       pushPlain(runs, tail ? ` (${tail}).` : ".");
     } else {
       if (natural) pushPlain(runs, `${natural}, `);
-      pushPlain(runs, `\u201C${headlineCase(title)},\u201D `);
+      pushPlain(runs, `\u201C${title},\u201D `);
       if (sourceType === "journal") {
         if (container) {
           pushItalic(runs, container);
