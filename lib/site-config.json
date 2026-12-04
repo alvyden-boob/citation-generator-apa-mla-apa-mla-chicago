@@ -1113,5 +1113,13 @@
       ]
     }
   ],
-  "footerNote": "An independent free site run by its owner, not affiliated with the APA, MLA or Chicago style authorities or any citation-service company. Citations are a formatting aid — check every field against your source before you submit."
+  "footerNote": "An independent free site run by its owner, not affiliated with the APA, MLA or Chicago style authorities or any citation-service company. Citations are a formatting aid — check every field against your source before you submit.",
+  "analyticsTags": {
+    "ga4": "G-7K67MZQZ42",
+    "clarity": "znlxd4mp7j",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "citationgeneratoronline.com"
+    }
+  }
 }
