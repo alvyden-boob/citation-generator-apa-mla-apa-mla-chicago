@@ -732,18 +732,20 @@ select.field.select {
 }
 
 .why-points li {
-  /* The title and its body are two spans: as grid items they stack on
-     separate lines instead of running together as one inline sentence. */
-  display: grid;
-  gap: 3px;
+  /* The title and its body are two spans: as block boxes they sit on
+     separate lines at one steady line height, without running together
+     as one inline sentence and without grid rows drifting apart. */
+  line-height: 1.5;
+}
+
+.why-points span {
+  display: block;
+  color: var(--ink-soft);
 }
 
 .why-point-title {
   font-weight: 700;
-}
-
-.why-points span {
-  color: var(--ink-soft);
+  margin-bottom: 2px;
 }
 
 .why-media {

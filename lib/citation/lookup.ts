@@ -168,15 +168,23 @@ function lookupAddress(url: string, host: string, slug: string): LookupResult {
   return { fields, provenance, noteKey: "noteFromAddress", stageKey: "stageAddress" };
 }
 
-function tokenOverlap(a: string, b: string): number {
-  const words = (s: string) =>
-    s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length > 2);
-  const setA = new Set(words(a));
-  const setB = words(b);
-  if (!setA.size || !setB.length) return 0;
+function titleTokens(s: string): string[] {
+  return s
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length > 2);
+}
+
+// Share of `a`'s words that also appear in `b` — directional, so a short
+// query hiding inside a much longer title does not score as a full match.
+function tokenShare(a: string, b: string): number {
+  const setA = new Set(titleTokens(a));
+  const setB = new Set(titleTokens(b));
+  if (!setA.size || !setB.size) return 0;
   let shared = 0;
-  for (const w of setA) if (setB.includes(w)) shared += 1;
-  return shared / Math.min(setA.size, setB.length);
+  for (const w of setA) if (setB.has(w)) shared += 1;
+  return shared / setA.size;
 }
 
 async function lookupTitle(query: string): Promise<LookupResult> {
@@ -189,8 +197,14 @@ async function lookupTitle(query: string): Promise<LookupResult> {
     if (!items.length) return { fields: {}, provenance: {}, noteKey: null, stageKey: "stageCrossrefTitle" };
     const best = items[0];
     const foundTitle = best.title?.[0] ?? "";
-    const close = tokenOverlap(query, foundTitle) >= 0.5;
-    if (!foundTitle || !close) {
+    // Both directions: the found title must cover the query's words (it is
+    // about this work) and be mostly composed of them (it is this work, not
+    // another paper that merely mentions the phrase inside a longer,
+    // foreign-language title of its own).
+    const coverage = tokenShare(query, foundTitle);
+    const precision = tokenShare(foundTitle, query);
+    const close = foundTitle !== "" && coverage >= 0.5 && precision >= 0.5;
+    if (!close) {
       return { fields: {}, provenance: {}, noteKey: null, stageKey: "stageCrossrefTitle" };
     }
     const { fields, provenance } = fieldsFromCrossref(best, best.URL ?? "");

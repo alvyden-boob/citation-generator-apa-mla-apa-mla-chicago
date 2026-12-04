@@ -34,10 +34,25 @@ function bibtexType(entry: ListEntry): string {
   return "misc";
 }
 
-function bibtexKey(entry: ListEntry): string {
+function bibtexStem(entry: ListEntry): string {
   const stem = entry.fields.authors[0]?.family || entry.fields.title.split(/\s+/)[0] || "source";
   const year = entry.fields.year || "nd";
   return `${stem.toLowerCase().replace(/[^a-z0-9]/g, "")}${year}`;
+}
+
+// BibTeX rejects a file with duplicate keys, and two entries can share
+// author + year (two Hopper papers from 1952). Keys are assigned in
+// alphabetized order; a collision takes the classic a/b/c suffix.
+function uniqueBibtexKeys(entries: ListEntry[]): string[] {
+  const used = new Map<string, number>();
+  return entries.map((entry) => {
+    const base = bibtexStem(entry);
+    const n = used.get(base) ?? 0;
+    used.set(base, n + 1);
+    if (n === 0) return base;
+    const letter = String.fromCharCode(96 + ((n - 1) % 26) + 1);
+    return `${base}${letter}${n > 26 ? String(Math.floor((n - 1) / 26)) : ""}`;
+  });
 }
 
 function bibtexAuthors(entry: ListEntry): string {
@@ -51,9 +66,11 @@ function bibField(name: string, value: string): string {
 }
 
 export function exportBibtex(entries: ListEntry[]): string {
+  const sorted = alphabetized(entries);
+  const keys = uniqueBibtexKeys(sorted);
   return (
-    alphabetized(entries)
-      .map((entry) => {
+    sorted
+      .map((entry, i) => {
         let body = "";
         body += bibField("author", bibtexAuthors(entry));
         body += bibField("title", entry.fields.title);
@@ -70,7 +87,7 @@ export function exportBibtex(entries: ListEntry[]): string {
         body += bibField("doi", doi);
         body += bibField("url", entry.fields.urlDoi.startsWith("http") ? entry.fields.urlDoi : "");
         const trimmed = body.replace(/,\n$/, "\n");
-        return `@${bibtexType(entry)}{${bibtexKey(entry)},\n${trimmed}}`;
+        return `@${bibtexType(entry)}{${keys[i]},\n${trimmed}}`;
       })
       .join("\n\n") + "\n"
   );

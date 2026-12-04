@@ -79,6 +79,30 @@ function firstPage(pages: string): string {
   return m ? m[0] : "";
 }
 
+// MLA 9 and Chicago set titles in headline case — "The Education of a
+// Computer" — however the visitor typed them. APA keeps sentence case, so
+// this is applied only in the mla and chicago branches.
+const LOWERCASE_WORD = new Set([
+  "a", "an", "the", "and", "but", "or", "nor", "for", "so", "yet", "as",
+  "at", "by", "in", "of", "off", "on", "onto", "per", "to", "up", "via",
+  "with", "from", "into", "over", "than", "till", "upon",
+]);
+
+export function headlineCase(title: string): string {
+  const words = title.split(/\s+/).filter(Boolean);
+  return words
+    .map((word, i) => {
+      // A word the visitor already capitalised (ACM, Eco, pH) stays as typed.
+      if (/[A-Z]/.test(word)) return word;
+      const core = word.replace(/^[\u201C\u201D"']+[([]*/, "").replace(/[,.;:!?)\]}"]+$/, "");
+      if (i > 0 && i < words.length - 1 && LOWERCASE_WORD.has(core.toLowerCase())) return word;
+      return word.replace(/[A-Za-z]+(?:-[A-Za-z]+)*/g, (m) =>
+        m.split("-").map((p) => (p ? p.charAt(0).toUpperCase() + p.slice(1) : p)).join("-"),
+      );
+    })
+    .join(" ");
+}
+
 function pushPlain(runs: Run[], text: string): void {
   if (text) runs.push({ text });
 }
@@ -156,12 +180,12 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
     const authorPart = authorsMla(authors);
     if (authorPart) pushPlain(runs, `${authorPart}. `);
     if (sourceType === "book") {
-      pushItalic(runs, title);
+      pushItalic(runs, headlineCase(title));
       pushPlain(runs, ".");
       if (container) pushPlain(runs, ` ${container},`);
       if (year) pushPlain(runs, ` ${year}.`);
     } else {
-      pushPlain(runs, `\u201C${title}.\u201D `);
+      pushPlain(runs, `\u201C${headlineCase(title)}.\u201D `);
       if (container) pushItalic(runs, container);
       pushPlain(
         runs,
@@ -176,12 +200,12 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
     const natural = authorsNatural(authors);
     if (sourceType === "book") {
       if (natural) pushPlain(runs, `${natural}, `);
-      pushItalic(runs, title);
+      pushItalic(runs, headlineCase(title));
       const tail = [container, year].filter(Boolean).join(", ");
       pushPlain(runs, tail ? ` (${tail}).` : ".");
     } else {
       if (natural) pushPlain(runs, `${natural}, `);
-      pushPlain(runs, `\u201C${title},\u201D `);
+      pushPlain(runs, `\u201C${headlineCase(title)},\u201D `);
       if (sourceType === "journal") {
         if (container) {
           pushItalic(runs, container);

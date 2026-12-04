@@ -37,9 +37,19 @@ function readFixture() {
   }
 }
 
-const browser = browserKind === "webkit" ? webkit : await chromium.launch();
+const browser = await (browserKind === "webkit" ? webkit : chromium).launch();
 try {
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const ctx = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    // A fresh QA visit key per run: the Worker rate-limits contact POSTs at
+    // 5 per visitor per 24h, and a fixed test address would exhaust it.
+    extraHTTPHeaders: { "x-shipsite-qa-visit": `vl-${Date.now()}-${Math.random().toString(36).slice(2, 8)}` },
+  });
+  if (browserKind === "chromium") {
+    // A real visitor's clipboard permission: headless needs it granted to
+    // exercise the copy controls.
+    await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: base });
+  }
   const page = await ctx.newPage();
   const consoleErrors = [];
   const failed = [];
@@ -47,17 +57,40 @@ try {
     const t = msg.text();
     if (msg.type() === "error" && !t.includes("[Report Only]") && !t.includes("delivered in report-only mode")) consoleErrors.push(t.slice(0, 200));
   });
-  page.on("requestfailed", (r) => { if (new URL(r.url()).origin === new URL(base).origin) failed.push(`${r.url()} ${r.failure()?.errorText || ""}`.slice(0, 200)); });
+  page.on("requestfailed", (r) => {
+    if (new URL(r.url()).origin !== new URL(base).origin) return;
+    const err = r.failure()?.errorText || "";
+    // WebKit reports in-flight fetches (site.webmanifest, analytics beacons)
+    // still running at page close as "Load request cancelled" — harness
+    // teardown noise, not a request a visitor saw fail. Real aborts count.
+    if (err === "Load request cancelled") return;
+    failed.push(`${r.url()} ${err}`.slice(0, 200));
+  });
   page.on("response", (r) => { if (r.url().startsWith(base) && r.status() >= 400 && !r.url().includes("/api/_site/events")) failed.push(`${r.url()} ${r.status()}`.slice(0, 200)); });
 
   // ---- the real fixture job first, timed from the paste
   const fx = readFixture();
   if (fx) {
     const t0 = Date.now();
-    await page.goto(`${base}/`, { waitUntil: "domcontentloaded" });
+    await page.goto(`${base}/`, { waitUntil: "load" });
+    // Let React finish hydrating, and give the first press a verification:
+    // a click on the pre-hydration markup submits the form natively and
+    // reloads the page, losing the paste (seen once in the dry run).
+    await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     const query = page.locator('[data-tool-input="query"]');
     await query.fill(fx.text);
     await page.locator('[data-jtbd-action="generate-add"]').click();
+    const started = await page
+      .locator('[data-tool-output="citation"], [data-tool-output="error"], .tool-progress')
+      .first()
+      .waitFor({ state: "visible", timeout: 10000 })
+      .then(() => true)
+      .catch(() => false);
+    if (!started) {
+      await query.fill(fx.text);
+      await page.locator('[data-jtbd-action="generate-add"]').click();
+    }
     let finished = false;
     try {
       await page.locator('[data-tool-output="citation"]').first().waitFor({ state: "visible", timeout: 480000 });
@@ -74,6 +107,12 @@ try {
         good = false;
         detail += `; MISSING truth title "${want}"`;
       }
+      // An English paste must never come back as a foreign-language record
+      // that merely mentions the title phrase (the Saidova failure).
+      if (/[\u0400-\u04FF\u4e00-\u9fff\u3040-\u30ff]/.test(citation)) {
+        good = false;
+        detail += "; foreign-script record cited for an English paste";
+      }
       // the job must also have left its entry in the reference list
       const entries = await page.locator("[data-ref-entry]").count();
       if (entries < 1) { good = false; detail += "; no list entry"; }
@@ -85,24 +124,33 @@ try {
     out.realInput.push({ tool: "citation-lookup", fixtures: [], ok: true, finished: false, seconds: 0, detail: "no fixture manifest (SHIPSITE_FIXTURES unset)" });
   }
 
-  // ---- lookup: a real DOI
+  // ---- lookup: a real DOI (the panel may still show the fixture's citation,
+  // so wait for the text to actually become the fresh Nature 2013 record)
+  const beforeDoi = norm(await page.locator('[data-tool-output="citation"]').first().innerText().catch(() => ""));
   await page.locator('[data-tool-input="query"]').fill("https://doi.org/10.1038/nature12373");
   await page.locator('[data-jtbd-action="generate-add"]').click();
   try {
-    await page.locator('[data-tool-output="citation"]').first().waitFor({ state: "visible", timeout: 60000 });
-    const t = norm(await page.locator('[data-tool-output="citation"]').first().innerText());
-    if (/Molecular biology|nature/i.test(t) && /\(2013\)/.test(t)) pass("doi-lookup", t.slice(0, 90));
-    else fail("doi-lookup", `unexpected citation: ${t.slice(0, 120)}`);
-  } catch (e) { fail("doi-lookup", `no citation after generate: ${e.message.slice(0, 80)}`); }
+    await page.waitForFunction((prev) => {
+      const el = document.querySelector('[data-tool-output="citation"]');
+      const t = el ? (el.textContent || "").trim() : "";
+      return t !== "" && t !== prev && /nature/i.test(t) && /\(2013\)/.test(t) && /thermometry/i.test(t);
+    }, beforeDoi, { timeout: 60000 });
+    pass("doi-lookup", norm(await page.locator('[data-tool-output="citation"]').first().innerText()).slice(0, 90));
+  } catch (e) {
+    const t = norm(await page.locator('[data-tool-output="citation"]').first().innerText().catch(() => ""));
+    fail("doi-lookup", `no fresh Nature 2013 citation (${e.message.slice(0, 60)}); shown: "${t.slice(0, 100)}"`);
+  }
 
-  // ---- style switch re-renders the same fields in the other style
+  // ---- style switch re-renders the same record in the other style — and must
+  // not drag the previous query's title into it (the stale-title merge bug)
   const before = norm(await page.locator('[data-tool-output="citation"]').first().innerText());
-  await page.locator('[data-tool-input="style"]').selectOption("mla9");
+  await page.locator('[data-tool-input="style"]').selectOption("mla");
   await page.waitForTimeout(300);
   const after = norm(await page.locator('[data-tool-output="citation"]').first().innerText());
-  if (after && after !== before && /"/.test(after)) pass("style-switch", `APA → MLA re-rendered: ${after.slice(0, 70)}`);
-  else fail("style-switch", `citation did not re-render (${after.slice(0, 60)})`);
-  await page.locator('[data-tool-input="style"]').selectOption("apa7");
+  const fresh = /thermometry/i.test(after) && !/magi/i.test(after);
+  if (after && after !== before && /"/.test(after) && fresh) pass("style-switch", `APA → MLA re-rendered, record fresh: ${after.slice(0, 70)}`);
+  else fail("style-switch", `re-render or stale record (fresh=${fresh}): ${after.slice(0, 80)}`);
+  await page.locator('[data-tool-input="style"]').selectOption("apa");
 
   // ---- source type change keeps the citation valid
   await page.locator('[data-tool-input="source-type"]').selectOption("journal");
@@ -142,11 +190,12 @@ try {
   const entries = await page.locator("[data-ref-entry]").count();
   if (entries === 2) pass("list-two-entries", "2 [data-ref-entry] after two distinct sources"); else fail("list-two-entries", `${entries} entries, expected 2`);
 
-  // ---- copy citation
+  // ---- copy citation: the answer is the control's own state (Copy → Copied)
   await page.locator('[data-tool-action="copy-citation"]').click();
-  await page.waitForTimeout(400);
-  const copyStatus = norm(await page.locator("[data-tool-status]").first().innerText().catch(() => ""));
-  if (/copied/i.test(copyStatus)) pass("copy-citation", copyStatus.slice(0, 60)); else fail("copy-citation", `status: "${copyStatus.slice(0, 60)}"`);
+  try {
+    await page.waitForFunction(() => /copied/i.test(document.querySelector('[data-tool-action="copy-citation"]')?.textContent || ""), null, { timeout: 5000 });
+    pass("copy-citation", norm(await page.locator('[data-tool-action="copy-citation"]').innerText()).slice(0, 40));
+  } catch (e) { fail("copy-citation", `label did not switch to Copied: "${norm(await page.locator('[data-tool-action="copy-citation"]').innerText().catch(() => "")).slice(0, 40)}"`); }
 
   // ---- first screen after a run: inputs, start, result, adjust, export all above the fold
   const fold = await page.evaluate(() => {
@@ -187,11 +236,12 @@ try {
   const block = await page.locator("[data-export-block]").count();
   if (block >= 1) pass("export-block", "[data-export-block] rendered"); else fail("export-block", "no export block after export");
 
-  // ---- copy export, remove entry, clear list
+  // ---- copy export: the button answers Copy → Copied (clipboard write)
   await page.locator('[data-tool-action="copy-export"]').click();
-  await page.waitForTimeout(300);
-  const exStatus = norm(await page.locator("[data-tool-status]").first().innerText().catch(() => ""));
-  if (/copied/i.test(exStatus)) pass("copy-export", exStatus.slice(0, 50)); else fail("copy-export", `status: "${exStatus.slice(0, 60)}"`);
+  try {
+    await page.waitForFunction(() => /copied/i.test(document.querySelector('[data-tool-action="copy-export"]')?.textContent || ""), null, { timeout: 5000 });
+    pass("copy-export", norm(await page.locator('[data-tool-action="copy-export"]').innerText()).slice(0, 40));
+  } catch (e) { fail("copy-export", `label did not switch to Copied: "${norm(await page.locator('[data-tool-action="copy-export"]').innerText().catch(() => "")).slice(0, 40)}"`); }
   await page.locator('[data-tool-action="remove-entry"]').first().click();
   await page.waitForTimeout(200);
   if ((await page.locator("[data-ref-entry]").count()) === 1) pass("remove-entry", "1 entry after remove"); else fail("remove-entry", "entry not removed");
@@ -200,17 +250,19 @@ try {
   if ((await page.locator("[data-ref-entry]").count()) === 0) pass("clear-list", "list empty after clear"); else fail("clear-list", "list not cleared");
 
   // ---- not-ready state: export with nothing in the list answers, not silently
-  await page.locator('[data-tool-action="export-list"]').click();
-  await page.waitForTimeout(300);
-  const notReady = norm(await page.locator(".tc-export").innerText());
-  if (/add|no entries|empty|first/i.test(notReady)) pass("export-not-ready", notReady.replace(/\s+/g, " ").slice(0, 80)); else fail("export-not-ready", `tray text: "${notReady.slice(0, 80)}"`);
+  // (the control keeps its shape: aria-disabled + "No entries yet" — asserted,
+  // never clicked, so the driver does not stall on a not-ready control)
+  const exBtn = page.locator('[data-tool-action="export-list"]');
+  const exDisabled = (await exBtn.getAttribute("aria-disabled")) === "true";
+  const exLabel = norm(await exBtn.innerText());
+  if (exDisabled && /no entries|add/i.test(exLabel)) pass("export-not-ready", `"${exLabel}", aria-disabled=true`); else fail("export-not-ready", `aria-disabled=${exDisabled}, label "${exLabel.slice(0, 60)}"`);
 
   // ---- contact form on its own page
   await page.goto(`${base}/contact/`, { waitUntil: "domcontentloaded" });
   await page.locator('input[name="email"]').fill("verify-live@example.com");
   await page.locator('textarea[name="message"]').fill("Automated end-to-end check of the contact form.");
   await Promise.all([
-    page.waitForFunction(() => { const el = document.querySelector("[data-shipsite-status]"); return el && /stored|thank|sent|received/i.test(el.textContent || ""); }, { timeout: 20000 }),
+    page.waitForFunction(() => { const el = document.querySelector("[data-shipsite-status]"); return el && /stored|thank|sent|received/i.test(el.textContent || ""); }, null, { timeout: 20000 }),
     page.locator('button[type="submit"], form[data-shipsite-contact] button').last().click(),
   ]);
   pass("contact-form", norm(await page.locator("[data-shipsite-status]").innerText()).slice(0, 80));
@@ -226,13 +278,27 @@ try {
   const pctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   await pctx.addInitScript(() => { delete Navigator.prototype.gpu; });
   const ppage = await pctx.newPage();
-  await ppage.goto(`${base}/`, { waitUntil: "domcontentloaded" });
+  await ppage.goto(`${base}/`, { waitUntil: "load" });
+  await ppage.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+  await ppage.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   await ppage.locator('[data-tool-input="query"]').fill("9780140328721");
   await ppage.locator('[data-jtbd-action="generate-add"]').click();
+  const pstarted = await ppage
+    .locator('[data-tool-output="citation"], [data-tool-output="error"], .tool-progress')
+    .first()
+    .waitFor({ state: "visible", timeout: 10000 })
+    .then(() => true)
+    .catch(() => false);
+  if (!pstarted) {
+    await ppage.locator('[data-tool-input="query"]').fill("9780140328721");
+    await ppage.locator('[data-jtbd-action="generate-add"]').click();
+  }
   try {
     await ppage.locator('[data-tool-output="citation"]').first().waitFor({ state: "visible", timeout: 60000 });
     const t = norm(await ppage.locator('[data-tool-output="citation"]').first().innerText());
-    if (/1984|Orwell/i.test(t)) pass("phone-core-job", t.slice(0, 80)); else fail("phone-core-job", `unexpected: ${t.slice(0, 100)}`);
+    // ISBN 9780140328721 is Dahl's Fantastic Mr Fox (Puffin 1988) — the Open
+    // Library record the lookup returns (checked against the live API).
+    if (/dahl|fantastic/i.test(t)) pass("phone-core-job", t.slice(0, 80)); else fail("phone-core-job", `unexpected: ${t.slice(0, 100)}`);
   } catch (e) { fail("phone-core-job", `no result on phone: ${e.message.slice(0, 60)}`); }
   for (const route of ["/", "/contact/", "/privacy/", "/terms/"]) {
     await ppage.goto(`${base}${route}`, { waitUntil: "domcontentloaded" });

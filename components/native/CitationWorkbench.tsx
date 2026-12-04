@@ -175,6 +175,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     listRef.current = saved;
   }, []);
 
+  // The query the last Generate ran with: a changed query means a new record.
+  const lastQueryRef = useRef("");
+
   const hasTitle = raw.title.trim().length > 0;
 
   function fieldsFromRaw(r: Record<FieldKey, string>): SourceFields {
@@ -217,7 +220,8 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     // D01: the lookup runs before any validation — a pasted DOI, URL, ISBN or
     // title exists precisely to fill the fields, so it gets its chance first.
     let lookup: LookupResult = { fields: {}, provenance: {}, noteKey: null, stageKey: null };
-    if (recognizeQuery(queryText).kind !== "none") {
+    const ranLookup = recognizeQuery(queryText).kind !== "none";
+    if (ranLookup) {
       busyRef.current = true;
       setBusy(true);
       setState("working");
@@ -230,10 +234,20 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
       busyRef.current = false;
       setBusy(false);
     }
-    const nextRaw = { ...raw };
-    const nextProv: FieldProvenance = { ...prov };
+    // A changed query is a new record: fields reset to what this lookup found,
+    // so a second lookup can never drag the previous record's title along
+    // (seen in QA: the "Gift of the Magi" paste title surviving under the
+    // Nature DOI record). The same query again keeps the visitor's manual
+    // corrections, and a hand-typed entry (no lookup ran) is never reset.
+    const queryChanged = ranLookup && queryText.trim() !== lastQueryRef.current;
+    lastQueryRef.current = queryText.trim();
+    const base: Record<FieldKey, string> = queryChanged
+      ? (Object.fromEntries(FIELD_KEYS.map((k) => [k, ""])) as Record<FieldKey, string>)
+      : { ...raw };
+    const nextRaw = { ...base };
+    const nextProv: FieldProvenance = queryChanged ? {} : { ...prov };
     const lf = lookup.fields;
-    const wasEmpty = (k: FieldKey) => !raw[k].trim();
+    const wasEmpty = (k: FieldKey) => !base[k].trim();
     const mark = (k: FieldKey) => {
       const p = lookup.provenance[k];
       if (p) nextProv[k] = p;

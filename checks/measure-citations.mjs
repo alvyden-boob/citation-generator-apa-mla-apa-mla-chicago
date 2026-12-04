@@ -16,21 +16,21 @@ const CASES = [
   {
     name: "journal apa7",
     fields: { authors: "Grace Hopper", title: "The education of a computer", container: "Proceedings of the 1952 ACM national meeting (Pittsburgh)", year: "1952", volume: "", issue: "", pages: "243-255", "url-doi": "" },
-    style: "apa7", type: "journal",
+    style: "apa", type: "journal",
     expect: "Hopper, G. (1952). The education of a computer. Proceedings of the 1952 ACM national meeting (Pittsburgh), 243-255.",
     bounds: "exact after dash/quote/whitespace normalisation",
   },
   {
     name: "journal mla9",
     fields: { authors: "Grace Hopper", title: "The education of a computer", container: "Proceedings of the 1952 ACM national meeting (Pittsburgh)", year: "1952", volume: "", issue: "", pages: "243-255", "url-doi": "" },
-    style: "mla9", type: "journal",
+    style: "mla", type: "journal",
     expect: 'Hopper, Grace. "The Education of a Computer." Proceedings of the 1952 ACM national meeting (Pittsburgh), 1952, pp. 243-255.',
     bounds: "exact after normalisation",
   },
   {
     name: "book apa7",
     fields: { authors: "Umberto Eco", title: "The Name of the Rose", container: "", year: "1983", volume: "", issue: "", pages: "", "url-doi": "" },
-    style: "apa7", type: "book",
+    style: "apa", type: "book",
     expect: "Eco, U. (1983). The Name of the Rose.",
     bounds: "exact; publisher omitted from input so none may be invented",
   },
@@ -55,7 +55,10 @@ try {
     let got = "";
     try {
       await page.locator('[data-tool-output="citation"]').first().waitFor({ state: "visible", timeout: 20000 });
-      got = norm(await page.locator('[data-tool-output="citation"]').first().innerText());
+      // The citation line itself (.citation-full), not the whole result
+      // panel (which also carries the heading, Copy button, in-text line
+      // and provenance chips).
+      got = norm(await page.locator('[data-tool-output="citation"] .citation-full').first().innerText());
     } catch { /* measured below */ }
     measure(c.name, got === norm(c.expect), got.slice(0, 120) || "(no output)", "chars", `${c.bounds}; expected: ${c.expect}`);
     await page.locator('[data-tool-action="remove-entry"]').last().click().catch(() => {});
