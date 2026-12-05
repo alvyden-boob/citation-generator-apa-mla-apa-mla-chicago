@@ -198,7 +198,7 @@ export function SiteFooter({
         </p>
       </div>
       <PageViewTracker />
-      <AnalyticsTags tags={config.analyticsTags} />
+      <AnalyticsTags tags={config.analyticsTags as Parameters<typeof AnalyticsTags>[0]["tags"]} />
     </footer>
   );
 }
