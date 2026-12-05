@@ -452,14 +452,6 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               autoComplete="off"
               spellCheck={false}
             />
-            <div className="tc-example">
-              <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
-                {t.exampleButton}
-              </button>
-              <p className="example-credit" data-shipsite-example-credit>
-                {t.exampleCredit}
-              </p>
-            </div>
           </div>
           <div className="tc-selects">
                       <div>
@@ -494,6 +486,8 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                       </div>
                     </div>
           </div>
+          <details className="tc-more">
+            <summary>{t.manualFieldsHeading}</summary>
           <div className="tc-fields">
             <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
           <div className="field-grid">
@@ -613,6 +607,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             </div>
           </div>
           </div>
+          </details>
             <div className="capability-actions">
               <button
                 type="submit"
@@ -754,6 +749,14 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             </div>
           </div>
       </section>
+      <div className="tc-example tool-example">
+        <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
+          {t.exampleButton}
+        </button>
+        <p className="example-credit" data-shipsite-example-credit>
+          {t.exampleCredit}
+        </p>
+      </div>
     </div>
   );
 }

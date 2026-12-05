@@ -127,12 +127,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/how-to-cite/website/",
+      "contentKey": "how-to-cite-website",
+      "role": "guide",
+      "title": "How to Cite a Website in APA, MLA & Chicago (Examples)",
+      "description": "Step-by-step website citation guide with real APA 7, MLA 9 and Chicago examples for web pages, news articles and blogs, including missing-author and no-date cases.",
+      "index": true,
+      "navLabel": "Cite a Website",
+      "lastModified": "2026-12-05",
+      "canonical": "/how-to-cite/website/"
     }
   ],
   "nav": [
     {
       "label": "How it works",
       "href": "/#how-it-works"
+    },
+    {
+      "label": "Cite a Website",
+      "href": "/how-to-cite/website/"
     },
     {
       "label": "Contact",
@@ -1087,6 +1102,10 @@
         {
           "label": "How it works",
           "href": "/"
+        },
+        {
+          "label": "Cite a Website",
+          "href": "/how-to-cite/website/"
         }
       ]
     },

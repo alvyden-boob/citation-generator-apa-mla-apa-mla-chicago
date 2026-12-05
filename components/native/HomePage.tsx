@@ -64,6 +64,13 @@ export default function HomePage({
                         </li>
                       ))}
                     </ol>
+                    <figure className="section-figure">
+                      <img
+                        src="/images/derived/how-it-works-cards.w960.webp"
+                        alt={t.stepsImageAlt}
+                        loading="lazy"
+                      />
+                    </figure>
                   </section>
                 );
               case "styles":
@@ -79,6 +86,13 @@ export default function HomePage({
                         </div>
                       ))}
                     </div>
+                    <figure className="section-figure">
+                      <img
+                        src="/images/derived/styles-shelf.w960.webp"
+                        alt={t.stylesImageAlt}
+                        loading="lazy"
+                      />
+                    </figure>
                   </section>
                 );
               case "why-this-one":
@@ -91,8 +105,7 @@ export default function HomePage({
                         <ul className="why-points">
                           {(section.items ?? []).map((item) => (
                             <li key={item.title}>
-                              <span className="why-point-title">{item.title}</span>
-                              {" "}
+                              <span className="why-point-title">{item.title}: </span>
                               <span>{renderCopy(item.body)}</span>
                             </li>
                           ))}
@@ -142,9 +155,18 @@ export default function HomePage({
                 </div>
               ))}
             </div>
+            {/* Related reading: the site's website-citation guide. */}
+            <p className="guide-related">
+              Citing web sources? Read the guide:{" "}
+              <a href="/how-to-cite/website/">How to Cite a Website in APA, MLA &amp; Chicago</a>
+              , with worked citation examples for every style. For a journal article citation, book or news source, the same lookup works here.
+            </p>
           </section>
         </div>
         <section className="closing-section" aria-label={t.closingLine}>
+          <figure className="closing-band">
+            <img src="/images/derived/hero-study-desk.w1440.webp" alt={t.heroBandAlt} loading="lazy" />
+          </figure>
           <div className="shell closing-row">
             <p className="closing-line">{t.closingLine}</p>
             {/* The page's last action: the tool's own verb, pointing at the tool. */}
