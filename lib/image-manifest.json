@@ -71,6 +71,42 @@
       }
     ]
   },
+  "/images/source/accuracy-catalog.jpg": {
+    "width": 1920,
+    "height": 1440,
+    "variants": [
+      {
+        "src": "/images/derived/source/accuracy-catalog.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/source/accuracy-catalog.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/source/accuracy-catalog.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/source/accuracy-catalog.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/source/accuracy-catalog.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/source/accuracy-catalog.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/styles-shelf.png": {
     "width": 975,
     "height": 1300,

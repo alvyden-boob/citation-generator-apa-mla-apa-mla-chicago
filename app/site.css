@@ -1000,7 +1000,7 @@ select.field.select {
 .tool-card {
   display: grid; gap: 12px 24px; padding: 20px clamp(16px, 2.4vw, 26px) 18px;
   grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
-  grid-template-areas: "head head" "input fields" "actions fields" "result fields" "export export";
+  grid-template-areas: "head head" "input fields" "actions fields" "result fields" "export export" "example example";
 }
 .tool-form { display: contents; }
 .tc-input { grid-area: input; display: grid; gap: 10px; align-content: start; min-width: 0; }
@@ -1077,7 +1077,7 @@ select.field.select {
 @media (max-width: 960px) {
   .tool-card {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "input" "actions" "fields" "result" "export";
+    grid-template-areas: "head" "input" "actions" "fields" "result" "export" "example";
   }
   .tc-export { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1128,19 +1128,19 @@ select.field.select {
 /* The generate button's not-ready state: same shape and hue family, quieter
    fill with the dark ink (the button stays pressable — data-ready, not
    aria-disabled — and a press answers by naming the missing title, so the
-   label must still read at AA contrast). Hover and active hold the quiet
-   fill instead of deepening into the ready state. */
+    label must still read at AA contrast). Hover and active deepen the fill
+    one step at a time, so the pointer always sees an answer. */
 .generate-btn[data-ready="false"] {
   background: #1c624a;
   color: #f4faf7;
   cursor: pointer;
 }
 .generate-btn[data-ready="false"]:hover {
-  background: #1c624a;
-}
+   background: #155540;
+ }
 .generate-btn[data-ready="false"]:active {
-  background: #164f3c;
-}
+   background: #0f4634;
+ }
 
 /* Compact fields: two fields a row beside the input, so input +      */
 /* start + result + export share the first screen.                    */
@@ -1161,7 +1161,8 @@ select.field.select {
     "head head"
     "input fields"
     "actions fields"
-    "result export";
+    "result export"
+    "example example";
 }
 .tc-export { grid-template-columns: 1fr; gap: 8px; }
 .tc-export .capability-actions { grid-area: auto; }
@@ -1210,7 +1211,8 @@ select.field.select {
       "actions"
       "result"
       "fields"
-      "export";
+      "export"
+      "example";
   }
 }
 
@@ -1320,6 +1322,7 @@ details.tc-more:not([open]) > *:not(summary) {
   display: none;
 }
 .tool-example {
+  grid-area: example;
   margin-top: 18px;
   display: flex;
   flex-wrap: wrap;
@@ -1327,3 +1330,112 @@ details.tc-more:not([open]) > *:not(summary) {
   align-items: center;
 }
 
+
+/* ---------- Repair round: hero photo layout, steps + accuracy figures,
+   styles-section separation, display-level legal titles, line-wrap rules ---------- */
+
+/* The site's display-level heading size: globals.css maps --text-display to
+   this token, and the legal pages' h1 now uses it like the home hero. */
+:root {
+  --type-display: clamp(30px, 3.4vw, 44px);
+}
+
+/* The styles section reads as its own framed panel (the site's card
+   signature: surface fill, green top tab), a visible break from the flat
+   steps band above it. The three style cards keep their edges on the new
+   fill. */
+.styles-section {
+  background: var(--surface);
+  border: 1px solid var(--edge, #c9cec4);
+  border-top: 3px solid var(--accent, #1d6a50);
+  border-radius: var(--radius-card, 10px);
+  padding: 30px clamp(18px, 3vw, 32px) 26px;
+  margin-top: 28px;
+}
+.styles-section .style-card {
+  background: color-mix(in srgb, var(--background) 55%, var(--surface));
+}
+
+/* The hero's big photo sits beside the headline on wide screens; below
+   881px the shell's flex order keeps the tool first, so both hero wrappers
+   fold away (their children join the shell's ordered flow) and the photo
+   hides. */
+@media (min-width: 881px) {
+  .hero-with-media {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.75fr);
+    gap: clamp(16px, 2.4vw, 28px);
+    align-items: center;
+  }
+}
+.hero-media {
+  margin: 0;
+}
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+@media (max-width: 880px) {
+  .hero-media {
+    display: none;
+  }
+  .hero-with-media,
+  .hero-copy {
+    display: contents;
+  }
+}
+
+/* The steps figure sits beside the step cards, not below the whole run. */
+.steps-split {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 18px;
+  align-items: start;
+}
+.steps-figure img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+@media (max-width: 960px) {
+  .steps-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The accuracy section carries the library's newest real photo (CC0,
+   Wikimedia Commons): the card catalog that held citations before databases,
+   beside the prose, so no screen below the tool is a plain wall of text. */
+.accuracy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: center;
+}
+.accuracy-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+@media (max-width: 960px) {
+  .accuracy-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Leads and titles break between phrases; reading text wraps prettily. The
+   legal lede takes the reading measure and balances its lines so no last
+   line is a short orphan under a long one. */
+p,
+li {
+  text-wrap: pretty;
+}
+.legal-hero .legal-lede {
+  max-width: 62ch;
+  text-wrap: balance;
+}

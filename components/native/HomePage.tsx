@@ -28,21 +28,29 @@ export default function HomePage({
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="shell">
-          <section className="hero">
-            <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
-            <p className="hero-lede">{renderCopy(content.heroText)}</p>
-            <div className="hero-ctas">
-              {primaryCta ? (
-                <a className="btn-primary" href={primaryCta.href}>
-                  {primaryCta.label}
-                </a>
-              ) : null}
-              {secondaryCta ? (
-                <a className="btn-quiet" href={secondaryCta.href}>
-                  {secondaryCta.label}
-                </a>
-              ) : null}
+          <section className="hero hero-with-media">
+            <div className="hero-copy">
+              <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
+              <p className="hero-lede">{renderCopy(content.heroText)}</p>
+              <div className="hero-ctas">
+                {primaryCta ? (
+                  <a className="btn-primary" href={primaryCta.href}>
+                    {primaryCta.label}
+                  </a>
+                ) : null}
+                {secondaryCta ? (
+                  <a className="btn-quiet" href={secondaryCta.href}>
+                    {secondaryCta.label}
+                  </a>
+                ) : null}
+              </div>
             </div>
+            {/* The big hero photo (owner request): one of the site's own real
+                photos, beside the headline, never above the tool. It hides on
+                narrow screens so the tool keeps the mobile first screen. */}
+            <figure className="hero-media">
+              <img src="/images/derived/hero-study-desk.w960.webp" alt={t.heroImageAlt} />
+            </figure>
           </section>
           <section className="tool-section" id="generator" aria-label={t.instrumentLabel}>
             <CitationWorkbench strings={t} />
@@ -56,21 +64,23 @@ export default function HomePage({
                     {section.body ? (
                       <p className="section-body">{renderCopy(section.body)}</p>
                     ) : null}
-                    <ol className="steps-grid">
-                      {(section.steps ?? []).map((step) => (
-                        <li className="step-card" key={step.title}>
-                          <h3>{step.title}</h3>
-                          <p>{renderCopy(step.body)}</p>
-                        </li>
-                      ))}
-                    </ol>
-                    <figure className="section-figure">
-                      <img
-                        src="/images/derived/how-it-works-cards.w960.webp"
-                        alt={t.stepsImageAlt}
-                        loading="lazy"
-                      />
-                    </figure>
+                    <div className="steps-split">
+                      <ol className="steps-grid">
+                        {(section.steps ?? []).map((step) => (
+                          <li className="step-card" key={step.title}>
+                            <h3>{step.title}</h3>
+                            <p>{renderCopy(step.body)}</p>
+                          </li>
+                        ))}
+                      </ol>
+                      <figure className="section-figure steps-figure">
+                        <img
+                          src="/images/derived/how-it-works-cards.w960.webp"
+                          alt={t.stepsImageAlt}
+                          loading="lazy"
+                        />
+                      </figure>
+                    </div>
                   </section>
                 );
               case "styles":
@@ -124,9 +134,20 @@ export default function HomePage({
               case "accuracy":
                 return (
                   <section className="accuracy-section" id={section.id} key={section.id}>
-                    <div className="accuracy-prose">
-                      <h2 className="section-h2">{section.title}</h2>
-                      <p>{renderCopy(section.body)}</p>
+                    <div className="accuracy-grid">
+                      <div className="accuracy-prose">
+                        <h2 className="section-h2">{section.title}</h2>
+                        <p>{renderCopy(section.body)}</p>
+                      </div>
+                      {/* The library's newest real photo (CC0, Wikimedia Commons):
+                          the card catalog that held citations before databases. */}
+                      <figure className="section-figure accuracy-figure">
+                        <img
+                          src="/images/derived/accuracy-catalog.w960.webp"
+                          alt={t.accuracyImageAlt}
+                          loading="lazy"
+                        />
+                      </figure>
                     </div>
                   </section>
                 );

@@ -59,7 +59,7 @@ const primary = {
 
   // Citation lookup — the one-click example (real public records)
   exampleButton: "Try a real example",
-  exampleCredit: "Real public records: a Nature paper by DOI, a Penguin book by ISBN.",
+  exampleCredit: "Real public records: journal papers read in Crossref by DOI, books read in the Open Library by ISBN.",
 
   // Citation lookup — progress
   progressLabel: "Looking up your source",
@@ -87,7 +87,7 @@ const primary = {
   fieldNameUrlDoi: "URL / DOI",
 
   // Citation lookup — notes and errors
-  errorTitleMissing: "Add a title — it is the one field every citation needs. Type it above and generate again.",
+  errorTitleMissing: "Error: a citation needs a title. Add a title in the Title field beside this message, then generate again.",
   noteNoDoiRecord: "Crossref has no record for this DOI, so the citation uses the DOI as you pasted it, marked assumed below.",
   noteNoIsbnRecord: "No Open Library record for this ISBN — check the number, or fill the details by hand.",
   noteFromAddress: "Filled from the address only — check the page itself and correct anything below.",
@@ -142,6 +142,8 @@ const primary = {
   stepsImageAlt: "Step-by-step cards: paste a source, check the details, generate, add to your list",
   stylesImageAlt: "A shelf of style manuals: APA, MLA and Chicago side by side",
   heroBandAlt: "A study desk with books and notes open beside a laptop, ready for citing",
+  heroImageAlt: "A student working at a library desk at night: books, notes and a laptop spread out for citing",
+  accuracyImageAlt: "A wooden card catalog with rows of shallow drawers: the reference tool that held citations before online databases",
   closingCta: "Generate & add to list",
 } satisfies Record<string, string>;
 

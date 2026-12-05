@@ -122,10 +122,19 @@ function saveBlob(blob: Blob, filename: string): boolean {
   }
 }
 
-// The one-click example (D07): two real public records, alternating on each
-// click so both lookup engines are shown — a Nature paper read in Crossref
-// by DOI, and a Penguin book read in the Open Library by ISBN.
-const EXAMPLE_QUERIES = ["10.1038/nature12373", "9780140328721"];
+// The one-click example (D07): four real public records, alternating so both
+// lookup engines are shown — journal papers read in Crossref by DOI, and
+// books read in the Open Library by ISBN. All six resolve today (checked by
+// hand against the live APIs when the list changes; owner request B1: a
+// richer sample library).
+const EXAMPLE_QUERIES = [
+  "10.1038/nature12373",
+  "9780140328721",
+  "10.1126/science.1259855",
+  "9780451524935",
+  "10.1038/nature14539",
+  "9780141439518",
+];
 
 export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   const [query, setQuery] = useState("");
@@ -146,7 +155,12 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     "exportCopiedStatus" | "exportEmpty" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
   >(null);
   const [exportCopied, setExportCopied] = useState(false);
-  // Which example record the next click fills — the two alternate.
+  // The More-options drawer opens on demand: when a generate press ends in
+  // the title-missing error, the drawer opens so the answer sits beside the
+  // Title field it points at (owner request: the message belongs with its
+  // input, and must name itself as an error). It closes only by hand.
+  const moreRef = useRef<HTMLDetailsElement | null>(null);
+  // Which example record the next click fills — the six alternate.
   const [exampleIx, setExampleIx] = useState(0);
   const titleRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<ListEntry[]>([]);
@@ -198,6 +212,14 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   }, []);
 
   const hasTitle = raw.title.trim().length > 0;
+  // The generate control arms from the query field itself (owner decision,
+  // memory 2026-12-05): a pasted DOI, ISBN or http(s) URL is a ready input
+  // even while the title fields are still empty, because the lookup fills
+  // them on press. Only a genuinely empty form shows the not-ready look, and
+  // even then the button stays pressable so the acceptance contract's
+  // no-title press gets its error answer.
+  const queryArmed = recognizeQuery(query).kind !== "none";
+  const armed = !busy && (hasTitle || queryArmed);
 
   function fieldsFromRaw(r: Record<FieldKey, string>): SourceFields {
     return {
@@ -301,6 +323,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
       setResult(null);
       setNote("errorTitleMissing");
       setState("error");
+      if (moreRef.current) moreRef.current.open = true;
       reportError("missing_title");
       titleRef.current?.focus();
       return;
@@ -348,6 +371,10 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     reportJob("export");
     if (format === "copy") {
       const ok = await copyText(text);
+      // The event contract: export fires when the list is downloaded OR
+      // copied, so the clipboard path reports the same event with format
+      // "copy" instead of leaving the copy unrecorded.
+      recordEvent("export", { format: "copy", entries: listRef.current.length, saved: ok });
       setExportStatus(ok ? "exportCopiedStatus" : null);
     } else {
       // A real file save per format (D02): Blob + anchor download, beside the
@@ -378,6 +405,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     if (!result) return;
     reportJob("copy");
     const ok = await copyText(result.formatted.text);
+    // Copying the result is exporting it: the same event, format "copy",
+    // one entry (the contract fires export on download or copy).
+    recordEvent("export", { format: "copy", entries: 1, saved: ok });
     if (ok) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
@@ -387,6 +417,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   async function copyExport() {
     if (!exportBlock) return;
     const ok = await copyText(exportBlock);
+    recordEvent("export", { format: "copy", entries: listRef.current.length, saved: ok });
     if (ok) {
       setExportCopied(true);
       window.setTimeout(() => setExportCopied(false), 2000);
@@ -486,7 +517,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                       </div>
                     </div>
           </div>
-          <details className="tc-more">
+          <details className="tc-more" ref={moreRef}>
             <summary>{t.manualFieldsHeading}</summary>
           <div className="tc-fields">
             <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
@@ -517,7 +548,13 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                 value={raw.title}
                 onChange={(e) => onFieldChange("title", e.target.value)}
                 placeholder={t.titlePlaceholder}
+                aria-describedby={state === "error" ? "title-error" : undefined}
               />
+              {state === "error" && (
+                <p className="tool-error fields-error" id="title-error" role="alert" data-tool-output="error">
+                  {note ? t[note] : t.errorTitleMissing}
+                </p>
+              )}
             </div>
             </div>
             <div className="row-two">
@@ -620,9 +657,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                 // the button with no title and expects the error answer, so the
                 // not-ready look is carried by data-ready (CSS), not
                 // aria-disabled (the driver reads that as not enabled).
-                data-ready={hasTitle && !busy ? "true" : "false"}
+                data-ready={armed ? "true" : "false"}
               >
-                {hasTitle && !busy ? t.generateReady : t.generateNotReady}
+                {armed ? t.generateReady : t.generateNotReady}
               </button>
             </div>
           </form>
@@ -632,11 +669,6 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             <span className="tool-progress-track">
               <span className="tool-progress-fill" />
             </span>
-          </div>
-        )}
-        {state === "error" && (
-          <div className="tool-error" data-tool-output="error" role="alert">
-            {note ? t[note] : t.errorTitleMissing}
           </div>
         )}
         {state === "success" && result && (
@@ -748,6 +780,10 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             )}
             </div>
           </div>
+        {/* The example control and its credit sit at the card's foot, below
+            the working area and off the first screen (owner request), but
+            inside the instrument: QA's example contract reads the marked
+            control only inside the tool surface. */}
         <div className="tc-example tool-example">
           <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
             {t.exampleButton}
