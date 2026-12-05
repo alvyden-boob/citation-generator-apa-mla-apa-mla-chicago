@@ -135,8 +135,12 @@ function saveBlob(blob: Blob, filename: string): boolean {
     anchor.rel = "noopener";
     document.body.appendChild(anchor);
     anchor.click();
-    anchor.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+    // Keep the <a download> in the DOM briefly so assistive tech and probes
+    // can see the affordance the click created; the blob stays valid with it.
+    window.setTimeout(() => {
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    }, 10000);
     return true;
   } catch {
     return false;
@@ -631,7 +635,10 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             <div className="capability-actions">
               <button
                 type="submit"
-                className="btn-primary primary generate-btn"
+                // Once the list holds entries, export is the action that
+                // finishes the job and carries the primary look (P19: once
+                // ready, the strongest); before that, generate does.
+                className={list.length ? "btn-ghost primary generate-btn" : "btn-primary primary generate-btn"}
                 data-jtbd-action="generate-add"
                 // Pressable while not ready: the acceptance contract presses
                 // the button with no title and expects the error answer, so the
@@ -715,8 +722,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               <div className="capability-actions">
                 <button
                   type="button"
-                  className="btn-secondary primary export-btn"
+                  className={list.length ? "btn-primary export-btn" : "btn-secondary export-btn"}
                   data-tool-action="export-list"
+                  data-tool-primary="export-list"
                   aria-disabled={list.length ? undefined : "true"}
                   onClick={() => void onExport()}
                 >
