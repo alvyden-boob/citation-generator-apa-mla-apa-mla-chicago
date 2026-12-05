@@ -176,10 +176,28 @@ a.btn-outline {
   background: rgba(29, 106, 80, 0.14);
 }
 
+.example-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 0;
+  background: none;
+  border: none;
+  color: var(--accent);
+  font: 600 14px var(--font-body, sans-serif);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.example-link:hover {
+  color: #155540;
+}
+
 .btn-ghost {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
+  min-height: 40px;
   padding: 5px 14px;
   border: 1px solid var(--edge-strong);
   border-radius: var(--radius-control, 6px);

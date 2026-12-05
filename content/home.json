@@ -19,7 +19,7 @@
     {
       "id": "generator",
       "title": "Cite a source",
-      "body": "This free citation generator is the first thing on the page, all in one card. Paste a website address, a DOI, an ISBN or part of a title into 'The source to cite', choose APA, MLA or Chicago, set the source type, and press 'Generate & add to list'. The manual fields under 'More options' take anything a lookup missed; the title is the one field every citation needs. Nothing about your sources leaves the browser: only an anonymous note that a lookup happened."
+      "body": "This free citation generator is the first thing on the page, all in one card. Paste a website address, a DOI, an ISBN or part of a title into 'The source to cite', choose APA, MLA or Chicago, set the source type, and press 'Generate & add to list'. The manual fields under 'More options' take anything a lookup missed; the title is the one field every citation needs. Only the identifier itself (DOI, ISBN, URL or title words) goes to the public Crossref / Open Library metadata lookups; no source text, list or personal data is ever sent anywhere else."
     },
     {
       "id": "how-it-works",
@@ -36,7 +36,7 @@
         },
         {
           "title": "Pick your style",
-          "body": "APA, MLA or Chicago from the Style menu. Generate again and the same fields re-render in the new style, with the in-text form beside each one."
+          "body": "APA, MLA or Chicago from the Style menu. Generate again and the same fields re-render in the new style; each citation shows its in-text form once, beside the full formatted reference for the list."
         },
         {
           "title": "Build your works cited list",

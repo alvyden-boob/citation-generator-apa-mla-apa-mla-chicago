@@ -454,7 +454,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             />
           </div>
           <div className="tc-example">
-            <button type="button" className="btn-ghost" data-tool-action="example" onClick={onExample}>
+            <button type="button" className="example-link" data-tool-action="example" data-shipsite-example onClick={onExample}>
               {t.exampleButton}
             </button>
           </div>
@@ -498,7 +498,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
           )}
           <details className="tool-more">
             <summary>{t.moreOptionsLabel}</summary>
-            <p className="tc-example-credit">{t.exampleCredit}</p>
+            <p className="tc-example-credit" data-shipsite-example-credit>{t.exampleCredit}</p>
           <div className="tc-fields">
             <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
           <div className="field-grid">
