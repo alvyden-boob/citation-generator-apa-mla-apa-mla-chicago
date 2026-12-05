@@ -748,15 +748,15 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             )}
             </div>
           </div>
+        <div className="tc-example tool-example">
+          <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
+            {t.exampleButton}
+          </button>
+          <p className="example-credit" data-shipsite-example-credit>
+            {t.exampleCredit}
+          </p>
+        </div>
       </section>
-      <div className="tc-example tool-example">
-        <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
-          {t.exampleButton}
-        </button>
-        <p className="example-credit" data-shipsite-example-credit>
-          {t.exampleCredit}
-        </p>
-      </div>
     </div>
   );
 }
