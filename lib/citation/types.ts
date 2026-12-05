@@ -82,4 +82,4 @@ export type ListEntry = {
   addedAt: number;
 };
 
-export type ExportFormatKey = "plain" | "clipboard" | "bibtex" | "csljson";
+export type ExportFormatKey = "plain" | "clipboard" | "copy" | "bibtex" | "csljson";

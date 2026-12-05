@@ -799,7 +799,7 @@
     {
       "id": "reference-list-export",
       "title": "Reference list",
-      "jtbd": "Keep a reference list in the visitor's browser storage and export it without an account as clipboard text, plain text, BibTeX or CSL JSON.",
+      "jtbd": "Keep a reference list in the visitor's browser storage and export it without an account as plain text, BibTeX, CSL JSON or a clipboard copy.",
       "inputs": [
         {
           "id": "export-format",
@@ -812,16 +812,16 @@
               "label": "Plain text"
             },
             {
-              "value": "clipboard",
-              "label": "Clipboard text"
-            },
-            {
               "value": "bibtex",
               "label": "BibTeX"
             },
             {
               "value": "csljson",
               "label": "CSL JSON"
+            },
+            {
+              "value": "copy",
+              "label": "Copy to clipboard"
             }
           ]
         }
@@ -961,7 +961,7 @@
     "requiredCapabilityOperations": [],
     "toolPromises": [
       "Turn a pasted URL, DOI, ISBN or partial title into a paste-ready APA 7, MLA 9 or Chicago citation, filling fields by keyless public lookup with manual-entry fallback and showing found vs missing fields.",
-      "Keep a reference list in the visitor's browser storage and export it without an account as clipboard text, plain text, BibTeX or CSL JSON."
+      "Keep a reference list in the visitor's browser storage and export it without an account as plain text, BibTeX, CSL JSON or a clipboard copy."
     ],
     "requiresAuth": false,
     "requiresBilling": false

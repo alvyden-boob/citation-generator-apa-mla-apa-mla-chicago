@@ -29,7 +29,7 @@ import type {
   StyleKey,
 } from "../../lib/citation/types";
 
-type ExportFormat = "plain" | "clipboard" | "bibtex" | "csljson";
+type ExportFormat = "plain" | "bibtex" | "csljson" | "copy";
 type UiStringKey = keyof UiStrings;
 
 const FIELD_KEYS: FieldKey[] = ["authors", "title", "container", "year", "volume", "issue", "pages", "url-doi"];
@@ -77,7 +77,7 @@ async function copyText(text: string): Promise<boolean> {
 const EXPORT_FILES: Record<"plain" | "bibtex" | "csljson", { filename: string; mime: string }> = {
   plain: { filename: "reference-list.txt", mime: "text/plain;charset=utf-8" },
   bibtex: { filename: "reference-list.bib", mime: "application/x-bibtex" },
-  csljson: { filename: "reference-list-csl.json", mime: "application/json" },
+  csljson: { filename: "reference-list.csl.json", mime: "application/json" },
 };
 
 // A real file save per export format (D02): the save happens synchronously
@@ -346,7 +346,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     // out on input the tool can read).
     const text = exportList(listRef.current, format);
     reportJob("export");
-    if (format === "clipboard") {
+    if (format === "copy") {
       const ok = await copyText(text);
       setExportStatus(ok ? "exportCopiedStatus" : null);
     } else {
@@ -696,9 +696,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                 onChange={(e) => setFormat(e.target.value as ExportFormat)}
               >
                 <option value="plain">{t.exportFormatPlain}</option>
-                <option value="clipboard">{t.exportFormatClipboard}</option>
                 <option value="bibtex">{t.exportFormatBibtex}</option>
                 <option value="csljson">{t.exportFormatCsljson}</option>
+                <option value="copy">{t.exportFormatClipboard}</option>
               </select>
               <div className="capability-actions">
                 <button
