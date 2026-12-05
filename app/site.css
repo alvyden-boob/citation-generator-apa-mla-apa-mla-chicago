@@ -1131,15 +1131,22 @@ select.field.select {
    label must still read at AA contrast). Hover and active hold the quiet
    fill instead of deepening into the ready state. */
 .generate-btn[data-ready="false"] {
-  background: #1c624a;
-  color: #f4faf7;
+  background: var(--accent);
+  color: #ffffff;
   cursor: pointer;
 }
 .generate-btn[data-ready="false"]:hover {
-  background: #1c624a;
+  background: #155540;
 }
 .generate-btn[data-ready="false"]:active {
-  background: #164f3c;
+  background: #0f4634;
+}
+/* Ready-state variant (btn-ghost once the list has entries): hover must
+   read as a state change, not the flat 0.07 tint other ghost buttons use. */
+.generate-btn.btn-ghost:hover {
+  border-color: var(--accent);
+  background: rgba(29, 106, 80, 0.18);
+  color: #124a39;
 }
 
 /* Compact fields: two fields a row beside the input, so input +      */
@@ -1213,3 +1220,89 @@ select.field.select {
       "export";
   }
 }
+
+/* ---------- turn-7 repair: owner media + state requests ---------- */
+
+/* B2/B12: hero picture beside the headline on desktop, steps/styles figures
+   and a full-width reading-room band so each screen has a landing point. */
+.hero-media { margin: 0; }
+.hero-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-card, 10px);
+  border: 1px solid var(--edge, #c9cec4);
+}
+@media (min-width: 881px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+    column-gap: 32px;
+    align-items: center;
+  }
+  .hero-title, .hero-lede, .hero-ctas { grid-column: 1; }
+  .hero-media { grid-column: 2; grid-row: 1 / span 3; }
+}
+@media (max-width: 880px) {
+  .hero-media { display: none; }
+}
+
+.steps-media, .styles-media { margin: 20px 0 0; }
+.steps-media img, .styles-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-card, 10px);
+  border: 1px solid var(--edge, #c9cec4);
+}
+
+/* B1: give the styles section its own surface, distinct from the steps grid */
+.styles-section {
+  background: var(--surface, #fbfaf7);
+  border: 1px solid var(--edge, #c9cec4);
+  border-radius: var(--radius-card, 10px);
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.accuracy-band { margin: 24px 0 0; }
+.accuracy-band img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-card, 10px);
+  border: 1px solid var(--edge, #c9cec4);
+}
+
+/* B18: the bold lead-in of each why point reads as a title */
+.why-point-title::after { content: ": "; }
+
+/* B10: the why list reads as prose, not a spaced wall */
+.why-points li { line-height: 1.6; }
+
+/* B9: break titles and leads between phrases, keep prose tight */
+.hero-lede, .section-body { text-wrap: pretty; }
+.hero-title, .section-h2 { text-wrap: balance; }
+
+/* B7: the error sits beside the field it names, inside the input panel */
+.tc-input .tool-error {
+  grid-area: auto;
+  margin: 8px 0 0;
+}
+
+/* B14: More options folds the manual fields behind one labelled control */
+.tool-more { margin: 12px 0 0; }
+.tool-more > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text, #16241e);
+  padding: 10px 14px;
+  border: 1px solid var(--edge, #c9cec4);
+  border-radius: var(--radius-control, 6px);
+  background: var(--surface, #fbfaf7);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.tool-more > summary:hover { border-color: #9aa69c; }
+.tool-more[open] > summary { margin-bottom: 12px; }

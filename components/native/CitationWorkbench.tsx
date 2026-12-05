@@ -452,18 +452,15 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               autoComplete="off"
               spellCheck={false}
             />
-            <div className="tc-example">
-              <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
-                {t.exampleButton}
-              </button>
-              <p className="example-credit" data-shipsite-example-credit>
-                {t.exampleCredit}
-              </p>
-            </div>
+          </div>
+          <div className="tc-example">
+            <button type="button" className="btn-ghost" data-tool-action="example" onClick={onExample}>
+              {t.exampleButton}
+            </button>
           </div>
           <div className="tc-selects">
-                      <div>
-                        <label className="field-label" htmlFor="input-style">{t.styleLabel}</label>
+            <div>
+              <label className="field-label" htmlFor="input-style">{t.styleLabel}</label>
                         <select
                           id="input-style"
                           className="field select"
@@ -494,6 +491,14 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                       </div>
                     </div>
           </div>
+          {state === "error" && (
+            <div className="tool-error" data-tool-output="error" role="alert">
+              Error: {note ? t[note] : t.errorTitleMissing}
+            </div>
+          )}
+          <details className="tool-more">
+            <summary>{t.moreOptionsLabel}</summary>
+            <p className="tc-example-credit">{t.exampleCredit}</p>
           <div className="tc-fields">
             <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
           <div className="field-grid">
@@ -613,6 +618,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             </div>
           </div>
           </div>
+          </details>
             <div className="capability-actions">
               <button
                 type="submit"
@@ -637,11 +643,6 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             <span className="tool-progress-track">
               <span className="tool-progress-fill" />
             </span>
-          </div>
-        )}
-        {state === "error" && (
-          <div className="tool-error" data-tool-output="error" role="alert">
-            {note ? t[note] : t.errorTitleMissing}
           </div>
         )}
         {state === "success" && result && (

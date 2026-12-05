@@ -43,6 +43,9 @@ export default function HomePage({
                 </a>
               ) : null}
             </div>
+            <figure className="hero-media">
+              <img src="/images/derived/hero-study-desk.w960.webp" alt={t.heroImageAlt} width={960} height={640} />
+            </figure>
           </section>
           <section className="tool-section" id="generator" aria-label={t.instrumentLabel}>
             <CitationWorkbench strings={t} />
@@ -64,6 +67,9 @@ export default function HomePage({
                         </li>
                       ))}
                     </ol>
+                    <figure className="steps-media">
+                      <img src="/images/derived/how-it-works-cards.w960.webp" alt={t.stepsImageAlt} loading="lazy" width={960} height={640} />
+                    </figure>
                   </section>
                 );
               case "styles":
@@ -79,6 +85,9 @@ export default function HomePage({
                         </div>
                       ))}
                     </div>
+                    <figure className="styles-media">
+                      <img src="/images/derived/styles-shelf.w960.webp" alt={t.stylesImageAlt} loading="lazy" width={960} height={640} />
+                    </figure>
                   </section>
                 );
               case "why-this-one":
@@ -92,7 +101,6 @@ export default function HomePage({
                           {(section.items ?? []).map((item) => (
                             <li key={item.title}>
                               <span className="why-point-title">{item.title}</span>
-                              {" "}
                               <span>{renderCopy(item.body)}</span>
                             </li>
                           ))}
@@ -115,6 +123,9 @@ export default function HomePage({
                       <h2 className="section-h2">{section.title}</h2>
                       <p>{renderCopy(section.body)}</p>
                     </div>
+                    <figure className="accuracy-band">
+                      <img src="/images/derived/why-this-reading-room.w1440.webp" alt={t.bandImageAlt} loading="lazy" width={1440} height={720} />
+                    </figure>
                   </section>
                 );
               default:

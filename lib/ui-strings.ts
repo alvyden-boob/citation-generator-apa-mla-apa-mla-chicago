@@ -24,6 +24,11 @@ const primary = {
 
   // Citation lookup — inputs
   instrumentLabel: "Citation generator",
+  moreOptionsLabel: "More options",
+  heroImageAlt: "A study desk with open books and printed articles: the sources this citation generator turns into references",
+  stepsImageAlt: "Reference cards for a website citation, a journal article citation and a book laid out on a desk",
+  stylesImageAlt: "A shelf of style manuals with APA, MLA and Chicago citation examples side by side",
+  bandImageAlt: "A university reading room in the evening, desks lit for writing a works cited list",
   queryLabel: "The source to cite",
   queryPlaceholder: "https://…, 10.1000/xyz, 9780140328721, or a few title words",
   styleLabel: "Style",
@@ -139,7 +144,7 @@ const primary = {
   menuClose: "Close",
   manualFieldsHeading: "Fill in anything the lookup missed",
   closingLine: "The next source on your list is one paste away.",
-  closingCta: "Generate your next citation",
+  closingCta: "Generate & add to list",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
