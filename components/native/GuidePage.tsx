@@ -1,5 +1,6 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy } from "../site/Prose";
+import { MediaImage } from "../site/Media";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
@@ -49,6 +50,16 @@ function itemSection(section: GuideSection) {
             </div>
           ))}
         </div>
+      ) : null}
+      {section.id === "reference-list" ? (
+        <figure className="section-figure guide-figure">
+          <MediaImage
+            src="/images/library-stacks.svg"
+            width={960}
+            height={640}
+            alt="Library stacks: bound journal volumes lined up on archive shelves"
+          />
+        </figure>
       ) : null}
     </section>
   );

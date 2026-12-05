@@ -56,6 +56,26 @@ const primary = {
   // Citation lookup — the one button, its states
   generateReady: "Generate & add to list",
   generateNotReady: "Add a title",
+  moreOptionsLabel: "More options",
+
+  // The site's illustrated source types (orq_r15nbexz50): the trio below the
+  // tool, the hanging-indent close-up, the stacks scene, the banner band.
+  bannerAlt: "Citation cards for a website, a book and a journal article laid out on a study desk",
+  trioWebsiteAlt: "A browser window with the page address highlighted",
+  trioBookAlt: "An open book with its edition details marked",
+  trioJournalAlt: "A journal issue with its volume and page numbers shown",
+  trioWebsiteCaption: "Cite a website — paste the page address",
+  trioBookCaption: "Cite a book — paste the ISBN",
+  trioJournalCaption: "Cite a journal article — paste the DOI",
+  hangingIndentAlt: "A formatted reference list: the first line at the margin, the rest indented — the hanging indent",
+  hangingIndentCaption: "Every reference list sets its entries with a hanging indent — an APA References page and an MLA Works Cited page alike",
+  guideWebsiteAlt: "A browser window with the page address highlighted: the URL a website citation needs",
+  guideHangCaption: "First line at the margin, every following line indented — the hanging indent in an APA References list, an MLA Works Cited page or a Chicago bibliography",
+  libraryStacksAlt: "Library stacks: rows of bound volumes and periodicals on the shelves",
+  stacksCaption: "The manuals behind these rules sit on shelves like these — the lookup reaches the same records online",
+  guideRelatedLead: "Need a website citation? Read the guide:",
+  guideRelatedRest:
+    ", with worked citation examples for every style. For a journal article citation, book or news source, the same lookup works here.",
 
   // Citation lookup — the one-click example (real public records)
   exampleButton: "Try a real example",

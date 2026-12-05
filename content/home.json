@@ -2,7 +2,7 @@
   "title": "Free Citation Generator – APA, MLA & Chicago | No Signup",
   "description": "Paste a URL, DOI, ISBN or title and get a ready citation in APA 7, MLA 9 or Chicago. Free, no signup, and your reference list stays in your own browser.",
   "h1": "Free Citation Generator for APA, MLA & Chicago",
-  "heroText": "Paste a link, DOI, ISBN or a few title words and get a finished citation in APA 7, MLA 9 or Chicago. Free, no signup, nothing to install.",
+  "heroText": "Paste a link, DOI, ISBN or a few title words and get a finished citation in APA 7, MLA 9 or Chicago. Free, no signup.",
   "ctas": [
     {
       "label": "Generate a citation now",
@@ -28,19 +28,19 @@
       "steps": [
         {
           "title": "Paste your source",
-          "body": "A URL, DOI, ISBN or a few title words is enough. The tool reads what you pasted and fills the fields from [Crossref](https://api.crossref.org/) for DOIs and journal titles, the [Open Library](https://openlibrary.org/) for ISBNs."
+          "body": "A URL, DOI, ISBN or a few title words. The fields fill from [Crossref](https://api.crossref.org/) for DOIs and the [Open Library](https://openlibrary.org/) for ISBNs."
         },
         {
           "title": "Check the fields it found",
-          "body": "Each field is labelled found, assumed or you typed, and a note under the citation explains anything unusual. Manual entry is always there as the fallback."
+          "body": "Every field is labelled found, assumed or you typed — a wrong guess cannot slip through."
         },
         {
           "title": "Pick your style",
-          "body": "APA, MLA or Chicago from the Style menu; change your mind and generate again, the same fields re-render in the other style, in-text form beside the reference."
+          "body": "APA, MLA or Chicago from the Style menu; the same fields re-render in the style you pick, with the in-text form beside each reference."
         },
         {
           "title": "Build your reference list",
-          "body": "Each citation joins 'Your reference list' in the same card, kept in your browser's storage. Export the whole list when the assignment is done."
+          "body": "Each citation joins 'Your reference list' in the same card; export the whole list when the assignment is done."
         }
       ]
     },
@@ -70,22 +70,36 @@
       "items": [
         {
           "title": "It shows its work",
-          "body": "Autocite tools such as [Scribbr](https://www.scribbr.com/citation/generator/) and [MyBib](https://www.mybib.com/) look up your source by title, URL, DOI or ISBN and fill the fields for you (as of 2 Dec 2026). This citation generator does the same lookup and then labels every field as found, assumed or you typed, so a wrong guess cannot slip through unnoticed."
+          "body": "Autocite tools such as [Scribbr](https://www.scribbr.com/citation/generator/) and [MyBib](https://www.mybib.com/) fill the fields for you (as of 2 Dec 2026); this generator labels every field found, assumed or you typed, so a wrong guess cannot slip through."
         },
         {
           "title": "Nothing to sign up for",
-          "body": "There is no account, no trial and no export cap. Every citation and all three styles are free, and so is the export — plain text, BibTeX or CSL JSON."
+          "body": "No account, no trial, no export cap: every citation, all three styles and the export are free."
         },
         {
           "title": "Your list stays yours",
-          "body": "The reference list lives in your browser's storage on your own device, never on a server. Clearing your browser data removes it. See the [privacy policy](/privacy/) for exactly what leaves your browser."
+          "body": "The list lives in your browser's storage on your own device, never on a server. See the [privacy policy](/privacy/) for what leaves your browser."
         }
       ]
     },
     {
       "id": "accuracy",
       "title": "Check before you hand it in",
-      "body": "A citation generator is a formatting aid, not a guarantee. Metadata records have gaps and style rules have exceptions, so open the 'Where each field came from' panel: found means the field came from Crossref or the Open Library, assumed means the tool filled it from the address or your paste. Check every filled field against your source before you submit. The [Terms of Use](/terms/) spell out that boundary. Spotted a citation that looks wrong? Tell us on the [contact page](/contact/) with the source you pasted and what you expected."
+      "body": "A citation generator is a formatting aid, not a guarantee: metadata records have gaps and style rules have exceptions.",
+      "items": [
+        {
+          "title": "Read the 'Where each field came from' panel",
+          "body": "Found means the field came from Crossref or the Open Library; assumed means the tool filled it from the address or your paste."
+        },
+        {
+          "title": "Check every filled field against your source",
+          "body": "Do that before you hand the work in — the [Terms of Use](/terms/) spell out that boundary."
+        },
+        {
+          "title": "Spotted a citation that looks wrong?",
+          "body": "Tell us on the [contact page](/contact/) with the source you pasted and what you expected."
+        }
+      ]
     }
   ],
   "faq": [

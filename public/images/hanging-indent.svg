@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <!-- A formatted reference list up close: the hanging indent -->
+  <rect width="960" height="640" fill="#E4EAE2"/>
+  <circle cx="800" cy="150" r="180" fill="#DDE6DF"/>
+  <circle cx="150" cy="540" r="140" fill="#DDE6DF"/>
+  <!-- the sheet -->
+  <rect x="180" y="70" width="600" height="500" rx="18" fill="#FBFAF7" stroke="#C9CEC4" stroke-width="2.5"/>
+  <!-- list heading -->
+  <rect x="238" y="118" width="170" height="22" rx="11" fill="#16241E"/>
+  <rect x="238" y="152" width="504" height="4" rx="2" fill="#C9CEC4"/>
+  <!-- entry 1: first line at the margin, following lines indented -->
+  <rect x="238" y="188" width="300" height="16" rx="8" fill="#16241E"/>
+  <rect x="286" y="216" width="380" height="12" rx="6" fill="#435146"/>
+  <rect x="286" y="240" width="300" height="12" rx="6" fill="#8FB6A6"/>
+  <!-- entry 2: with the indent highlighted -->
+  <rect x="238" y="296" width="270" height="16" rx="8" fill="#16241E"/>
+  <rect x="286" y="324" width="396" height="12" rx="6" fill="#435146"/>
+  <rect x="286" y="348" width="316" height="12" rx="6" fill="#435146"/>
+  <!-- the indent marker on entry 2 -->
+  <path d="M266 318 v44" stroke="#8A6A00" stroke-width="4" stroke-linecap="round"/>
+  <path d="M266 362 l14 -8 M266 362 l14 8" stroke="#8A6A00" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <rect x="282" y="322" width="4" height="42" rx="2" fill="#E9D77A"/>
+  <!-- entry 3 -->
+  <rect x="238" y="404" width="330" height="16" rx="8" fill="#16241E"/>
+  <rect x="286" y="432" width="360" height="12" rx="6" fill="#435146"/>
+  <rect x="286" y="456" width="270" height="12" rx="6" fill="#8FB6A6"/>
+  <rect x="286" y="480" width="200" height="12" rx="6" fill="#435146"/>
+  <!-- magnifier over the indent -->
+  <circle cx="676" cy="342" r="52" fill="none" stroke="#1D6A50" stroke-width="10"/>
+  <circle cx="676" cy="342" r="52" fill="#E4EAE2" opacity="0.35"/>
+  <path d="M713 379 l52 52" stroke="#1D6A50" stroke-width="14" stroke-linecap="round"/>
+  <!-- desk line -->
+  <rect x="0" y="560" width="960" height="80" fill="#1D6A50"/>
+  <rect x="0" y="560" width="960" height="10" fill="#155540"/>
+</svg>

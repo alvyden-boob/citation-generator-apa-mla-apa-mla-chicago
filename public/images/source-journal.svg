@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <!-- Citing a journal article: the issue with its volume and page range -->
+  <rect width="960" height="640" fill="#E4EAE2"/>
+  <circle cx="220" cy="180" r="180" fill="#DDE6DF"/>
+  <circle cx="820" cy="500" r="170" fill="#DDE6DF"/>
+  <!-- issue behind -->
+  <g transform="rotate(-5 640 320)">
+    <rect x="560" y="150" width="280" height="360" rx="14" fill="#155540"/>
+    <rect x="588" y="196" width="150" height="16" rx="8" fill="#8FB6A6"/>
+    <rect x="588" y="230" width="200" height="11" rx="5.5" fill="#DDE6DF"/>
+  </g>
+  <!-- journal cover, front -->
+  <rect x="300" y="110" width="360" height="440" rx="16" fill="#FBFAF7" stroke="#C9CEC4" stroke-width="2.5"/>
+  <rect x="300" y="110" width="24" height="440" rx="8" fill="#1D6A50"/>
+  <!-- volume / issue block -->
+  <rect x="356" y="152" width="120" height="30" rx="15" fill="#1D6A50"/>
+  <rect x="372" y="162" width="88" height="10" rx="5" fill="#FBFAF7"/>
+  <rect x="488" y="152" width="90" height="30" rx="15" fill="#ECEFE9" stroke="#C9CEC4" stroke-width="2"/>
+  <rect x="502" y="162" width="62" height="10" rx="5" fill="#435146"/>
+  <!-- article title lines -->
+  <rect x="356" y="212" width="264" height="20" rx="10" fill="#16241E"/>
+  <rect x="356" y="246" width="292" height="12" rx="6" fill="#435146"/>
+  <rect x="356" y="272" width="264" height="12" rx="6" fill="#435146"/>
+  <!-- author line -->
+  <rect x="356" y="306" width="190" height="12" rx="6" fill="#8FB6A6"/>
+  <!-- abstract lines -->
+  <rect x="356" y="340" width="292" height="11" rx="5.5" fill="#DDE6DF"/>
+  <rect x="356" y="362" width="276" height="11" rx="5.5" fill="#DDE6DF"/>
+  <rect x="356" y="384" width="288" height="11" rx="5.5" fill="#DDE6DF"/>
+  <!-- highlighted pages row -->
+  <rect x="356" y="424" width="292" height="34" rx="17" fill="#E9D77A"/>
+  <rect x="372" y="434" width="200" height="14" rx="7" fill="#8A6A00"/>
+  <!-- DOI row -->
+  <rect x="356" y="484" width="292" height="24" rx="12" fill="#ECEFE9" stroke="#C9CEC4" stroke-width="2"/>
+  <rect x="370" y="491" width="180" height="10" rx="5" fill="#435146"/>
+  <!-- loose pages beside the issue -->
+  <g transform="rotate(6 130 430)">
+    <rect x="70" y="360" width="200" height="150" rx="12" fill="#FBFAF7" stroke="#C9CEC4" stroke-width="2"/>
+    <rect x="94" y="388" width="120" height="12" rx="6" fill="#16241E"/>
+    <rect x="94" y="414" width="150" height="10" rx="5" fill="#435146"/>
+    <rect x="94" y="436" width="136" height="10" rx="5" fill="#435146"/>
+    <rect x="216" y="470" width="30" height="22" rx="6" fill="#E9D77A"/>
+  </g>
+  <!-- desk line -->
+  <rect x="0" y="560" width="960" height="80" fill="#1D6A50"/>
+  <rect x="0" y="560" width="960" height="10" fill="#155540"/>
+</svg>

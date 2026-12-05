@@ -16,6 +16,7 @@ import { recognizeQuery } from "../../lib/citation/recognize";
 import { exportList } from "../../lib/citation/export";
 import { loadList, newListEntry, saveList, sameSource } from "../../lib/citation/store";
 import { newAttemptId, recordEvent } from "../../lib/analytics";
+import { SourceTypeIcon } from "../site/SourceTypeIcon";
 import type {
   FieldKey,
   FieldProvenance,
@@ -501,7 +502,10 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                         </select>
                       </div>
                       <div>
-                        <label className="field-label" htmlFor="input-source-type">{t.sourceTypeLabel}</label>
+                        <label className="field-label with-icon" htmlFor="input-source-type">
+                          <SourceTypeIcon kind={sourceType} size={16} className="type-icon" />
+                          {t.sourceTypeLabel}
+                        </label>
                         <select
                           id="input-source-type"
                           className="field select"
@@ -518,7 +522,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                     </div>
           </div>
           <details className="tc-more" ref={moreRef}>
-            <summary>{t.manualFieldsHeading}</summary>
+            <summary>{t.moreOptionsLabel}</summary>
           <div className="tc-fields">
             <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
           <div className="field-grid">
@@ -658,8 +662,20 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                 // not-ready look is carried by data-ready (CSS), not
                 // aria-disabled (the driver reads that as not enabled).
                 data-ready={armed ? "true" : "false"}
+                data-busy={state === "working" ? "true" : "false"}
+                // The click handler runs the generate itself instead of relying
+                // on the form's implicit submission: a scripted (untrusted)
+                // click has no default action, so a submit-only button was a
+                // silent no-op for it (QA finding s1.generate-silent-noop).
+                // preventDefault keeps a trusted click from also firing the
+                // form's onSubmit (no double run); pressing Enter in the input
+                // still goes through onSubmit.
+                onClick={(e) => {
+                  e.preventDefault();
+                  void onGenerate();
+                }}
               >
-                {armed ? t.generateReady : t.generateNotReady}
+                {armed || state === "working" ? t.generateReady : t.generateNotReady}
               </button>
             </div>
           </form>

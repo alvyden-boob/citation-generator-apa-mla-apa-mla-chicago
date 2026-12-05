@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <!-- Citing a book: an open book with the edition details showing -->
+  <rect width="960" height="640" fill="#E4EAE2"/>
+  <circle cx="760" cy="170" r="200" fill="#DDE6DF"/>
+  <circle cx="190" cy="520" r="150" fill="#DDE6DF"/>
+  <!-- cover under the pages -->
+  <path d="M170 180 L480 140 L790 180 L790 500 L480 540 L170 500 Z" fill="#155540"/>
+  <path d="M480 140 L790 180 L790 500 L480 540 Z" fill="#1D6A50"/>
+  <!-- left page -->
+  <path d="M186 200 L470 164 L470 516 L186 480 Z" fill="#FBFAF7"/>
+  <path d="M186 200 L470 164 L470 516 L186 480 Z" fill="none" stroke="#C9CEC4" stroke-width="2.5"/>
+  <!-- right page -->
+  <path d="M490 164 L774 200 L774 480 L490 516 Z" fill="#FBFAF7"/>
+  <path d="M490 164 L774 200 L774 480 L490 516 Z" fill="none" stroke="#C9CEC4" stroke-width="2.5"/>
+  <!-- spine shadow -->
+  <path d="M470 164 L490 164 L490 516 L470 516 Z" fill="#DDE6DF"/>
+  <!-- title block, left page -->
+  <rect x="226" y="238" width="180" height="18" rx="9" fill="#16241E"/>
+  <rect x="226" y="272" width="204" height="12" rx="6" fill="#435146"/>
+  <rect x="226" y="298" width="176" height="12" rx="6" fill="#8FB6A6"/>
+  <rect x="226" y="324" width="150" height="12" rx="6" fill="#435146"/>
+  <!-- publisher line, left page -->
+  <rect x="226" y="392" width="196" height="24" rx="12" fill="#ECEFE9" stroke="#C9CEC4" stroke-width="2"/>
+  <rect x="238" y="399" width="140" height="10" rx="5" fill="#435146"/>
+  <!-- edition line, right page (the highlighted detail) -->
+  <rect x="540" y="222" width="150" height="16" rx="8" fill="#16241E"/>
+  <rect x="540" y="254" width="190" height="24" rx="12" fill="#E9D77A"/>
+  <rect x="554" y="261" width="130" height="10" rx="5" fill="#8A6A00"/>
+  <rect x="540" y="296" width="164" height="12" rx="6" fill="#435146"/>
+  <rect x="540" y="322" width="186" height="12" rx="6" fill="#435146"/>
+  <rect x="540" y="348" width="140" height="12" rx="6" fill="#8FB6A6"/>
+  <rect x="540" y="374" width="176" height="12" rx="6" fill="#435146"/>
+  <!-- bookmark ribbon -->
+  <path d="M712 500 L712 588 L734 566 L756 588 L756 508 Z" fill="#E9D77A"/>
+  <!-- desk line -->
+  <rect x="0" y="560" width="960" height="80" fill="#1D6A50"/>
+  <rect x="0" y="560" width="960" height="10" fill="#155540"/>
+</svg>

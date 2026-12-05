@@ -1104,25 +1104,29 @@ select.field.select {
   min-height: 44px;
   cursor: pointer;
 }
+/* The export button is a filled primary action (owner button contract):
+   solid accent fill, white label — ≥3:1 against the page background at
+   every viewport. Hover and active deepen the fill one step; the disabled
+   state drops to the recipe's muted fill so it stays clearly distinct. */
 .btn-secondary.export-btn {
-  background: var(--surface);
-  color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
   border: 1.5px solid var(--accent);
 }
 .btn-secondary.export-btn:hover:not([aria-disabled="true"]) {
-  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  background: #155540;
 }
 .btn-secondary.export-btn:active:not([aria-disabled="true"]) {
-  background: color-mix(in srgb, var(--accent) 15%, var(--surface));
+  background: #0f4634;
 }
 .btn-secondary.export-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
 .btn-secondary.export-btn[aria-disabled="true"] {
-  background: var(--surface);
-  border-color: var(--edge-strong);
-  color: var(--ink-mute);
+  background: #8fb6a6;
+  border-color: #8fb6a6;
+  color: #ffffff;
 }
 
 /* The generate button's not-ready state: same shape and hue family, quieter
@@ -1131,8 +1135,8 @@ select.field.select {
     label must still read at AA contrast). Hover and active deepen the fill
     one step at a time, so the pointer always sees an answer. */
 .generate-btn[data-ready="false"] {
-  background: #1c624a;
-  color: #f4faf7;
+  background: var(--accent, #1d6a50);
+  color: #ffffff;
   cursor: pointer;
 }
 .generate-btn[data-ready="false"]:hover {

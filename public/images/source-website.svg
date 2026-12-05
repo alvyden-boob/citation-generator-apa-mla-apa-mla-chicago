@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <!-- Citing a website: a browser window with the URL highlighted -->
+  <rect width="960" height="640" fill="#E4EAE2"/>
+  <circle cx="300" cy="180" r="190" fill="#DDE6DF"/>
+  <circle cx="800" cy="520" r="160" fill="#DDE6DF"/>
+  <!-- side card with the gathered fields -->
+  <rect x="66" y="150" width="220" height="300" rx="16" fill="#FBFAF7" stroke="#C9CEC4" stroke-width="2"/>
+  <rect x="94" y="184" width="120" height="14" rx="7" fill="#16241E"/>
+  <rect x="94" y="216" width="160" height="11" rx="5.5" fill="#435146"/>
+  <rect x="94" y="240" width="140" height="11" rx="5.5" fill="#435146"/>
+  <rect x="94" y="264" width="150" height="11" rx="5.5" fill="#8FB6A6"/>
+  <rect x="94" y="288" width="130" height="11" rx="5.5" fill="#8FB6A6"/>
+  <rect x="94" y="322" width="164" height="24" rx="12" fill="#E9D77A"/>
+  <rect x="106" y="330" width="110" height="8" rx="4" fill="#8A6A00"/>
+  <rect x="94" y="368" width="120" height="11" rx="5.5" fill="#435146"/>
+  <rect x="94" y="392" width="94" height="11" rx="5.5" fill="#435146"/>
+  <!-- browser window -->
+  <rect x="350" y="110" width="520" height="400" rx="18" fill="#FBFAF7" stroke="#C9CEC4" stroke-width="2.5"/>
+  <path d="M350 128a18 18 0 0 1 18-18h484a18 18 0 0 1 18 18v42H350v-42Z" fill="#DDE6DF"/>
+  <circle cx="384" cy="140" r="8" fill="#E9D77A"/>
+  <circle cx="410" cy="140" r="8" fill="#C9CEC4"/>
+  <circle cx="436" cy="140" r="8" fill="#C9CEC4"/>
+  <rect x="464" y="124" width="330" height="32" rx="16" fill="#E9D77A" stroke="#8A6A00" stroke-width="2"/>
+  <rect x="482" y="134" width="240" height="12" rx="6" fill="#8A6A00"/>
+  <!-- page content -->
+  <rect x="392" y="206" width="270" height="22" rx="11" fill="#16241E"/>
+  <rect x="392" y="244" width="436" height="13" rx="6.5" fill="#435146"/>
+  <rect x="392" y="272" width="404" height="13" rx="6.5" fill="#435146"/>
+  <rect x="392" y="300" width="360" height="13" rx="6.5" fill="#8FB6A6"/>
+  <rect x="392" y="328" width="420" height="13" rx="6.5" fill="#435146"/>
+  <rect x="392" y="356" width="380" height="13" rx="6.5" fill="#435146"/>
+  <rect x="392" y="384" width="330" height="13" rx="6.5" fill="#8FB6A6"/>
+  <rect x="392" y="428" width="436" height="30" rx="15" fill="#ECEFE9" stroke="#C9CEC4" stroke-width="2"/>
+  <rect x="408" y="437" width="250" height="12" rx="6" fill="#435146"/>
+  <!-- cursor pointing at the highlighted URL -->
+  <path d="M770 138l34 92 14-38 38-10-86-44Z" fill="#1D6A50" stroke="#FBFAF7" stroke-width="4"/>
+  <!-- desk line -->
+  <rect x="0" y="560" width="960" height="80" fill="#1D6A50"/>
+  <rect x="0" y="560" width="960" height="10" fill="#155540"/>
+</svg>

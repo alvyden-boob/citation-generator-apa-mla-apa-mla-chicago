@@ -1,5 +1,6 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy } from "../site/Prose";
+import { MediaImage } from "../site/Media";
 import { CitationWorkbench } from "./CitationWorkbench";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
@@ -49,7 +50,7 @@ export default function HomePage({
                 photos, beside the headline, never above the tool. It hides on
                 narrow screens so the tool keeps the mobile first screen. */}
             <figure className="hero-media">
-              <img src="/images/derived/hero-study-desk.w960.webp" alt={t.heroImageAlt} />
+              <MediaImage src="/images/hero-study-desk.png" alt={t.heroImageAlt} sizes="(min-width: 881px) 42vw, 92vw" loading="eager" />
             </figure>
           </section>
           <section className="tool-section" id="generator" aria-label={t.instrumentLabel}>
@@ -74,9 +75,10 @@ export default function HomePage({
                         ))}
                       </ol>
                       <figure className="section-figure steps-figure">
-                        <img
-                          src="/images/derived/how-it-works-cards.w960.webp"
+                        <MediaImage
+                          src="/images/how-it-works-cards.png"
                           alt={t.stepsImageAlt}
+                          sizes="(min-width: 881px) 40vw, 92vw"
                           loading="lazy"
                         />
                       </figure>
@@ -97,9 +99,10 @@ export default function HomePage({
                       ))}
                     </div>
                     <figure className="section-figure">
-                      <img
-                        src="/images/derived/styles-shelf.w960.webp"
+                      <MediaImage
+                        src="/images/styles-shelf.png"
                         alt={t.stylesImageAlt}
+                        sizes="(min-width: 881px) 46vw, 92vw"
                         loading="lazy"
                       />
                     </figure>
@@ -122,9 +125,10 @@ export default function HomePage({
                         </ul>
                       </div>
                       <figure className="why-media">
-                        <img
-                          src="/images/derived/why-this-reading-room.w960.webp"
+                        <MediaImage
+                          src="/images/why-this-reading-room.png"
                           alt={t.whyImageAlt}
+                          sizes="(min-width: 881px) 40vw, 92vw"
                           loading="lazy"
                         />
                       </figure>
@@ -138,13 +142,22 @@ export default function HomePage({
                       <div className="accuracy-prose">
                         <h2 className="section-h2">{section.title}</h2>
                         <p>{renderCopy(section.body)}</p>
+                        <ul className="why-points accuracy-points">
+                          {(section.items ?? []).map((item) => (
+                            <li key={item.title}>
+                              <span className="why-point-title">{item.title}: </span>
+                              <span>{renderCopy(item.body)}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                       {/* The library's newest real photo (CC0, Wikimedia Commons):
                           the card catalog that held citations before databases. */}
                       <figure className="section-figure accuracy-figure">
-                        <img
-                          src="/images/derived/accuracy-catalog.w960.webp"
+                        <MediaImage
+                          src="/images/source/accuracy-catalog.jpg"
                           alt={t.accuracyImageAlt}
+                          sizes="(min-width: 881px) 40vw, 92vw"
                           loading="lazy"
                         />
                       </figure>
@@ -162,6 +175,22 @@ export default function HomePage({
                   >
                     <h2 className="section-h2">{section.title}</h2>
                     <p className="section-body">{renderCopy(section.body)}</p>
+                    {section.id === "generator" ? (
+                      <div className="source-trio">
+                        <figure className="trio-figure">
+                          <MediaImage src="/images/source-website.svg" width={960} height={640} alt={t.trioWebsiteAlt} />
+                          <figcaption className="figure-caption">{t.trioWebsiteCaption}</figcaption>
+                        </figure>
+                        <figure className="trio-figure">
+                          <MediaImage src="/images/source-book.svg" width={960} height={640} alt={t.trioBookAlt} />
+                          <figcaption className="figure-caption">{t.trioBookCaption}</figcaption>
+                        </figure>
+                        <figure className="trio-figure">
+                          <MediaImage src="/images/source-journal.svg" width={960} height={640} alt={t.trioJournalAlt} />
+                          <figcaption className="figure-caption">{t.trioJournalCaption}</figcaption>
+                        </figure>
+                      </div>
+                    ) : null}
                   </section>
                 );
             }
@@ -178,15 +207,19 @@ export default function HomePage({
             </div>
             {/* Related reading: the site's website-citation guide. */}
             <p className="guide-related">
-              Citing web sources? Read the guide:{" "}
+              {t.guideRelatedLead}{" "}
               <a href="/how-to-cite/website/">How to Cite a Website in APA, MLA &amp; Chicago</a>
-              , with worked citation examples for every style. For a journal article citation, book or news source, the same lookup works here.
+              {t.guideRelatedRest}
             </p>
+            <figure className="faq-figure">
+              <MediaImage src="/images/hanging-indent.svg" width={960} height={640} alt={t.hangingIndentAlt} loading="lazy" />
+              <figcaption className="figure-caption">{t.hangingIndentCaption}</figcaption>
+            </figure>
           </section>
         </div>
         <section className="closing-section" aria-label={t.closingLine}>
           <figure className="closing-band">
-            <img src="/images/derived/hero-study-desk.w1440.webp" alt={t.heroBandAlt} loading="lazy" />
+            <MediaImage src="/images/banner-citation-desk.svg" width={1440} height={480} alt={t.bannerAlt} loading="lazy" />
           </figure>
           <div className="shell closing-row">
             <p className="closing-line">{t.closingLine}</p>
