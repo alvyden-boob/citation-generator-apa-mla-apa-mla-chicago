@@ -65,7 +65,6 @@ export default function GuidePage({
 }) {
   const t = uiStringsFor(config.language);
   const primaryCta = content.ctas?.find((cta) => cta.primary);
-  const examplesSection = content.sections.find((section) => section.id === "examples");
 
   return (
     <>
