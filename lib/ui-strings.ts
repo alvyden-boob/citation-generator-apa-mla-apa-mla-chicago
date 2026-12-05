@@ -106,7 +106,7 @@ const primary = {
   exportFormatBibtex: "BibTeX (.bib)",
   exportFormatCsljson: "CSL JSON (.json)",
   exportReady: "Export the list",
-  exportNotReady: "Add an entry first",
+  exportEmpty: "Export the empty list",
   exportCopiedStatus: "Copied to your clipboard.",
   exportSavedTxt: "Saved reference-list.txt to your downloads.",
   exportSavedBib: "Saved reference-list.bib to your downloads.",

@@ -23,8 +23,8 @@ _(none yet)_
 - 2026-12-03 · Tool reality (long copy rewritten to this): paste URL/DOI/ISBN/title → Crossref (DOI + title search) / Open Library (ISBN) lookup; fields labelled found / assumed / "you typed" in a "Where each field came from" panel; ti — why: QA's copy-fact check reads the page copy against what the tool actually does; the draft was written before the engine existed. (from run_3a23430b-c7c)
 
 ## Open issues
+- 2026-12-05 · QA keeps finding: real-use-download:citation-lookup:file: "Export the list": pressing it saved no file within 120 s, in Chromium — why: it blocked 4 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 4×] (from run_70bcd817-c52-infra-qa)
 - 2026-12-04 · QA keeps finding [page.home.job]: qa-agent:/: [launch tool] [done D01] Home fails its core job for a first-time visitor: the advertised first action — paste a link/DOI/ISBN and get a filled citation — is refused with "Ad — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_0486a0fd-17f-infra-qa)
-- 2026-12-04 · QA keeps finding: real-use-download:citation-lookup:file: "Export the list": pressing it saved no file within 120 s, in Chromium — why: it blocked 3 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_b57cb236-b71-infra-qa)
 - 2026-12-04 · paywall_shown and checkout_completed funnel events are already wired at their canonical points and fire automatically once a paid surface exists: paywall_shown in CitationWorkbench.tsx (post-result prompt, RESULT_PAID_PL — why: The site sells nothing today (requiresBilling false, publicSalesAllowed false, no checkout CTA in any content JSON, no /api/pay route), so RESULT_PAID_PLACEMENT and the watcher's props are null and both steps correctly read 0; the wiring was added so the funne (from run_2acef4d3-964)
 
 ## Lessons

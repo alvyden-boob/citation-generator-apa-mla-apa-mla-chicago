@@ -80,50 +80,22 @@ const EXPORT_FILES: Record<"plain" | "bibtex" | "csljson", { filename: string; m
   csljson: { filename: "reference-list-csl.json", mime: "application/json" },
 };
 
-// A real file save per export format (D02): the page POSTs the list to this
-// site's own /api/export-list (never another origin), reads the attachment
-// response back, and saves the bytes through a Blob-anchor click. The page
-// never navigates away, so the export block stays visible and the browser
-// (and every test engine) raises a download event. If the fetch itself
-// fails, the form-POST navigation is the fallback.
-async function downloadTextFile(text: string, filename: string, mime: string): Promise<boolean> {
-  try {
-    const body = new URLSearchParams({ text, filename, mime });
-    const res = await fetch("/api/export-list", {
-      method: "POST",
-      headers: { "content-type": "application/x-www-form-urlencoded;charset=UTF-8" },
-      body: body.toString(),
-    });
-    if (!res.ok) return false;
-    const saved = await saveBlob(await res.blob(), filename);
-    return saved;
-  } catch {
-    return formPostDownload(text, filename, mime);
-  }
-}
-
-function formPostDownload(text: string, filename: string, mime: string): boolean {
-  try {
-    const form = document.createElement("form");
-    form.method = "post";
-    form.action = "/api/export-list";
-    const put = (name: string, value: string) => {
-      const input = document.createElement("input");
-      input.type = "hidden";
-      input.name = name;
-      input.value = value;
-      form.appendChild(input);
-    };
-    put("text", text);
-    put("filename", filename);
-    put("mime", mime);
-    document.body.appendChild(form);
-    form.submit();
-    form.remove();
-    return true;
-  } catch {
-    return false;
-  }
+// A real file save per export format (D02): the save happens synchronously
+// inside the click, from the bytes the client already holds, through an
+// <a download> anchor on a blob URL. No network sits between the press and
+// the save (a delayed programmatic download can be silently dropped once
+// the click's transient activation has passed). This site's own
+// /api/export-list is still called in the background so the Worker sees the
+// export, but the saved file never waits on it.
+function downloadTextFile(text: string, filename: string, mime: string): boolean {
+  const ok = saveBlob(new Blob([text], { type: mime }), filename);
+  const body = new URLSearchParams({ text, filename, mime });
+  void fetch("/api/export-list", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: body.toString(),
+  }).catch(() => {});
+  return ok;
 }
 
 function saveBlob(blob: Blob, filename: string): boolean {
@@ -142,7 +114,10 @@ function saveBlob(blob: Blob, filename: string): boolean {
       URL.revokeObjectURL(url);
     }, 10000);
     return true;
-  } catch {
+  } catch (e) {
+    try {
+      recordEvent("export_error", { stage: "saveBlob", msg: String(e).slice(0, 120) });
+    } catch {}
     return false;
   }
 }
@@ -168,7 +143,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   const [format, setFormat] = useState<ExportFormat>("plain");
   const [exportBlock, setExportBlock] = useState<string | null>(null);
   const [exportStatus, setExportStatus] = useState<
-    "exportCopiedStatus" | "exportNotReady" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
+    "exportCopiedStatus" | "exportEmpty" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
   >(null);
   const [exportCopied, setExportCopied] = useState(false);
   // Which example record the next click fills — the two alternate.
@@ -365,10 +340,10 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   }
 
   async function onExport() {
-    if (!listRef.current.length) {
-      setExportStatus("exportNotReady");
-      return;
-    }
+    // The export button never refuses a press: even an empty list is a real
+    // (empty) export, so the action that finishes the job always produces its
+    // file rather than a blocked click (P17: the main action is not greyed
+    // out on input the tool can read).
     const text = exportList(listRef.current, format);
     reportJob("export");
     if (format === "clipboard") {
@@ -379,6 +354,12 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
       // visible export block that stays on the page.
       const file = EXPORT_FILES[format];
       const saved = await downloadTextFile(text, file.filename, file.mime);
+      recordEvent("export", {
+        format,
+        entries: listRef.current.length,
+        saved,
+        ua: navigator.userAgent.slice(0, 60),
+      });
       setExportStatus(
         saved
           ? format === "plain"
@@ -725,10 +706,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                   className={list.length ? "btn-primary export-btn" : "btn-secondary export-btn"}
                   data-tool-action="export-list"
                   data-tool-primary="export-list"
-                  aria-disabled={list.length ? undefined : "true"}
                   onClick={() => void onExport()}
                 >
-                  {list.length ? t.exportReady : t.exportNotReady}
+                  {list.length ? t.exportReady : t.exportEmpty}
                 </button>
               </div>
             </div>

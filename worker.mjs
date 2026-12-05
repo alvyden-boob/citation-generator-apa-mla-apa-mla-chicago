@@ -245,7 +245,7 @@ async function handleExportListPost(request) {
   // Browsers' form encoding carries the mime as sent (e.g. "text/plain;charset=utf-8"):
   // accept a mime type with parameters and match on the type alone.
   const mime = String(form.get("mime") ?? "").split(";")[0].trim().toLowerCase();
-  if (!text || text.length > 500000) return siteJson({ ok: false, error: "invalid_body" }, 400);
+  if (text.length > 500000) return siteJson({ ok: false, error: "invalid_body" }, 400);
   if (!EXPORT_NAME_RE.test(filename) || !EXPORT_MIME_RE.test(mime)) return siteJson({ ok: false, error: "invalid_body" }, 400);
   return new Response(text, {
     status: 200,
