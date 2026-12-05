@@ -70,7 +70,7 @@
       "items": [
         {
           "title": "It shows its work",
-          "body": "Autocite tools such as [Scribbr](https://www.scribbr.com/citation/generator/) and [MyBib](https://www.mybib.com/) fill the fields for you (as of 2 Dec 2026); this generator labels every field found, assumed or you typed, so a wrong guess cannot slip through."
+          "body": "Autocite tools such as [Scribbr](https://www.scribbr.com/citation/generator/) and [MyBib](https://www.mybib.com/) fill the fields for you (as of 2 Dec 2026); here you correct any field the lookup got wrong in the manual panel before the entry joins your list."
         },
         {
           "title": "Nothing to sign up for",

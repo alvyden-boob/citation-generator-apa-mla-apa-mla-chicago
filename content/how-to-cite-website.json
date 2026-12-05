@@ -46,7 +46,7 @@
       "items": [
         {
           "title": "No author: start with the title",
-          "body": "Move the page title into the author slot. In APA that means: How urban gardens support pollinators. (2023, June 14)... In MLA the entry begins with the shortened title in quotation marks, and your in-text citation uses the title instead of a name. Do not credit the site owner as the author unless the site itself names them as the writer."
+          "body": "Move the page title into the author slot. In APA that means: Backyard beekeeping approved in Los Angeles. (2015, October 14)... In MLA the entry begins with the shortened title in quotation marks, and your in-text citation uses the title instead of a name. Do not credit the site owner as the author unless the site itself names them as the writer."
         },
         {
           "title": "No date: use n.d.",
@@ -65,15 +65,15 @@
       "items": [
         {
           "title": "APA in-text",
-          "body": "Author and year in parentheses: (Rivera, 2023). With no author, use a shortened title: (\"Urban gardens,\" 2023)."
+          "body": "Author and year in parentheses: (Anderson, 2025). Two authors join with and: (Price & Bell, 2024); three or more take the first name with et al.: (Chen et al., 2023)."
         },
         {
           "title": "MLA in-text",
-          "body": "Just the author: (Rivera). With no author, the shortened title: (\"Urban Gardens\"). No page numbers for web sources — most web pages have none."
+          "body": "Just the author, no year: (Anderson). When the author's name is already in your sentence, the parentheses empty out — and since web pages have no page numbers, nothing is left to go inside."
         },
         {
           "title": "Chicago footnotes",
-          "body": "The first note gives the full citation; every later note to the same source shortens it: Rivera, \"How Urban Gardens,\" 2. Number the notes to match your footnotes."
+          "body": "The first note gives the full citation; every later note to the same source shortens it: Anderson, \"Support Native Bees,\" 2. Number the notes to match your footnotes."
         }
       ]
     },
