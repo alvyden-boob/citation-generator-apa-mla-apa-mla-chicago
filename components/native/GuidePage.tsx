@@ -52,6 +52,11 @@ function itemSection(section: GuideSection) {
           ))}
         </div>
       ) : null}
+      {section.image ? (
+        <figure className="section-figure guide-figure">
+          <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+        </figure>
+      ) : null}
     </section>
   );
 }
@@ -95,6 +100,11 @@ export default function GuidePage({
                 </a>
               ) : null}
             </div>
+            {content.hero ? (
+              <figure className="section-figure guide-hero-figure">
+                <img src={content.hero.src} alt={content.hero.alt} />
+              </figure>
+            ) : null}
           </section>
 
           {content.sections.map((section) =>

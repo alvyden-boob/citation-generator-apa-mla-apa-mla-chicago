@@ -32,18 +32,6 @@ export default function HomePage({
             <div className="hero-grid">
               <div className="hero-main">
                 <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
-                <div className="hero-ctas">
-              {primaryCta ? (
-                <a className="btn-primary" href={primaryCta.href}>
-                  {primaryCta.label}
-                </a>
-              ) : null}
-              {secondaryCta ? (
-                <a className="btn-quiet" href={secondaryCta.href}>
-                  {secondaryCta.label}
-                </a>
-              ) : null}
-                </div>
               </div>
               <figure className="hero-photo">
                 <img src="/images/derived/hero-desk-photo.w960.webp" alt={t.heroPhotoAlt} />
@@ -55,6 +43,21 @@ export default function HomePage({
             {/* The limits-and-privacy lede reads after the tool, not before
                 it (owner request): the first screen stays the tool. */}
             <p className="hero-lede tool-lede">{renderCopy(content.heroText)}</p>
+            {/* The hero's two calls to action render below the tool rather
+                than above it (owner request orq_rirl5rc1sv): the first screen
+                keeps the input, the two settings and the generate button. */}
+            <div className="tool-ctas">
+              {primaryCta ? (
+                <a className="btn-primary" href={primaryCta.href}>
+                  {primaryCta.label}
+                </a>
+              ) : null}
+              {secondaryCta ? (
+                <a className="btn-quiet" href={secondaryCta.href}>
+                  {secondaryCta.label}
+                </a>
+              ) : null}
+            </div>
           </section>
           {content.sections.map((section) => {
             switch (section.id) {
@@ -157,6 +160,13 @@ export default function HomePage({
                   >
                     <h2 className="section-h2">{section.title}</h2>
                     <p className="section-body">{renderCopy(section.body)}</p>
+                    {/* The three source-type marks (original icons) sit under
+                        the tool's copy: a quiet label of what the tool takes. */}
+                    <div className="source-icon-row">
+                      <span className="source-chip"><img src="/images/icons/source-website.svg" alt="Website icon" />{t.sourceWebsite}</span>
+                      <span className="source-chip"><img src="/images/icons/source-book.svg" alt="Book icon" />{t.sourceBook}</span>
+                      <span className="source-chip"><img src="/images/icons/source-journal.svg" alt="Journal article icon" />{t.sourceJournal}</span>
+                    </div>
                   </section>
                 );
             }

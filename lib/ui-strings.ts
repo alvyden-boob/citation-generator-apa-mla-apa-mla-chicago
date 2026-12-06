@@ -141,6 +141,7 @@ const primary = {
   menuOpen: "Menu",
   menuClose: "Close",
   manualFieldsHeading: "Fill in anything the lookup missed",
+  moreOptionsLabel: "More options",
   closingLine: "The next source on your list is one paste away.",
   stepsImageAlt: "Step-by-step cards: paste a source, check the details, generate, add to your list",
   stylesImageAlt: "A shelf of style manuals: APA, MLA and Chicago side by side",

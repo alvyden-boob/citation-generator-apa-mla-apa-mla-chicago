@@ -28,26 +28,26 @@
       "steps": [
         {
           "title": "Paste your source",
-          "body": "A URL, DOI, ISBN or a few title words is enough. The tool checks what you pasted — an ISBN's checksum, a DOI's shape — and looks up the rest in [Crossref](https://api.crossref.org/) and the [Open Library](https://openlibrary.org/)."
+          "body": "A URL, DOI, ISBN or a few title words is enough. The tool checks the DOI's shape and the ISBN's checksum, then looks the rest up in [Crossref](https://api.crossref.org/) and the [Open Library](https://openlibrary.org/)."
         },
         {
           "title": "Check the fields it found",
-          "body": "Every filled field is labelled found, assumed or you typed, and a note under the citation explains anything unusual. Manual entry stays there as the fallback."
+          "body": "Every filled field is labelled found, assumed or you typed."
         },
         {
           "title": "Pick your style",
-          "body": "APA, MLA or Chicago from the Style menu. Pick again and generate — the same fields re-render, with the in-text form such as (Smith, 2020) beside the full reference."
+          "body": "APA, MLA or Chicago — the same fields re-render, with the in-text form beside the reference."
         },
         {
           "title": "Build your reference list",
-          "body": "Each citation joins 'Your reference list', kept in your browser's storage. Remove or clear entries as you go, then export the whole list."
+          "body": "Entries stay in your browser; export the whole list as text, BibTeX or CSL JSON."
         }
       ]
     },
     {
       "id": "styles",
       "title": "Three styles, current editions",
-      "body": "Pick the style your assignment names from the Style menu. Each one follows its current edition, and the same source fields format into all three.",
+      "body": "Pick the style your assignment names from the Style menu. Each one follows its current edition, and this citation generator formats the same source fields into all three.",
       "items": [
         {
           "title": "APA 7",

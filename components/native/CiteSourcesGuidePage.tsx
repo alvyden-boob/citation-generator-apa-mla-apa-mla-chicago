@@ -12,6 +12,19 @@ import type { SiteConfig } from "../../lib/site-config";
 // Every word comes from content/how-to-cite.json and renders as it is.
 
 type GuideSection = PageContent["sections"][number];
+
+// The worked example cards each show one source type; each card carries the
+// matching vignette mark (original artwork in the site's palette).
+const VIGNETTES: { match: RegExp; src: string }[] = [
+  { match: /journal/i, src: "/images/vignette-journal.svg" },
+  { match: /book/i, src: "/images/vignette-book.svg" },
+  { match: /web|site/i, src: "/images/vignette-website.svg" },
+];
+
+function vignetteFor(title: string): string | null {
+  const found = VIGNETTES.find((v) => v.match.test(title));
+  return found ? found.src : null;
+}
 type GuideItem = NonNullable<GuideSection["items"]>[number];
 
 // Leading labels the design sets in weight. The words stay as the copy wrote
@@ -102,6 +115,16 @@ export default function CiteSourcesGuidePage({
                 </a>
               ) : null}
             </div>
+            <div className="source-icon-row">
+              <span className="source-chip"><img src="/images/icons/source-website.svg" alt="Website icon" />{t.sourceWebsite}</span>
+              <span className="source-chip"><img src="/images/icons/source-book.svg" alt="Book icon" />{t.sourceBook}</span>
+              <span className="source-chip"><img src="/images/icons/source-journal.svg" alt="Journal article icon" />{t.sourceJournal}</span>
+            </div>
+            {content.hero ? (
+              <figure className="section-figure guide-hero-figure">
+                <img src={content.hero.src} alt={content.hero.alt} />
+              </figure>
+            ) : null}
           </section>
           {content.sections.map((section) => {
             const worked =
@@ -114,9 +137,11 @@ export default function CiteSourcesGuidePage({
                 ) : null}
                 {section.items?.length ? (
                   <div className="style-cards">
-                    {section.items.map((item) =>
-                      worked ? (
+                    {section.items.map((item) => {
+                      const vignette = worked ? vignetteFor(item.title) : null;
+                      return worked ? (
                         <figure className="style-card cite-card" key={item.title}>
+                          {vignette ? <img className="cite-vignette" src={vignette} alt={`Illustration for the ${item.title} worked example`} /> : null}
                           <figcaption className="cite-style">{item.title}</figcaption>
                           <blockquote className="cite-entry">{itemParagraphs(item)}</blockquote>
                         </figure>
@@ -125,9 +150,14 @@ export default function CiteSourcesGuidePage({
                           <h3>{item.title}</h3>
                           {itemParagraphs(item)}
                         </div>
-                      ),
-                    )}
+                      );
+                    })}
                   </div>
+                ) : null}
+                {section.image ? (
+                  <figure className="section-figure guide-figure">
+                    <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+                  </figure>
                 ) : null}
               </section>
             );

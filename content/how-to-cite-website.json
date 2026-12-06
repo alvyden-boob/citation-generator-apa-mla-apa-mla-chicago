@@ -3,6 +3,7 @@
   "description": "Step-by-step website citation guide with real APA 7, MLA 9 and Chicago examples for web pages, news articles and blog posts, including missing-author and no-date cases.",
   "h1": "How to Cite a Website in APA, MLA & Chicago",
   "heroText": "A website citation needs the same raw ingredients in every style — author, page title, site name, date and URL. What changes between APA 7, MLA 9 and Chicago is how those ingredients are arranged: where the author sits, how the date is written, whether the URL is trimmed, and when you add the date you read the page. This guide shows the differences side by side with worked examples, then walks through the tricky cases: no author, no date, and in-text citations.",
+  "hero": { "src": "/images/banner-reading-room.svg", "alt": "Illustration of a library reading room: long tables with green-shaded lamps, bookshelves behind them." },
   "ctas": [
     {
       "label": "Generate a website citation",
@@ -32,10 +33,11 @@
           "title": "Access date",
           "body": "For ordinary web pages, APA and MLA leave out the date you visited the page: APA requires a retrieval date only when a page is built to keep changing and has no archived version, and MLA adds an access date only when a page is unstable and its content may change at any time. Chicago asks for an access date only when no publication or revision date is given and the page itself keeps changing."
         }
-      ]
-    },
-    {
-      "id": "examples",
+      ],
+        "image": { "src": "/images/vignette-website.svg", "alt": "Illustration of a browser window beside a filled-in citation card." }
+      },
+      {
+        "id": "examples",
       "title": "The same page cited three ways",
       "body": "These worked examples use sample sources so you can compare the formats directly. Notice how the same fields reappear in each style, just reordered and repunctuated."
     },
@@ -94,10 +96,11 @@
           "title": "Alphabetical order",
           "body": "All three styles order entries by the first element. When an entry starts with its title because there is no author, alphabetise by the title and file it where that title falls."
         }
-      ]
-    },
-    {
-      "id": "mistakes",
+      ],
+        "image": { "src": "/images/reference-list-closeup.svg", "alt": "Illustration of a reference list: four entries with hanging indents, one highlighted." }
+      },
+      {
+        "id": "mistakes",
       "title": "Three mistakes that cost marks",
       "body": "Most wrong website citations come from letting the browser do the thinking. These three account for nearly all of them:",
       "items": [

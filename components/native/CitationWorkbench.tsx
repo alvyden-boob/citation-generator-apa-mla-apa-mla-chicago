@@ -502,7 +502,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             open={fieldsOpen || undefined}
             onToggle={(e) => setFieldsOpen(e.currentTarget.open)}
           >
-            <summary>{t.manualFieldsHeading}</summary>
+            <summary>{t.moreOptionsLabel}</summary>
           <div className="tc-fields">
             <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
           <div className="field-grid">
@@ -769,14 +769,18 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             </div>
           </div>
           </details>
-        <div className="tc-example tool-example">
-          <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
-            {t.exampleButton}
-          </button>
-          <p className="example-credit" data-shipsite-example-credit>
-            {t.exampleCredit}
-          </p>
-        </div>
+      {/* The one-click example sits at the bottom edge of the tool card
+          (owner request orq_rirl5rc1sv): it no longer sits beside the input
+          at the top of the card, and the example marker stays inside the
+          tool itself. */}
+      <div className="tc-example tool-example">
+        <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
+          {t.exampleButton}
+        </button>
+        <p className="example-credit" data-shipsite-example-credit>
+          {t.exampleCredit}
+        </p>
+      </div>
       </section>
     </div>
   );

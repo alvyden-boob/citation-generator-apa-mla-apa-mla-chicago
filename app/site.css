@@ -518,11 +518,10 @@ select.field.select {
   margin: 2px 0 0;
 }
 
-/* The one-click example (D07): a quiet link-style control inside the tool
-   card, at its foot below the export list, so the tool keeps one main path —
-   the generate button stays the only accent-filled start control and the
-   resting first screen carries no extra decisions. The credit names the
-   public metadata sources the example reads. */
+/* The one-click example (D07): a quiet link-style control, moved below the
+   tool card (owner request orq_rirl5rc1sv) so the card ends with the
+   reference list and the resting first screen carries no extra decision.
+   The credit names the public metadata sources the example reads. */
 .tc-example {
   margin-top: 4px;
   display: grid;
@@ -1205,7 +1204,9 @@ select.field.select {
   .hero-title { order: 1; margin-top: 10px; }
   .tool-section { order: 2; }
   .hero-lede { order: 3; margin: 12px 0 0; }
-  .hero-ctas { order: 4; margin-top: 12px; }
+  /* The calls to action live inside .tool-section now; they follow the lede
+     in DOM order, so no order override is needed. */
+  .tool-ctas { margin-top: 12px; }
   .shell > section:not(.hero):not(.tool-section) { order: 10; }
   .closing-row { flex-direction: column; align-items: flex-start; }
 }
@@ -1357,6 +1358,86 @@ details.tc-more:not([open]) > *:not(summary) {
   flex-wrap: wrap;
   gap: 10px 16px;
   align-items: center;
+}
+
+/* Owner request orq_rirl5rc1sv: the hero's two calls to action render below
+   the tool, not above it. */
+.tool-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin: 14px 0 0;
+}
+
+/* Source-type marks (original icons) beside their labels: under the tool's
+   copy block on the home page and on the guides' heroes. The images are
+   decorative; the text beside each carries the meaning. */
+.source-icon-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 16px 0 0;
+}
+
+.source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  padding: 6px 14px 6px 8px;
+  font: 600 14px var(--font-body, sans-serif);
+  color: var(--text);
+}
+
+.source-chip img {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+/* Guide pages: the hero banner illustration and per-section figures. */
+.guide-hero-figure {
+  margin: 18px 0 0;
+}
+
+.guide-hero-figure img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.guide-figure {
+  margin: 22px 0 0;
+}
+
+.guide-figure img {
+  width: 100%;
+  max-width: 720px;
+  border-radius: 12px;
+}
+
+.cite-vignette {
+  width: 72px;
+  height: 54px;
+  display: block;
+  margin: 0 0 10px;
+  border-radius: 8px;
+}
+
+/* The two portrait photos read as walls at full column width; cap them so a
+   section keeps its shape. */
+.styles-section .section-figure img {
+  max-width: 460px;
+  margin: 22px auto 0;
+}
+
+.accuracy-figure img {
+  max-height: 480px;
+  object-fit: cover;
 }
 
 /* ================================================================ */

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" rx="16" fill="#ECEFE9"/>
+  <!-- journal issue: back cover, then the article page -->
+  <rect x="118" y="38" width="170" height="216" rx="10" transform="rotate(-4 203 146)" fill="#1D6A50"/>
+  <rect x="126" y="44" width="170" height="216" rx="10" fill="#FBFAF7" stroke="#C9CEC4" stroke-width="2"/>
+  <path d="M126 54 a10 10 0 0 1 10 -10 h150 a10 10 0 0 1 10 10 v22 h-170 z" fill="#0E4433"/>
+  <rect x="142" y="60" width="76" height="8" rx="4" fill="#FBFAF7"/>
+  <rect x="142" y="88" width="86" height="9" rx="4.5" fill="#16241E"/>
+  <rect x="142" y="104" width="138" height="6" rx="3" fill="#C9CEC4"/>
+  <!-- two text columns -->
+  <rect x="142" y="122" width="64" height="5.5" rx="2.75" fill="#C9CEC4"/>
+  <rect x="142" y="133" width="60" height="5.5" rx="2.75" fill="#C9CEC4"/>
+  <rect x="142" y="144" width="63" height="5.5" rx="2.75" fill="#C9CEC4"/>
+  <rect x="142" y="155" width="58" height="5.5" rx="2.75" fill="#C9CEC4"/>
+  <rect x="142" y="166" width="62" height="5.5" rx="2.75" fill="#C9CEC4"/>
+  <rect x="142" y="177" width="56" height="5.5" rx="2.75" fill="#C9CEC4"/>
+  <rect x="218" y="122" width="62" height="5.5" rx="2.75" fill="#C9CEC4"/>
+  <rect x="218" y="133" width="58" height="5.5" rx="2.75" fill="#C9CEC4"/>
+  <rect x="218" y="144" width="61" height="5.5" rx="2.75" fill="#C9CEC4"/>
+  <rect x="218" y="155" width="57" height="5.5" rx="2.75" fill="#C9CEC4"/>
+  <rect x="218" y="166" width="60" height="5.5" rx="2.75" fill="#C9CEC4"/>
+  <rect x="218" y="177" width="52" height="5.5" rx="2.75" fill="#C9CEC4"/>
+  <rect x="142" y="196" width="52" height="9" rx="4.5" fill="#E9D77A"/>
+  <rect x="142" y="214" width="120" height="6" rx="3" fill="#C9CEC4"/>
+  <rect x="142" y="226" width="112" height="6" rx="3" fill="#C9CEC4"/>
+  <!-- citation card -->
+  <rect x="36" y="168" width="134" height="104" rx="10" fill="#FBFAF7" stroke="#C9CEC4" stroke-width="2"/>
+  <rect x="58" y="160" width="64" height="8" rx="4" fill="#1D6A50"/>
+  <rect x="52" y="184" width="86" height="8" rx="4" fill="#16241E"/>
+  <rect x="52" y="200" width="100" height="6" rx="3" fill="#C9CEC4"/>
+  <rect x="52" y="212" width="92" height="6" rx="3" fill="#C9CEC4"/>
+  <rect x="52" y="224" width="98" height="6" rx="3" fill="#C9CEC4"/>
+  <rect x="52" y="240" width="58" height="13" rx="6.5" fill="#1D6A50"/>
+</svg>
