@@ -1,0 +1,128 @@
+{
+  "title": "How to Cite Sources: Beginner Guide (APA, MLA, Chicago)",
+  "description": "Learn how to cite sources step by step: what every citation needs, APA 7 vs MLA 9 vs Chicago examples for a website, book and journal, and in-text vs reference list.",
+  "h1": "How to Cite Sources: A Beginner's Guide to APA 7, MLA 9 and Chicago",
+  "heroText": "Every citation, in every style, is built from the same handful of fields — who wrote it, what it is called, where it appeared, when, and where a reader can find it. The three major styles differ mainly in how they arrange those fields, which punctuation they use, and how they shorten the entry when you cite it inside your paper. This guide walks through the parts once, shows when a citation is required, then puts APA 7, MLA 9 and Chicago side by side on the three source types you will meet most: a website, a book and a journal article.",
+  "ctas": [
+    {
+      "label": "Generate a citation free",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-every-citation-needs",
+      "title": "What every citation needs",
+      "body": "Before style rules matter, gather five fields. If you have all five, any style's formatting becomes mechanical.",
+      "items": [
+        {
+          "title": "Author",
+          "body": "Who is responsible for the content — so a reader can judge the source and find more by the same writer. This can be a person or an organisation."
+        },
+        {
+          "title": "Title",
+          "body": "The name of the specific thing you used, so the exact work is identifiable even among many by the same author."
+        },
+        {
+          "title": "Container or source",
+          "body": "The larger publication that holds the work — the website, the book publisher, the journal — so the reader knows where the work lives."
+        },
+        {
+          "title": "Year",
+          "body": "When the version you used was published, so readers can tell which edition or revision you relied on."
+        },
+        {
+          "title": "URL or DOI",
+          "body": "A stable address that leads straight back to the source — a DOI for journal articles, a URL for everything else."
+        }
+      ]
+    },
+    {
+      "id": "when-you-must-cite",
+      "title": "When you must cite",
+      "body": "The rule is simple: if the idea, the exact words, or the evidence came from somewhere other than your own head, the source needs a citation. Four cases cover almost everything:",
+      "items": [
+        {
+          "title": "Quotes",
+          "body": "Someone else's exact words, in quotation marks, always need a citation — plus the page number when the style asks for one."
+        },
+        {
+          "title": "Paraphrases",
+          "body": "Restating an idea in your own words does not make it yours. If the idea originated with another author, cite them."
+        },
+        {
+          "title": "Statistics",
+          "body": "Numbers, percentages and study findings belong to whoever measured them. Cite the source that produced the figure."
+        },
+        {
+          "title": "Images",
+          "body": "Photographs, charts, maps and figures you did not create are works like any other, and take a full citation."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "The same sources cited three ways",
+      "body": "These worked examples use sample sources so you can compare the formats directly. Notice how the same five fields reappear in every entry, just reordered and repunctuated.",
+      "items": [
+        {
+          "title": "A website",
+          "body": "APA 7: Rivera, M. (2023, June 14). How urban gardens support pollinators. GreenCity Report. https://greencityreport.org/urban-gardens-pollinators\n\nMLA 9: Rivera, Maya. \"How Urban Gardens Support Pollinators.\" GreenCity Report, 14 June 2023, greencityreport.org/urban-gardens-pollinators.\n\nChicago: Rivera, Maya. \"How Urban Gardens Support Pollinators.\" GreenCity Report. June 14, 2023. https://greencityreport.org/urban-gardens-pollinators."
+        },
+        {
+          "title": "A book",
+          "body": "APA 7: Okonkwo, C. (2021). The salt roads: A history of coastal trade. Harborline Press.\n\nMLA 9: Okonkwo, Chidi. The Salt Roads: A History of Coastal Trade. Harborline Press, 2021.\n\nChicago: Okonkwo, Chidi. The Salt Roads: A History of Coastal Trade. Harborline Press, 2021."
+        },
+        {
+          "title": "A journal article",
+          "body": "APA 7: Chen, L., & Alvarez, S. (2022). Birdsong and urban noise. Journal of Urban Ecology, 8(1), 45–62. https://doi.org/10.1093/jue/joac012\n\nMLA 9: Chen, Lin, and Sofia Alvarez. \"Birdsong and Urban Noise.\" Journal of Urban Ecology, vol. 8, no. 1, 2022, pp. 45–62.\n\nChicago: Chen, Lin, and Sofia Alvarez. \"Birdsong and Urban Noise.\" Journal of Urban Ecology 8, no. 1 (2022): 45–62. https://doi.org/10.1093/jue/joac012."
+        }
+      ]
+    },
+    {
+      "id": "in-text-vs-reference-list",
+      "title": "In-text citation vs reference-list entry",
+      "body": "Each style cites a source twice: once briefly inside your paper, and once fully at the end. The short form always points back to the full entry, which starts with the same first element — usually the author's name. Here is the journal article above cited both ways in each style.",
+      "items": [
+        {
+          "title": "APA 7: author–date",
+          "body": "In text: (Chen & Alvarez, 2022)\n\nReference list: Chen, L., & Alvarez, S. (2022). Birdsong and urban noise. Journal of Urban Ecology, 8(1), 45–62. https://doi.org/10.1093/jue/joac012\n\nThe in-text pair of surname and year matches the reference list, which is sorted alphabetically and headed 'References'."
+        },
+        {
+          "title": "MLA 9: author–page",
+          "body": "In text: (Chen 47)\n\nWorks Cited: Chen, Lin, and Sofia Alvarez. \"Birdsong and Urban Noise.\" Journal of Urban Ecology, vol. 8, no. 1, 2022, pp. 45–62.\n\nThe surname plus the page you read replaces a year. For two authors, some instructors also accept (Chen & Alvarez 47) — follow your course's preference. The full list is headed 'Works Cited'."
+        },
+        {
+          "title": "Chicago: notes–bibliography",
+          "body": "Footnote: 1. Lin Chen and Sofia Alvarez, \"Birdsong and Urban Noise,\" Journal of Urban Ecology 8, no. 1 (2022): 47.\n\nBibliography: Chen, Lin, and Sofia Alvarez. \"Birdsong and Urban Noise.\" Journal of Urban Ecology 8, no. 1 (2022): 45–62. https://doi.org/10.1093/jue/joac012.\n\nThe first note to a source runs nearly full length; every later note shortens it to the authors, a short title and the page. The full entries are collected in a 'Bibliography'."
+        }
+      ]
+    },
+    {
+      "id": "generate-instantly",
+      "title": "Skip the manual formatting",
+      "body": "Once you know the shape of an entry, the fastest way to produce one is to let the citation generator do it: paste a URL, a DOI or an ISBN on the homepage, pick your style, and get a paste-ready citation with each found or missing field shown. No signup, and it stays free. The tool also exports your whole reference list when the paper is finished.",
+      "items": [
+        {
+          "title": "Going deeper on websites",
+          "body": "Websites are the most common source — and the most common source of trouble. When your reference list fills up with web pages, the dedicated website guide at [/how-to-cite/website/](/how-to-cite/website/) covers the awkward cases this page leaves out: no author, no date, and when a retrieval date is actually required."
+        },
+        {
+          "title": "By style",
+          "body": "If your course has fixed on one style, jump straight to the generator for it: the APA citation generator at /apa-citation-generator/, the MLA citation generator at /mla-citation-generator/, or the Chicago citation generator at /chicago-citation-generator/."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I know which style my assignment needs?",
+      "answer": "Check the assignment brief or ask your instructor — the requirement is set by the course, not by the source type. As a rough pattern, sciences usually use APA, humanities usually MLA, and history often Chicago. If nothing is specified, pick the style that matches your subject and apply it consistently throughout the paper."
+    },
+    {
+      "question": "Do I need to cite common knowledge?",
+      "answer": "No. Facts that an educated reader can be expected to know without looking them up — the year of a well-known historical event, the boiling point of water — need no citation. The test is whether your reader could find the same fact in several general sources. If it is a specific claim, figure or finding from one place, cite that place."
+    }
+  ]
+}

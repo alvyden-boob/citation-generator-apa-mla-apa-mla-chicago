@@ -87,7 +87,10 @@ const primary = {
   fieldNameUrlDoi: "URL / DOI",
 
   // Citation lookup — notes and errors
-  errorTitleMissing: "Add a title — it is the one field every citation needs. Type it above and generate again.",
+  errorLabel: "Error",
+  heroPhotoAlt: "A student working through notes at a library desk, books within reach",
+  accuracyImageAlt: "Open books and checked notes on a desk — the entry-by-entry review this section describes",
+  errorTitleMissing: "Add a title — it is the one field every citation needs. Type it in the highlighted field and generate again.",
   noteNoDoiRecord: "Crossref has no record for this DOI, so the citation uses the DOI as you pasted it, marked assumed below.",
   noteNoIsbnRecord: "No Open Library record for this ISBN — check the number, or fill the details by hand.",
   noteFromAddress: "Filled from the address only — check the page itself and correct anything below.",

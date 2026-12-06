@@ -122,6 +122,11 @@ export default function GuidePage({
             ),
           )}
 
+          <p className="guide-related">
+            New to citing altogether? The beginner's guide <a href="/how-to-cite/">How to Cite Sources</a>{" "}
+            covers what every citation needs and when a citation is required, across APA 7, MLA 9 and Chicago.
+          </p>
+
           <section className="guide-section faq-section" id="faq" aria-label={t.faqHeading}>
             <h2 className="section-h2">{t.faqHeading}</h2>
             <div className="faq-list">

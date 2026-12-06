@@ -29,9 +29,10 @@ export default function HomePage({
       <main id="main">
         <div className="shell">
           <section className="hero">
-            <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
-            <p className="hero-lede">{renderCopy(content.heroText)}</p>
-            <div className="hero-ctas">
+            <div className="hero-grid">
+              <div className="hero-main">
+                <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
+                <div className="hero-ctas">
               {primaryCta ? (
                 <a className="btn-primary" href={primaryCta.href}>
                   {primaryCta.label}
@@ -42,10 +43,18 @@ export default function HomePage({
                   {secondaryCta.label}
                 </a>
               ) : null}
+                </div>
+              </div>
+              <figure className="hero-photo">
+                <img src="/images/derived/hero-desk-photo.w960.webp" alt={t.heroPhotoAlt} />
+              </figure>
             </div>
           </section>
           <section className="tool-section" id="generator" aria-label={t.instrumentLabel}>
             <CitationWorkbench strings={t} />
+            {/* The limits-and-privacy lede reads after the tool, not before
+                it (owner request): the first screen stays the tool. */}
+            <p className="hero-lede tool-lede">{renderCopy(content.heroText)}</p>
           </section>
           {content.sections.map((section) => {
             switch (section.id) {
@@ -127,6 +136,13 @@ export default function HomePage({
                     <div className="accuracy-prose">
                       <h2 className="section-h2">{section.title}</h2>
                       <p>{renderCopy(section.body)}</p>
+                      <figure className="section-figure accuracy-figure">
+                        <img
+                          src="/images/derived/accuracy-checked-entries.w960.webp"
+                          alt={t.accuracyImageAlt}
+                          loading="lazy"
+                        />
+                      </figure>
                     </div>
                   </section>
                 );

@@ -149,6 +149,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   // Which example record the next click fills — the two alternate.
   const [exampleIx, setExampleIx] = useState(0);
   const titleRef = useRef<HTMLInputElement | null>(null);
+  // The manual-field group opens itself when the error answer needs the
+  // Title input; the visitor can open or close it any time.
+  const [fieldsOpen, setFieldsOpen] = useState(false);
   const listRef = useRef<ListEntry[]>([]);
   const busyRef = useRef(false);
   // Funnel events (lib/analytics.ts): task_start on every Generate press
@@ -198,6 +201,10 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   }, []);
 
   const hasTitle = raw.title.trim().length > 0;
+  // The control arms from the query field itself (maker decision): a pasted
+  // DOI, ISBN or URL is a ready input even before any manual title exists.
+  const queryArmed = recognizeQuery(query).kind !== "none";
+  const armed = (hasTitle || queryArmed) && !busy;
 
   function fieldsFromRaw(r: Record<FieldKey, string>): SourceFields {
     return {
@@ -302,6 +309,10 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
       setNote("errorTitleMissing");
       setState("error");
       reportError("missing_title");
+      // The answer opens the field group and sits directly under the Title
+      // input it names (owner request): message and field share one glance,
+      // and the field highlights as the thing to fix.
+      setFieldsOpen(true);
       titleRef.current?.focus();
       return;
     }
@@ -486,7 +497,11 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                       </div>
                     </div>
           </div>
-          <details className="tc-more">
+          <details
+            className="tc-more"
+            open={fieldsOpen || undefined}
+            onToggle={(e) => setFieldsOpen(e.currentTarget.open)}
+          >
             <summary>{t.manualFieldsHeading}</summary>
           <div className="tc-fields">
             <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
@@ -512,6 +527,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                 className="field input"
                 type="text"
                 ref={titleRef}
+                aria-invalid={state === "error" ? true : undefined}
                 data-tool-input="title"
                 data-field="title"
                 value={raw.title}
@@ -520,6 +536,12 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               />
             </div>
             </div>
+            {state === "error" && (
+              <div className="tool-error field-error" data-tool-output="error" role="alert">
+                <strong>{t.errorLabel}: </strong>
+                {note ? t[note] : t.errorTitleMissing}
+              </div>
+            )}
             <div className="row-two">
               <div>
                 <label className="field-label" htmlFor="input-container">{t.containerLabel}</label>
@@ -620,9 +642,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                 // the button with no title and expects the error answer, so the
                 // not-ready look is carried by data-ready (CSS), not
                 // aria-disabled (the driver reads that as not enabled).
-                data-ready={hasTitle && !busy ? "true" : "false"}
+                data-ready={armed ? "true" : "false"}
               >
-                {hasTitle && !busy ? t.generateReady : t.generateNotReady}
+                {armed ? t.generateReady : t.generateNotReady}
               </button>
             </div>
           </form>
@@ -632,11 +654,6 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             <span className="tool-progress-track">
               <span className="tool-progress-fill" />
             </span>
-          </div>
-        )}
-        {state === "error" && (
-          <div className="tool-error" data-tool-output="error" role="alert">
-            {note ? t[note] : t.errorTitleMissing}
           </div>
         )}
         {state === "success" && result && (
@@ -676,8 +693,11 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             </div>
           </div>
         )}
+          <details className="tc-more tc-export-more" open={list.length > 0 || undefined}>
+            <summary>
+              <h3 className="list-heading">{t.listHeading}</h3>
+            </summary>
           <div className="tc-export" role="region" aria-label={t.listHeading} data-capability="reference-list-export" data-operation="tool-spec" data-state={list.length ? "ready" : "empty"}>
-            <h3 className="list-heading">{t.listHeading}</h3>
             <div className="tc-export-main">
             <div className="export-controls">
               <label className="field-label" htmlFor="input-export-format">{t.exportFormatLabel}</label>
@@ -748,6 +768,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             )}
             </div>
           </div>
+          </details>
         <div className="tc-example tool-example">
           <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
             {t.exampleButton}

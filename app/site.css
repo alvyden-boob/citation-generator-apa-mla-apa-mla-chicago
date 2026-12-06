@@ -518,9 +518,10 @@ select.field.select {
   margin: 2px 0 0;
 }
 
-/* The one-click example (D07): a quiet link-style control directly under
-   the query field it fills, so the tool keeps one main path — the generate
-   button stays the only accent-filled start control. The credit names the
+/* The one-click example (D07): a quiet link-style control inside the tool
+   card, at its foot below the export list, so the tool keeps one main path —
+   the generate button stays the only accent-filled start control and the
+   resting first screen carries no extra decisions. The credit names the
    public metadata sources the example reads. */
 .tc-example {
   margin-top: 4px;
@@ -1135,11 +1136,17 @@ select.field.select {
   color: #f4faf7;
   cursor: pointer;
 }
+/* Hover must always read as hover (owner request orq_rpuj77bqz1): the quiet
+   not-ready state deepens clearly on hover and darker still on press, and an
+   inset ring marks hover in the ready state too. */
 .generate-btn[data-ready="false"]:hover {
-  background: #1c624a;
+  background: #0e4433;
 }
 .generate-btn[data-ready="false"]:active {
-  background: #164f3c;
+  background: #093222;
+}
+.generate-btn:hover {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22);
 }
 
 /* Compact fields: two fields a row beside the input, so input +      */
@@ -1259,6 +1266,13 @@ select.field.select {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+/* Inline link inside the guide's copy — the copy names the path itself, so
+   the underline (not colour alone) distinguishes it from the words around it. */
+.inline-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1.5px;
+}
 
 /* Guide page example citations */
 .cite-entry {
@@ -1325,5 +1339,80 @@ details.tc-more:not([open]) > *:not(summary) {
   flex-wrap: wrap;
   gap: 10px 16px;
   align-items: center;
+}
+
+/* ================================================================ */
+/* owner requests carried by this build                              */
+/* ================================================================ */
+
+/* Titles and leads break between phrases instead of leaving a short
+   orphan last line (owner request orq_rvopfw51y6). */
+h1,
+h2,
+h3,
+.hero-lede,
+.legal-lede {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* The legal pages' h1 uses the site's display scale (orq_rngnpk91bl);
+   the legal paragraphs keep their 62ch measure from above. */
+.legal-title {
+  font-family: var(--font-heading, serif);
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+/* The error answer sits beside the field it names (orq_rayct5bqyl) and the
+   Title input it asks for highlights while the error is up. */
+.field-error {
+  margin: 2px 0 0;
+}
+.tc-fields .field[aria-invalid="true"] {
+  border-color: var(--annotation);
+}
+
+/* Reference list & export fold behind their own heading until the list has
+   entries; the group opens itself the moment an entry lands, so the export
+   actions are beside the result when they matter. */
+.tc-export-more summary {
+  cursor: pointer;
+  min-height: 24px;
+}
+.tc-export-more[open] summary {
+  margin-bottom: 10px;
+}
+
+/* The hero photo: a two-column hero row (title and calls to action beside a
+   real photograph) sized so the tool keeps the first screen (P2, P7). */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 10px 28px;
+  align-items: center;
+}
+.hero-photo {
+  margin: 0;
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+@media (max-width: 880px) {
+  .hero-grid,
+  .hero-main {
+    display: contents;
+  }
+  .hero-photo {
+    order: 9;
+  }
 }
 
