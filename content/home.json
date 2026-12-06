@@ -2,7 +2,7 @@
   "title": "Free Citation Generator – APA, MLA & Chicago | No Signup",
   "description": "Paste a URL, DOI, ISBN or title and get a ready citation in APA 7, MLA 9 or Chicago. Free, no signup, and your reference list stays in your own browser.",
   "h1": "Free Citation Generator for APA, MLA & Chicago",
-  "heroText": "Paste a link, DOI, ISBN or a few title words and get a finished citation in APA 7, MLA 9 or Chicago style. It is free and needs no account. The generator fills in what it can look up, shows you which fields it found and which it had to assume, and keeps your reference list in your own browser, so the site never receives your sources or your list — only an anonymous note that a lookup happened.",
+  "heroText": "Paste a link, DOI, ISBN or a few title words and get a finished citation in APA 7, MLA 9 or Chicago style. It is free and needs no account. This citation generator fills in what it can look up, shows you which fields it found and which it had to assume, and keeps your reference list in your own browser, so the site never receives your sources or your list — only an anonymous note that a lookup happened.",
   "ctas": [
     {
       "label": "Generate a citation now",
@@ -19,7 +19,7 @@
     {
       "id": "generator",
       "title": "Cite a source",
-      "body": "The generator is the first thing on this page, all in one card. Paste a website address, a DOI, an ISBN or part of a title into 'The source to cite', choose APA, MLA or Chicago, set the source type (website, book or journal article), and press 'Generate & add to list'. If a lookup comes back with gaps, the manual fields below the result take anything you type in — the title is the one field every citation needs."
+      "body": "One card does it all: this free citation generator takes a link, DOI, ISBN or title words and returns a finished reference."
     },
     {
       "id": "how-it-works",
@@ -28,19 +28,19 @@
       "steps": [
         {
           "title": "Paste your source",
-          "body": "A URL, DOI, ISBN or a few words of the title is enough. The tool reads what you pasted — checking an ISBN's checksum, spotting a DOI's shape — and looks up the missing details in public metadata records: [Crossref's](https://api.crossref.org/) for DOIs and journal titles, the [Open Library](https://openlibrary.org/) for ISBNs."
+          "body": "A URL, DOI, ISBN or a few title words is enough. The tool checks what you pasted — an ISBN's checksum, a DOI's shape — and looks up the rest in [Crossref](https://api.crossref.org/) and the [Open Library](https://openlibrary.org/)."
         },
         {
           "title": "Check the fields it found",
-          "body": "Every filled field is labelled found (it came from a metadata record), assumed (the tool worked it out from the address or your paste) or you typed, and a note under the citation explains anything unusual — a DOI with no Crossref record, for example. Manual entry is always there as the fallback."
+          "body": "Every filled field is labelled found, assumed or you typed, and a note under the citation explains anything unusual. Manual entry stays there as the fallback."
         },
         {
           "title": "Pick your style",
-          "body": "APA, MLA or Chicago from the Style menu; if you change your mind, pick again and generate — the same fields re-render in the other style. The in-text citation form, such as (Smith, 2020) in APA, is shown beside the full reference."
+          "body": "APA, MLA or Chicago from the Style menu. Pick again and generate — the same fields re-render, with the in-text form such as (Smith, 2020) beside the full reference."
         },
         {
           "title": "Build your reference list",
-          "body": "Each generated citation joins 'Your reference list' in the same card, kept in your browser's storage. Remove or clear entries as you go, then export the whole list when the assignment is done."
+          "body": "Each citation joins 'Your reference list', kept in your browser's storage. Remove or clear entries as you go, then export the whole list."
         }
       ]
     },
@@ -85,7 +85,7 @@
     {
       "id": "accuracy",
       "title": "Check before you hand it in",
-      "body": "A generator is a formatting aid, not a guarantee. Metadata records have gaps and style rules have exceptions, so open the 'Where each field came from' panel — found means the field came from Crossref or the Open Library, assumed means the tool filled it from the address or your paste — and check every filled field against your source before you submit. The [Terms of Use](/terms/) spell out that boundary. Spotted a citation that looks wrong? Tell us on the [contact page](/contact/) with the source you pasted and what you expected."
+      "body": "A citation generator is a formatting aid, not a guarantee. Metadata records have gaps and style rules have exceptions, so open the 'Where each field came from' panel — found means the field came from Crossref or the Open Library, assumed means the tool filled it from the address or your paste — and check every filled field against your source before you submit. The [Terms of Use](/terms/) spell out that boundary. Spotted a citation that looks wrong? Tell us on the [contact page](/contact/) with the source you pasted and what you expected."
     }
   ],
   "faq": [
@@ -95,7 +95,7 @@
     },
     {
       "question": "What kinds of sources can I cite?",
-      "answer": "Websites, books and journal articles are the three source types. A pasted URL, DOI, ISBN or partial title fills the fields automatically; anything the lookup misses you can type into the manual fields — title, author, year, publisher, volume, issue, pages — before adding it to your list."
+      "answer": "Websites, books and journal articles are the three source types. A pasted URL, DOI, ISBN or partial title lets the citation generator fill the fields automatically; anything the lookup misses you can type into the manual fields — title, author, year, publisher, volume, issue, pages — before adding it to your list."
     },
     {
       "question": "Where is my reference list saved?",
