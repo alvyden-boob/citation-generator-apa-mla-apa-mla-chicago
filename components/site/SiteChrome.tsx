@@ -10,7 +10,6 @@ import { usePathname } from "next/navigation";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 import { PageViewTracker } from "./PageViewTracker";
-import { AnalyticsTags } from "./Analytics";
 
 type NavLink = { label: string; href: string };
 
@@ -198,7 +197,6 @@ export function SiteFooter({
         </p>
       </div>
       <PageViewTracker />
-      <AnalyticsTags tags={config.analyticsTags} />
     </footer>
   );
 }

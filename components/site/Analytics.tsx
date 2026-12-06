@@ -1,62 +1,94 @@
 "use client";
 
-// The owner's connected analytics (lib/site-config.json's analyticsTags),
-// production builds only: each tag becomes its vendor's script, appended
-// after mount so it never blocks a first paint. The preview and dev builds
-// render nothing at all; no tag here sets a cookie from this site's own code.
+// The owner's connected measurement, from lib/site-config.json's analyticsTags
+// (key analyticsTags). Shipsite keeps that key current from the owner's
+// settings, so an id change never needs a code change: this component only
+// reads it. It renders nothing; its effect appends each vendor's loader to
+// document.head — on the production build only (NEXT_PUBLIC_BUILD_ENV=production),
+// never on a preview. Each vendor loads only when its key is there, and every
+// vendor bootstrap is ordinary code, never script text.
 
 import { useEffect } from "react";
+import { isPreviewDeployment, siteConfig } from "../../lib/site-config";
 
-type VendorTag = { vendor: string; id: string };
+type AnalyticsTagsConfig = {
+  ga4?: string;
+  clarity?: string;
+  gtm?: string;
+  cloudflare?: string;
+  plausible?: { src?: string; domain?: string };
+};
 
-export function AnalyticsTags({ tags }: { tags: unknown }) {
-  if (process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return null;
-  const list: VendorTag[] = Array.isArray(tags)
-    ? (tags as { vendor?: unknown; id?: unknown }[])
-        .filter(
-          (tag): tag is { vendor: string; id: string } =>
-            !!tag && typeof tag.vendor === "string" && typeof tag.id === "string"
-        )
-        .map((tag) => ({ vendor: tag.vendor, id: tag.id }))
-    : [];
-  if (list.length === 0) return null;
-  return <AnalyticsLoader tags={list} />;
+type DataLayerEntry = Record<string, unknown>;
+type ClarityStub = ((...args: unknown[]) => void) & { q?: unknown[] };
+
+declare global {
+  interface Window {
+    dataLayer?: DataLayerEntry[];
+    gtag?: (...args: unknown[]) => void;
+    clarity?: ClarityStub;
+  }
 }
 
-function loadTag(tag: VendorTag) {
-  if (document.querySelector(`script[data-analytics-vendor="${tag.vendor}"]`)) return;
+// One loader per vendor per document, marked so a remount never appends a twin.
+function appendLoader(src: string, vendor: string, attrs: Record<string, string> = {}): void {
+  if (document.head.querySelector(`script[data-analytics-tag="${vendor}"]`)) return;
   const script = document.createElement("script");
+  script.src = src;
   script.async = true;
-  script.dataset.analyticsVendor = tag.vendor;
-  if (tag.vendor === "ga4") {
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tag.id)}`;
-    script.addEventListener("load", () => {
-      const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
-      w.dataLayer = w.dataLayer || [];
-      const gtag = (...args: unknown[]) => {
-        w.dataLayer?.push(args);
-      };
-      w.gtag = gtag;
-      gtag("js", new Date());
-      gtag("config", tag.id);
-    });
-  } else if (tag.vendor === "plausible") {
-    script.src = "https://plausible.io/js/script.js";
-    script.dataset.domain = tag.id;
-  } else if (tag.vendor === "cloudflare") {
-    script.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    script.dataset.cfBeacon = JSON.stringify({ token: tag.id });
-  } else if (tag.vendor === "clarity") {
-    script.src = `https://www.clarity.ms/tag/${encodeURIComponent(tag.id)}`;
-  } else {
-    return;
-  }
+  script.dataset.analyticsTag = vendor;
+  for (const [name, value] of Object.entries(attrs)) script.setAttribute(name, value);
   document.head.appendChild(script);
 }
 
-function AnalyticsLoader({ tags }: { tags: VendorTag[] }) {
+export function AnalyticsTags() {
   useEffect(() => {
-    for (const tag of tags) loadTag(tag);
-  }, [tags]);
+    if (isPreviewDeployment()) return;
+    const tags = (siteConfig.analyticsTags ?? {}) as AnalyticsTagsConfig;
+    const win = window as Window;
+
+    // GA4 (gtag.js): the vendor's bootstrap as ordinary code, then its loader.
+    if (tags.ga4) {
+      win.dataLayer = win.dataLayer || [];
+      win.gtag = win.gtag || function gtag() {
+        (win.dataLayer as DataLayerEntry[]).push(arguments as unknown as DataLayerEntry);
+      };
+      win.gtag("js", new Date());
+      win.gtag("config", tags.ga4);
+      appendLoader(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(tags.ga4)}`, "ga4");
+    }
+
+    // Microsoft Clarity.
+    if (tags.clarity) {
+      win.clarity = win.clarity || function clarity() {
+        const stub = win.clarity as ClarityStub;
+        stub.q = stub.q || [];
+        (stub.q as unknown[]).push(arguments);
+      };
+      appendLoader(`https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}`, "clarity");
+    }
+
+    // Google Tag Manager.
+    if (tags.gtm) {
+      win.dataLayer = win.dataLayer || [];
+      win.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      appendLoader(`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tags.gtm)}`, "gtm");
+    }
+
+    // Cloudflare Web Analytics: the beacon carries the token as its attribute.
+    if (tags.cloudflare) {
+      appendLoader("https://static.cloudflareinsights.com/beacon.min.js", "cloudflare", {
+        "data-cf-beacon": JSON.stringify({ token: tags.cloudflare }),
+      });
+    }
+
+    // Plausible: its src and domain come from the config, never written here.
+    if (tags.plausible?.src) {
+      const attrs: Record<string, string> = {};
+      if (tags.plausible.domain) attrs["data-domain"] = tags.plausible.domain;
+      appendLoader(tags.plausible.src, "plausible", attrs);
+    }
+  }, []);
+
   return null;
 }
