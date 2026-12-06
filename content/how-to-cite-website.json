@@ -14,11 +14,11 @@
     {
       "id": "what-changes",
       "title": "What actually changes between the three styles",
-      "body": "All three styles pull from the same five fields, so once you have gathered them you can build any of the three. The differences are in the arrangement:",
+      "body": "All three styles pull from the same five fields, so once you have gathered them you can build any of the three. The differences are in the arrangement, and the authorities' own charts lay out each style's fields: the MLA Style Center's [citations by format](https://style.mla.org/works-cited/citations-by-format/) and APA Style's [reference examples](https://apastyle.apa.org/style-grammar-guidelines/references/examples).",
       "items": [
         {
           "title": "Author placement",
-          "body": "APA starts with the author's last name and initials. MLA also leads with last name first, but spells out the first name and puts a period after it. Chicago's bibliography entry reverses this: first name first, then last name."
+          "body": "APA starts with the author's last name and initials. MLA also leads with last name first, but spells out the first name and puts a period after it. Chicago's bibliography entry does the same: last name first, then a comma and the spelled-out first name (Rivera, Dana); it is Chicago's footnotes that reverse the order and start with the first name."
         },
         {
           "title": "Date format",
@@ -30,7 +30,7 @@
         },
         {
           "title": "Access date",
-          "body": "APA and MLA omit the date you visited the page. Chicago asks for an access date only when the content is designed to change over time and no publication or revision date is given."
+          "body": "APA and MLA omit the date you visited the page. Chicago asks for an access date only when no publication or revision date is given and the page itself keeps changing."
         }
       ]
     },
@@ -46,11 +46,11 @@
       "items": [
         {
           "title": "No author: start with the title",
-          "body": "Move the page title into the author slot. In APA that means: How urban gardens support pollinators. (2023, June 14)... In MLA the entry begins with the shortened title in quotation marks, and your in-text citation uses the title instead of a name. Do not credit the site owner as the author unless the site itself names them as the writer."
+          "body": "Move the page title into the author slot.\n\nIn APA that means: How urban gardens support pollinators. (2023, June 14)...\n\nIn MLA the entry begins with the shortened title in quotation marks, and your in-text citation uses the title instead of a name. Do not credit the site owner as the author unless the site itself names them as the writer."
         },
         {
           "title": "No date: use n.d.",
-          "body": "If the page shows no publication or revision date, APA writes (n.d.) in its place. Chicago uses n.d. the same way. MLA simply skips the date and relies on the access date only when content is unstable — which for MLA means pages designed to change, like unedited wikis."
+          "body": "If the page shows no publication or revision date, APA writes (n.d.) in its place. Chicago uses n.d. the same way. MLA simply skips the date, adding an access date only for unstable pages such as unedited wikis."
         },
         {
           "title": "When a retrieval date is actually required",

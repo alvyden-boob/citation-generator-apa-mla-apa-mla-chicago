@@ -19,17 +19,17 @@ const sampleExamples: { style: string; entry: string }[] = [
   {
     style: "APA 7",
     entry:
-      "Rivera, D. (2023, June 14). How urban gardens support pollinators. GreenCity Report. https://greencityreport.example/urban-gardens",
+      "Rivera, D. (2023, June 14). How urban gardens support pollinators. GreenCity Report. [the page's full URL]",
   },
   {
     style: "MLA 9",
     entry:
-      'Rivera, Dana. "How Urban Gardens Support Pollinators." GreenCity Report, 14 June 2023, greencityreport.example/urban-gardens.',
+      "Rivera, Dana. \"How Urban Gardens Support Pollinators.\" GreenCity Report, 14 June 2023, [the page's URL without https://]",
   },
   {
     style: "Chicago",
     entry:
-      'Rivera, Dana. "How Urban Gardens Support Pollinators." GreenCity Report, June 14, 2023. https://greencityreport.example/urban-gardens.',
+      "Rivera, Dana. \"How Urban Gardens Support Pollinators.\" GreenCity Report, June 14, 2023. [the page's full URL]",
   },
 ];
 
@@ -45,7 +45,9 @@ function itemSection(section: GuideSection) {
           {section.items.map((item) => (
             <div className="style-card" key={item.title}>
               <h3>{item.title}</h3>
-              <p>{renderCopy(item.body)}</p>
+              {item.body.split("\n\n").map((para, pi) => (
+                <p key={pi}>{renderCopy(para)}</p>
+              ))}
             </div>
           ))}
         </div>
@@ -72,7 +74,7 @@ export default function GuidePage({
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="shell">
-          <section className="hero">
+          <section className="hero guide-hero">
             <h1 className="hero-title">{(() => {
               const h = content.h1;
               const i = h.indexOf("APA");
@@ -113,8 +115,9 @@ export default function GuidePage({
                   ))}
                 </div>
                 <p className="guide-sample-note">
-                  Sample source: Rivera, “How urban gardens support pollinators,”
-                  GreenCity Report, 14 June 2023 — shown here for format only.
+                  Sample source: Rivera on GreenCity Report, 14 June 2023 — a
+                  fictional source, shown here for format only. Copy the
+                  format, not the source.
                 </p>
               </section>
             ) : (

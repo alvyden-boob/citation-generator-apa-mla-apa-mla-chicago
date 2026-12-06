@@ -1233,7 +1233,25 @@ select.field.select {
 }
 .guide-cards {
   margin-top: 18px;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+}
+/* guide reading measure (QA route-5/6 advisories): citation entries and card
+   bodies stop at 45-75 characters a line — cards go two-up and their text is
+   capped; multi-paragraph entries (APA/MLA/Chicago in one card) get a visible
+   gap between paragraphs */
+.style-card p,
+.cite-entry p {
+  max-width: 58ch;
+}
+.cite-entry p + p {
+  margin-top: 8px;
+}
+.guide-hero .hero-lede,
+.guide-section .section-body {
+  max-width: 58ch;
+}
+.guide-section .style-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
 }
 .cite-card {
   margin: 0;

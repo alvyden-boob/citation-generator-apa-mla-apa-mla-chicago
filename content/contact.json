@@ -12,7 +12,7 @@
       "items": [
         {
           "title": "A citation that looks wrong",
-          "body": "Paste the URL, DOI or ISBN you used and the citation you expected. We will check what the lookup returned."
+          "body": "Describe the source you used (URL, DOI or ISBN) and the citation you expected, and tell us what went wrong. The generator runs in your browser and never uploads your sources, so the details reach us only through your message."
         },
         {
           "title": "A source type or style you need",

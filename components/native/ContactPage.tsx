@@ -40,7 +40,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
                   <ul className="guide-list">
                     {whatToWrite.items.map((item) => (
                       <li key={item.title}>
-                        <strong>{item.title}</strong>
+                        <strong>{item.title}{" "}</strong>
                         <span>{renderCopy(item.body)}</span>
                       </li>
                     ))}
