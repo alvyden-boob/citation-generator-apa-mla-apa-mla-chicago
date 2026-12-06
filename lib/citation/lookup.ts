@@ -36,11 +36,18 @@ function withTimeout<T>(promise: Promise<T>, ms = LOOKUP_TIMEOUT_MS): Promise<T>
 }
 
 async function fetchJson(url: string): Promise<unknown> {
+  // Both the connection and the body read are bounded: a service that accepts
+  // the request but stalls the body must never hang the generate step, or the
+  // visitor is left in "working" forever with nothing to export.
   const response = await withTimeout(
-    fetch(url, { headers: { Accept: "application/json" }, mode: "cors" }),
+    fetch(url, {
+      headers: { Accept: "application/json" },
+      mode: "cors",
+      signal: AbortSignal.timeout(LOOKUP_TIMEOUT_MS),
+    }),
   );
   if (!response.ok) throw new Error(`http-${response.status}`);
-  return response.json();
+  return await withTimeout(response.json());
 }
 
 type CrossrefAuthor = { given?: string; family?: string; name?: string };

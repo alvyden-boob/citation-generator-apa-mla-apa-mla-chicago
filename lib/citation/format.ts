@@ -47,7 +47,7 @@ export function authorsMla(authors: AuthorName[]): string {
     const natural = second.given ? `${second.given} ${second.family}` : second.family;
     return `${inverted}, and ${natural}`;
   }
-  return `${inverted}, et al.`;
+  return `${inverted}, et al`;
 }
 
 // Chicago note style lists authors in natural order — "Jane Smith and Kip Jones"
@@ -96,11 +96,15 @@ function joinRuns(runs: Run[]): string {
 
 function appendUrl(runs: Run[], url: string): void {
   if (!url) return;
-  const joined = joinRuns(runs);
-  if (joined.endsWith(".")) {
-    const last = runs[runs.length - 1];
-    last.text = last.text.replace(/[.\s]+$/, "");
+  // The URL follows the entry's closing period: "…, 45-58. https://doi.org/…".
+  const last = runs[runs.length - 1];
+  if (!last) {
+    runs.push({ text: `. ${url}` });
+    return;
   }
+  const trimmed = last.text.trimEnd();
+  if (!/[.!?]$/.test(trimmed)) last.text = `${trimmed}.`;
+  else last.text = trimmed;
   runs.push({ text: ` ${url}` });
 }
 

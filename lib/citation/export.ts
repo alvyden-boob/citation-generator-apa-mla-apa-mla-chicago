@@ -121,6 +121,7 @@ export function exportList(entries: ListEntry[], format: ExportFormatKey): strin
     case "csljson":
       return exportCslJson(entries);
     case "clipboard":
+    case "copy":
     case "plain":
     default:
       return exportPlain(entries);

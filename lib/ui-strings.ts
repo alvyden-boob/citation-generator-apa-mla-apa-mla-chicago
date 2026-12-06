@@ -59,7 +59,7 @@ const primary = {
 
   // Citation lookup — the one-click example (real public records)
   exampleButton: "Try a real example",
-  exampleCredit: "Example metadata: Crossref / Open Library public records — a Nature paper by DOI, a Penguin book by ISBN.",
+  exampleCredit: "Real public records: a Nature paper by DOI, a Penguin book by ISBN.",
 
   // Citation lookup — progress
   progressLabel: "Looking up your source",
@@ -102,15 +102,15 @@ const primary = {
   listEmpty: "Nothing here yet.",
   listCountLabel: "{count} entries",
   exportFormatPlain: "Plain text",
-  exportFormatClipboard: "Clipboard text",
+  exportFormatClipboard: "Copy to clipboard",
   exportFormatBibtex: "BibTeX (.bib)",
   exportFormatCsljson: "CSL JSON (.json)",
   exportReady: "Export the list",
-  exportNotReady: "Add an entry first",
+  exportEmpty: "Export the empty list",
   exportCopiedStatus: "Copied to your clipboard.",
   exportSavedTxt: "Saved reference-list.txt to your downloads.",
   exportSavedBib: "Saved reference-list.bib to your downloads.",
-  exportSavedJson: "Saved reference-list-csl.json to your downloads.",
+  exportSavedJson: "Saved reference-list.csl.json to your downloads.",
   exportBlockLabel: "Export output",
   exportCopy: "Copy",
   exportCopied: "Copied",
@@ -139,7 +139,10 @@ const primary = {
   menuClose: "Close",
   manualFieldsHeading: "Fill in anything the lookup missed",
   closingLine: "The next source on your list is one paste away.",
-  closingCta: "Generate your next citation",
+  stepsImageAlt: "Step-by-step cards: paste a source, check the details, generate, add to your list",
+  stylesImageAlt: "A shelf of style manuals: APA, MLA and Chicago side by side",
+  heroBandAlt: "A study desk with books and notes open beside a laptop, ready for citing",
+  closingCta: "Generate & add to list",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

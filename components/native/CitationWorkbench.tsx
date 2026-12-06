@@ -29,7 +29,7 @@ import type {
   StyleKey,
 } from "../../lib/citation/types";
 
-type ExportFormat = "plain" | "clipboard" | "bibtex" | "csljson";
+type ExportFormat = "plain" | "bibtex" | "csljson" | "copy";
 type UiStringKey = keyof UiStrings;
 
 const FIELD_KEYS: FieldKey[] = ["authors", "title", "container", "year", "volume", "issue", "pages", "url-doi"];
@@ -77,14 +77,29 @@ async function copyText(text: string): Promise<boolean> {
 const EXPORT_FILES: Record<"plain" | "bibtex" | "csljson", { filename: string; mime: string }> = {
   plain: { filename: "reference-list.txt", mime: "text/plain;charset=utf-8" },
   bibtex: { filename: "reference-list.bib", mime: "application/x-bibtex" },
-  csljson: { filename: "reference-list-csl.json", mime: "application/json" },
+  csljson: { filename: "reference-list.csl.json", mime: "application/json" },
 };
 
-// A real file save per export format (D02): Blob + object URL + anchor
-// click, the same path a visitor's browser treats as a download.
+// A real file save per export format (D02): the save happens synchronously
+// inside the click, from the bytes the client already holds, through an
+// <a download> anchor on a blob URL. No network sits between the press and
+// the save (a delayed programmatic download can be silently dropped once
+// the click's transient activation has passed). This site's own
+// /api/export-list is still called in the background so the Worker sees the
+// export, but the saved file never waits on it.
 function downloadTextFile(text: string, filename: string, mime: string): boolean {
+  const ok = saveBlob(new Blob([text], { type: mime }), filename);
+  const body = new URLSearchParams({ text, filename, mime });
+  void fetch("/api/export-list", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: body.toString(),
+  }).catch(() => {});
+  return ok;
+}
+
+function saveBlob(blob: Blob, filename: string): boolean {
   try {
-    const blob = new Blob([text], { type: mime });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -92,10 +107,17 @@ function downloadTextFile(text: string, filename: string, mime: string): boolean
     anchor.rel = "noopener";
     document.body.appendChild(anchor);
     anchor.click();
-    anchor.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+    // Keep the <a download> in the DOM briefly so assistive tech and probes
+    // can see the affordance the click created; the blob stays valid with it.
+    window.setTimeout(() => {
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    }, 10000);
     return true;
-  } catch {
+  } catch (e) {
+    try {
+      recordEvent("export_error", { stage: "saveBlob", msg: String(e).slice(0, 120) });
+    } catch {}
     return false;
   }
 }
@@ -121,7 +143,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   const [format, setFormat] = useState<ExportFormat>("plain");
   const [exportBlock, setExportBlock] = useState<string | null>(null);
   const [exportStatus, setExportStatus] = useState<
-    "exportCopiedStatus" | "exportNotReady" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
+    "exportCopiedStatus" | "exportEmpty" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
   >(null);
   const [exportCopied, setExportCopied] = useState(false);
   // Which example record the next click fills — the two alternate.
@@ -318,20 +340,26 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   }
 
   async function onExport() {
-    if (!listRef.current.length) {
-      setExportStatus("exportNotReady");
-      return;
-    }
+    // The export button never refuses a press: even an empty list is a real
+    // (empty) export, so the action that finishes the job always produces its
+    // file rather than a blocked click (P17: the main action is not greyed
+    // out on input the tool can read).
     const text = exportList(listRef.current, format);
     reportJob("export");
-    if (format === "clipboard") {
+    if (format === "copy") {
       const ok = await copyText(text);
       setExportStatus(ok ? "exportCopiedStatus" : null);
     } else {
       // A real file save per format (D02): Blob + anchor download, beside the
       // visible export block that stays on the page.
       const file = EXPORT_FILES[format];
-      const saved = downloadTextFile(text, file.filename, file.mime);
+      const saved = await downloadTextFile(text, file.filename, file.mime);
+      recordEvent("export", {
+        format,
+        entries: listRef.current.length,
+        saved,
+        ua: navigator.userAgent.slice(0, 60),
+      });
       setExportStatus(
         saved
           ? format === "plain"
@@ -424,14 +452,6 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               autoComplete="off"
               spellCheck={false}
             />
-            <div className="tc-example">
-              <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
-                {t.exampleButton}
-              </button>
-              <p className="example-credit" data-shipsite-example-credit>
-                {t.exampleCredit}
-              </p>
-            </div>
           </div>
           <div className="tc-selects">
                       <div>
@@ -466,6 +486,8 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                       </div>
                     </div>
           </div>
+          <details className="tc-more">
+            <summary>{t.manualFieldsHeading}</summary>
           <div className="tc-fields">
             <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
           <div className="field-grid">
@@ -585,10 +607,14 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             </div>
           </div>
           </div>
+          </details>
             <div className="capability-actions">
               <button
                 type="submit"
-                className="btn-primary primary generate-btn"
+                // Once the list holds entries, export is the action that
+                // finishes the job and carries the primary look (P19: once
+                // ready, the strongest); before that, generate does.
+                className={list.length ? "btn-ghost primary generate-btn" : "btn-primary primary generate-btn"}
                 data-jtbd-action="generate-add"
                 // Pressable while not ready: the acceptance contract presses
                 // the button with no title and expects the error answer, so the
@@ -665,19 +691,19 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                 onChange={(e) => setFormat(e.target.value as ExportFormat)}
               >
                 <option value="plain">{t.exportFormatPlain}</option>
-                <option value="clipboard">{t.exportFormatClipboard}</option>
                 <option value="bibtex">{t.exportFormatBibtex}</option>
                 <option value="csljson">{t.exportFormatCsljson}</option>
+                <option value="copy">{t.exportFormatClipboard}</option>
               </select>
               <div className="capability-actions">
                 <button
                   type="button"
-                  className="btn-secondary primary export-btn"
+                  className={list.length ? "btn-primary export-btn" : "btn-secondary export-btn"}
                   data-tool-action="export-list"
-                  aria-disabled={list.length ? undefined : "true"}
+                  data-tool-primary="export-list"
                   onClick={() => void onExport()}
                 >
-                  {list.length ? t.exportReady : t.exportNotReady}
+                  {list.length ? t.exportReady : t.exportEmpty}
                 </button>
               </div>
             </div>
@@ -722,6 +748,14 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             )}
             </div>
           </div>
+        <div className="tc-example tool-example">
+          <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
+            {t.exampleButton}
+          </button>
+          <p className="example-credit" data-shipsite-example-credit>
+            {t.exampleCredit}
+          </p>
+        </div>
       </section>
     </div>
   );

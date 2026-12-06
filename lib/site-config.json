@@ -1,8 +1,8 @@
 {
   "title": "Citation Generator (APA/MLA) — Free APA, MLA & Chicago Citations",
   "description": "Turn a URL, DOI, ISBN or title into a paste-ready APA 7, MLA 9 or Chicago citation. Free, no account, and no ads before your result.",
-  "brandName": "Citation Generator (APA/MLA) — 为学生和研究者生成 APA/MLA/Chicago 格式引用的免费工具，支持网站/书籍/期刊多来源",
-  "domain": "citation-generator-apa-mla-apa-mla-chicago.shipsite-preview.dev",
+  "brandName": "Citation Generator (APA/MLA)",
+  "domain": "citationgeneratoronline.com",
   "language": "en",
   "locales": [],
   "routes": [
@@ -127,12 +127,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/how-to-cite/website/",
+      "contentKey": "how-to-cite-website",
+      "role": "guide",
+      "title": "How to Cite a Website in APA, MLA & Chicago (Examples)",
+      "description": "Step-by-step website citation guide with real APA 7, MLA 9 and Chicago examples for web pages, news articles and blogs, including missing-author and no-date cases.",
+      "index": true,
+      "navLabel": "Cite a Website",
+      "lastModified": "2026-12-05",
+      "canonical": "/how-to-cite/website/"
     }
   ],
   "nav": [
     {
       "label": "How it works",
       "href": "/#how-it-works"
+    },
+    {
+      "label": "Cite a Website",
+      "href": "/how-to-cite/website/"
     },
     {
       "label": "Contact",
@@ -799,7 +814,7 @@
     {
       "id": "reference-list-export",
       "title": "Reference list",
-      "jtbd": "Keep a reference list in the visitor's browser storage and export it without an account as clipboard text, plain text, BibTeX or CSL JSON.",
+      "jtbd": "Keep a reference list in the visitor's browser storage and export it without an account as plain text, BibTeX, CSL JSON or a clipboard copy.",
       "inputs": [
         {
           "id": "export-format",
@@ -812,16 +827,16 @@
               "label": "Plain text"
             },
             {
-              "value": "clipboard",
-              "label": "Clipboard text"
-            },
-            {
               "value": "bibtex",
               "label": "BibTeX"
             },
             {
               "value": "csljson",
               "label": "CSL JSON"
+            },
+            {
+              "value": "copy",
+              "label": "Copy to clipboard"
             }
           ]
         }
@@ -961,7 +976,7 @@
     "requiredCapabilityOperations": [],
     "toolPromises": [
       "Turn a pasted URL, DOI, ISBN or partial title into a paste-ready APA 7, MLA 9 or Chicago citation, filling fields by keyless public lookup with manual-entry fallback and showing found vs missing fields.",
-      "Keep a reference list in the visitor's browser storage and export it without an account as clipboard text, plain text, BibTeX or CSL JSON."
+      "Keep a reference list in the visitor's browser storage and export it without an account as plain text, BibTeX, CSL JSON or a clipboard copy."
     ],
     "requiresAuth": false,
     "requiresBilling": false
@@ -1087,6 +1102,10 @@
         {
           "label": "How it works",
           "href": "/"
+        },
+        {
+          "label": "Cite a Website",
+          "href": "/how-to-cite/website/"
         }
       ]
     },
@@ -1113,5 +1132,15 @@
       ]
     }
   ],
-  "footerNote": "An independent free site run by its owner, not affiliated with the APA, MLA or Chicago style authorities or any citation-service company. Citations are a formatting aid — check every field against your source before you submit."
+  "footerNote": "An independent free site run by its owner, not affiliated with the APA, MLA or Chicago style authorities or any citation-service company. Citations are a formatting aid — check every field against your source before you submit.",
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-7K67MZQZ42",
+    "clarity": "znlxd4mp7j",
+    "cloudflare": "ddf3c6fe107e4faaa72fe02c421ba4f6",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "citationgeneratoronline.com"
+    }
+  }
 }
