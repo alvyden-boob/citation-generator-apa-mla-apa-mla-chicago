@@ -2,7 +2,7 @@
   "title": "How to Cite Sources: Beginner Guide (APA, MLA, Chicago)",
   "description": "Learn how to cite sources step by step: what every citation needs, APA 7 vs MLA 9 vs Chicago examples for a website, book and journal, and in-text vs reference list.",
   "h1": "How to Cite Sources: A Beginner's Guide to APA 7, MLA 9 and Chicago",
-  "heroText": "Every citation, in every style, is built from the same handful of fields — who wrote it, what it is called, where it appeared, when, and where a reader can find it. The three major styles differ mainly in how they arrange those fields, which punctuation they use, and how they shorten the entry when you cite it inside your paper. This guide walks through the parts once, shows when a citation is required, then puts APA 7, MLA 9 and Chicago side by side on the three source types you will meet most: a website, a book and a journal article.",
+  "heroText": "Every citation, in every style, is built from the same handful of fields — who wrote it, what it is called, where it appeared, when, and where a reader can find it. The three major styles differ mainly in how they arrange those fields, which punctuation they use, and how they shorten the entry when you cite it inside your paper. This guide walks through the parts once, shows when a citation is required, then works through the three source types you will meet most: a website, a book and a journal article, each written out in full in one style with the other two styles' changes described beside it.",
   "ctas": [
     {
       "label": "Generate a citation free",
@@ -63,27 +63,27 @@
     },
     {
       "id": "examples",
-      "title": "The same sources cited three ways",
-      "body": "These worked examples use sample sources so you can compare the formats directly. Notice how the same five fields reappear in every entry, just reordered and repunctuated.",
+      "title": "The same sources, three formats",
+      "body": "These worked examples use sample sources so you can compare the formats directly. Each source is written out in full in one style, and the notes beside it spell out exactly what the other two styles change, so the same five fields can be rebuilt into any of the three.",
       "items": [
         {
           "title": "A website",
-          "body": "APA 7: Rivera, M. (2023, June 14). How urban gardens support pollinators. GreenCity Report. [the page's full URL]\n\nMLA 9: Rivera, Maya. \"How Urban Gardens Support Pollinators.\" GreenCity Report, 14 June 2023, [the page's URL without https://]\n\nChicago: Rivera, Maya. \"How Urban Gardens Support Pollinators.\" GreenCity Report. June 14, 2023. [the page's full URL]"
+          "body": "APA 7: Rivera, M. (2023, June 14). How urban gardens support pollinators. GreenCity Report. [the page's full URL]\n\nMLA 9 spells the author's first name out, wraps the page title in quotation marks, moves the date to day-first after the site name, and trims the https:// from the address. Chicago instead writes the date month-first beside the site name; in the paper, it cites the page in a numbered note."
         },
         {
           "title": "A book",
-          "body": "APA 7: Okonkwo, C. (2021). The salt roads: A history of coastal trade. Harborline Press.\n\nMLA 9: Okonkwo, Chidi. The Salt Roads: A History of Coastal Trade. Harborline Press, 2021.\n\nChicago: Okonkwo, Chidi. The Salt Roads: A History of Coastal Trade. Harborline Press, 2021."
+          "body": "MLA 9: Okonkwo, Chidi. The Salt Roads: A History of Coastal Trade. Harborline Press, 2021.\n\nAPA 7 keeps the year beside the author in parentheses, shortens first names to initials, and sets the title in sentence case. Chicago follows MLA's order and adds the place of publication before the publisher."
         },
         {
           "title": "A journal article",
-          "body": "APA 7: Chen, L., & Alvarez, S. (2022). Birdsong and urban noise. Journal of Urban Ecology, 8(1), 45–62. [the article's DOI]\n\nMLA 9: Chen, Lin, and Sofia Alvarez. \"Birdsong and Urban Noise.\" Journal of Urban Ecology, vol. 8, no. 1, 2022, pp. 45–62.\n\nChicago: Chen, Lin, and Sofia Alvarez. \"Birdsong and Urban Noise.\" Journal of Urban Ecology 8, no. 1 (2022): 45–62. [the article's DOI]."
+          "body": "APA 7: Chen, L., & Alvarez, S. (2022). Birdsong and urban noise. Journal of Urban Ecology, 8(1), 45–62. [the article's DOI]\n\nMLA 9 spells both names out, keeps the article's title in quotation marks, and closes with the volume, issue, year and page range after the journal's name. Chicago's bibliography writes the year in parentheses before the pages and ends with the article's DOI; in the paper, the article appears as the numbered footnote shown in the section below."
         }
       ]
     },
     {
       "id": "in-text-vs-reference-list",
       "title": "In-text citation vs reference-list entry",
-      "body": "Each style cites a source twice: once briefly inside your paper, and once fully at the end. The short form always points back to the full entry, which starts with the same first element — usually the author's name. Below, each style shows the short form its journal article takes inside your paper; the full entries are the ones in the examples above.",
+      "body": "Each style cites a source twice: once briefly inside your paper, and once fully at the end. The short form always points back to the full entry, which starts with the same first element — usually the author's name. Below, the journal article from the examples shows each style's short form inside your paper, beside the full entry it points to.",
       "items": [
         {
           "title": "APA 7: author–date",
@@ -91,11 +91,11 @@
         },
         {
           "title": "MLA 9: author–page",
-          "body": "In text: (Chen and Alvarez 47)\n\nWorks Cited: the MLA 9 journal entry in the examples above. Both surnames plus the page you read replace a year: MLA 9 keeps both authors in the in-text citation for a two-author work. The full list is headed 'Works Cited'."
+          "body": "In text: (Chen and Alvarez 47)\n\nWorks Cited: the MLA 9 pattern from the book example above, with the journal name, then volume, issue, year and pages, in place of the publisher. Both surnames plus the page you read replace a year: MLA 9 keeps both authors in the in-text citation for a two-author work. The full list is headed 'Works Cited'."
         },
         {
           "title": "Chicago: notes–bibliography",
-          "body": "Footnote: 1. Lin Chen and Sofia Alvarez, \"Birdsong and Urban Noise,\" Journal of Urban Ecology 8, no. 1 (2022): 47.\n\nBibliography: the Chicago journal entry in the examples above, alphabetised by the first author's surname. The first note to a source runs nearly full length; every later note shortens it to the authors, a short title and the page. The full entries are collected in a 'Bibliography'."
+          "body": "Footnote: 1. Lin Chen and Sofia Alvarez, \"Birdsong and Urban Noise,\" Journal of Urban Ecology 8, no. 1 (2022): 47.\n\nBibliography: the same article's full entry, turned around so the surname leads and the entry alphabetises under Chen. The first note to a source runs nearly full length; every later note shortens it to the authors, a short title and the page. The full entries are collected in a 'Bibliography'."
         }
       ]
     },

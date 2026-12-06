@@ -46,7 +46,7 @@
       "items": [
         {
           "title": "No author: start with the title",
-          "body": "Move the page title into the author slot.\n\nIn APA that means: How urban gardens support pollinators. (2023, June 14)...\n\nIn MLA the entry begins with the shortened title in quotation marks, and your in-text citation uses the title instead of a name. Do not credit the site owner as the author unless the site itself names them as the writer."
+          "body": "Move the page title into the author slot.\n\nIn APA that means: How urban gardens support pollinators. (2023, June 14)...\n\nIn MLA the entry begins with the shortened title in quotation marks. Do not credit the site owner as the author unless the site itself names them as the writer.\n\nCite it by that shortened title in text too: APA writes (\"Urban gardens,\" 2023), MLA (\"Urban Gardens\")."
         },
         {
           "title": "No date: use n.d.",
@@ -65,15 +65,15 @@
       "items": [
         {
           "title": "APA in-text",
-          "body": "Author and year in parentheses: (Rivera, 2023). With no author, use a shortened title: (\"Urban gardens,\" 2023)."
+          "body": "Author and year in parentheses: (Rivera, 2023). When your sentence names the author, the year moves next to the name: Rivera (2023)."
         },
         {
           "title": "MLA in-text",
-          "body": "Just the author: (Rivera). With no author, the shortened title: (\"Urban Gardens\"). No page numbers for web sources — most web pages have none."
+          "body": "Just the author: (Okafor). No page numbers for web sources — most web pages have none, which keeps this the shortest of the three in-text forms."
         },
         {
           "title": "Chicago footnotes",
-          "body": "The first note gives the full citation; every later note to the same source shortens it: Rivera, \"How Urban Gardens,\" 2. Number the notes to match your footnotes."
+          "body": "The first note gives the full citation; every later note to the same source shortens it to the author and a short title: Chen, \"Bus Stops.\" Number the notes to match your footnotes."
         }
       ]
     },

@@ -7,11 +7,11 @@ import type { SiteConfig } from "../../lib/site-config";
 // The website-citation guide: a reading page in the site's own design
 // system — hero with the tinted headline and the one primary call to the
 // tool, then the approved sections in order (item sections render as style
-// cards), the worked examples (same sample source cited three ways, marked
-// as a sample), the questions, and one closing line back to the tool.
+// cards), the worked examples (a fictional sample source per style, marked
+// as samples), the questions, and one closing line back to the tool.
 // All words come from content/how-to-cite-website.json and render as they
-// are; only the example entries themselves are derived from the sample
-// source the copy names (Rivera, GreenCity Report, 14 June 2023).
+// are; only the example entries themselves are sample data written for the
+// style each card shows.
 
 type GuideSection = PageContent["sections"][number];
 
@@ -24,12 +24,12 @@ const sampleExamples: { style: string; entry: string }[] = [
   {
     style: "MLA 9",
     entry:
-      "Rivera, Dana. \"How Urban Gardens Support Pollinators.\" GreenCity Report, 14 June 2023, [the page's URL without https://]",
+      "Okafor, Lena. \"The Quiet Rise of Neighborhood Repair Cafes.\" The Harbor Times, 3 Mar. 2024, [the page's URL without https://]",
   },
   {
     style: "Chicago",
     entry:
-      "Rivera, Dana. \"How Urban Gardens Support Pollinators.\" GreenCity Report, June 14, 2023. [the page's full URL]",
+      "Chen, Marcus. \"Reading a City Through Its Bus Stops.\" Field Notes Blog, June 21, 2023. [the page's full URL]",
   },
 ];
 
@@ -115,9 +115,8 @@ export default function GuidePage({
                   ))}
                 </div>
                 <p className="guide-sample-note">
-                  Sample source: Rivera on GreenCity Report, 14 June 2023 — a
-                  fictional source, shown here for format only. Copy the
-                  format, not the source.
+                  Sample sources: each example is a fictional source, shown
+                  here for format only. Copy the format, not the source.
                 </p>
               </section>
             ) : (
