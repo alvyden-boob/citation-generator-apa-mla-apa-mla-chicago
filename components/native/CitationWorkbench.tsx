@@ -359,6 +359,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     reportJob("export");
     if (format === "copy") {
       const ok = await copyText(text);
+      recordEvent("export", { format: "copy", entries: listRef.current.length, saved: ok });
       setExportStatus(ok ? "exportCopiedStatus" : null);
     } else {
       // A real file save per format (D02): Blob + anchor download, beside the
@@ -389,6 +390,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     if (!result) return;
     reportJob("copy");
     const ok = await copyText(result.formatted.text);
+    recordEvent("export", { format: "copy_citation", entries: 1, saved: ok });
     if (ok) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
@@ -398,6 +400,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   async function copyExport() {
     if (!exportBlock) return;
     const ok = await copyText(exportBlock);
+    recordEvent("export", { format: "copy_list", entries: listRef.current.length, saved: ok });
     if (ok) {
       setExportCopied(true);
       window.setTimeout(() => setExportCopied(false), 2000);
