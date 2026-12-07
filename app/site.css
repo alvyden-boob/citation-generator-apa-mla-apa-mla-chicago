@@ -518,10 +518,10 @@ select.field.select {
   margin: 2px 0 0;
 }
 
-/* The one-click example (D07): a quiet link-style control directly under
-   the query field it fills, so the tool keeps one main path — the generate
-   button stays the only accent-filled start control. The credit names the
-   public metadata sources the example reads. */
+/* The one-click example (D07): a quiet link-style control, moved below the
+   tool card (owner request orq_rirl5rc1sv) so the card ends with the
+   reference list and the resting first screen carries no extra decision.
+   The credit names the public metadata sources the example reads. */
 .tc-example {
   margin-top: 4px;
   display: grid;
@@ -995,6 +995,7 @@ select.field.select {
   .menu-list a:hover { color: var(--accent); }
   .menu-list a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
   .menu-action { margin-top: 12px; width: 100%; }
+  .menu-panel[hidden] { display: none; }
 }
 .tool-card {
   display: grid; gap: 12px 24px; padding: 20px clamp(16px, 2.4vw, 26px) 18px;
@@ -1130,15 +1131,21 @@ select.field.select {
    label must still read at AA contrast). Hover and active hold the quiet
    fill instead of deepening into the ready state. */
 .generate-btn[data-ready="false"] {
-  background: #a7c6b8;
-  color: #16241e;
+  background: #1c624a;
+  color: #f4faf7;
   cursor: pointer;
 }
+/* Hover must always read as hover (owner request orq_rpuj77bqz1): the quiet
+   not-ready state deepens clearly on hover and darker still on press, and an
+   inset ring marks hover in the ready state too. */
 .generate-btn[data-ready="false"]:hover {
-  background: #a7c6b8;
+  background: #0e4433;
 }
 .generate-btn[data-ready="false"]:active {
-  background: #96baa9;
+  background: #093222;
+}
+.generate-btn:hover {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22);
 }
 
 /* Compact fields: two fields a row beside the input, so input +      */
@@ -1197,7 +1204,9 @@ select.field.select {
   .hero-title { order: 1; margin-top: 10px; }
   .tool-section { order: 2; }
   .hero-lede { order: 3; margin: 12px 0 0; }
-  .hero-ctas { order: 4; margin-top: 12px; }
+  /* The calls to action live inside .tool-section now; they follow the lede
+     in DOM order, so no order override is needed. */
+  .tool-ctas { margin-top: 12px; }
   .shell > section:not(.hero):not(.tool-section) { order: 10; }
   .closing-row { flex-direction: column; align-items: flex-start; }
 }
@@ -1212,3 +1221,297 @@ select.field.select {
       "export";
   }
 }
+
+/* The website-citation guide (/how-to-cite/website/): same section rhythm
+   as the home page's reading sections, with the sample citations set as
+   quoted entries inside the shared style-card frame. */
+.guide-section {
+  padding: 44px 0 10px;
+}
+.guide-section h2 {
+  font-size: clamp(25px, 3vw, 33px);
+  margin: 0 0 10px;
+}
+.guide-cards {
+  margin-top: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+}
+/* guide reading measure (QA route-5/6 advisories): citation entries and card
+   bodies stop at 45-75 characters a line — cards go two-up and their text is
+   capped; multi-paragraph entries (APA/MLA/Chicago in one card) get a visible
+   gap between paragraphs */
+.style-card p,
+.cite-entry p {
+  max-width: 58ch;
+}
+.cite-entry p + p {
+  margin-top: 8px;
+}
+.guide-hero .hero-lede,
+.guide-section .section-body {
+  max-width: 58ch;
+}
+.guide-section .style-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+}
+.cite-card {
+  margin: 0;
+}
+.cite-style {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.cite-entry {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--edge-strong);
+}
+.cite-entry p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.guide-sample-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--ink-mute);
+}
+.guide-related {
+  margin: 16px 0 0;
+  font-size: 15px;
+}
+.guide-related a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* Inline link inside the guide's copy — the copy names the path itself, so
+   the underline (not colour alone) distinguishes it from the words around it. */
+.inline-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1.5px;
+}
+
+/* Guide page example citations */
+.cite-entry {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--edge-strong);
+}
+.cite-entry p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+/* Owner requests: pictures per section, section separation, legal measure,
+   collapsed manual fields */
+.section-figure {
+  margin: 22px 0 0;
+}
+.section-figure img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+}
+.closing-band {
+  margin: -30px 0 18px;
+}
+.closing-band img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+}
+.styles-section {
+  background: var(--band);
+}
+.styles-section .section-figure img {
+  border-radius: 12px;
+}
+.legal-body {
+  max-width: 62ch;
+}
+.tc-more {
+  border: 1px solid var(--edge-strong);
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.tc-more summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text);
+  min-height: 24px;
+}
+.tc-more[open] summary {
+  margin-bottom: 10px;
+}
+details.tc-more:not([open]) > *:not(summary) {
+  display: none;
+}
+.tool-example {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+}
+
+/* Owner request orq_rirl5rc1sv: the hero's two calls to action render below
+   the tool, not above it. */
+.tool-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin: 14px 0 0;
+}
+
+/* Source-type marks (original icons) beside their labels: under the tool's
+   copy block on the home page and on the guides' heroes. The images are
+   decorative; the text beside each carries the meaning. */
+.source-icon-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 16px 0 0;
+}
+
+.source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  padding: 6px 14px 6px 8px;
+  font: 600 14px var(--font-body, sans-serif);
+  color: var(--text);
+}
+
+.source-chip img {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+/* Guide pages: the hero banner illustration and per-section figures. */
+.guide-hero-figure {
+  margin: 18px 0 0;
+}
+
+.guide-hero-figure img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.guide-figure {
+  margin: 22px 0 0;
+}
+
+.guide-figure img {
+  width: 100%;
+  max-width: 720px;
+  border-radius: 12px;
+}
+
+.cite-vignette {
+  width: 72px;
+  height: 54px;
+  display: block;
+  margin: 0 0 10px;
+  border-radius: 8px;
+}
+
+/* The two portrait photos read as walls at full column width; cap them so a
+   section keeps its shape. */
+.styles-section .section-figure img {
+  max-width: 460px;
+  margin: 22px auto 0;
+}
+
+.accuracy-figure img {
+  max-height: 480px;
+  object-fit: cover;
+}
+
+/* ================================================================ */
+/* owner requests carried by this build                              */
+/* ================================================================ */
+
+/* Titles and leads break between phrases instead of leaving a short
+   orphan last line (owner request orq_rvopfw51y6). */
+h1,
+h2,
+h3,
+.hero-lede,
+.legal-lede {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* The legal pages' h1 uses the site's display scale (orq_rngnpk91bl);
+   the legal paragraphs keep their 62ch measure from above. */
+.legal-title {
+  font-family: var(--font-heading, serif);
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+/* The error answer sits beside the field it names (orq_rayct5bqyl) and the
+   Title input it asks for highlights while the error is up. */
+.field-error {
+  margin: 2px 0 0;
+}
+.tc-fields .field[aria-invalid="true"] {
+  border-color: var(--annotation);
+}
+
+/* Reference list & export fold behind their own heading until the list has
+   entries; the group opens itself the moment an entry lands, so the export
+   actions are beside the result when they matter. */
+.tc-export-more summary {
+  cursor: pointer;
+  min-height: 24px;
+}
+.tc-export-more[open] summary {
+  margin-bottom: 10px;
+}
+
+/* The hero photo: a two-column hero row (title and calls to action beside a
+   real photograph) sized so the tool keeps the first screen (P2, P7). */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 10px 28px;
+  align-items: center;
+}
+.hero-photo {
+  margin: 0;
+}
+.hero-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+@media (max-width: 880px) {
+  .hero-grid,
+  .hero-main {
+    display: contents;
+  }
+  .hero-photo {
+    order: 9;
+  }
+}
+

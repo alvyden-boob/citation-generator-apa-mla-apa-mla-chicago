@@ -109,6 +109,12 @@ function latestCheckedAt(content: PageContent): string | null {
   return candidates.at(-1) ?? null;
 }
 
+// Copy may carry a link as markdown ([label](href)); schema text is prose:
+// keep the label, drop the bracket syntax.
+function faqAnswerText(answer: string): string {
+  return answer.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
+}
+
 // Copy edits update content.faq independently of the originally authored
 // schema. Keep its FAQ entities current, including @graph/array forms, and
 // retain their IDs so other graph nodes keep resolving to the same entity.
@@ -116,7 +122,7 @@ function synchronizeFaqJsonLd(schema: unknown, entries: PageContent["faq"]) {
   let hasFaq = false;
   const mainEntity = (entries ?? []).map((entry) => ({
     "@type": "Question", name: entry.question,
-    acceptedAnswer: { "@type": "Answer", text: entry.answer },
+    acceptedAnswer: { "@type": "Answer", text: faqAnswerText(entry.answer) },
   }));
   const visit = (value: unknown): unknown => {
     if (Array.isArray(value)) return value.map(visit);
@@ -303,7 +309,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     mainEntity: content.faq.map((entry) => ({
       "@type": "Question",
       name: entry.question,
-      acceptedAnswer: { "@type": "Answer", text: entry.answer },
+      acceptedAnswer: { "@type": "Answer", text: faqAnswerText(entry.answer) },
     })),
   } : null;
   // Answer engines resolve who publishes a page and how it sits in the site

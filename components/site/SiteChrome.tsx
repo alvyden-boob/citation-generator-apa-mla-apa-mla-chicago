@@ -10,7 +10,6 @@ import { usePathname } from "next/navigation";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 import { PageViewTracker } from "./PageViewTracker";
-import { AnalyticsTags } from "./Analytics";
 
 type NavLink = { label: string; href: string };
 
@@ -41,7 +40,7 @@ function BrandMark({ config }: { config: SiteConfig }) {
 function navItems(links: NavLink[] | undefined, here: string) {
   return (links ?? []).map((link) => {
     const target = normalizePath(link.href.split("#")[0] || "/");
-    const current = target === here && !link.href.includes("#");
+    const current = target === here;
     return { link, current };
   });
 }
@@ -117,8 +116,13 @@ export function SiteHeader({
           <span>{menuOpen ? t.menuClose : t.menuOpen}</span>
         </button>
       </div>
-      {menuOpen ? (
-        <nav className="menu-panel" id="site-menu" aria-label={t.navAriaLabel}>
+      {/* Always in the DOM (aria-controls target); hidden until toggled. */}
+      <nav
+        className={menuOpen ? "menu-panel" : "menu-panel menu-panel-hidden"}
+        id="site-menu"
+        aria-label={t.navAriaLabel}
+        hidden={!menuOpen}
+      >
           <ul className="menu-list">
             {items.map(({ link, current }) => (
               <li key={link.href}>
@@ -135,8 +139,7 @@ export function SiteHeader({
           <a className="btn-primary menu-action" href="/#generator" onClick={() => setMenuOpen(false)}>
             {t.headerAction}
           </a>
-        </nav>
-      ) : null}
+      </nav>
     </header>
   );
 }
@@ -194,7 +197,6 @@ export function SiteFooter({
         </p>
       </div>
       <PageViewTracker />
-      <AnalyticsTags tags={config.analyticsTags} />
     </footer>
   );
 }

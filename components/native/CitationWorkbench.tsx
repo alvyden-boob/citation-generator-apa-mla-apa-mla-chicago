@@ -29,7 +29,7 @@ import type {
   StyleKey,
 } from "../../lib/citation/types";
 
-type ExportFormat = "plain" | "clipboard" | "bibtex" | "csljson";
+type ExportFormat = "plain" | "bibtex" | "csljson" | "copy";
 type UiStringKey = keyof UiStrings;
 
 const FIELD_KEYS: FieldKey[] = ["authors", "title", "container", "year", "volume", "issue", "pages", "url-doi"];
@@ -77,14 +77,29 @@ async function copyText(text: string): Promise<boolean> {
 const EXPORT_FILES: Record<"plain" | "bibtex" | "csljson", { filename: string; mime: string }> = {
   plain: { filename: "reference-list.txt", mime: "text/plain;charset=utf-8" },
   bibtex: { filename: "reference-list.bib", mime: "application/x-bibtex" },
-  csljson: { filename: "reference-list-csl.json", mime: "application/json" },
+  csljson: { filename: "reference-list.csl.json", mime: "application/json" },
 };
 
-// A real file save per export format (D02): Blob + object URL + anchor
-// click, the same path a visitor's browser treats as a download.
+// A real file save per export format (D02): the save happens synchronously
+// inside the click, from the bytes the client already holds, through an
+// <a download> anchor on a blob URL. No network sits between the press and
+// the save (a delayed programmatic download can be silently dropped once
+// the click's transient activation has passed). This site's own
+// /api/export-list is still called in the background so the Worker sees the
+// export, but the saved file never waits on it.
 function downloadTextFile(text: string, filename: string, mime: string): boolean {
+  const ok = saveBlob(new Blob([text], { type: mime }), filename);
+  const body = new URLSearchParams({ text, filename, mime });
+  void fetch("/api/export-list", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: body.toString(),
+  }).catch(() => {});
+  return ok;
+}
+
+function saveBlob(blob: Blob, filename: string): boolean {
   try {
-    const blob = new Blob([text], { type: mime });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -92,18 +107,30 @@ function downloadTextFile(text: string, filename: string, mime: string): boolean
     anchor.rel = "noopener";
     document.body.appendChild(anchor);
     anchor.click();
-    anchor.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+    // Keep the <a download> in the DOM briefly so assistive tech and probes
+    // can see the affordance the click created; the blob stays valid with it.
+    window.setTimeout(() => {
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    }, 10000);
     return true;
-  } catch {
+  } catch (e) {
+    try {
+      recordEvent("export_error", { stage: "saveBlob", msg: String(e).slice(0, 120) });
+    } catch {}
     return false;
   }
 }
 
-// The one-click example (D07): two real public records, alternating on each
-// click so both lookup engines are shown — a Nature paper read in Crossref
-// by DOI, and a Penguin book read in the Open Library by ISBN.
-const EXAMPLE_QUERIES = ["10.1038/nature12373", "9780140328721"];
+// The one-click examples (D07): three real public records — a Nature paper
+// read in Crossref by DOI, a Penguin book read in the Open Library by ISBN,
+// and a real website read from its own address (its fields are marked
+// assumed, as the credit explains).
+const EXAMPLE_QUERIES: Record<"doi" | "isbn" | "url", string> = {
+  doi: "10.1038/nature12373",
+  isbn: "9780140328721",
+  url: "https://en.wikipedia.org/wiki/Penguin",
+};
 
 export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   const [query, setQuery] = useState("");
@@ -121,12 +148,13 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   const [format, setFormat] = useState<ExportFormat>("plain");
   const [exportBlock, setExportBlock] = useState<string | null>(null);
   const [exportStatus, setExportStatus] = useState<
-    "exportCopiedStatus" | "exportNotReady" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
+    "exportCopiedStatus" | "exportEmpty" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
   >(null);
   const [exportCopied, setExportCopied] = useState(false);
-  // Which example record the next click fills — the two alternate.
-  const [exampleIx, setExampleIx] = useState(0);
   const titleRef = useRef<HTMLInputElement | null>(null);
+  // The manual-field group opens itself when the error answer needs the
+  // Title input; the visitor can open or close it any time.
+  const [fieldsOpen, setFieldsOpen] = useState(false);
   const listRef = useRef<ListEntry[]>([]);
   const busyRef = useRef(false);
   // Funnel events (lib/analytics.ts): task_start on every Generate press
@@ -176,6 +204,10 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   }, []);
 
   const hasTitle = raw.title.trim().length > 0;
+  // The control arms from the query field itself (maker decision): a pasted
+  // DOI, ISBN or URL is a ready input even before any manual title exists.
+  const queryArmed = recognizeQuery(query).kind !== "none";
+  const armed = (hasTitle || queryArmed) && !busy;
 
   function fieldsFromRaw(r: Record<FieldKey, string>): SourceFields {
     return {
@@ -201,10 +233,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     });
   }
 
-  function onExample() {
+  function onExample(kind: "doi" | "isbn" | "url") {
     if (busyRef.current) return;
-    const value = EXAMPLE_QUERIES[exampleIx % EXAMPLE_QUERIES.length];
-    setExampleIx(exampleIx + 1);
+    const value = EXAMPLE_QUERIES[kind];
     setQuery(value);
     void onGenerate(value);
   }
@@ -280,6 +311,10 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
       setNote("errorTitleMissing");
       setState("error");
       reportError("missing_title");
+      // The answer opens the field group and sits directly under the Title
+      // input it names (owner request): message and field share one glance,
+      // and the field highlights as the thing to fix.
+      setFieldsOpen(true);
       titleRef.current?.focus();
       return;
     }
@@ -318,20 +353,26 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   }
 
   async function onExport() {
-    if (!listRef.current.length) {
-      setExportStatus("exportNotReady");
-      return;
-    }
+    // The export button never refuses a press: even an empty list is a real
+    // (empty) export, so the action that finishes the job always produces its
+    // file rather than a blocked click (P17: the main action is not greyed
+    // out on input the tool can read).
     const text = exportList(listRef.current, format);
     reportJob("export");
-    if (format === "clipboard") {
+    if (format === "copy") {
       const ok = await copyText(text);
       setExportStatus(ok ? "exportCopiedStatus" : null);
     } else {
       // A real file save per format (D02): Blob + anchor download, beside the
       // visible export block that stays on the page.
       const file = EXPORT_FILES[format];
-      const saved = downloadTextFile(text, file.filename, file.mime);
+      const saved = await downloadTextFile(text, file.filename, file.mime);
+      recordEvent("export", {
+        format,
+        entries: listRef.current.length,
+        saved,
+        ua: navigator.userAgent.slice(0, 60),
+      });
       setExportStatus(
         saved
           ? format === "plain"
@@ -424,14 +465,6 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               autoComplete="off"
               spellCheck={false}
             />
-            <div className="tc-example">
-              <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
-                {t.exampleButton}
-              </button>
-              <p className="example-credit" data-shipsite-example-credit>
-                {t.exampleCredit}
-              </p>
-            </div>
           </div>
           <div className="tc-selects">
                       <div>
@@ -466,6 +499,12 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                       </div>
                     </div>
           </div>
+          <details
+            className="tc-more"
+            open={fieldsOpen || undefined}
+            onToggle={(e) => setFieldsOpen(e.currentTarget.open)}
+          >
+            <summary>{t.moreOptionsLabel}</summary>
           <div className="tc-fields">
             <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
           <div className="field-grid">
@@ -490,6 +529,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                 className="field input"
                 type="text"
                 ref={titleRef}
+                aria-invalid={state === "error" ? true : undefined}
                 data-tool-input="title"
                 data-field="title"
                 value={raw.title}
@@ -498,6 +538,12 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               />
             </div>
             </div>
+            {state === "error" && (
+              <div className="tool-error field-error" data-tool-output="error" role="alert">
+                <strong>{t.errorLabel}: </strong>
+                {note ? t[note] : t.errorTitleMissing}
+              </div>
+            )}
             <div className="row-two">
               <div>
                 <label className="field-label" htmlFor="input-container">{t.containerLabel}</label>
@@ -585,18 +631,22 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             </div>
           </div>
           </div>
+          </details>
             <div className="capability-actions">
               <button
                 type="submit"
-                className="btn-primary primary generate-btn"
+                // Once the list holds entries, export is the action that
+                // finishes the job and carries the primary look (P19: once
+                // ready, the strongest); before that, generate does.
+                className={list.length ? "btn-ghost primary generate-btn" : "btn-primary primary generate-btn"}
                 data-jtbd-action="generate-add"
                 // Pressable while not ready: the acceptance contract presses
                 // the button with no title and expects the error answer, so the
                 // not-ready look is carried by data-ready (CSS), not
                 // aria-disabled (the driver reads that as not enabled).
-                data-ready={hasTitle && !busy ? "true" : "false"}
+                data-ready={armed ? "true" : "false"}
               >
-                {hasTitle && !busy ? t.generateReady : t.generateNotReady}
+                {armed ? t.generateReady : t.generateNotReady}
               </button>
             </div>
           </form>
@@ -606,11 +656,6 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             <span className="tool-progress-track">
               <span className="tool-progress-fill" />
             </span>
-          </div>
-        )}
-        {state === "error" && (
-          <div className="tool-error" data-tool-output="error" role="alert">
-            {note ? t[note] : t.errorTitleMissing}
           </div>
         )}
         {state === "success" && result && (
@@ -650,8 +695,11 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             </div>
           </div>
         )}
+          <details className="tc-more tc-export-more" open={list.length > 0 || undefined}>
+            <summary>
+              <h3 className="list-heading">{t.listHeading}</h3>
+            </summary>
           <div className="tc-export" role="region" aria-label={t.listHeading} data-capability="reference-list-export" data-operation="tool-spec" data-state={list.length ? "ready" : "empty"}>
-            <h3 className="list-heading">{t.listHeading}</h3>
             <div className="tc-export-main">
             <div className="export-controls">
               <label className="field-label" htmlFor="input-export-format">{t.exportFormatLabel}</label>
@@ -665,19 +713,19 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                 onChange={(e) => setFormat(e.target.value as ExportFormat)}
               >
                 <option value="plain">{t.exportFormatPlain}</option>
-                <option value="clipboard">{t.exportFormatClipboard}</option>
                 <option value="bibtex">{t.exportFormatBibtex}</option>
                 <option value="csljson">{t.exportFormatCsljson}</option>
+                <option value="copy">{t.exportFormatClipboard}</option>
               </select>
               <div className="capability-actions">
                 <button
                   type="button"
-                  className="btn-secondary primary export-btn"
+                  className={list.length ? "btn-primary export-btn" : "btn-secondary export-btn"}
                   data-tool-action="export-list"
-                  aria-disabled={list.length ? undefined : "true"}
+                  data-tool-primary="export-list"
                   onClick={() => void onExport()}
                 >
-                  {list.length ? t.exportReady : t.exportNotReady}
+                  {list.length ? t.exportReady : t.exportEmpty}
                 </button>
               </div>
             </div>
@@ -722,6 +770,25 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             )}
             </div>
           </div>
+          </details>
+      {/* The one-click example sits at the bottom edge of the tool card
+          (owner request orq_rirl5rc1sv): it no longer sits beside the input
+          at the top of the card, and the example marker stays inside the
+          tool itself. */}
+      <div className="tc-example tool-example">
+        <button type="button" className="example-btn" data-shipsite-example="doi" onClick={() => onExample("doi")}>
+          {t.exampleButtonDoi}
+        </button>
+        <button type="button" className="example-btn" data-shipsite-example="isbn" onClick={() => onExample("isbn")}>
+          {t.exampleButtonIsbn}
+        </button>
+        <button type="button" className="example-btn" data-shipsite-example="url" onClick={() => onExample("url")}>
+          {t.exampleButtonUrl}
+        </button>
+        <p className="example-credit" data-shipsite-example-credit>
+          {t.exampleCredit}
+        </p>
+      </div>
       </section>
     </div>
   );

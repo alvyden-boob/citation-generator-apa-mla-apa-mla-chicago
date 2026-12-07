@@ -57,9 +57,12 @@ const primary = {
   generateReady: "Generate & add to list",
   generateNotReady: "Add a title",
 
-  // Citation lookup — the one-click example (real public records)
-  exampleButton: "Try a real example",
-  exampleCredit: "Example metadata: Crossref / Open Library public records — a Nature paper by DOI, a Penguin book by ISBN.",
+  // Citation lookup — the one-click examples (real public records)
+  exampleButtonDoi: "Try a Nature paper (DOI)",
+  exampleButtonIsbn: "Try a Penguin book (ISBN)",
+  exampleButtonUrl: "Try a website (URL)",
+  exampleCredit:
+    "Real public records: a Nature paper by DOI, a Penguin book by ISBN, a website read from its own address.",
 
   // Citation lookup — progress
   progressLabel: "Looking up your source",
@@ -87,7 +90,10 @@ const primary = {
   fieldNameUrlDoi: "URL / DOI",
 
   // Citation lookup — notes and errors
-  errorTitleMissing: "Add a title — it is the one field every citation needs. Type it above and generate again.",
+  errorLabel: "Error",
+  heroPhotoAlt: "A student working through notes at a library desk, books within reach",
+  accuracyImageAlt: "Open books and checked notes on a desk — the entry-by-entry review this section describes",
+  errorTitleMissing: "Add a title — it is the one field every citation needs. Type it in the highlighted field and generate again.",
   noteNoDoiRecord: "Crossref has no record for this DOI, so the citation uses the DOI as you pasted it, marked assumed below.",
   noteNoIsbnRecord: "No Open Library record for this ISBN — check the number, or fill the details by hand.",
   noteFromAddress: "Filled from the address only — check the page itself and correct anything below.",
@@ -102,15 +108,15 @@ const primary = {
   listEmpty: "Nothing here yet.",
   listCountLabel: "{count} entries",
   exportFormatPlain: "Plain text",
-  exportFormatClipboard: "Clipboard text",
+  exportFormatClipboard: "Copy to clipboard",
   exportFormatBibtex: "BibTeX (.bib)",
   exportFormatCsljson: "CSL JSON (.json)",
   exportReady: "Export the list",
-  exportNotReady: "Add an entry first",
+  exportEmpty: "Export the empty list",
   exportCopiedStatus: "Copied to your clipboard.",
   exportSavedTxt: "Saved reference-list.txt to your downloads.",
   exportSavedBib: "Saved reference-list.bib to your downloads.",
-  exportSavedJson: "Saved reference-list-csl.json to your downloads.",
+  exportSavedJson: "Saved reference-list.csl.json to your downloads.",
   exportBlockLabel: "Export output",
   exportCopy: "Copy",
   exportCopied: "Copied",
@@ -138,8 +144,12 @@ const primary = {
   menuOpen: "Menu",
   menuClose: "Close",
   manualFieldsHeading: "Fill in anything the lookup missed",
+  moreOptionsLabel: "More options",
   closingLine: "The next source on your list is one paste away.",
-  closingCta: "Generate your next citation",
+  stepsImageAlt: "Step-by-step cards: paste a source, check the details, generate, add to your list",
+  stylesImageAlt: "A shelf of style manuals: APA, MLA and Chicago side by side",
+  heroBandAlt: "A study desk with books and notes open beside a laptop, ready for citing",
+  closingCta: "Generate & add to list",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

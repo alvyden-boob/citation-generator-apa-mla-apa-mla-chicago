@@ -29,9 +29,24 @@ export default function HomePage({
       <main id="main">
         <div className="shell">
           <section className="hero">
-            <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
-            <p className="hero-lede">{renderCopy(content.heroText)}</p>
-            <div className="hero-ctas">
+            <div className="hero-grid">
+              <div className="hero-main">
+                <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
+              </div>
+              <figure className="hero-photo">
+                <img src="/images/derived/hero-desk-photo.w960.webp" alt={t.heroPhotoAlt} />
+              </figure>
+            </div>
+          </section>
+          <section className="tool-section" id="generator" aria-label={t.instrumentLabel}>
+            <CitationWorkbench strings={t} />
+            {/* The limits-and-privacy lede reads after the tool, not before
+                it (owner request): the first screen stays the tool. */}
+            <p className="hero-lede tool-lede">{renderCopy(content.heroText)}</p>
+            {/* The hero's two calls to action render below the tool rather
+                than above it (owner request orq_rirl5rc1sv): the first screen
+                keeps the input, the two settings and the generate button. */}
+            <div className="tool-ctas">
               {primaryCta ? (
                 <a className="btn-primary" href={primaryCta.href}>
                   {primaryCta.label}
@@ -43,9 +58,6 @@ export default function HomePage({
                 </a>
               ) : null}
             </div>
-          </section>
-          <section className="tool-section" id="generator" aria-label={t.instrumentLabel}>
-            <CitationWorkbench strings={t} />
           </section>
           {content.sections.map((section) => {
             switch (section.id) {
@@ -64,6 +76,13 @@ export default function HomePage({
                         </li>
                       ))}
                     </ol>
+                    <figure className="section-figure">
+                      <img
+                        src="/images/derived/how-it-works-cards.w960.webp"
+                        alt={t.stepsImageAlt}
+                        loading="lazy"
+                      />
+                    </figure>
                   </section>
                 );
               case "styles":
@@ -79,6 +98,13 @@ export default function HomePage({
                         </div>
                       ))}
                     </div>
+                    <figure className="section-figure">
+                      <img
+                        src="/images/derived/styles-shelf.w960.webp"
+                        alt={t.stylesImageAlt}
+                        loading="lazy"
+                      />
+                    </figure>
                   </section>
                 );
               case "why-this-one":
@@ -91,7 +117,7 @@ export default function HomePage({
                         <ul className="why-points">
                           {(section.items ?? []).map((item) => (
                             <li key={item.title}>
-                              <span className="why-point-title">{item.title}</span>
+                              <span className="why-point-title">{item.title}: </span>
                               <span>{renderCopy(item.body)}</span>
                             </li>
                           ))}
@@ -113,6 +139,13 @@ export default function HomePage({
                     <div className="accuracy-prose">
                       <h2 className="section-h2">{section.title}</h2>
                       <p>{renderCopy(section.body)}</p>
+                      <figure className="section-figure accuracy-figure">
+                        <img
+                          src="/images/derived/accuracy-checked-entries.w960.webp"
+                          alt={t.accuracyImageAlt}
+                          loading="lazy"
+                        />
+                      </figure>
                     </div>
                   </section>
                 );
@@ -127,6 +160,13 @@ export default function HomePage({
                   >
                     <h2 className="section-h2">{section.title}</h2>
                     <p className="section-body">{renderCopy(section.body)}</p>
+                    {/* The three source-type marks (original icons) sit under
+                        the tool's copy: a quiet label of what the tool takes. */}
+                    <div className="source-icon-row">
+                      <span className="source-chip"><img src="/images/icons/source-website.svg" alt="Website icon" />{t.sourceWebsite}</span>
+                      <span className="source-chip"><img src="/images/icons/source-book.svg" alt="Book icon" />{t.sourceBook}</span>
+                      <span className="source-chip"><img src="/images/icons/source-journal.svg" alt="Journal article icon" />{t.sourceJournal}</span>
+                    </div>
                   </section>
                 );
             }
@@ -141,9 +181,18 @@ export default function HomePage({
                 </div>
               ))}
             </div>
+            {/* Related reading: the site's website-citation guide. */}
+            <p className="guide-related">
+              Citing web sources? Read the guide:{" "}
+              <a href="/how-to-cite/website/">How to Cite a Website in APA, MLA &amp; Chicago</a>
+              , with worked citation examples for every style. For a journal article citation, book or news source, the same lookup works here.
+            </p>
           </section>
         </div>
         <section className="closing-section" aria-label={t.closingLine}>
+          <figure className="closing-band">
+            <img src="/images/derived/hero-study-desk.w1440.webp" alt={t.heroBandAlt} loading="lazy" />
+          </figure>
           <div className="shell closing-row">
             <p className="closing-line">{t.closingLine}</p>
             {/* The page's last action: the tool's own verb, pointing at the tool. */}

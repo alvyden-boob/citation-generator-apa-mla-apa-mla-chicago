@@ -7,6 +7,8 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import LegalPage from "./LegalPage";
+import GuidePage from "./GuidePage";
+import CiteSourcesGuidePage from "./CiteSourcesGuidePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -23,5 +25,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/privacy/": LegalPage,
   "/terms/": LegalPage,
+  "/how-to-cite/website/": GuidePage,
+  "/how-to-cite/": CiteSourcesGuidePage,
 };
 

@@ -131,13 +131,12 @@
   list-style: none;
   margin: 1.25rem 0 0;
   padding: 0;
-  display: grid;
-  gap: 1rem;
 }
 
+/* Each item reads as one paragraph: the bold lead flows inline into the
+   text, the way a visitor reads a sentence, not as a stacked heading. */
 .guide-list li {
-  display: grid;
-  gap: 2px;
+  margin: 0 0 0.75rem;
 }
 
 .guide-list strong {

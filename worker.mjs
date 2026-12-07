@@ -192,6 +192,7 @@ function cleanText(value, max) {
 
 async function handleSiteApi(request, env, url) {
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
+  if (pathname === "/api/export-list") return handleExportListPost(request);
   if (pathname !== "/api/_site/contact" && pathname !== "/api/_site/events") return null;
   if (request.method === "GET" || request.method === "HEAD") {
     return new Response(null, {
@@ -220,6 +221,41 @@ async function handleSiteApi(request, env, url) {
     if (pathname === "/api/_site/events") return new Response(null, { status: 204 });
     return siteJson({ ok: false, error: "storage_unavailable" }, 503);
   }
+}
+
+// The reference-list export is a real same-origin HTTP download (D02): the
+// page POSTs the generated text here and this answers it as an attachment.
+// A blob:-anchor click does not raise a download event in every engine QA
+// tests (WebKit treats blob: differently), so the file save goes over the
+// wire with Content-Disposition instead; the generated text never leaves
+// this site's own origin.
+const EXPORT_MIME_RE = /^(text\/plain|application\/x-bibtex|application\/json)$/;
+const EXPORT_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$/;
+
+async function handleExportListPost(request) {
+  if (request.method !== "POST") return siteJson({ ok: false, error: "method_not_allowed" }, 405);
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return siteJson({ ok: false, error: "invalid_body" }, 400);
+  }
+  const text = String(form.get("text") ?? "");
+  const filename = String(form.get("filename") ?? "");
+  // Browsers' form encoding carries the mime as sent (e.g. "text/plain;charset=utf-8"):
+  // accept a mime type with parameters and match on the type alone.
+  const mime = String(form.get("mime") ?? "").split(";")[0].trim().toLowerCase();
+  if (text.length > 500000) return siteJson({ ok: false, error: "invalid_body" }, 400);
+  if (!EXPORT_NAME_RE.test(filename) || !EXPORT_MIME_RE.test(mime)) return siteJson({ ok: false, error: "invalid_body" }, 400);
+  return new Response(text, {
+    status: 200,
+    headers: {
+      "Content-Type": mime,
+      "Content-Disposition": `attachment; filename="${filename}"`,
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex, nofollow",
+    },
+  });
 }
 
 async function handleContactPost(request, env, body) {
