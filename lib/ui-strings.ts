@@ -57,9 +57,12 @@ const primary = {
   generateReady: "Generate & add to list",
   generateNotReady: "Add a title",
 
-  // Citation lookup — the one-click example (real public records)
-  exampleButton: "Try a real example",
-  exampleCredit: "Real public records: a Nature paper by DOI, a Penguin book by ISBN.",
+  // Citation lookup — the one-click examples (real public records)
+  exampleButtonDoi: "Try a Nature paper (DOI)",
+  exampleButtonIsbn: "Try a Penguin book (ISBN)",
+  exampleButtonUrl: "Try a website (URL)",
+  exampleCredit:
+    "Real public records: a Nature paper by DOI, a Penguin book by ISBN, a website read from its own address.",
 
   // Citation lookup — progress
   progressLabel: "Looking up your source",

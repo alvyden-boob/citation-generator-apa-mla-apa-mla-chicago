@@ -1157,6 +1157,7 @@
     "ga4": "G-7K67MZQZ42",
     "clarity": "znlxd4mp7j",
     "cloudflare": "ddf3c6fe107e4faaa72fe02c421ba4f6",
+    "gtm": "GTM-KN248PCP",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "citationgeneratoronline.com"

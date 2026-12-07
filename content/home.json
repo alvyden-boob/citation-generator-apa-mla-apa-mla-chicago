@@ -19,7 +19,7 @@
     {
       "id": "generator",
       "title": "Cite a source",
-      "body": "One card does it all: this free citation generator takes a link, DOI, ISBN or title words and returns a finished reference."
+      "body": "One card does it all: this free citation generator takes a link, DOI, ISBN or title words and returns a finished reference. The [How to Cite Sources](/how-to-cite/) guide explains what a complete entry needs for each source type."
     },
     {
       "id": "how-it-works",
@@ -95,7 +95,7 @@
     },
     {
       "question": "What kinds of sources can I cite?",
-      "answer": "Websites, books and journal articles are the three source types. A pasted URL, DOI, ISBN or partial title lets the citation generator fill the fields automatically; anything the lookup misses you can type into the manual fields — title, author, year, publisher, volume, issue, pages — before adding it to your list."
+      "answer": "Websites, books and journal articles are the three source types. Websites are the most common source and the easiest to get wrong — the [How to Cite a Website](/how-to-cite/website/) guide covers the awkward cases. A pasted URL, DOI, ISBN or partial title lets the citation generator fill the fields automatically; anything the lookup misses you can type into the manual fields — title, author, year, publisher, volume, issue, pages — before adding it to your list."
     },
     {
       "question": "Where is my reference list saved?",

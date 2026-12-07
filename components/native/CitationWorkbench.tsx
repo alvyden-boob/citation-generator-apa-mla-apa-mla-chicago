@@ -122,10 +122,15 @@ function saveBlob(blob: Blob, filename: string): boolean {
   }
 }
 
-// The one-click example (D07): two real public records, alternating on each
-// click so both lookup engines are shown — a Nature paper read in Crossref
-// by DOI, and a Penguin book read in the Open Library by ISBN.
-const EXAMPLE_QUERIES = ["10.1038/nature12373", "9780140328721"];
+// The one-click examples (D07): three real public records — a Nature paper
+// read in Crossref by DOI, a Penguin book read in the Open Library by ISBN,
+// and a real website read from its own address (its fields are marked
+// assumed, as the credit explains).
+const EXAMPLE_QUERIES: Record<"doi" | "isbn" | "url", string> = {
+  doi: "10.1038/nature12373",
+  isbn: "9780140328721",
+  url: "https://en.wikipedia.org/wiki/Penguin",
+};
 
 export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   const [query, setQuery] = useState("");
@@ -146,8 +151,6 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     "exportCopiedStatus" | "exportEmpty" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
   >(null);
   const [exportCopied, setExportCopied] = useState(false);
-  // Which example record the next click fills — the two alternate.
-  const [exampleIx, setExampleIx] = useState(0);
   const titleRef = useRef<HTMLInputElement | null>(null);
   // The manual-field group opens itself when the error answer needs the
   // Title input; the visitor can open or close it any time.
@@ -230,10 +233,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     });
   }
 
-  function onExample() {
+  function onExample(kind: "doi" | "isbn" | "url") {
     if (busyRef.current) return;
-    const value = EXAMPLE_QUERIES[exampleIx % EXAMPLE_QUERIES.length];
-    setExampleIx(exampleIx + 1);
+    const value = EXAMPLE_QUERIES[kind];
     setQuery(value);
     void onGenerate(value);
   }
@@ -774,8 +776,14 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
           at the top of the card, and the example marker stays inside the
           tool itself. */}
       <div className="tc-example tool-example">
-        <button type="button" className="example-btn" data-shipsite-example="doi-isbn" onClick={onExample}>
-          {t.exampleButton}
+        <button type="button" className="example-btn" data-shipsite-example="doi" onClick={() => onExample("doi")}>
+          {t.exampleButtonDoi}
+        </button>
+        <button type="button" className="example-btn" data-shipsite-example="isbn" onClick={() => onExample("isbn")}>
+          {t.exampleButtonIsbn}
+        </button>
+        <button type="button" className="example-btn" data-shipsite-example="url" onClick={() => onExample("url")}>
+          {t.exampleButtonUrl}
         </button>
         <p className="example-credit" data-shipsite-example-credit>
           {t.exampleCredit}
