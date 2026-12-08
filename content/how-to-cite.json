@@ -82,8 +82,31 @@
       ]
     },
     {
+      "id": "how-to-cite-step-by-step",
+      "title": "How to cite a source, step by step",
+      "body": "Four steps take any source from a tab open in your browser to a finished entry. Work them in order once and they become a habit you stop noticing.",
+      "items": [
+        {
+          "title": "Step 1: Identify the source type",
+          "body": "Decide what the thing actually is: a web page, a book, a journal article, or something else such as a video or a report. The type decides which fields exist (a journal has a volume and page numbers, a website usually does not) and which of the style's format rules apply. When the source is a web page, the [Cite a Website guide](/how-to-cite/website/) walks through the awkward cases type by type."
+        },
+        {
+          "title": "Step 2: Gather the five fields",
+          "body": "Collect author, title, container, year and URL or DOI before you touch formatting, using the checklist in the first section above. On a journal article the DOI usually sits beside the abstract; on a book the publisher and year sit on the copyright page. Missing a field now means stopping halfway through the entry later, so note anything absent (no author, no date) as explicitly missing."
+        },
+        {
+          "title": "Step 3: Pick the style",
+          "body": "Use the style your course or publisher requires, and stay in it for the whole paper. If nothing is specified, match your subject: APA for the sciences, MLA for the humanities, Chicago for history. Check the assignment brief before you write rather than after."
+        },
+        {
+          "title": "Step 4: Place the in-text citation and build the reference list",
+          "body": "As you write, drop the short in-text form (the next section shows each style's) wherever a borrowed idea appears, and collect the full entries into one list at the end. Sort the list alphabetically by the first element of each entry, apply the style's hanging indent, and check every in-text citation has a matching entry and the reverse. If you would rather not format each entry by hand, the [citation generator](/) builds both the in-text form and the list entry from a URL, a DOI or an ISBN."
+        }
+      ]
+    },
+    {
       "id": "in-text-vs-reference-list",
-      "title": "In-text citation vs reference-list entry",
+      "title": "In-text citation vs the reference list",
       "body": "Each style cites a source twice: once briefly inside your paper, and once fully at the end. The short form always points back to the full entry, which starts with the same first element — usually the author's name. Below, the journal article from the examples shows each style's short form inside your paper, beside the full entry it points to.",
       "items": [
         {
@@ -118,12 +141,20 @@
   ],
   "faq": [
     {
-      "question": "How do I know which style my assignment needs?",
-      "answer": "Check the assignment brief or ask your instructor — the requirement is set by the course, not by the source type. As a rough pattern, sciences usually use APA, humanities usually MLA, and history often Chicago. If nothing is specified, pick the style that matches your subject and apply it consistently throughout the paper."
+      "question": "What are the 5 parts of a citation?",
+      "answer": "Author, title, container (the website, journal or publisher that holds the work), year, and a URL or DOI. Every style arranges those same five fields, so the styles differ in order and punctuation rather than in content. The first section of this guide explains what each part does."
     },
     {
-      "question": "Do I need to cite common knowledge?",
-      "answer": "No. Facts that an educated reader can be expected to know without looking them up — the year of a well-known historical event, the boiling point of water — need no citation. The test is whether your reader could find the same fact in several general sources. If it is a specific claim, figure or finding from one place, cite that place. Tracing a fact back to where it was published is the core of how to cite sources; the style formats only package what you found."
+      "question": "Do I have to cite paraphrasing?",
+      "answer": "Yes. Restating an idea in your own words does not make the idea yours; the citation belongs to whoever first published it, so the quotation marks go but the in-text citation stays. The one exception is common knowledge an educated reader could find in several general sources, which needs no citation."
+    },
+    {
+      "question": "Which citation style should I use?",
+      "answer": "The style your instructor or publisher sets, which is why the assignment brief is the first place to look. As a rough pattern, sciences usually use APA, humanities usually MLA, and history often Chicago. Whichever applies, use it consistently from the first in-text citation to the last entry in the reference list."
+    },
+    {
+      "question": "Is a URL enough for a citation?",
+      "answer": "No. A URL is only the locator; a citation still needs an author, a title, the site or publication that holds the page, and a date. When a page hides one of those fields, our [citation generator](/) shows what it found and what is missing instead of inventing an entry."
     }
   ]
 }
