@@ -3,7 +3,7 @@
   "description": "Learn how to cite sources step by step: what every citation needs, APA 7 vs MLA 9 vs Chicago examples for a website, book and journal, and in-text vs reference list.",
   "h1": "How to Cite Sources: A Beginner's Guide to APA 7, MLA 9 and Chicago",
   "heroText": "Every citation, in every style, is built from the same handful of fields — who wrote it, what it is called, where it appeared, when, and where a reader can find it. The three major styles differ mainly in how they arrange those fields, which punctuation they use, and how they shorten the entry when you cite it inside your paper. This guide walks through the parts once, shows when a citation is required, then works through the three source types you will meet most: a website, a book and a journal article, each written out in full in one style with the other two styles' changes described beside it.",
-  "hero": { "src": "/images/library-scene.svg", "alt": "Illustration of a library scene: a bookshelf, a desk with a green-shaded lamp and an open reference book." },
+  "hero": { "src": "/images/derived/styles-shelf.w960.webp", "alt": "Bound academic journals and monographs on a library shelf." },
   "ctas": [
     {
       "label": "Generate a citation free",
