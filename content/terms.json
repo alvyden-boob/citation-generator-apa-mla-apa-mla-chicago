@@ -29,6 +29,11 @@
       "id": "termination",
       "title": "Ending your access",
       "body": "You can stop using the site at any time; deleting your browser data removes everything of yours. The owner may limit or end access to the site for abuse of the terms above."
+    },
+    {
+      "id": "billing-refunds",
+      "title": "Billing & Refunds",
+      "body": "Right now every feature on this site is completely free. We do not charge for anything — there are no paid subscriptions or premium services at this time, and no completed payment or refund transactions exist to report. When paid features launch, the Pro plan will cost USD $4.99 per month. It includes a 7-day free trial, and if you have not used the service within those 7 days you may request a full refund. You can cancel at any time, and cancelling stops all future charges. Refunds follow the policy shown on the pricing page at the time of your purchase."
     }
   ],
   "schema": {
