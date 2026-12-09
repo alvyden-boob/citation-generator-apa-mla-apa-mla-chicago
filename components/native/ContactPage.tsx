@@ -13,10 +13,28 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
     <PageShell config={config}>
       <section className="container contact-head">
         <h1 id="page-h1">{content.h1}</h1>
-        {content.heroText ? <p className="hero-lede">{content.heroText}</p> : null}
+        {content.heroText ? <p className="hero-lede">{renderCopy(content.heroText)}</p> : null}
         <ContactForm strings={strings} />
       </section>
       <SectionFlow sections={content.sections.filter((s) => s.id !== "contact-form")} strings={strings} />
     </PageShell>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

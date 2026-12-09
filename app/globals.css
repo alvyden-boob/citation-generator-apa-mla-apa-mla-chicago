@@ -243,7 +243,9 @@ table.data td:first-child { font-weight: 600; }
 
 /* ---------- FAQ ---------- */
 
-.faq { display: grid; gap: 0.75rem; max-width: var(--measure); }
+.faq { display: grid; gap: 0.75rem; }
+.container.faq, section.container.faq { max-width: var(--content-width); }
+.faq h2, .faq details { max-width: var(--measure); }
 .faq details { background: var(--surface); border-radius: var(--radius); padding: 0.25rem 1.25rem; }
 .faq summary { cursor: pointer; font-weight: 600; padding: 0.8rem 0; min-height: 44px; display: flex; align-items: center; }
 .faq details[open] summary { color: var(--accent-ink); }
@@ -365,10 +367,13 @@ table.data td:first-child { font-weight: 600; }
 .generate-btn.primary { background: var(--accent); color: var(--on-accent); }
 .generate-btn.primary:hover { background: var(--accent-hover); }
 .generate-btn.primary:active { background: var(--accent-active); }
-.generate-btn.primary[aria-disabled="true"] {
+.generate-btn.primary[aria-disabled="true"],
+.generate-btn.primary.not-ready {
   background: var(--notready-bg); color: var(--notready-ink); cursor: not-allowed;
 }
-.generate-btn.primary[aria-disabled="true"]:hover { background: var(--notready-bg); }
+.generate-btn.primary[aria-disabled="true"]:hover,
+.generate-btn.primary.not-ready:hover { background: var(--notready-bg); }
+.gen-privacy { font-size: 0.875rem; color: var(--ink-soft); margin: 0; }
 .gen-audit {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
   padding: 0.7rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -414,6 +419,7 @@ table.data td:first-child { font-weight: 600; }
 
 .section-lead { margin: 0.9rem 0 0; max-width: var(--measure); color: var(--text-muted); font-size: 1.0625rem; }
 .section-split { display: grid; gap: 2.25rem; align-items: start; margin-top: 1.75rem; }
+.section-split > * { min-width: 0; max-width: 100%; }
 @media (min-width: 900px) { .section-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .section-figure { margin: 0; display: grid; gap: 0.5rem; }
 .section-figure img {
@@ -422,14 +428,15 @@ table.data td:first-child { font-weight: 600; }
 }
 .section-figure figcaption { font-size: 0.875rem; color: var(--text-muted); }
 .styles-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); }
-.styles-table caption { text-align: left; font-size: 0.9375rem; color: var(--text-muted); padding-bottom: 0.6rem; }
+.styles-table caption { text-align: left; font-size: 0.9375rem; color: var(--text-muted); padding: 0 0.9rem 0.6rem; }
 .styles-table th, .styles-table td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .styles-table th { font-size: 0.875rem; text-transform: none; color: var(--text-muted); }
 .styles-table tr:last-child td { border-bottom: none; }
 .why-band { background: var(--accent-soft); border-radius: var(--radius); padding: 2.25rem 1.5rem; }
 .closing { text-align: left; }
 .closing .btn-primary, .closing .btn.btn-primary { min-width: 16rem; }
-.closing { display: grid; gap: 1rem; justify-items: start; }
+.closing { display: grid; gap: 1rem; justify-items: start; margin-top: calc(var(--space-section) + 1rem); margin-bottom: calc(var(--space-section) + 1rem); }
+.closing h2 { margin-top: 0; }
 
 /* ---------- Hero ---------- */
 
@@ -481,6 +488,7 @@ table.data td:first-child { font-weight: 600; }
 /* ---------- Data table ---------- */
 
 table.data-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: var(--radius); }
+table.data-table caption { padding: 0 0.9rem 0.5rem; }
 table.data-table th, table.data-table td {
   text-align: left; padding: 0.6rem 0.9rem;
   border-bottom: 1px solid var(--line); vertical-align: top;

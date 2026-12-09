@@ -68,7 +68,7 @@ export function detectKind(raw: string): SourceRecord["kind"] | null {
 type CrossrefAuthor = { given?: string; family?: string };
 
 async function resolveDoi(doi: string): Promise<SourceRecord> {
-  const res = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`, {
+  const res = await fetchJson(`https://api.crossref.org/works/${encodeURIComponent(doi)}`, {
     headers: { Accept: "application/json" },
   });
   if (!res.ok) throw new Error(`crossref-${res.status}`);
@@ -114,21 +114,18 @@ type OlDoc = {
 
 async function resolveIsbn(isbn: string): Promise<SourceRecord> {
   const digits = isbn.replace(/[^0-9Xx]/g, "");
-  const res = await fetch(`https://openlibrary.org/isbn/${digits}.json`);
+  // The "data" flavour of Open Library's books API gives authors with names
+  // resolved, so one request carries the whole record.
+  const res = await fetchJson(
+    `https://openlibrary.org/api/books?bibkeys=ISBN:${digits}&format=json&jscmd=data`,
+  );
   if (!res.ok) throw new Error(`openlibrary-${res.status}`);
-  const doc = (await res.json()) as OlDoc;
-  const authors: { given: string; family: string }[] = [];
-  for (const a of doc.authors ?? []) {
-    try {
-      const ar = await fetch(`https://openlibrary.org${a.key}.json`);
-      if (ar.ok) {
-        const ab = (await ar.json()) as { name?: string };
-        if (ab.name) authors.push(splitName(ab.name));
-      }
-    } catch {
-      // An author we cannot resolve stays missing; the rest of the record stands.
-    }
-  }
+  const body = (await res.json()) as Record<string, OlDataBook | undefined>;
+  const doc = body[`ISBN:${digits}`];
+  if (!doc) throw new Error("openlibrary-empty");
+  const authors: { given: string; family: string }[] = (doc.authors ?? [])
+    .map((a) => splitName(a.name ?? ""))
+    .filter((a) => a.family);
   return {
     kind: "isbn",
     query: isbn,
@@ -136,7 +133,7 @@ async function resolveIsbn(isbn: string): Promise<SourceRecord> {
     title: doc.title ?? "",
     container: "",
     year: doc.publish_date ? String(doc.publish_date).match(/\d{4}/)?.[0] ?? "" : "",
-    publisher: doc.publishers?.[0] ?? "",
+    publisher: doc.publishers?.[0]?.name ?? "",
     volume: "",
     issue: "",
     pages: doc.number_of_pages ? String(doc.number_of_pages) : "",
@@ -144,6 +141,14 @@ async function resolveIsbn(isbn: string): Promise<SourceRecord> {
     accessDate: "",
   };
 }
+
+type OlDataBook = {
+  title?: string;
+  authors?: { name?: string }[];
+  publishers?: { name?: string }[];
+  publish_date?: string;
+  number_of_pages?: number;
+};
 
 /** A link is read from the address itself: no page is fetched, so no request
  * leaves the browser for the site behind the link. */
@@ -292,6 +297,36 @@ function capitalize(w: string): string {
   return w.charAt(0).toUpperCase() + w.slice(1);
 }
 
+/** Headline case for MLA/Chicago quoted titles, as their style guides ask.
+ * Small words stay lowercase unless they open or close the title; words the
+ * source already capitalises mid-word (proper nouns the lookup cannot know)
+ * are left as the source wrote them. */
+function headlineCase(t: string): string {
+  const cleaned = cleanTitle(t);
+  if (!cleaned) return "";
+  const small = new Set(["a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "nor", "of", "on", "or", "so", "the", "to", "up", "yet", "with"]);
+  const words = cleaned.split(/\s+/);
+  return words
+    .map((w, i) => {
+      const bare = w.replace(/^[“"'(\[]+|[”"'\])]+$/g, "");
+      if (i > 0 && i < words.length - 1 && small.has(bare.toLowerCase()) && bare === bare.toLowerCase()) return w;
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    })
+    .join(" ");
+}
+
+/** A lookup that always answers: a hanging request resolves as a timeout so
+ * the workbench reaches its error state instead of waiting forever. */
+async function fetchJson(url: string, init?: RequestInit, ms = 9000): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export function formatCitation(record: SourceRecord, style: CiteStyle): string {
   const a = record.authors;
   const title = cleanTitle(record.title);
@@ -319,7 +354,7 @@ export function formatCitation(record: SourceRecord, style: CiteStyle): string {
 
   if (style === "mla") {
     const authorsPart = mlaAuthors(a);
-    const quoted = title ? `"${title}."` : "";
+    const quoted = title ? `"${headlineCase(title)}."` : "";
     let s = [authorsPart, quoted].filter(Boolean).join(" ");
     if (container) {
       s += ` ${toSentenceCase(container)},`;
@@ -344,7 +379,7 @@ export function formatCitation(record: SourceRecord, style: CiteStyle): string {
 
   // chicago
   const authorsPart = chicagoAuthors(a);
-  const titlePart = title ? `“${title}.”` : "";
+  const titlePart = title ? `“${headlineCase(title)}.”` : "";
   let s = [authorsPart, titlePart].filter(Boolean).join("");
   if (container) {
     s += ` ${container}`;

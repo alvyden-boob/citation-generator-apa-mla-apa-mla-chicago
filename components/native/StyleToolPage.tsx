@@ -13,7 +13,7 @@ export default function StyleToolPage({ content, config, defaultStyle }: NativeR
   const generator = content.sections.find((s) => s.id === "generator");
   return (
     <PageShell config={config}>
-      <section className="hero container tool-hero" aria-labelledby="page-h1">
+      <section id={generator?.id} className="hero container tool-hero" aria-labelledby="page-h1">
         <h1 id="page-h1">{content.h1}</h1>
         <p className="hero-lede">{renderCopy(content.heroText)}</p>
         <CitationWorkbench strings={strings} defaultStyle={defaultStyle} />

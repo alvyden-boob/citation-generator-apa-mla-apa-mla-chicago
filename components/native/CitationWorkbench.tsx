@@ -134,7 +134,7 @@ export default function CitationWorkbench({ strings, defaultStyle = "apa" }: Wor
   }, [source, strings]);
 
   return (
-    <section className="gen-card" id="generator" data-capability="cite-generator" data-operation="tool-spec" data-state={state}>
+    <section className="gen-card" id="generator" data-capability="cite-generator" data-operation="tool-spec" data-state={error ? "error" : state === "done" ? "success" : state}>
       <div className="gen-input-block">
         <label htmlFor="cite-source" className="gen-label">{strings.sourceLabel}</label>
         <textarea
@@ -175,8 +175,7 @@ export default function CitationWorkbench({ strings, defaultStyle = "apa" }: Wor
           <div className="capability-actions">
             <button
               type="button"
-              className="generate-btn primary"
-              aria-disabled={!ready || state === "working" ? true : undefined}
+              className={`generate-btn primary${!ready ? " not-ready" : ""}`}
               aria-busy={state === "working" ? true : undefined}
               onClick={() => { void generate(); }}
             >
@@ -185,10 +184,11 @@ export default function CitationWorkbench({ strings, defaultStyle = "apa" }: Wor
           </div>
         </div>
         <p className="gen-status" role="status" aria-live="polite">{statusLine}</p>
+        {state !== "done" ? <p className="gen-privacy">{strings.privacyLine}</p> : null}
       </div>
 
       {state === "done" && result ? (
-        <div className="gen-result" ref={outputRef} data-tool-output data-state="done">
+        <div className="gen-result" ref={outputRef} data-tool-output data-state="success">
           <h3 className="gen-result-heading">{strings.resultHeading}</h3>
           <pre className="gen-citation">{result.citation}</pre>
           <div className="gen-audit">
@@ -223,11 +223,7 @@ export default function CitationWorkbench({ strings, defaultStyle = "apa" }: Wor
             <button type="button" className="btn-secondary" onClick={download}>{strings.download}</button>
           </div>
         </div>
-      ) : (
-        <div className="gen-result" data-tool-output data-state={state}>
-          <p className="gen-output-instruction">{strings.privacyLine}</p>
-        </div>
-      )}
+      ) : null}
     </section>
   );
 }

@@ -67,20 +67,22 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         {styles ? (
           <section className="container section styles-section" id={styles.id} aria-labelledby={`h-${styles.id}`}>
             <h2 id={`h-${styles.id}`}>{styles.title}</h2>
-            <p className="section-lead">{styles.body}</p>
+            <p className="section-lead">{renderCopy(styles.body)}</p>
             <div className="section-split">
               {styles.table ? (
-                <table className="styles-table">
+                <div className="table-wrap">
+                  <table className="styles-table">
                   {styles.table.caption ? <caption>{styles.table.caption}</caption> : null}
                   <thead>
                     <tr>{styles.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr>
                   </thead>
                   <tbody>
                     {styles.table.rows.map((row, index) => (
-                      <tr key={index}>{row.cells.map((cell, i) => <td key={i}>{cell}</td>)}</tr>
+                      <tr key={index}>{row.cells.map((cell, i) => <td key={i}>{renderCopy(cell)}</td>)}</tr>
                     ))}
                   </tbody>
-                </table>
+                  </table>
+                </div>
               ) : null}
               {styles.image ? (
                 <figure className="section-figure">
@@ -97,7 +99,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <div className="section-split">
               <div>
                 <h2 id={`h-${whyFree.id}`}>{whyFree.title}</h2>
-                <p className="section-lead">{whyFree.body}</p>
+                <p className="section-lead">{renderCopy(whyFree.body)}</p>
                 <ul className="points">
                   {(whyFree.items ?? []).map((item) => (
                     <li key={item.title}>
@@ -120,14 +122,14 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         {rest.map((s: PageSection) => (
           <section className="container section" key={s.id} id={s.id} aria-labelledby={`h-${s.id}`}>
             <h2 id={`h-${s.id}`}>{s.title}</h2>
-            <p className="section-lead">{s.body}</p>
+            <p className="section-lead">{renderCopy(s.body)}</p>
           </section>
         ))}
 
         {start ? (
           <section className="container closing" id={start.id} aria-labelledby={`h-${start.id}`}>
             <h2 id={`h-${start.id}`}>{start.title}</h2>
-            <p className="section-lead">{start.body}</p>
+            <p className="section-lead">{renderCopy(start.body)}</p>
             <Link href="#generator" className="btn-primary">{strings.citeNow}</Link>
           </section>
         ) : null}
