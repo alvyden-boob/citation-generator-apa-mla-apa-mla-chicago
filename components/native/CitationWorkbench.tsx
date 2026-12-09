@@ -23,16 +23,18 @@ import type {
   ListEntry,
   NoteKey,
   Provenance,
+  Run,
   SourceFields,
   SourceTypeKey,
   StageKey,
   StyleKey,
 } from "../../lib/citation/types";
+import { EMPTY_FIELDS } from "../../lib/citation/types";
 
 type ExportFormat = "plain" | "bibtex" | "csljson" | "copy";
 type UiStringKey = keyof UiStrings;
 
-const FIELD_KEYS: FieldKey[] = ["authors", "title", "container", "year", "volume", "issue", "pages", "url-doi"];
+const FIELD_KEYS: FieldKey[] = ["authors", "title", "container", "year", "volume", "issue", "pages", "url-doi", "date", "channel", "degree", "database"];
 
 type GenerateState = "empty" | "working" | "success" | "error";
 
@@ -47,6 +49,10 @@ const EMPTY_RAW: Record<FieldKey, string> = {
   issue: "",
   pages: "",
   "url-doi": "",
+  date: "",
+  channel: "",
+  degree: "",
+  database: "",
 };
 
 async function copyText(text: string): Promise<boolean> {
@@ -72,6 +78,21 @@ async function copyText(text: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+// Rich-text payload (owner request): the citation's runs as HTML — italics
+// kept as <em>, one paragraph with a hanging indent (left margin, negative
+// first-line indent) — so a paste into Word or Google Docs keeps the book,
+// journal and site-name italics and the indented list look.
+function richTextHtml(runs: Run[]): string {
+  const body = runs
+    .map((r) => (r.italic ? `<em>${escapeHtml(r.text)}</em>` : escapeHtml(r.text)))
+    .join("");
+  return `<p style="margin: 0 0 8px 0; padding-left: 36px; text-indent: -36px;">${body}</p>`;
 }
 
 const EXPORT_FILES: Record<"plain" | "bibtex" | "csljson", { filename: string; mime: string }> = {
@@ -152,6 +173,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     "exportCopiedStatus" | "exportEmpty" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
   >(null);
   const [exportCopied, setExportCopied] = useState(false);
+  const [richCopied, setRichCopied] = useState(false);
+  const [backupStatus, setBackupStatus] = useState<"backupExported" | "backupImported" | null>(null);
+  const [backupError, setBackupError] = useState(false);
   const titleRef = useRef<HTMLInputElement | null>(null);
   // The manual-field group opens itself when the error answer needs the
   // Title input; the visitor can open or close it any time.
@@ -204,6 +228,20 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     listRef.current = saved;
   }, []);
 
+  // Data backup (owner request): with a non-empty reference list, the browser
+  // asks before the page closes or navigates away, so clearing storage or
+  // moving devices never silently destroys the list. One prompt only — the
+  // site adds no other beforeunload handler.
+  useEffect(() => {
+    const handler = (e: BeforeUnloadEvent) => {
+      if (!listRef.current.length) return;
+      e.preventDefault();
+      e.returnValue = t.backupLeaveWarning;
+    };
+    window.addEventListener("beforeunload", handler);
+    return () => window.removeEventListener("beforeunload", handler);
+  }, [t]);
+
   // The share hook (owner request): a shared link carries the source, the
   // style and the type as query parameters, so the person who opens it sees
   // the same source already pasted and only presses Generate. Prefill only —
@@ -213,9 +251,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     const q = params.get("q");
     if (q) setQuery(q);
     const st = params.get("style");
-    if (st === "apa" || st === "mla" || st === "chicago") setStyle(st);
+    if (st === "apa" || st === "mla" || st === "chicago" || st === "ieee" || st === "harvard") setStyle(st);
     const ty = params.get("type");
-    if (ty === "website" || ty === "book" || ty === "journal" || ty === "ai") setSourceType(ty);
+    if (ty === "website" || ty === "book" || ty === "journal" || ty === "ai" || ty === "newspaper" || ty === "youtube" || ty === "thesis") setSourceType(ty);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -235,6 +273,10 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
       issue: r.issue.trim(),
       pages: r.pages.trim(),
       urlDoi: r["url-doi"].trim(),
+      date: r.date.trim(),
+      channel: r.channel.trim(),
+      degree: r.degree.trim(),
+      database: r.database.trim(),
     };
   }
 
@@ -413,6 +455,99 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     }
   }
 
+  // Rich-text copy (owner request): the same runs the page renders, carried
+  // as a text/html payload with <em> italics and a hanging indent plus the
+  // plain text. Pasting into Word or Google Docs keeps the book and journal
+  // italics; the plain copy beside it keeps working unchanged.
+  async function copyRichText() {
+    if (!result) return;
+    reportJob("copy");
+    const html = richTextHtml(result.formatted.runs);
+    const plain = result.formatted.text;
+    let ok = false;
+    try {
+      if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            "text/html": new Blob([html], { type: "text/html" }),
+            "text/plain": new Blob([plain], { type: "text/plain" }),
+          }),
+        ]);
+        ok = true;
+      }
+    } catch {
+      ok = false;
+    }
+    if (!ok) ok = await copyText(plain);
+    if (ok) {
+      setRichCopied(true);
+      window.setTimeout(() => setRichCopied(false), 2000);
+    }
+  }
+
+  // JSON backup (owner request): the whole reference list as one file the
+  // import button restores entry for entry, so clearing the browser or
+  // changing devices cannot destroy the work.
+  function exportBackup() {
+    const payload = JSON.stringify(
+      { version: 1, exportedAt: new Date().toISOString(), entries: listRef.current },
+      null,
+      2,
+    );
+    const saved = downloadTextFile(payload, "reference-backup.json", "application/json");
+    setBackupError(false);
+    setBackupStatus(saved ? "backupExported" : null);
+  }
+
+  async function importBackup(file: File) {
+    try {
+      const text = await file.text();
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(text);
+      } catch {
+        setBackupError(true);
+        setBackupStatus(null);
+        return;
+      }
+      // Accept both a bare entry array and the { version, entries } file the
+      // export button writes; entries pass the same checks loadList applies.
+      const candidate = Array.isArray(parsed)
+        ? parsed
+        : parsed && typeof parsed === "object" && Array.isArray((parsed as { entries?: unknown }).entries)
+          ? (parsed as { entries: unknown[] }).entries
+          : null;
+      if (!candidate) {
+        setBackupError(true);
+        setBackupStatus(null);
+        return;
+      }
+      const next: ListEntry[] = [];
+      for (const item of candidate) {
+        if (!item || typeof item !== "object") continue;
+        const e = item as Partial<ListEntry>;
+        if (typeof e.id !== "string" || typeof e.style !== "string" || typeof e.sourceType !== "string") continue;
+        if (!e.fields || typeof e.fields !== "object") continue;
+        next.push({
+          id: e.id,
+          style: e.style as StyleKey,
+          sourceType: e.sourceType as SourceTypeKey,
+          fields: { ...EMPTY_FIELDS, ...(e.fields as Partial<SourceFields>) },
+          provenance: (e.provenance ?? {}) as FieldProvenance,
+          addedAt: typeof e.addedAt === "number" ? e.addedAt : Date.now(),
+        });
+      }
+      listRef.current = next;
+      setList(next);
+      saveList(next);
+      setBackupError(false);
+      setBackupStatus("backupImported");
+    } catch {
+      setBackupError(true);
+      setBackupStatus(null);
+    }
+  }
+
   // The share hook (owner request orq_ri7alhswkf): a link that reopens the
   // tool with this exact query, style and source type filled in. On phones
   // the native share sheet carries it; on desktop the link is copied, and the
@@ -493,7 +628,22 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     issue: t.fieldNameIssue,
     pages: t.fieldNamePages,
     "url-doi": t.fieldNameUrlDoi,
+    date: t.fieldNameDate,
+    channel: t.fieldNameChannel,
+    degree: t.fieldNameDegree,
+    database: t.fieldNameDatabase,
   };
+
+  // The manual fields speak the source type's language: a newspaper's
+  // container is the paper's name, a thesis's is the university, a video's
+  // date is the upload date.
+  const containerFieldLabel =
+    sourceType === "newspaper"
+      ? t.containerLabelNewspaper
+      : sourceType === "thesis"
+        ? t.containerLabelThesis
+        : t.containerLabel;
+  const dateFieldLabel = sourceType === "youtube" ? t.dateLabelUpload : t.dateLabel;
 
   const isFilled = (f: SourceFields, k: FieldKey): boolean =>
     k === "authors" ? f.authors.length > 0 : k === "url-doi" ? !!f.urlDoi : !!f[k];
@@ -539,6 +689,8 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                           <option value="apa">{t.styleApa}</option>
                           <option value="mla">{t.styleMla}</option>
                           <option value="chicago">{t.styleChicago}</option>
+                          <option value="ieee">{t.styleIeee}</option>
+                          <option value="harvard">{t.styleHarvard}</option>
                         </select>
                       </div>
                       <div>
@@ -555,6 +707,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                           <option value="book">{t.sourceBook}</option>
                           <option value="journal">{t.sourceJournal}</option>
                           <option value="ai">{t.sourceAi}</option>
+                          <option value="newspaper">{t.sourceNewspaper}</option>
+                          <option value="youtube">{t.sourceYoutube}</option>
+                          <option value="thesis">{t.sourceThesis}</option>
                         </select>
                       </div>
                     </div>
@@ -606,7 +761,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             )}
             <div className="row-two">
               <div>
-                <label className="field-label" htmlFor="input-container">{t.containerLabel}</label>
+                <label className="field-label" htmlFor="input-container">{containerFieldLabel}</label>
                 <input
                   id="input-container"
                   className="field input"
@@ -689,6 +844,60 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                 />
               </div>
             </div>
+            <div className="row-two">
+              <div>
+                <label className="field-label" htmlFor="input-date">{dateFieldLabel}</label>
+                <input
+                  id="input-date"
+                  className="field input"
+                  type="text"
+                  data-tool-input="date"
+                  data-field="date"
+                  value={raw.date}
+                  onChange={(e) => onFieldChange("date", e.target.value)}
+                  placeholder={t.datePlaceholder}
+                />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="input-channel">{t.channelLabel}</label>
+                <input
+                  id="input-channel"
+                  className="field input"
+                  type="text"
+                  data-tool-input="channel"
+                  data-field="channel"
+                  value={raw.channel}
+                  onChange={(e) => onFieldChange("channel", e.target.value)}
+                  placeholder={t.channelPlaceholder}
+                />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="input-degree">{t.degreeLabel}</label>
+                <input
+                  id="input-degree"
+                  className="field input"
+                  type="text"
+                  data-tool-input="degree"
+                  data-field="degree"
+                  value={raw.degree}
+                  onChange={(e) => onFieldChange("degree", e.target.value)}
+                  placeholder={t.degreePlaceholder}
+                />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="input-database">{t.databaseLabel}</label>
+                <input
+                  id="input-database"
+                  className="field input"
+                  type="text"
+                  data-tool-input="database"
+                  data-field="database"
+                  value={raw.database}
+                  onChange={(e) => onFieldChange("database", e.target.value)}
+                  placeholder={t.databasePlaceholder}
+                />
+              </div>
+            </div>
           </div>
           </div>
           </details>
@@ -724,6 +933,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               <h3 className="result-heading">{t.resultHeading}</h3>
               <button type="button" className="btn-ghost" data-tool-action="copy-citation" onClick={() => void copyCitation()}>
                 {copied ? t.copiedButton : t.copyButton}
+              </button>
+              <button type="button" className="btn-ghost" data-tool-action="copy-citation-rich" onClick={() => void copyRichText()}>
+                {richCopied ? t.richCopiedButton : t.copyRichButton}
               </button>
               <button type="button" className="btn-ghost" data-tool-action="share-citation" onClick={() => void shareCitation()}>
                 {shared ? t.sharedButton : t.shareButton}
@@ -791,7 +1003,35 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                   {list.length ? t.exportReady : t.exportEmpty}
                 </button>
               </div>
+              <div className="capability-actions backup-controls">
+                <button type="button" className="btn-ghost btn-small" data-tool-action="backup-export" onClick={exportBackup}>
+                  {t.backupExportButton}
+                </button>
+                <label className="btn-ghost btn-small backup-import-label">
+                  {t.backupImportButton}
+                  <input
+                    type="file"
+                    accept="application/json,.json"
+                    className="backup-import-input"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) void importBackup(file);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+              </div>
             </div>
+            {backupStatus && (
+              <p className="export-status" role="status">
+                {t[backupStatus]}
+              </p>
+            )}
+            {backupError && (
+              <p className="tool-error" role="alert">
+                {t.backupImportError}
+              </p>
+            )}
             {exportStatus && (
               <p className="export-status" role="status">
                 {t[exportStatus]}

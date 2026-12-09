@@ -47,7 +47,7 @@
     {
       "id": "styles",
       "title": "Three styles, current editions",
-      "body": "Pick the style your assignment names from the Style menu. Each one follows its current edition, and this citation generator formats the same source fields into all three.",
+      "body": "Pick the style your assignment names from the Style menu: APA 7, MLA 9, Chicago, IEEE and Harvard. Each one follows its current edition or manual, and this citation generator formats the same source fields into all five.",
       "items": [
         {
           "title": "APA 7",
@@ -74,7 +74,7 @@
         },
         {
           "title": "Nothing to sign up for",
-          "body": "There is no account, no trial and no export cap. Every citation and all three styles are free, and so is the export — plain text, BibTeX or CSL JSON."
+          "body": "There is no account, no trial and no export cap. Every citation and all five styles are free, and so is the export — plain text, BibTeX or CSL JSON."
         },
         {
           "title": "Your list stays yours",
@@ -91,11 +91,11 @@
   "faq": [
     {
       "question": "Is this citation generator really free?",
-      "answer": "Yes. Every citation, every supported source type and all three styles are free, with no signup and no export cap. The generator runs in your browser; the only requests it makes are the public metadata lookups themselves, plus an anonymous note that a lookup happened — no source text or list is sent."
+      "answer": "Yes. Every citation, every supported source type and all five styles are free, with no signup and no export cap. The generator runs in your browser; the only requests it makes are the public metadata lookups themselves, plus an anonymous note that a lookup happened — no source text or list is sent."
     },
     {
       "question": "What kinds of sources can I cite?",
-      "answer": "Websites, books and journal articles are the three source types. Websites are the most common source and the easiest to get wrong — the [How to Cite a Website](/how-to-cite/website/) guide covers the awkward cases. A pasted URL, DOI, ISBN or partial title lets the citation generator fill the fields automatically; anything the lookup misses you can type into the manual fields — title, author, year, publisher, volume, issue, pages — before adding it to your list."
+      "answer": "Websites, books and journal articles are the source types visitors cite most; newspaper articles, YouTube videos and theses are supported too. Websites are the most common source and the easiest to get wrong — the [How to Cite a Website](/how-to-cite/website/) guide covers the awkward cases. A pasted URL, DOI, ISBN or partial title lets the citation generator fill the fields automatically; anything the lookup misses you can type into the manual fields — title, author, year, publisher, volume, issue, pages, date — before adding it to your list."
     },
     {
       "question": "Where is my reference list saved?",

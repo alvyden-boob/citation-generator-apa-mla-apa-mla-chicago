@@ -26,6 +26,10 @@ const fields = (over: Partial<SourceFields> = {}): SourceFields => ({
   issue: "",
   pages: "",
   urlDoi: "",
+  date: "",
+  channel: "",
+  degree: "",
+  database: "",
   ...over,
 });
 
@@ -114,6 +118,263 @@ const bookEntry: ListEntry = {
 const cslBook = exportList([bookEntry], "csljson");
 check("csljson: 'Cities of Glass'", cslBook.includes("Cities of Glass"), cslBook);
 check("bibtex: '@book' for book source", exportList([bookEntry], "bibtex").includes("@book"), exportList([bookEntry], "bibtex"));
+
+// — IEEE (IEEE Editorial Style Manual) —
+const ieeeBook = formatCitation(
+  fields({
+    authors: parseAuthorLines("Smith, John"),
+    title: "Book Title",
+    container: "City, State, USA: Publisher",
+    year: "2023",
+  }),
+  "ieee",
+  "book",
+);
+check("ieee: book 'J. Smith, Book Title'", ieeeBook.text.startsWith("J. Smith, Book Title"), ieeeBook.text);
+check("ieee: book 'City, State, USA: Publisher, 2023.'", ieeeBook.text.includes("City, State, USA: Publisher, 2023."), ieeeBook.text);
+check("ieee: in-text is the list number", ieeeBook.inText === "[1]", ieeeBook.inText);
+
+const ieeeJournal = formatCitation(
+  fields({
+    authors: parseAuthorLines("Author, Anne"),
+    title: "Reading in public",
+    container: "Journal of Media Studies",
+    year: "2020",
+    volume: "12",
+    issue: "3",
+    pages: "45-58",
+  }),
+  "ieee",
+  "journal",
+);
+check("ieee: journal 'A. Author, 'Reading in public,''", ieeeJournal.text.startsWith("A. Author, 'Reading in public,' Journal of Media Studies"), ieeeJournal.text);
+check("ieee: journal 'vol. 12, no. 3, pp. 45-58, 2020.'", ieeeJournal.text.includes(", vol. 12, no. 3, pp. 45-58, 2020."), ieeeJournal.text);
+
+const ieeeNews = formatCitation(
+  fields({
+    authors: parseAuthorLines("Author, A."),
+    title: "Article title",
+    container: "The Daily Gazette",
+    pages: "5",
+    date: "Jun. 14, 2023",
+  }),
+  "ieee",
+  "newspaper",
+);
+check("ieee: newspaper manual example", ieeeNews.text === "A. Author, 'Article title,' The Daily Gazette, p. 5, Jun. 14, 2023.", ieeeNews.text);
+
+const ieeeWeb = formatCitation(
+  fields({
+    authors: parseAuthorLines("Lee, Min"),
+    title: "Quiet skies",
+    container: "The Field Report",
+    year: "2021",
+    urlDoi: "https://fieldreport.example/quiet-skies",
+  }),
+  "ieee",
+  "website",
+);
+check("ieee: website 'M. Lee, 'Quiet skies,' The Field Report, 2021.'", ieeeWeb.text.startsWith("M. Lee, 'Quiet skies,' The Field Report, 2021."), ieeeWeb.text);
+check("ieee: website online marker + URL", ieeeWeb.text.includes("[Online]. Available: https://fieldreport.example/quiet-skies"), ieeeWeb.text);
+
+const ieeeYt = formatCitation(
+  fields({ channel: "Veritasium", title: "How engines work", year: "2023", urlDoi: "https://youtu.be/abc" }),
+  "ieee",
+  "youtube",
+);
+check("ieee: youtube channel, quoted title, YouTube, year", ieeeYt.text.startsWith("Veritasium, 'How engines work,' YouTube, 2023. [Online Video]. Available: https://youtu.be/abc"), ieeeYt.text);
+
+const ieeeThesis = formatCitation(
+  fields({
+    authors: parseAuthorLines("Doe, Jane"),
+    title: "Thesis title",
+    degree: "Ph.D. dissertation",
+    container: "MIT",
+    year: "2019",
+  }),
+  "ieee",
+  "thesis",
+);
+check("ieee: thesis manual example", ieeeThesis.text === "J. Doe, 'Thesis title,' Ph.D. dissertation, MIT, 2019.", ieeeThesis.text);
+
+// — Harvard (official Harvard guidance / Cite Them Right forms) —
+const harvardBook = formatCitation(
+  fields({
+    authors: parseAuthorLines("Smith, Jane"),
+    title: "Book Title",
+    container: "City: Publisher",
+    year: "2023",
+  }),
+  "harvard",
+  "book",
+);
+check("harvard: book 'Smith, J. (2023) Book Title. City: Publisher.'", harvardBook.text === "Smith, J. (2023) Book Title. City: Publisher.", harvardBook.text);
+check("harvard: in-text '(Smith, 2023)'", harvardBook.inText === "(Smith, 2023)", harvardBook.inText);
+
+const harvardJournal = formatCitation(
+  fields({
+    authors: parseAuthorLines("Smith, Jane"),
+    title: "Reading in public",
+    container: "Journal of Media Studies",
+    year: "2020",
+    volume: "12",
+    issue: "3",
+    pages: "45-58",
+  }),
+  "harvard",
+  "journal",
+);
+check("harvard: journal manual example", harvardJournal.text === "Smith, J. (2020) 'Reading in public', Journal of Media Studies, 12(3), pp. 45-58.", harvardJournal.text);
+check("harvard: journal name is an italic run", harvardJournal.runs.some((r) => r.italic && r.text === "Journal of Media Studies"), harvardJournal.runs);
+
+const harvardWeb = formatCitation(
+  fields({
+    authors: parseAuthorLines("Lee, Min"),
+    title: "Quiet skies",
+    container: "The Field Report",
+    year: "2021",
+    urlDoi: "https://fieldreport.example/quiet-skies",
+  }),
+  "harvard",
+  "website",
+);
+check("harvard: website 'Lee, M. (2021) 'Quiet skies', The Field Report.'", harvardWeb.text.startsWith("Lee, M. (2021) 'Quiet skies', The Field Report."), harvardWeb.text);
+check("harvard: website 'Available at:' URL", harvardWeb.text.includes("Available at: https://fieldreport.example/quiet-skies."), harvardWeb.text);
+
+const harvardYt = formatCitation(
+  fields({ channel: "ChannelName", title: "Video title", year: "2023", urlDoi: "https://youtu.be/x" }),
+  "harvard",
+  "youtube",
+);
+check("harvard: youtube manual example", harvardYt.text === "ChannelName (2023) 'Video title' [Online video]. Available at: https://youtu.be/x.", harvardYt.text);
+
+const harvardNews = formatCitation(
+  fields({
+    authors: parseAuthorLines("Author, A."),
+    title: "Article title",
+    container: "The Gazette",
+    date: "14 June",
+    pages: "5",
+    year: "2023",
+  }),
+  "harvard",
+  "newspaper",
+);
+check("harvard: newspaper 'Author, A. (2023) 'Article title', The Gazette, 14 June, p. 5.'", harvardNews.text === "Author, A. (2023) 'Article title', The Gazette, 14 June, p. 5.", harvardNews.text);
+
+const harvardThesis = formatCitation(
+  fields({
+    authors: parseAuthorLines("Raza, Aisha B."),
+    title: "Language and identity",
+    container: "University of Toronto",
+    degree: "PhD thesis",
+    database: "ProQuest",
+    year: "2021",
+  }),
+  "harvard",
+  "thesis",
+);
+check("harvard: thesis 'Raza, A. B. (2021) Language and identity. PhD thesis. University of Toronto. ProQuest.'", harvardThesis.text === "Raza, A. B. (2021) Language and identity. PhD thesis. University of Toronto. ProQuest.", harvardThesis.text);
+
+// — newspaper / YouTube / thesis in the three existing styles —
+const apaNews = formatCitation(
+  fields({
+    authors: parseAuthorLines("Author, A."),
+    title: "Article title",
+    container: "The Daily Gazette",
+    date: "June 14, 2023",
+    pages: "5",
+  }),
+  "apa",
+  "newspaper",
+);
+check("apa: newspaper '(2023, June 14). Article title. The Daily Gazette, p. 5.'", apaNews.text.includes("(2023, June 14). Article title. The Daily Gazette, p. 5."), apaNews.text);
+
+const apaYt = formatCitation(
+  fields({ channel: "Veritasium", title: "How engines work", date: "June 1, 2023", container: "YouTube", urlDoi: "https://youtu.be/abc" }),
+  "apa",
+  "youtube",
+);
+check("apa: youtube 'Veritasium (2023, June 1). How engines work [Video]. YouTube.'", apaYt.text.includes("(2023, June 1). How engines work [Video]. YouTube."), apaYt.text);
+
+const apaThesis = formatCitation(
+  fields({
+    authors: parseAuthorLines("Raza, Aisha B."),
+    title: "Language and identity",
+    container: "University of Toronto",
+    database: "ProQuest",
+    year: "2021",
+  }),
+  "apa",
+  "thesis",
+);
+check("apa: thesis manual example", apaThesis.text === "Raza, A. B. (2021). Language and identity [Doctoral dissertation, University of Toronto]. ProQuest.", apaThesis.text);
+
+const mlaNews = formatCitation(
+  fields({
+    authors: parseAuthorLines("Author, A."),
+    title: "Article title",
+    container: "The Daily Gazette",
+    date: "Jun. 14, 2023",
+    pages: "5",
+  }),
+  "mla",
+  "newspaper",
+);
+check("mla: newspaper 'The Daily Gazette, Jun. 14, 2023, p. 5.'", mlaNews.text.includes("The Daily Gazette, Jun. 14, 2023, p. 5."), mlaNews.text);
+
+const mlaYt = formatCitation(
+  fields({ channel: "Veritasium", title: "How engines work", container: "YouTube", date: "3 May 2023", urlDoi: "https://youtu.be/abc" }),
+  "mla",
+  "youtube",
+);
+check("mla: youtube 'Veritasium. 'How engines work.' YouTube, 3 May 2023.'", mlaYt.text.startsWith("Veritasium. ") && mlaYt.text.includes("YouTube, 3 May 2023."), mlaYt.text);
+
+const mlaThesis = formatCitation(
+  fields({
+    authors: parseAuthorLines("Okoro, Amara"),
+    title: "Language and identity",
+    container: "MIT",
+    degree: "PhD dissertation",
+    year: "2019",
+  }),
+  "mla",
+  "thesis",
+);
+check("mla: thesis '2019, MIT, PhD dissertation.'", mlaThesis.text.includes("2019, MIT, PhD dissertation."), mlaThesis.text);
+
+const chiNews = formatCitation(
+  fields({
+    authors: parseAuthorLines("Author, A."),
+    title: "Article title",
+    container: "The Daily Gazette",
+    date: "Jun. 14, 2023",
+    pages: "5",
+  }),
+  "chicago",
+  "newspaper",
+);
+check("chicago: newspaper 'A. Author, 'Article title,' The Daily Gazette, Jun. 14, 2023, p. 5.'", chiNews.text.startsWith("A. Author, ") && chiNews.text.includes("The Daily Gazette, Jun. 14, 2023, p. 5."), chiNews.text);
+
+const chiYt = formatCitation(
+  fields({ channel: "Veritasium", title: "How engines work", container: "YouTube", date: "3 May 2023" }),
+  "chicago",
+  "youtube",
+);
+check("chicago: youtube 'Veritasium, 'How engines work,' YouTube, 3 May 2023.'", chiYt.text.startsWith("Veritasium, ") && chiYt.text.includes("YouTube, 3 May 2023."), chiYt.text);
+
+const chiThesis = formatCitation(
+  fields({
+    authors: parseAuthorLines("Okoro, Amara"),
+    title: "Language and identity",
+    container: "MIT",
+    degree: "PhD dissertation",
+    year: "2019",
+  }),
+  "chicago",
+  "thesis",
+);
+check("chicago: thesis 'PhD dissertation, MIT, 2019.'", chiThesis.text.includes("PhD dissertation, MIT, 2019."), chiThesis.text);
 
 // recogniser
 check("recognise: bare DOI", recognizeQuery("10.1000/xyz-123").kind === "doi");
