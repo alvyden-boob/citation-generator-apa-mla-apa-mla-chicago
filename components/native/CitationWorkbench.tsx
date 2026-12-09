@@ -144,6 +144,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   const [result, setResult] = useState<ResultData | null>(null);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [shared, setShared] = useState(false);
   const [list, setList] = useState<ListEntry[]>([]);
   const [format, setFormat] = useState<ExportFormat>("plain");
   const [exportBlock, setExportBlock] = useState<string | null>(null);
@@ -201,6 +202,21 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     const saved = loadList();
     setList(saved);
     listRef.current = saved;
+  }, []);
+
+  // The share hook (owner request): a shared link carries the source, the
+  // style and the type as query parameters, so the person who opens it sees
+  // the same source already pasted and only presses Generate. Prefill only —
+  // the page never runs a lookup on its own.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    if (q) setQuery(q);
+    const st = params.get("style");
+    if (st === "apa" || st === "mla" || st === "chicago") setStyle(st);
+    const ty = params.get("type");
+    if (ty === "website" || ty === "book" || ty === "journal" || ty === "ai") setSourceType(ty);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const hasTitle = raw.title.trim().length > 0;
@@ -397,6 +413,49 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     }
   }
 
+  // The share hook (owner request orq_ri7alhswkf): a link that reopens the
+  // tool with this exact query, style and source type filled in. On phones
+  // the native share sheet carries it; on desktop the link is copied, and the
+  // button says so where the visitor is already looking.
+  function shareLink(): string | null {
+    if (!result) return null;
+    try {
+      const url = new URL(window.location.href);
+      url.search = "";
+      if (query.trim()) url.searchParams.set("q", query.trim());
+      url.searchParams.set("style", style);
+      url.searchParams.set("type", sourceType);
+      return url.toString();
+    } catch {
+      return null;
+    }
+  }
+
+  async function shareCitation() {
+    const link = shareLink();
+    if (!result || !link) return;
+    recordEvent("share_result", { style, source_type: sourceType });
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: document.title,
+          text: result.formatted.text,
+          url: link,
+        });
+        setShared(true);
+        window.setTimeout(() => setShared(false), 2000);
+        return;
+      } catch {
+        // A cancelled share sheet is not an error: fall through to copying.
+      }
+    }
+    const ok = await copyText(link);
+    if (ok) {
+      setShared(true);
+      window.setTimeout(() => setShared(false), 2000);
+    }
+  }
+
   async function copyExport() {
     if (!exportBlock) return;
     const ok = await copyText(exportBlock);
@@ -495,6 +554,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                           <option value="website">{t.sourceWebsite}</option>
                           <option value="book">{t.sourceBook}</option>
                           <option value="journal">{t.sourceJournal}</option>
+                          <option value="ai">{t.sourceAi}</option>
                         </select>
                       </div>
                     </div>
@@ -539,7 +599,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             </div>
             </div>
             {state === "error" && (
-              <div className="tool-error field-error" data-tool-output="error" role="alert">
+              <div className="tool-error field-error" data-tool-output="error" data-state="error" role="alert">
                 <strong>{t.errorLabel}: </strong>
                 {note ? t[note] : t.errorTitleMissing}
               </div>
@@ -659,11 +719,14 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
           </div>
         )}
         {state === "success" && result && (
-          <div className="citation-result" data-tool-output="citation">
+          <div className="citation-result" data-tool-output="citation" data-state={state}>
             <div className="result-top">
               <h3 className="result-heading">{t.resultHeading}</h3>
               <button type="button" className="btn-ghost" data-tool-action="copy-citation" onClick={() => void copyCitation()}>
                 {copied ? t.copiedButton : t.copyButton}
+              </button>
+              <button type="button" className="btn-ghost" data-tool-action="share-citation" onClick={() => void shareCitation()}>
+                {shared ? t.sharedButton : t.shareButton}
               </button>
             </div>
             <p className="citation-full">
@@ -742,7 +805,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                     {exportCopied ? t.exportCopied : t.exportCopy}
                   </button>
                 </div>
-                <pre className="export-block" data-export-block data-tool-output="export">
+                <pre className="export-block" data-export-block data-tool-output="export" data-state="result">
                   {exportBlock}
                 </pre>
               </div>

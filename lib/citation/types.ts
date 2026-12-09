@@ -2,7 +2,7 @@
 // server and inside "use client" components.
 
 export type StyleKey = "apa" | "mla" | "chicago";
-export type SourceTypeKey = "website" | "book" | "journal";
+export type SourceTypeKey = "website" | "book" | "journal" | "ai";
 export type Provenance = "manual" | "found" | "assumed";
 
 /** The fields one citation is built from. Keyed by the tool spec's input ids. */
