@@ -6,21 +6,12 @@ import type { NativeRouteProps } from "./registry";
 import CitationWorkbench from "./CitationWorkbench";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { renderCopy } from "./page-parts";
 import type { PageSection } from "@/lib/content";
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const strings = uiStringsFor(config.language);
-  const brandName = config.brandName;
   const section = (id: string) => content.sections.find((s) => s.id === id);
-
-  const chromeProps = {
-    brandName,
-    nav: config.nav.map((link) => ({ label: link.label, href: link.href })),
-    cta: strings.citeNow ? { label: strings.citeNow, href: "#generator" } : { label: strings.citeNow, href: "#generator" },
-    menuLabels: { open: strings.menuOpen, close: strings.menuClose },
-    groups: (config as unknown as { footerGroups?: { title: string; links: { label: string; href: string }[] }[] }).footerGroups ?? [],
-    note: config.footerNote ?? null,
-  };
 
   const howItWorks = section("how-it-works");
   const styles = section("styles");
@@ -33,17 +24,12 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   return (
     <>
       <a href="#generator" className="skip-link">{strings.skipToContent}</a>
-      <SiteHeader
-        brandName={chromeProps.brandName}
-        nav={chromeProps.nav}
-        cta={chromeProps.cta}
-        menuLabels={chromeProps.menuLabels}
-      />
+      <SiteHeader config={config} />
       <main>
         <section className="hero container" aria-labelledby="page-h1">
           <div className="hero-tool">
             <h1 id="page-h1">{content.h1}</h1>
-            <p className="hero-lede">{content.heroText}</p>
+            <p className="hero-lede">{renderCopy(content.heroText)}</p>
             <CitationWorkbench strings={strings} />
           </div>
           {content.hero ? (
@@ -64,7 +50,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 {(howItWorks.steps ?? []).map((step) => (
                   <li key={step.title}>
                     <strong>{step.title}</strong>
-                    <p>{step.body}</p>
+                    <p>{renderCopy(step.body)}</p>
                   </li>
                 ))}
               </ol>
@@ -116,7 +102,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   {(whyFree.items ?? []).map((item) => (
                     <li key={item.title}>
                       <strong>{item.title}</strong>
-                      <span>{item.body}</span>
+                      <span>{renderCopy(item.body)}</span>
                     </li>
                   ))}
                 </ul>
@@ -152,13 +138,15 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             {content.faq.map((item) => (
               <details key={item.question} className="faq-item">
                 <summary>{item.question}</summary>
-                <p>{item.answer}</p>
+                <p>{renderCopy(item.answer)}</p>
               </details>
             ))}
           </section>
         ) : null}
       </main>
-      <SiteFooter brandName={chromeProps.brandName} groups={chromeProps.groups} note={chromeProps.note} />
+      <SiteFooter config={config} />
     </>
   );
 }
+
+

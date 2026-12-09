@@ -1,1 +1,8 @@
-{}
+{
+  "/images/hero-study-desk.png": {
+    "src": "/images/derived/share/hero-study-desk.74b2b215.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "74b2b215320ebaa664f5dcb07e5858723a702450d34708d6f04cc0bc7fe22d77"
+  }
+}

@@ -1,27 +1,23 @@
 "use client";
 
-// The site's shared header and footer. Every word comes in through props from
-// the page (the page reads lib/site-config on the server); this client file
-// never imports site-config itself.
+// The site's shared header and footer. The page passes the site's config
+// (read on the server from lib/site-config) plus the visitor's path; this
+// client file never imports site-config itself.
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import type { SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
 
-export type ChromeLink = { label: string; href: string };
-export type ChromeGroup = { title: string; links: ChromeLink[] };
-
-type HeaderProps = {
-  brandName: string;
-  nav: ChromeLink[];
-  cta: { label: string; href: string };
-  menuLabels: { open: string; close: string };
+export type SiteHeaderProps = {
+  config: SiteConfig;
+  /** The page's own path, when the router's pathname is not authoritative. */
+  currentPath?: string;
 };
 
-type FooterProps = {
-  brandName: string;
-  groups: ChromeGroup[];
-  note: string | null;
+export type SiteFooterProps = {
+  config: SiteConfig;
 };
 
 function isActive(pathname: string, href: string): boolean {
@@ -30,63 +26,67 @@ function isActive(pathname: string, href: string): boolean {
   return a === b || (b !== "/" && a.startsWith(b));
 }
 
-function NormalizedLink({ link, current, className, children }: {
-  link: ChromeLink; current: boolean; className?: string; children?: React.ReactNode;
-}) {
+function ChromeLink({ link, current }: { link: { label: string; href: string }; current: boolean }) {
   return (
-    <Link href={link.href} className={className} aria-current={current ? "page" : undefined}>
-      {children ?? link.label}
+    <Link href={link.href} aria-current={current ? "page" : undefined}>
+      {link.label}
     </Link>
   );
 }
 
-export function SiteHeader({ brandName, nav, cta, menuLabels }: HeaderProps) {
-  const pathname = usePathname() ?? "/";
+export function SiteHeader({ config, currentPath }: SiteHeaderProps) {
+  const routerPath = usePathname();
+  const pathname = currentPath ?? routerPath ?? "/";
+  const strings = uiStringsFor(config.language);
   const [open, setOpen] = useState(false);
-  const allLinks = [...nav, cta];
+  const ctaHref = "/#generator";
+  const allLinks = [...config.nav, { label: strings.citeNow, href: ctaHref }];
   return (
     <header className="site-header">
       <div className="container header-row">
-        <Link href="/" className="brand" aria-label={brandName}>
-          {brandName}
-          <span className="brand-tick" aria-hidden="true">✓</span>
+        <Link href="/" className="brand" aria-label={config.brandName}>
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
+          ) : null}
+          <span className="brand-name">{config.brandName}</span>
         </Link>
         <nav className="nav-links" aria-label="Main">
-          {nav.map((link) => (
-            <NormalizedLink key={link.href} link={link} current={isActive(pathname, link.href)} />
+          {config.nav.map((link) => (
+            <ChromeLink key={link.href} link={link} current={isActive(pathname, link.href)} />
           ))}
         </nav>
         <div className="header-cta">
-          <Link href={cta.href} className="btn btn-primary">{cta.label}</Link>
+          <Link href={ctaHref} className="btn btn-primary header-cta-link">{strings.citeNow}</Link>
         </div>
         <button
           type="button"
-          className="btn btn-secondary menu-btn"
+          className="menu-btn"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? menuLabels.close : menuLabels.open}
+          {open ? strings.menuClose : strings.menuOpen}
         </button>
       </div>
-      {open && (
+      {open ? (
         <nav className="mobile-menu" id="mobile-menu" aria-label="Main">
           {allLinks.map((link) => (
-            <NormalizedLink key={link.href} link={link} current={isActive(pathname, link.href)} />
+            <ChromeLink key={link.href} link={link} current={isActive(pathname, link.href)} />
           ))}
         </nav>
-      )}
+      ) : null}
     </header>
   );
 }
 
-export function SiteFooter({ brandName, groups, note }: FooterProps) {
+export function SiteFooter({ config }: SiteFooterProps) {
+  const groups = config.footerGroups ?? [];
   return (
     <footer className="site-footer">
       <div className="container">
         <div className="footer-cols">
           {groups.map((group) => (
-            <div key={group.title}>
+            <div key={group.title} className="footer-col">
               <h3>{group.title}</h3>
               <ul>
                 {group.links.map((link) => (
@@ -99,9 +99,7 @@ export function SiteFooter({ brandName, groups, note }: FooterProps) {
           ))}
         </div>
         <div className="footer-smallprint">
-          <p>
-            © {new Date().getFullYear()} {brandName}. {note}
-          </p>
+          <p>© {new Date().getFullYear()} {config.brandName}. {config.footerNote}</p>
         </div>
       </div>
     </footer>
