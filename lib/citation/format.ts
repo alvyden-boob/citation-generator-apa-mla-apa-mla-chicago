@@ -103,7 +103,9 @@ function appendUrl(runs: Run[], url: string): void {
     return;
   }
   const trimmed = last.text.trimEnd();
-  if (!/[.!?]$/.test(trimmed)) last.text = `${trimmed}.`;
+  // A closing quote after the full stop still counts as terminal
+  // punctuation ("…garden." not "…garden.”.").
+  if (!/[.!?”’]$/.test(trimmed)) last.text = `${trimmed}.`;
   else last.text = trimmed;
   runs.push({ text: ` ${url}` });
 }
@@ -167,13 +169,15 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
     } else {
       pushPlain(runs, `\u201C${title}.\u201D `);
       if (container) pushItalic(runs, container);
-      pushPlain(
-        runs,
-        `${volume ? `, vol. ${volume}` : ""}${issue ? `, no. ${issue}` : ""}${
-          year ? `, ${year}` : ""
-        }${pages ? `, pp. ${pages}` : ""}.`,
-      );
-      if (url) runs.push({ text: `, ${url}.` });
+      // Assemble the tail so an empty field never leaves a stray comma
+      // (an AI chat or a bare web page has no container, volume or pages).
+      const segs: string[] = [];
+      if (volume) segs.push(`vol. ${volume}`);
+      if (issue) segs.push(`no. ${issue}`);
+      if (year) segs.push(year);
+      if (pages) segs.push(`pp. ${pages}`);
+      if (url) segs.push(url);
+      pushPlain(runs, segs.length ? `${container ? ", " : " "}${segs.join(", ")}.` : ".");
     }
   } else {
     // Chicago note style: the form pasted into a footnote.
@@ -185,7 +189,11 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
       pushPlain(runs, tail ? ` (${tail}).` : ".");
     } else {
       if (natural) pushPlain(runs, `${natural}, `);
-      pushPlain(runs, `\u201C${title},\u201D `);
+      // A bare source (an AI chat reply, a page with no container or year)
+      // closes the quoted title with its full stop; anything after it takes
+      // the comma before the next element.
+      const hasTail = Boolean(container || year);
+      pushPlain(runs, `\u201C${title}${hasTail ? "," : "."}\u201D `);
       if (sourceType === "journal") {
         if (container) {
           pushItalic(runs, container);
@@ -195,6 +203,8 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
               pages ? `: ${pages}` : ""
             }.`,
           );
+        } else if (year) {
+          pushPlain(runs, `${year}.`);
         }
       } else if (container) {
         pushItalic(runs, container);
