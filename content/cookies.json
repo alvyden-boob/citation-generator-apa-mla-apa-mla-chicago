@@ -1,0 +1,40 @@
+{
+  "title": "Cookie Policy – Citation Generator",
+  "description": "How Citation Generator handles cookies and browser storage: the tool runs in your browser, and what it keeps there.",
+  "h1": "Cookie Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "storage-we-use",
+      "title": "Storage this site uses",
+      "body": "Citation Generator is a browser-based tool. When you paste a URL, DOI, ISBN or title, the lookup and the citation are built on your device, and the input is not written to a server. The site itself sets no advertising or analytics cookies."
+    },
+    {
+      "id": "browser-storage",
+      "title": "Your browser's local storage",
+      "body": "To keep the tool usable between visits, it may store small entries in your browser's local storage, such as the citation style you last chose. Each citation example you generate stays on your screen until you copy it or close the tab. This storage stays on your device; clearing your browser data removes it. It never travels to us and no in-text citation or reference you build is stored anywhere we could read."
+    },
+    {
+      "id": "third-parties",
+      "title": "Third parties and cookies",
+      "body": "The site carries no ad networks or tracking scripts, so no third party sets cookies through these pages. If the site ever adds a feature that changes this, the change is described here and in our [privacy policy](/privacy/) first."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies in your browser",
+      "body": "You can block or delete cookies in your browser settings at any time. Doing so does not break the tool: generation works with storage disabled, you simply re-select your style on your next visit."
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "Changes and questions",
+      "body": "If this policy changes, the date of the latest revision appears at the top of this page. Questions about cookies, storage or anything else can go through the message form on our [contact page](/contact/), and we answer what the tool can and cannot explain. See also our [privacy policy](/privacy/) for how any data you send through that form is handled."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "url": "https://citationgeneratoronline.com/cookies/"
+  }
+}

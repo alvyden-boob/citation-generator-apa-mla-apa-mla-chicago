@@ -1,0 +1,581 @@
+{
+  "title": "How to Cite Sources – APA, MLA & Chicago Examples",
+  "description": "Learn how to cite sources in APA 7, MLA 9 and Chicago style, with worked examples for websites, books and journal articles — then generate the citation free.",
+  "h1": "How to Cite Sources in APA, MLA & Chicago",
+  "heroText": "Every quote, paraphrase and fact you take from someone else needs a citation that says where it came from. This guide shows how to cite sources in each of the three major styles, what changes between them, and which details to gather before you start. If you already know your source type, paste its URL, DOI, ISBN or a plain title into the [free citation generator](/) and check the result against the examples here.",
+  "ctas": [
+    {
+      "label": "Generate a citation now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how to cite a website",
+      "href": "/how-to-cite/website/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "What a citation must say",
+      "body": "A citation answers three questions: who made the source, what it is called, and where a reader can find it. Each style packs those answers differently. APA 7 puts the year right after the author and collects entries in a reference list; it is the default in psychology, education and the sciences, and its in-text form is (Author, year). MLA 9 drops the year from the in-text mention, uses page numbers instead, and calls the list Works Cited; it is the norm in literature and other humanities. Chicago style relies on numbered footnotes backed by a bibliography, which history departments prefer.\n\nYou do not need to memorise any of this. Pick the style your instructor or publisher asked for, gather what the source gives you, and let the [APA generator](/apa-citation-generator/), [MLA generator](/mla-citation-generator/) or [Chicago generator](/chicago-citation-generator/) assemble the entry: it detects whether you pasted a URL, DOI, ISBN or a plain title, resolves the metadata, shows which fields it found and which are missing, and returns editable text. The sections below cover the source types students cite most, so you can spot a wrong field before you paste."
+    },
+    {
+      "id": "source-type-list",
+      "title": "Citing each source type",
+      "body": "The details a style asks for barely change from one source type to the next; what changes is where they sit in the entry. Work through the type you have below, then generate the entry and read it against the source.",
+      "items": [
+        {
+          "title": "A website",
+          "body": "Needs the author, page title, site name, date and URL. The worked examples for all three styles are on [our website citation guide](/how-to-cite/website/)."
+        },
+        {
+          "title": "A book",
+          "body": "Needs the author, title, publisher and year. An ISBN on the copyright page lets the generator fill those four fields for you."
+        },
+        {
+          "title": "A journal article",
+          "body": "Needs the authors, article title, journal name, volume, issue, page range and, for online articles, the DOI. A DOI resolves the whole entry in one paste."
+        },
+        {
+          "title": "Media and images",
+          "body": "Songs, films, TV episodes and artworks are citable too; each style adds a container or a medium where you found them."
+        }
+      ],
+      "table": {
+        "caption": "Source types MLA 9 recognizes, from the MLA Style Center's own citations-by-format list",
+        "columns": [
+          "Source type",
+          "Category"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Book by one author",
+              "Books"
+            ],
+            "status": "working",
+            "recordKey": "book-one-author",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Book by an unknown author",
+              "Books"
+            ],
+            "status": "working",
+            "recordKey": "book-unknown-author",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Edited book",
+              "Books"
+            ],
+            "status": "working",
+            "recordKey": "edited-book",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Article on a website",
+              "Online works"
+            ],
+            "status": "working",
+            "recordKey": "article-website",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Book on a website",
+              "Online works"
+            ],
+            "status": "working",
+            "recordKey": "book-website",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Journal article in a database",
+              "Online works"
+            ],
+            "status": "working",
+            "recordKey": "journal-database",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Song from an album",
+              "Songs and recordings"
+            ],
+            "status": "working",
+            "recordKey": "song-album",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Painting viewed online",
+              "Images"
+            ],
+            "status": "working",
+            "recordKey": "painting-online",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "how-to-cite-directory",
+      "title": "How to Cite",
+      "body": "",
+      "table": {
+        "columns": [
+          "Name",
+          "category",
+          "citation-type",
+          "name",
+          "example-title"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Book by One Author",
+              "Books",
+              "book",
+              "",
+              "Wolf Hall"
+            ],
+            "recordKey": "rec_book-by-one-author",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "Book by an Unknown Author",
+              "Books",
+              "book",
+              "",
+              "Beowulf"
+            ],
+            "recordKey": "rec_book-by-an-unknown-author",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "An Edited Book",
+              "Books",
+              "edited book",
+              "",
+              "Mexican Literature in Theory"
+            ],
+            "recordKey": "rec_an-edited-book",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "Article on a Website",
+              "Online Works",
+              "article on a website",
+              "",
+              "The Death of the Artist—and the Birth of the Creative Entrepreneur"
+            ],
+            "recordKey": "rec_article-on-a-website",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "Book on a Website",
+              "Online Works",
+              "book on a website",
+              "",
+              "The Masque of the Red Death"
+            ],
+            "recordKey": "rec_book-on-a-website",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "Journal Article in a Database",
+              "Online Works",
+              "journal article in a database",
+              "",
+              "Questions of Transport: Reading Primo Levi Reading Dante"
+            ],
+            "recordKey": "rec_journal-article-in-a-database",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "Song from an Album",
+              "Songs, Recordings, and Performances",
+              "song from an album",
+              "",
+              ""
+            ],
+            "recordKey": "rec_song-from-an-album",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "Song on a Website",
+              "Songs, Recordings, and Performances",
+              "song on a website",
+              "",
+              ""
+            ],
+            "recordKey": "rec_song-on-a-website",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "Concert Attended in Person",
+              "Songs, Recordings, and Performances",
+              "concert attended in person",
+              "",
+              ""
+            ],
+            "recordKey": "rec_concert-attended-in-person",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "A Movie Viewed in Person",
+              "Movies, Videos, and Television Shows",
+              "movie viewed in person",
+              "",
+              "Opening Night"
+            ],
+            "recordKey": "rec_a-movie-viewed-in-person",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "A Movie Viewed Online",
+              "Movies, Videos, and Television Shows",
+              "movie viewed online",
+              "",
+              "Sanctuary"
+            ],
+            "recordKey": "rec_a-movie-viewed-online",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "A Television Show Episode Viewed on Physical Media",
+              "Movies, Videos, and Television Shows",
+              "television show viewed on physical media",
+              "",
+              ""
+            ],
+            "recordKey": "rec_a-television-show-episode-viewed-on-physical-media",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "A Photograph Viewed in Person",
+              "Images",
+              "photograph viewed in person",
+              "",
+              "Alfred, Lord Tennyson"
+            ],
+            "recordKey": "rec_a-photograph-viewed-in-person",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "A Painting Viewed Online",
+              "Images",
+              "painting viewed online",
+              "",
+              "The Train"
+            ],
+            "recordKey": "rec_a-painting-viewed-online",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "An Untitled Image from a Print Magazine",
+              "Images",
+              "untitled image from a print magazine",
+              "",
+              ""
+            ],
+            "recordKey": "rec_an-untitled-image-from-a-print-magazine",
+            "evidenceRefs": [
+              "ev_040"
+            ],
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              ".github/ workflows",
+              "",
+              "",
+              ".github/ workflows",
+              ""
+            ],
+            "recordKey": "rec_github-workflows",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "build",
+              "",
+              "",
+              "build",
+              ""
+            ],
+            "recordKey": "rec_build",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "samples",
+              "",
+              "",
+              "samples",
+              ""
+            ],
+            "recordKey": "rec_samples",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "src",
+              "",
+              "",
+              "src",
+              ""
+            ],
+            "recordKey": "rec_src",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              ".gitignore",
+              "",
+              "",
+              ".gitignore",
+              ""
+            ],
+            "recordKey": "rec_gitignore",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "Dockerfile",
+              "",
+              "",
+              "Dockerfile",
+              ""
+            ],
+            "recordKey": "rec_dockerfile",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "LICENSE",
+              "",
+              "",
+              "LICENSE",
+              ""
+            ],
+            "recordKey": "rec_license",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "Makefile",
+              "",
+              "",
+              "Makefile",
+              ""
+            ],
+            "recordKey": "rec_makefile",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "README.md",
+              "",
+              "",
+              "README.md",
+              ""
+            ],
+            "recordKey": "rec_readme-md",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "compile.sh",
+              "",
+              "",
+              "compile.sh",
+              ""
+            ],
+            "recordKey": "rec_compile-sh",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          },
+          {
+            "cells": [
+              "logo.png",
+              "",
+              "",
+              "logo.png",
+              ""
+            ],
+            "recordKey": "rec_logo-png",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-02T19:08:00.632Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02T19:08:00.632Z"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a DOI, and do I need one?",
+      "answer": "A DOI (digital object identifier) is a permanent link to a journal article or book chapter, written like 10.xxxx/suffix. It is better than a URL because it keeps working when a publisher moves the page. If your article has one, paste it into the citation generator and it fills the entry; if not, use the article URL."
+    },
+    {
+      "question": "What is a hanging indent?",
+      "answer": "The second and later lines of each entry in a reference list or works cited are indented half an inch while the first line sits flush. Both APA 7 and MLA 9 require it. Word processors do this with a paragraph setting, not by pressing space, so format it after you paste the entry."
+    },
+    {
+      "question": "Do I cite a source in the text and in the list?",
+      "answer": "Yes. Every source you quote or paraphrase gets a short in-text mention, such as (Mantel, 2010) in APA 7 or (Mantel 42) in MLA 9, and a full entry in the reference list or works cited. The list never contains a source the text never mentions."
+    },
+    {
+      "question": "How does the autocite lookup work?",
+      "answer": "Paste a URL, DOI, ISBN or title and the generator detects which one it is, looks up the source's metadata in your browser, and shows you which fields it found and which are missing. Nothing is filled silently: you see the result and can edit any field before copying."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Citation Generator",
+        "item": "https://citationgeneratoronline.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "How to Cite Sources",
+        "item": "https://citationgeneratoronline.com/how-to-cite/"
+      }
+    ]
+  }
+}

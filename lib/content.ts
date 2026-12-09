@@ -156,25 +156,14 @@ function stripEvidenceMarkers(value: string): string {
 }
 
 function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page");
+  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
-  // Authored paragraph breaks survive sanitizing: each paragraph runs the
-  // sentence pipeline on its own, then paragraphs rejoin on \n\n — the native
-  // guide pages split item bodies into one <p> per authored paragraph. The
-  // old single-pass joiner flattened every authored break into a space, so a
-  // restructured body rendered as one run-together <p>.
-  return normalized
-    .split(/\n{2,}/)
-    .map((paragraph) =>
-      (paragraph.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-        .map((sentence) => sentence.trim())
-        .filter(Boolean)
-        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-        .join(" ")
-        .trim(),
-    )
+  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+    .map((sentence) => sentence.trim())
     .filter(Boolean)
-    .join("\n\n");
+    .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+    .join(" ")
+    .trim();
 }
 
 export function sanitizePageContent(page: PageContent): PageContent {

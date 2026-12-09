@@ -4,9 +4,6 @@
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
 import "./globals.css";
-import "./site.css";
-import "./legal-contact.css";
-import { AnalyticsTags } from "../components/site/Analytics";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -14,11 +11,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      {children}
-      {/* The owner's analytics (lib/site-config.json analyticsTags), production only. */}
-      <AnalyticsTags />
-    </>
-  );
+  return children;
 }

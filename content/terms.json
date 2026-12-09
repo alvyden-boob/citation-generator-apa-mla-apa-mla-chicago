@@ -1,45 +1,39 @@
 {
-  "title": "Terms of Use | Free Citation Generator (APA, MLA & Chicago)",
-  "description": "Terms for using this free citation generator: acceptable use, the accuracy boundary you should know before submitting, and the limits of our responsibility.",
+  "title": "Terms of Use",
+  "description": "The terms for using Citation Generator: what the service does, its independence from the style bodies, acceptable use, and limits of liability.",
   "h1": "Terms of Use",
-  "heroText": "These terms cover your use of this free citation generator. The short version: use it honestly, check its output before you rely on it, and remember it is a formatting aid, not a guarantee.",
-  "ctas": [],
+  "heroText": "By using Citation Generator you agree to the terms below. They are short, because the service is: a free tool that formats citations you remain responsible for checking.",
+  "ctas": [
+    {
+      "label": "Back to the generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
+      "id": "service",
+      "title": "The service",
+      "body": "Citation Generator turns a URL, DOI, ISBN or title into a citation in APA 7, MLA 9 or Chicago style. The tool is free and carries no paid tiers, so there is nothing to bill or refund. Metadata is resolved with automatic lookups and shown to you before use, and the final entry is your responsibility to verify against the source."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "This site is an independent tool run by its owner. It is not affiliated with, endorsed by, or connected to the American Psychological Association, the Modern Language Association, or the University of Chicago Press; the APA, MLA and Chicago style names are used only to describe the output formats."
+    },
+    {
       "id": "acceptable-use",
-      "title": "Using this site",
-      "body": "You may use the generator for your own coursework and research. Do not attempt to disrupt the site, abuse the public metadata services it relies on, or misrepresent the tool as your own product."
+      "title": "Acceptable use and liability",
+      "body": "Use the site for real citation work, not for automated abuse such as bulk scripted requests that degrade the service for others. To the fullest extent the law allows, the site's owner is not liable for losses arising from use of the tool or reliance on a generated citation. Questions about these terms go through the [contact form](/contact/)."
     },
     {
-      "id": "accuracy-boundary",
-      "title": "Accuracy of the output",
-      "body": "The citations this tool produces are a formatting aid. Fields filled by lookup are labelled as found or assumed, and you remain responsible for verifying every field against your actual source before submitting work. This site offers no warranty that a citation is correct or complete."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "What this site is not",
-      "body": "This site is an independent free tool run by its owner. It is not affiliated with, endorsed by or connected to the APA, MLA or Chicago style authorities, or any citation-service company."
-    },
-    {
-      "id": "liability",
-      "title": "Limits of responsibility",
-      "body": "The site is provided as is. To the fullest extent the law allows, its owner is not liable for lost marks, academic penalties or other losses arising from citations you did not verify."
-    },
-    {
-      "id": "termination",
-      "title": "Ending your access",
-      "body": "You can stop using the site at any time; deleting your browser data removes everything of yours. The owner may limit or end access to the site for abuse of the terms above."
-    },
-    {
-      "id": "billing-refunds",
-      "title": "Billing & Refunds",
-      "body": "Right now every feature on this site is completely free. We do not charge for anything — there are no paid subscriptions or premium services at this time, and no completed payment or refund transactions exist to report. When paid features launch, the Pro plan will cost USD $4.99 per month. It includes a 7-day free trial, and if you have not used the service within those 7 days you may request a full refund. You can cancel at any time, and cancelling stops all future charges. Refunds follow the policy shown on the pricing page at the time of your purchase."
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "These terms may be updated on this page. Continuing to use the site after a change means you accept the updated terms."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Use",
-    "url": "https://site.example/terms/"
+    "@type": "WebPage"
   }
 }

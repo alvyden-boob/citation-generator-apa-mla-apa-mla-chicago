@@ -1,0 +1,102 @@
+{
+  "title": "APA Citation Generator – Free APA 7 Citations & References",
+  "description": "Paste a URL, DOI, ISBN or title and get a free APA 7 citation in seconds. Shows found and missing fields, editable output, no sign-up.",
+  "h1": "APA Citation Generator: Free APA 7 Citations",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Generate my APA 7 citation",
+      "href": "/apa-citation-generator/",
+      "primary": true
+    },
+    {
+      "label": "Cite in MLA instead",
+      "href": "/mla-citation-generator/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "generator",
+      "title": "Paste a source, get an APA 7 citation",
+      "body": "This is the citation generator preset to APA 7th edition. Paste a website URL, a DOI, an ISBN or a partial title and it returns a paste-ready citation and reference list entry, showing which fields it found and which you should check. For worked examples of one source type, start with [how to cite a website](/how-to-cite/website/)."
+    },
+    {
+      "id": "apa-templates",
+      "title": "APA 7 by source type",
+      "body": "Each source type follows the same author–date pattern. The generator fills the pattern from your paste; these are the shapes it works from.",
+      "items": [
+        {
+          "title": "Journal article",
+          "body": "Author, A. A. (Year). Title of article. Journal Name, Volume(Issue), pages. https://doi.org/xxxx — paste the DOI or article title and the rest is looked up for you."
+        },
+        {
+          "title": "Website page",
+          "body": "Author, A. A. (Year, Month Day). Title of page. Site Name. URL — paste the page address; if no date is published, the tool marks the field so you can add (n.d.)."
+        },
+        {
+          "title": "Book",
+          "body": "Author, A. A. (Year). Title of work. Publisher. — paste the ISBN and the title, year and publisher are filled in from the book record."
+        },
+        {
+          "title": "Edited book chapter",
+          "body": "Author, A. A. (Year). Title of chapter. In E. E. Editor (Ed.), Title of book (pp. xx–xx). Publisher. — less common, but the same found-versus-missing check applies."
+        }
+      ]
+    },
+    {
+      "id": "apa-in-text",
+      "title": "APA in-text citations",
+      "body": "APA 7 pairs every reference list entry with an author–date citation in the text. The generator formats both halves from the same source.",
+      "steps": [
+        {
+          "title": "Paraphrase",
+          "body": "Put the author and year in parentheses at the end of the sentence: (Mantel, 2010). Two authors take both names; three or more take the first plus et al."
+        },
+        {
+          "title": "Direct quote",
+          "body": "Add the page number: (Mantel, 2010, p. 3). The citation generator includes page numbers in the reference fields when the source provides them."
+        },
+        {
+          "title": "No author",
+          "body": "Start with the title, shortened, in quotation marks for articles or italics for books, then the year. The tool flags a missing author rather than inventing one."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Make your first citation",
+      "body": "Paste a DOI, URL, ISBN or title into the generator above and copy your finished APA 7 citation into your reference list."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What version of APA does this generator use?",
+      "answer": "APA 7th edition, the current version of the Publication Manual of the American Psychological Association. It is the edition most universities now require, and the one [APA Style](https://apastyle.apa.org/) publishes guidance for."
+    },
+    {
+      "question": "Is there a limit on how many APA citations I can make?",
+      "answer": "No. The tool is free with no cap, and each citation is made in your own browser, so there is nothing to run out of."
+    },
+    {
+      "question": "How do I cite a journal article with no DOI in APA 7?",
+      "answer": "Use the article's URL where the DOI would go. If the article comes from an academic research database, APA 7 says no URL is needed; paste the title and the generator sets up whichever case applies."
+    },
+    {
+      "question": "What changed between APA 6 and APA 7?",
+      "answer": "Publisher location was dropped from book citations, up to 20 authors are listed in full, and in-text citations use et al. from three authors onward. This tool formats everything to the 7th edition."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "APA Citation Generator",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://citationgeneratoronline.com/apa-citation-generator/"
+  }
+}

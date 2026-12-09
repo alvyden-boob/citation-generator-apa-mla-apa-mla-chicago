@@ -1,0 +1,235 @@
+{
+  "title": "MLA Citation Generator – Free MLA 9 Works Cited Entries",
+  "description": "Free MLA citation generator. Paste a URL, DOI, ISBN or title and get an editable MLA 9 works cited entry, ready to copy. Runs in your browser, no sign-up.",
+  "h1": "MLA Citation Generator: Build MLA 9 Works Cited Entries",
+  "heroText": "Get an MLA 9 works cited entry in seconds, not from a style manual. Paste a website link, DOI, ISBN or a source title, and the tool detects what it is, fills in the details it can find, and hands you a citation you can edit and copy straight into your paper. It is free, it runs in your browser, and there is no sign-up. Not sure which style your paper needs? [Compare APA, MLA and Chicago examples](/how-to-cite/).",
+  "ctas": [
+    {
+      "label": "Generate my MLA citation",
+      "href": "/mla-citation-generator/#generator",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "generator",
+      "title": "How the MLA tool works",
+      "body": "You give it one thing: a pasted URL, DOI, ISBN or a source title. It reads the input, works out the source type, and fills the entry itself. Everything runs in your browser, so your source list stays on your own device.",
+      "steps": [
+        {
+          "title": "Paste your source",
+          "body": "A website link, a DOI, an ISBN or the article title — whatever you have copied from the page you are citing."
+        },
+        {
+          "title": "Check the fields it found",
+          "body": "The tool shows the details it resolved next to any it could not find, so you can see exactly what is missing before you trust the entry."
+        },
+        {
+          "title": "Edit and copy",
+          "body": "The result is plain text you can correct in place, then copy as a finished MLA 9 works cited entry."
+        }
+      ]
+    },
+    {
+      "id": "mla-templates",
+      "title": "What an MLA 9 works cited entry looks like",
+      "body": "MLA 9 sorts entries by the author's last name in a list headed Works Cited — MLA's version of a bibliography. Each entry follows the same core pattern: author, title, container, publisher, year, location. The [MLA Style Center's works cited guide](https://style.mla.org/works-cited/citations-by-format/) is the authority behind these templates. One formatting rule surprises most students: every entry uses a hanging indent, so the first line sits flush left and every following line is indented half an inch.",
+      "items": [
+        {
+          "title": "A website citation with no author",
+          "body": "MLA 9 starts the entry with the page title instead, then alphabetises by that title in your works cited list. The full walkthrough lives at [how to cite a website](/how-to-cite/website/)."
+        },
+        {
+          "title": "Why the hanging indent matters",
+          "body": "Instructors notice it. A flat left edge on every line reads as unformatted, even when every other detail is right."
+        }
+      ],
+      "table": {
+        "caption": "MLA 9 works cited patterns by source type",
+        "columns": [
+          "Source type",
+          "Entry pattern",
+          "Example"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Website article",
+              "Author. \"Title of the page.\" Website Name, Day Month Year, URL.",
+              "Deresiewicz, William. \"The Death of the Artist—and the Birth of the Creative Entrepreneur.\""
+            ],
+            "status": "unconfirmed",
+            "recordKey": "mla-website-article",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Book by one author",
+              "Author Last, First. Title. Publisher, Year.",
+              "Mantel, Hilary. Wolf Hall. Picador, 2010."
+            ],
+            "status": "unconfirmed",
+            "recordKey": "mla-book-one-author",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Edited book",
+              "Editor Last, First, editor. Title. Publisher, Year.",
+              "Sánchez Prado, Ignacio M., editor. Mexican Literature in Theory. Bloomsbury, 2018."
+            ],
+            "status": "unconfirmed",
+            "recordKey": "mla-edited-book",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Journal article from a database",
+              "Author. \"Article Title.\" Journal, vol., no., Year, pp. Database, DOI or URL.",
+              "Goldman, Anne. \"Questions of Transport: Reading Primo Levi Reading Dante.\""
+            ],
+            "status": "unconfirmed",
+            "recordKey": "mla-journal-database",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Book read on a website",
+              "Author. Title. Publisher, Year. Website, URL.",
+              "Poe, Edgar Allan. The Masque of the Red Death. Thomas Y. Crowell, 1902."
+            ],
+            "status": "unconfirmed",
+            "recordKey": "mla-book-on-website",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "mla-in-text",
+      "title": "MLA in-text citations",
+      "body": "The works cited entry is only half of it. Inside your paper, MLA cites with the author's last name and the page number in parentheses, with no comma between them. The in-text form always points back at an entry in your works cited list.",
+      "items": [
+        {
+          "title": "One or two authors",
+          "body": "(Mantel 214) or (Deresiewicz and Schama 45) — both names in the parentheses for a two-author source."
+        },
+        {
+          "title": "Three or more authors",
+          "body": "MLA 9 shortens this to the first author plus et al.: (Nguyen et al. 12)."
+        },
+        {
+          "title": "No author",
+          "body": "Cite a shortened version of the title instead: (\"Death of the Artist\" 30)."
+        }
+      ]
+    },
+    {
+      "id": "mla-faq-handoff",
+      "title": "Questions MLA users ask",
+      "body": "Short answers to the things students wonder but rarely find stated in one place."
+    },
+    {
+      "id": "start",
+      "title": "Ready to cite",
+      "body": "Paste your first source and copy the finished entry."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is MLA 9 different from MLA 8?",
+      "answer": "Only lightly. The ninth edition, published in 2021 by the Modern Language Association, keeps the container system from MLA 8 and adds clarity on citing inclusive language, everyday social media and expanded source types. Entries made to MLA 8 rules need only small corrections, and the generator builds entries to MLA 9 as published on style.mla.org."
+    },
+    {
+      "question": "Can I trust the details the tool fills in automatically?",
+      "answer": "Treat it as a first draft, not a final one. Automated lookups occasionally miss an edition, a page range or a publication date. The tool shows you which fields it could not find; fill those in yourself and give the whole entry one read against your source before you hand the paper in."
+    },
+    {
+      "question": "Does it work for a paper due tonight?",
+      "answer": "That is the shape of job it was built for: paste the link, scan the found-versus-missing fields, fix anything odd, copy the entry. There is nothing to install and no account to create, so the whole loop takes well under a minute per source."
+    },
+    {
+      "question": "Does the tool store my sources or my citations?",
+      "answer": "No. The lookups and the entry building happen in your browser, so your source list is never uploaded and nothing is saved on a server between uses. Close the tab and your work stays wherever you pasted it."
+    },
+    {
+      "question": "What if my paper is due in a different style?",
+      "answer": "Use the APA generator for psychology and social science papers, the [Chicago citation generator](/chicago-citation-generator/) for history and humanities notes style, or [start from the citation examples](/how-to-cite/) if you are not sure which style your instructor wants."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://citationgeneratoronline.com/#software",
+        "name": "Citation Generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "description": "Free citation generator for APA 7, MLA 9 and Chicago style citations, built from a pasted URL, DOI, ISBN or title.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://citationgeneratoronline.com/#org",
+          "name": "Citation Generator",
+          "url": "https://citationgeneratoronline.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Citation Generator",
+            "item": "https://citationgeneratoronline.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "MLA Citation Generator",
+            "item": "https://citationgeneratoronline.com/mla-citation-generator/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is MLA 9 different from MLA 8?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only lightly. The ninth edition, published in 2021 by the Modern Language Association, keeps the container system from MLA 8 and adds clarity on citing everyday social media and expanded source types. Entries made to MLA 8 rules need only small corrections."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the tool store my sources or my citations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The lookups and the entry building happen in your browser, so your source list is never uploaded and nothing is saved between uses."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/styles-shelf.png",
+    "alt": "Library shelves used by students collecting sources for a works cited list",
+    "caption": "Every source you paste becomes one MLA 9 entry.",
+    "credit": "Ssümçiğ via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/modern-library-interior-with-bookshelves-38323235/"
+  }
+}

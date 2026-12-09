@@ -1,0 +1,250 @@
+{
+  "title": "Chicago Citation Generator – Free Chicago Style Citations",
+  "description": "Free Chicago citation generator. Paste a URL, DOI, ISBN or title and get an editable Chicago style citation with its bibliography entry. Runs in your browser.",
+  "h1": "Chicago Citation Generator: Notes, Bibliography & Author-Date",
+  "heroText": "Chicago style comes in two systems, and this tool covers both: numbered notes with a bibliography, the choice of history and humanities writers, and the author-date system the sciences prefer. Paste a URL, DOI, ISBN or source title and you get an editable, copyable citation with the bibliography entry that goes with it. Free, in your browser, no sign-up.",
+  "ctas": [
+    {
+      "label": "Generate my Chicago citation",
+      "href": "/chicago-citation-generator/#generator",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "generator",
+      "title": "How the Chicago tool works",
+      "body": "Give it a pasted URL, DOI, ISBN or source title. It detects the source type, resolves the details in your browser, and returns a full Chicago citation plus the entry for your bibliography. You see which fields it found and which are missing, then edit and copy the result.",
+      "steps": [
+        {
+          "title": "Paste the source",
+          "body": "A link, a DOI, an ISBN or a title, copied from whatever you are citing."
+        },
+        {
+          "title": "Review found and missing fields",
+          "body": "The resolved details sit beside anything the lookup could not find, so gaps are visible before the citation goes in your paper."
+        },
+        {
+          "title": "Edit, then copy",
+          "body": "Correct the entry in place and copy it as plain text, note and bibliography line together."
+        }
+      ]
+    },
+    {
+      "id": "chicago-templates",
+      "title": "Chicago bibliography and note patterns",
+      "body": "In notes and bibliography style, each source gets a numbered note the first time you cite it and a full entry in the bibliography at the end. A bibliography entry is alphabetised by the author's last name with a hanging indent; the note version uses commas where the bibliography uses periods. The [Chicago Manual of Style's citation quick guide](https://www.chicagomanualofstyle.org/tools_citationguide.html) is the source for these patterns.",
+      "items": [
+        {
+          "title": "Notes after the first one",
+          "body": "A source you cite again gets a shortened note: author's last name, a short title, and the page. This keeps the numbering clean on longer papers."
+        },
+        {
+          "title": "Website citations without a date",
+          "body": "When a page shows no publication date, the bibliography entry falls back to an access date; a page with a real date needs no access date at all."
+        }
+      ],
+      "table": {
+        "caption": "Notes and bibliography patterns for common sources",
+        "columns": [
+          "Source type",
+          "Bibliography entry (note version in parentheses)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Book",
+              "Last, First. Title. City: Publisher, Year. (Note: First Last, Title (City: Publisher, Year).)"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "chicago-book",
+            "evidenceRefs": [
+              "ev_041"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.chicagomanualofstyle.org/tools_citationguide.html"
+          },
+          {
+            "cells": [
+              "Website article",
+              "Last, First. \"Page Title.\" Site Name. Publication date or access date. URL. (Note: First Last, \"Page Title,\" Site Name, publication date, URL.)"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "chicago-website",
+            "evidenceRefs": [
+              "ev_041"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.chicagomanualofstyle.org/tools_citationguide.html"
+          },
+          {
+            "cells": [
+              "Journal article",
+              "Last, First. \"Article Title.\" Journal volume, no. issue (Year): pages. doi:xxx. (Note: First Last, \"Article Title,\" Journal volume, no. issue (Year): pages.)"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "chicago-journal",
+            "evidenceRefs": [
+              "ev_041"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.chicagomanualofstyle.org/tools_citationguide.html"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "chicago-systems",
+      "title": "Notes-bibliography or author-date?",
+      "body": "Both systems belong to the same style; they differ in how the citation appears in your text and in what the end list is called.",
+      "items": [
+        {
+          "title": "Same bones underneath",
+          "body": "The [Chicago Manual of Style](https://www.chicagomanualofstyle.org/tools_citationguide.html) notes both systems share the same treatment of names, titles and other cited components, so one source record serves either output."
+        },
+        {
+          "title": "If you are a student",
+          "body": "Instructors and publishers usually pick the system for you; check the assignment brief before you build the list."
+        }
+      ],
+      "table": {
+        "caption": "Chicago's two systems side by side",
+        "columns": [
+          "Notes and bibliography",
+          "Author-date"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "In-text form",
+              "Superscript numbers pointing to footnotes or endnotes"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "chicago-sys-in-text",
+            "evidenceRefs": [
+              "ev_041"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.chicagomanualofstyle.org/tools_citationguide.html"
+          },
+          {
+            "cells": [
+              "End list",
+              "Bibliography"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "chicago-sys-list",
+            "evidenceRefs": [
+              "ev_041"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.chicagomanualofstyle.org/tools_citationguide.html"
+          },
+          {
+            "cells": [
+              "Preferred by",
+              "Literature, history and the arts, where notes can carry extra comment"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "chicago-sys-fields",
+            "evidenceRefs": [
+              "ev_041"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.chicagomanualofstyle.org/tools_citationguide.html"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "start",
+      "title": "Ready to cite",
+      "body": "Paste a source and copy both the note and the bibliography entry, or [start from the homepage generator](/) if your paper mixes APA, MLA and Chicago sources."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which Chicago system should my paper use?",
+      "answer": "Ask the person grading it. The [Chicago Manual of Style's quick guide](https://www.chicagomanualofstyle.org/tools_citationguide.html) puts it plainly: most authors follow the system their field or publisher uses, and students should check with their instructor. Notes and bibliography is the traditional choice in history and the humanities; author-date dominates in the sciences."
+    },
+    {
+      "question": "Does the tool give me both the note and the bibliography entry?",
+      "answer": "Yes. For any source you paste, the result includes the full bibliography entry and the note form alongside it, so you can drop each into its place in your paper without converting punctuation by hand."
+    },
+    {
+      "question": "Is a bibliography always required in Chicago style?",
+      "answer": "In notes and bibliography style, sources are usually listed in a separate bibliography even though the notes already carry full details. Author-date always requires its reference list. Your instructor's guidelines are the final word on whether the extra list stays."
+    },
+    {
+      "question": "What happens to the links I paste in?",
+      "answer": "The lookup runs in your browser and the resolved fields appear on the page. Nothing is stored on a server between uses, so your reading list and your draft bibliography stay yours."
+    },
+    {
+      "question": "My paper uses a different style — where do I go?",
+      "answer": "For social science and psychology assignments use the [APA citation generator](/apa-citation-generator/), for literature classes the [MLA generator](/mla-citation-generator/), and if you are unsure, [how to cite sources](/how-to-cite/) lays the three styles side by side with examples."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://citationgeneratoronline.com/#software",
+        "name": "Citation Generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "description": "Free citation generator for APA 7, MLA 9 and Chicago style citations, built from a pasted URL, DOI, ISBN or title.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://citationgeneratoronline.com/#org",
+          "name": "Citation Generator",
+          "url": "https://citationgeneratoronline.com/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Citation Generator",
+            "item": "https://citationgeneratoronline.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Chicago Citation Generator",
+            "item": "https://citationgeneratoronline.com/chicago-citation-generator/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is a bibliography always required in Chicago style?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In notes and bibliography style, sources are usually listed in a separate bibliography even though the notes carry full details. Author-date always requires its reference list."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/why-this-reading-room.png",
+    "alt": "Reading room where history students cite sources in Chicago style",
+    "caption": "Chicago citations built for both of the style's systems.",
+    "credit": "Pixabay via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/library-high-angle-photro-159775/"
+  }
+}
