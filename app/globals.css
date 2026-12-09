@@ -432,7 +432,8 @@ table.data td:first-child { font-weight: 600; }
 .styles-table th, .styles-table td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .styles-table th { font-size: 0.875rem; text-transform: none; color: var(--text-muted); }
 .styles-table tr:last-child td { border-bottom: none; }
-.why-band { background: var(--accent-soft); border-radius: var(--radius); padding: 2.25rem; }
+.why-band { background: var(--accent-soft); border-radius: var(--radius); padding: 2.25rem 2rem; }
+@media (max-width: 767px) { .why-band { padding: 2.25rem 1.25rem; } }
 .closing { text-align: left; }
 .closing .btn-primary, .closing .btn.btn-primary { padding-inline: 2.5rem; }
 .closing { display: grid; gap: 1rem; justify-items: start; margin-top: calc(var(--space-section) + 1rem); margin-bottom: calc(var(--space-section) + 1rem); }

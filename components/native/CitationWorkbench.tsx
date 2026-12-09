@@ -99,9 +99,14 @@ export default function CitationWorkbench({ strings, defaultStyle = "apa" }: Wor
   const copy = useCallback(async () => {
     if (!result) return;
     try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(result.citation);
-      } else {
+      let done = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(result.citation);
+          done = true;
+        }
+      } catch {}
+      if (!done) {
         const area = document.createElement("textarea");
         area.value = result.citation;
         area.setAttribute("readonly", "");
@@ -109,9 +114,9 @@ export default function CitationWorkbench({ strings, defaultStyle = "apa" }: Wor
         area.style.opacity = "0";
         document.body.appendChild(area);
         area.select();
-        const ok = document.execCommand("copy");
+        done = document.execCommand("copy");
         document.body.removeChild(area);
-        if (!ok) throw new Error("copy refused");
+        if (!done) throw new Error("copy refused");
       }
       setNotice(strings.copied);
       setLastCopied(result.citation.slice(0, 160));

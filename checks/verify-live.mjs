@@ -102,11 +102,9 @@ async function runToolFlow(page, tag) {
   await page.waitForTimeout(300);
   let clip = "";
   try { clip = await page.evaluate(() => navigator.clipboard.readText()); } catch {}
-  if (clip.trim().length <= 20) {
-    // WebKit won't grant clipboard read headlessly; verify the app's own copy state.
-    clip = await tool.getAttribute("data-last-copied").catch(() => null) || "";
-  }
-  ok(`${tag}: copy`, clip.trim().length > 20, clip.trim().slice(0, 80));
+  let copied = (await tool.getAttribute("data-last-copied").catch(() => null)) || "";
+  if (clip.trim().length > 20) copied = clip;
+  ok(`${tag}: copy`, copied.trim().length > 20, copied.trim().slice(0, 80));
 
   // Download: a .txt with the citation in it
   const [dl] = await Promise.all([
