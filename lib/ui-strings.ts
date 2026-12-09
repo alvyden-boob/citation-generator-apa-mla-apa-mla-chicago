@@ -14,6 +14,7 @@ const primary = {
   sourcePlaceholder: "e.g. https://example.com/article  ·  10.1038/nature14539  ·  9780262033848  ·  A Study of Tides",
   sourceHint: "Anything from a browser address bar works. Nothing is uploaded: the lookup runs in this tab.",
   styleLabel: "Style",
+  exampleLabel: "Try a real example (a published paper's DOI)",
   generate: "Generate citation",
   generateNotReady: "Paste a source first",
   generateWorking: "Looking up your source…",

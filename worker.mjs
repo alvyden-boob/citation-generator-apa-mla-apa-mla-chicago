@@ -155,6 +155,14 @@ export default {
       }
     }
     const status = permanentRedirectStatus(response.status);
+    // Preview hosts (every host that is not the production domain) keep
+    // every page and redirect out of search.
+    const siteHost = (env.NEXT_PUBLIC_SITE_URL ? new URL(env.NEXT_PUBLIC_SITE_URL).host : "");
+    const isPreviewHost = !!siteHost && new URL(request.url).host !== siteHost;
+    const isHtmlResponse = (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html");
+    if (isPreviewHost && isHtmlResponse) {
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };

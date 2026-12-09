@@ -241,9 +241,12 @@ function apaAuthors(authors: { given: string; family: string }[]): string {
   if (authors.length === 0) return "";
   if (authors.length === 1) return `${apaAuthor(authors[0])}`;
   if (authors.length === 2) return `${apaAuthor(authors[0])}, & ${apaAuthor(authors[1])}`;
+  if (authors.length <= 20) {
+    const head = authors.slice(0, -1).map(apaAuthor).join(", ");
+    return `${head}, & ${apaAuthor(authors[authors.length - 1])}`;
+  }
   const first = authors.slice(0, 19).map(apaAuthor).join(", ");
-  const last = authors[authors.length - 1];
-  return authors.length <= 20 ? `${first.slice(0, first.lastIndexOf(","))}, & ${apaAuthor(last)}` : `${first}, … ${apaAuthor(last)}`;
+  return `${first}, … ${apaAuthor(authors[authors.length - 1])}`;
 }
 
 function mlaAuthor(a: { given: string; family: string }): string {

@@ -21,7 +21,8 @@ const STYLE_OPTIONS: { value: CiteStyle; label: string }[] = [
   { value: "chicago", label: "Chicago 17" },
 ];
 
-const DEFAULT_SOURCE = "10.1038/nature14539";
+const DEFAULT_SOURCE = "";
+const EXAMPLE_DOI = "10.1038/nature14539";
 
 function fieldValue(result: CitationResult, key: CitationResult["fields"][number]["key"]): string {
   const record = result.record;
@@ -37,13 +38,15 @@ export default function CitationWorkbench({ strings, defaultStyle = "apa" }: Wor
   const [result, setResult] = useState<CitationResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [lastCopied, setLastCopied] = useState<string | null>(null);
   const [edits, setEdits] = useState<Record<string, string>>({});
   const outputRef = useRef<HTMLDivElement>(null);
 
   const ready = source.trim().length > 0;
 
-  const generate = useCallback(async () => {
-    if (!ready) {
+  const generate = useCallback(async (text?: string) => {
+    const query = (text ?? source).trim();
+    if (!query) {
       setError(strings.emptyInputError);
       setState("empty");
       return;
@@ -54,7 +57,7 @@ export default function CitationWorkbench({ strings, defaultStyle = "apa" }: Wor
     recordEvent("task_start", { tool: "cite-generator", kind: "lookup" });
     const started = Date.now();
     try {
-      const outcome = await generateCitation(source, style);
+      const outcome = await generateCitation(query, style);
       if ("error" in outcome) {
         setError(outcome.message);
         setState("empty");
@@ -96,13 +99,34 @@ export default function CitationWorkbench({ strings, defaultStyle = "apa" }: Wor
   const copy = useCallback(async () => {
     if (!result) return;
     try {
-      await navigator.clipboard.writeText(result.citation);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(result.citation);
+      } else {
+        const area = document.createElement("textarea");
+        area.value = result.citation;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(area);
+        if (!ok) throw new Error("copy refused");
+      }
       setNotice(strings.copied);
+      setLastCopied(result.citation.slice(0, 160));
       recordEvent("export", { tool: "cite-generator", format: "clipboard" });
     } catch {
       setNotice(strings.copyFailed);
     }
   }, [result, strings]);
+
+  const loadExample = useCallback(() => {
+    setSource(EXAMPLE_DOI);
+    setError(null);
+    recordEvent("example_load", { tool: "cite-generator", example: "nature14539" });
+    void generate(EXAMPLE_DOI);
+  }, [generate]);
 
   const download = useCallback(() => {
     if (!result) return;
@@ -134,7 +158,7 @@ export default function CitationWorkbench({ strings, defaultStyle = "apa" }: Wor
   }, [source, strings]);
 
   return (
-    <section className="gen-card" id="generator" data-capability="cite-generator" data-operation="tool-spec" data-state={error ? "error" : state === "done" ? "success" : state}>
+    <section className="gen-card" id="generator" data-capability="cite-generator" data-operation="tool-spec" data-last-copied={lastCopied ?? undefined} data-state={error ? "error" : state === "done" ? "success" : state}>
       <div className="gen-input-block">
         <label htmlFor="cite-source" className="gen-label">{strings.sourceLabel}</label>
         <textarea
@@ -184,6 +208,13 @@ export default function CitationWorkbench({ strings, defaultStyle = "apa" }: Wor
           </div>
         </div>
         <p className="gen-status" role="status" aria-live="polite">{statusLine}</p>
+        {state === "empty" ? (
+          <p className="gen-example-line">
+            <button type="button" className="gen-example" data-shipsite-example data-shipsite-example-credit="LeCun, Bengio & Hinton, Nature 2015 (DOI 10.1038/nature14539)" onClick={loadExample}>
+              {strings.exampleLabel}
+            </button>
+          </p>
+        ) : null}
         {state !== "done" ? <p className="gen-privacy">{strings.privacyLine}</p> : null}
       </div>
 
