@@ -1,9 +1,12 @@
-// Citation formatters: APA 7, MLA 9, Chicago (note style, the form you paste
-// into a footnote). Each returns runs (text + italic flags) so the UI can
-// italicise container names, plus the plain text and the in-text form.
+// Citation formatters: APA 7, MLA 9, Chicago (note style), IEEE and Harvard.
+// Each returns runs (text + italic flags) so the UI can italicise container
+// names, plus the plain text and the in-text form.
 //
-// These three functions are the product: every acceptance sample checks their
+// These functions are the product: every acceptance sample checks their
 // output. Run checks/citation-samples.ts after any change here.
+// Style rules follow the official manuals: the Publication Manual of the APA
+// (7th ed.), the MLA Handbook (9th ed.), the Chicago Manual of Style (notes),
+// the IEEE Editorial Style Manual and Harvard's official guidance.
 
 import { parseAuthors } from "./parse";
 import type { AuthorName, FormattedCitation, Run, SourceFields, SourceTypeKey, StyleKey } from "./types";
@@ -60,6 +63,27 @@ export function authorsNatural(authors: AuthorName[]): string {
   return `${natural[0]} et al.`;
 }
 
+// IEEE: initials before the family name — "J. Smith"; "and" before the second
+// of two, a comma list with ", and" before the last of up to six, "et al."
+// beyond (IEEE Editorial Style Manual, editorial names section).
+export function authorsIeee(authors: AuthorName[]): string {
+  const names = authors.map((a) => (a.given ? `${initialsOf(a.given)} ${a.family}` : a.family));
+  if (names.length === 0) return "";
+  if (names.length === 1) return names[0];
+  if (names.length === 2) return `${names[0]} and ${names[1]}`;
+  if (names.length <= 6) return `${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}`;
+  return `${names[0]} et al.`;
+}
+
+// Harvard: family + initials, ampersand before the last name with no comma
+// before it — "Smith, J., Jones, K. & Lee, L."
+export function authorsHarvard(authors: AuthorName[]): string {
+  const names = authors.map((a) => (a.given ? `${a.family}, ${initialsOf(a.given)}` : a.family));
+  if (names.length === 0) return "";
+  if (names.length === 1) return names[0];
+  return `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}`;
+}
+
 // In-text family names: "Smith", "Smith & Jones", "Smith et al."
 function inTextAuthors(authors: AuthorName[]): string {
   if (authors.length === 0) return "";
@@ -110,6 +134,34 @@ function appendUrl(runs: Run[], url: string): void {
   runs.push({ text: ` ${url}` });
 }
 
+// IEEE closes an online source with "[Online]. Available: <url>".
+function ieeeOnline(runs: Run[], url: string): void {
+  if (!url) return;
+  const last = runs[runs.length - 1];
+  if (last) {
+    const t = last.text.trimEnd();
+    if (!/[.!?]$/.test(t)) last.text = `${t}.`;
+  }
+  runs.push({ text: ` [Online]. Available: ${url}` });
+}
+
+// Harvard closes an online source with "Available at: <url>.".
+function harvardAvailable(runs: Run[], url: string): void {
+  if (!url) return;
+  const last = runs[runs.length - 1];
+  if (last) {
+    const t = last.text.trimEnd();
+    if (!/[.!?]$/.test(t)) last.text = `${t}.`;
+  }
+  runs.push({ text: ` Available at: ${url}.` });
+}
+
+// APA's running date: "(2023, June 14)" from a typed "June 14, 2023".
+function apaDateOf(date: string, year: string): string {
+  const m = /^([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})$/.exec(date.trim());
+  return m ? `${m[3]}, ${m[1].replace(/\.$/, "")} ${m[2]}` : year || ND;
+}
+
 export function formatCitation(fields: SourceFields, style: StyleKey, sourceType: SourceTypeKey): FormattedCitation {
   const runs: Run[] = [];
   const authors = fields.authors;
@@ -120,9 +172,13 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
   const issue = fields.issue.trim();
   const pages = fields.pages.trim();
   const url = fields.urlDoi.trim();
+  const date = fields.date.trim();
+  const channel = fields.channel.trim();
+  const degree = fields.degree.trim();
+  const database = fields.database.trim();
 
   if (style === "apa") {
-    const y = year || ND;
+    const y = sourceType === "newspaper" || sourceType === "youtube" ? apaDateOf(date, year) : year || ND;
     const authorPart = authorsApa(authors);
     if (sourceType === "book") {
       if (authorPart) {
@@ -134,7 +190,27 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
         pushPlain(runs, `. (${y}).`);
         if (container) pushPlain(runs, ` ${container}.`);
       }
+    } else if (sourceType === "newspaper") {
+      if (authorPart) pushPlain(runs, `${authorPart} (${y}). ${title}. `);
+      else pushPlain(runs, `${title}. (${y}). `);
+      if (container) pushItalic(runs, container);
+      pushPlain(runs, pages ? `, p. ${pages}. ` : ". ");
+    } else if (sourceType === "youtube") {
+      const who = channel || authorPart;
+      if (who) pushPlain(runs, `${who} (${y}). `);
+      else pushPlain(runs, `${title}. (${y}). `);
+      pushItalic(runs, title);
+      pushPlain(runs, " [Video]. ");
+      pushItalic(runs, container || "YouTube");
+      pushPlain(runs, ". ");
+    } else if (sourceType === "thesis") {
+      if (authorPart) pushPlain(runs, `${authorPart} (${y}). `);
+      else pushPlain(runs, `${title}. (${y}). `);
+      pushItalic(runs, title);
+      pushPlain(runs, ` [${degree || "Doctoral dissertation"}${container ? `, ${container}` : ""}].`);
+      if (database) pushPlain(runs, ` ${database}.`);
     } else {
+      // website, journal article, AI chatbot reply (unchanged APA behaviour)
       if (authorPart) {
         pushPlain(runs, `${authorPart} (${y}). `);
         pushPlain(runs, `${title}. `);
@@ -160,13 +236,40 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
     appendUrl(runs, url);
   } else if (style === "mla") {
     const authorPart = authorsMla(authors);
-    if (authorPart) pushPlain(runs, `${authorPart}. `);
     if (sourceType === "book") {
+      if (authorPart) pushPlain(runs, `${authorPart}. `);
       pushItalic(runs, title);
       pushPlain(runs, ".");
       if (container) pushPlain(runs, ` ${container},`);
       if (year) pushPlain(runs, ` ${year}.`);
+    } else if (sourceType === "newspaper") {
+      if (authorPart) pushPlain(runs, `${authorPart}. `);
+      pushPlain(runs, `\u201C${title}.\u201D `);
+      if (container) pushItalic(runs, container);
+      const segs: string[] = [];
+      if (date || year) segs.push(date || year);
+      if (pages) segs.push(`p. ${pages}`);
+      pushPlain(runs, segs.length ? `${container ? ", " : " "}${segs.join(", ")}.` : ".");
+      appendUrl(runs, url);
+    } else if (sourceType === "youtube") {
+      const who = channel || authorPart;
+      if (who) pushPlain(runs, `${who}. `);
+      pushPlain(runs, `\u201C${title}.\u201D `);
+      pushItalic(runs, container || "YouTube");
+      pushPlain(runs, date || year ? `, ${date || year}.` : ".");
+      appendUrl(runs, url);
+    } else if (sourceType === "thesis") {
+      if (authorPart) pushPlain(runs, `${authorPart}. `);
+      pushItalic(runs, title);
+      const segs: string[] = [];
+      if (year) segs.push(year);
+      if (container) segs.push(container);
+      segs.push(degree || "PhD dissertation");
+      pushPlain(runs, `. ${segs.join(", ")}.`);
+      appendUrl(runs, url);
     } else {
+      // website, journal article, AI chatbot reply (unchanged MLA behaviour)
+      if (authorPart) pushPlain(runs, `${authorPart}. `);
       pushPlain(runs, `\u201C${title}.\u201D `);
       if (container) pushItalic(runs, container);
       // Assemble the tail so an empty field never leaves a stray comma
@@ -179,7 +282,7 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
       if (url) segs.push(url);
       pushPlain(runs, segs.length ? `${container ? ", " : " "}${segs.join(", ")}.` : ".");
     }
-  } else {
+  } else if (style === "chicago") {
     // Chicago note style: the form pasted into a footnote.
     const natural = authorsNatural(authors);
     if (sourceType === "book") {
@@ -187,7 +290,27 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
       pushItalic(runs, title);
       const tail = [container, year].filter(Boolean).join(", ");
       pushPlain(runs, tail ? ` (${tail}).` : ".");
+    } else if (sourceType === "newspaper") {
+      if (natural) pushPlain(runs, `${natural}, `);
+      pushPlain(runs, `\u201C${title},\u201D `);
+      if (container) pushItalic(runs, container);
+      const segs: string[] = [];
+      if (date || year) segs.push(date || year);
+      if (pages) segs.push(`p. ${pages}`);
+      pushPlain(runs, segs.length ? `${container ? ", " : " "}${segs.join(", ")}.` : ".");
+    } else if (sourceType === "youtube") {
+      const who = channel || natural;
+      if (who) pushPlain(runs, `${who}, `);
+      pushPlain(runs, `\u201C${title},\u201D `);
+      pushItalic(runs, container || "YouTube");
+      pushPlain(runs, date || year ? `, ${date || year}.` : ".");
+    } else if (sourceType === "thesis") {
+      if (natural) pushPlain(runs, `${natural}, `);
+      pushItalic(runs, title);
+      const segs = [degree || "PhD dissertation", container, year].filter(Boolean);
+      pushPlain(runs, segs.length ? `, ${segs.join(", ")}.` : ".");
     } else {
+      // website, journal article, AI chatbot reply (unchanged behaviour)
       if (natural) pushPlain(runs, `${natural}, `);
       // A bare source (an AI chat reply, a page with no container or year)
       // closes the quoted title with its full stop; anything after it takes
@@ -214,6 +337,110 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
       }
     }
     appendUrl(runs, url);
+  } else if (style === "ieee") {
+    // IEEE Editorial Style Manual: initials-before-family authors, quoted
+    // article and chapter titles, italic book and journal titles, full
+    // "vol. / no. / pp." tails. Reference lists number the entries "[1]",
+    // which the list renderer supplies — the entry text itself starts at
+    // the author.
+    const a = authorsIeee(authors);
+    if (sourceType === "book") {
+      if (a) pushPlain(runs, `${a}, `);
+      pushItalic(runs, title);
+      const segs = [container, year].filter(Boolean);
+      pushPlain(runs, segs.length ? `, ${segs.join(", ")}.` : ".");
+      ieeeOnline(runs, url);
+    } else if (sourceType === "journal") {
+      if (a) pushPlain(runs, `${a}, `);
+      pushPlain(runs, `'${title},' `);
+      if (container) pushItalic(runs, container);
+      const segs = [volume ? `vol. ${volume}` : "", issue ? `no. ${issue}` : "", pages ? `pp. ${pages}` : "", year].filter(
+        Boolean,
+      );
+      pushPlain(runs, segs.length ? `${container ? ", " : " "}${segs.join(", ")}.` : ".");
+      ieeeOnline(runs, url);
+    } else if (sourceType === "newspaper") {
+      if (a) pushPlain(runs, `${a}, `);
+      pushPlain(runs, `'${title},' `);
+      if (container) pushPlain(runs, container);
+      const segs = [pages ? `p. ${pages}` : "", date || year].filter(Boolean);
+      pushPlain(runs, segs.length ? `${container ? ", " : " "}${segs.join(", ")}.` : ".");
+    } else if (sourceType === "youtube") {
+      const who = channel || a;
+      if (who) pushPlain(runs, `${who}, `);
+      pushPlain(runs, `'${title},' `);
+      pushItalic(runs, container || "YouTube");
+      pushPlain(runs, date || year ? `, ${date || year}.` : ".");
+      if (url) {
+        pushPlain(runs, " [Online Video].");
+        pushPlain(runs, ` Available: ${url}`);
+      }
+    } else if (sourceType === "thesis") {
+      if (a) pushPlain(runs, `${a}, `);
+      pushPlain(runs, `'${title},' `);
+      const segs = [degree || "Ph.D. dissertation", container, year].filter(Boolean);
+      pushPlain(runs, segs.length ? `${segs.join(", ")}.` : ".");
+    } else {
+      // website and AI chatbot reply
+      if (a) pushPlain(runs, `${a}, `);
+      pushPlain(runs, `'${title},' `);
+      if (container) pushItalic(runs, container);
+      pushPlain(runs, year ? `, ${year}.` : ".");
+      ieeeOnline(runs, url);
+    }
+  } else {
+    // Harvard: family + initials, "(year)" after the authors, single-quoted
+    // article titles, italic book and journal titles, "Available at:" URLs.
+    const a = authorsHarvard(authors);
+    const y = year || ND;
+    if (sourceType === "book") {
+      if (a) pushPlain(runs, `${a} (${y}) `);
+      pushItalic(runs, title);
+      if (!a) pushPlain(runs, ` (${y})`);
+      pushPlain(runs, ".");
+      if (container) pushPlain(runs, ` ${container}.`);
+    } else if (sourceType === "journal") {
+      if (a) pushPlain(runs, `${a} (${y}) `);
+      pushPlain(runs, `'${title}'`);
+      if (container) {
+        pushPlain(runs, ", ");
+        pushItalic(runs, container);
+      }
+      const volPart = volume ? `${volume}${issue ? `(${issue})` : ""}` : "";
+      const segs = [volPart, pages ? `pp. ${pages}` : ""].filter(Boolean);
+      pushPlain(runs, segs.length ? `${container ? ", " : " "}${segs.join(", ")}.` : ".");
+    } else if (sourceType === "newspaper") {
+      if (a) pushPlain(runs, `${a} (${y}) `);
+      pushPlain(runs, `'${title}'`);
+      if (container) {
+        pushPlain(runs, ", ");
+        pushItalic(runs, container);
+      }
+      const segs = [date, pages ? `p. ${pages}` : ""].filter(Boolean);
+      pushPlain(runs, segs.length ? `${container ? ", " : " "}${segs.join(", ")}.` : ".");
+    } else if (sourceType === "youtube") {
+      const who = channel || a;
+      if (who) pushPlain(runs, `${who} (${y}) `);
+      pushPlain(runs, `'${title}' [Online video].`);
+      harvardAvailable(runs, url);
+    } else if (sourceType === "thesis") {
+      if (a) pushPlain(runs, `${a} (${y}) `);
+      pushItalic(runs, title);
+      pushPlain(runs, ".");
+      const segs = [degree || "PhD thesis", container, database].filter(Boolean);
+      pushPlain(runs, segs.map((s) => ` ${s}.`).join(""));
+      harvardAvailable(runs, url);
+    } else {
+      // website and AI chatbot reply
+      if (a) pushPlain(runs, `${a} (${y}) `);
+      pushPlain(runs, `'${title}'`);
+      if (container) {
+        pushPlain(runs, ", ");
+        pushItalic(runs, container);
+      }
+      pushPlain(runs, ".");
+      harvardAvailable(runs, url);
+    }
   }
 
   const text = joinRuns(runs);
@@ -221,13 +448,14 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
   let buffer = "";
   for (const run of runs) {
     // re-join with single spaces but keep italic boundaries
-    buffer += run.text;
     if (run.italic) {
-      const trimmedStart = buffer.replace(/^\s+/, "");
-      const lead = buffer.slice(0, buffer.length - trimmedStart.length);
-      if (lead) pushPlain(runsOut, lead);
-      pushItalic(runsOut, trimmedStart);
-      buffer = "";
+      if (buffer) {
+        pushPlain(runsOut, buffer);
+        buffer = "";
+      }
+      pushItalic(runsOut, run.text);
+    } else {
+      buffer += run.text;
     }
   }
   if (buffer) pushPlain(runsOut, buffer);
@@ -247,9 +475,16 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
     inText = fams ? `(${fams}, ${y})` : `(${shortenTitle(title)}, ${y})`;
   } else if (style === "mla") {
     inText = fams ? `(${fams}${p1 ? ` ${p1}` : ""})` : `("${shortenTitle(title)}"${p1 ? ` ${p1}` : ""})`;
-  } else {
+  } else if (style === "chicago") {
     const y = year || ND;
     inText = fams ? `(${fams}, ${y}${p1 ? `, ${p1}` : ""})` : `(${shortenTitle(title)}, ${y})`;
+  } else if (style === "ieee") {
+    // IEEE in-text citations are numbers: "[1]", "[2]" — the list renderer
+    // numbers the entries, so the first reference is "[1]".
+    inText = "[1]";
+  } else {
+    const y = year || ND;
+    inText = fams ? `(${fams}, ${y})` : `(${shortenTitle(title)}, ${y})`;
   }
 
   return { runs: merged, text, inText };

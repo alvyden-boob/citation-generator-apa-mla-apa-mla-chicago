@@ -1,8 +1,8 @@
 // Shared types for the citation engine. Pure data: no imports, safe on the
 // server and inside "use client" components.
 
-export type StyleKey = "apa" | "mla" | "chicago";
-export type SourceTypeKey = "website" | "book" | "journal" | "ai";
+export type StyleKey = "apa" | "mla" | "chicago" | "ieee" | "harvard";
+export type SourceTypeKey = "website" | "book" | "journal" | "ai" | "newspaper" | "youtube" | "thesis";
 export type Provenance = "manual" | "found" | "assumed";
 
 /** The fields one citation is built from. Keyed by the tool spec's input ids. */
@@ -14,7 +14,11 @@ export type FieldKey =
   | "volume"
   | "issue"
   | "pages"
-  | "url-doi";
+  | "url-doi"
+  | "date"
+  | "channel"
+  | "degree"
+  | "database";
 
 export type FieldProvenance = Partial<Record<FieldKey, Provenance>>;
 
@@ -29,6 +33,14 @@ export type SourceFields = {
   issue: string;
   pages: string;
   urlDoi: string;
+  /** Full date as typed ("June 14, 2023"): newspapers, YouTube uploads. */
+  date: string;
+  /** YouTube channel name (when it is not the uploader). */
+  channel: string;
+  /** Thesis degree type: "PhD", "Master's"… */
+  degree: string;
+  /** Thesis database: "ProQuest"… */
+  database: string;
 };
 
 export const EMPTY_FIELDS: SourceFields = {
@@ -40,6 +52,10 @@ export const EMPTY_FIELDS: SourceFields = {
   issue: "",
   pages: "",
   urlDoi: "",
+  date: "",
+  channel: "",
+  degree: "",
+  database: "",
 };
 
 /** A piece of the formatted citation: plain text, or italic (a container,
