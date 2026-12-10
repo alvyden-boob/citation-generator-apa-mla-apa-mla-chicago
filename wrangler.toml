@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://citationgeneratoronline.com"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_a17b5611-664"
 
 [env.preview]
 name = "shipsite-site-prj-a17b5611-664-citation-genera-preview"
@@ -41,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-a17b5611-664-citation-genera.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_a17b5611-664"
 
 [env.production]
 name = "shipsite-site-prj-a17b5611-664-citation-genera"
@@ -61,6 +63,7 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://citationgeneratoronline.com"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_a17b5611-664"
 
 # The site's own D1: contact messages and first-party events (migrations/).
 # A separate database per environment, so QA's test rows never reach
