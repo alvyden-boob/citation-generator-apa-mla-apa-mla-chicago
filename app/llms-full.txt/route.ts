@@ -25,7 +25,7 @@ export async function GET(): Promise<Response> {
       if ((section.items ?? []).length || (section.steps ?? []).length) lines.push("");
     }
     if ((content.faq ?? []).length) {
-      lines.push("## FAQ", "");
+      lines.push(siteConfig.language?.toLowerCase().startsWith("zh") ? "## 常见问题" : "## FAQ", "");
       for (const entry of content.faq ?? []) lines.push(`### ${inline(entry.question)}`, "", inline(entry.answer), "");
     }
     return lines.join("\n");

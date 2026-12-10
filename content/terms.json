@@ -1,45 +1,35 @@
 {
-  "title": "Terms of Use | Free Citation Generator (APA, MLA & Chicago)",
-  "description": "Terms for using this free citation generator: acceptable use, the accuracy boundary you should know before submitting, and the limits of our responsibility.",
+  "title": "Terms of Use — Citation Generator",
+  "description": "The terms that govern use of Citation Generator: free use, no warranty on generated citations, and your responsibility to check results.",
   "h1": "Terms of Use",
-  "heroText": "These terms cover your use of this free citation generator. The short version: use it honestly, check its output before you rely on it, and remember it is a formatting aid, not a guarantee.",
+  "heroText": "By using Citation Generator you agree to the terms below. They are short because the tool is free, needs no account and runs in your browser.",
   "ctas": [],
   "sections": [
     {
+      "id": "the-service",
+      "title": "The service",
+      "body": "Citation Generator formats citations in APA 7, MLA 9 and Chicago from a URL, DOI, ISBN or title you supply, using public metadata lookups from your browser. Use of the tool is free of charge and no registration is required."
+    },
+    {
+      "id": "your-responsibility",
+      "title": "Check your citations",
+      "body": "Metadata lookup can miss a field, misread a page or return details for the wrong edition. You are responsible for reviewing every citation against the source before submitting your work. The tool is an aid, not an authority on any style."
+    },
+    {
       "id": "acceptable-use",
-      "title": "Using this site",
-      "body": "You may use the generator for your own coursework and research. Do not attempt to disrupt the site, abuse the public metadata services it relies on, or misrepresent the tool as your own product."
-    },
-    {
-      "id": "accuracy-boundary",
-      "title": "Accuracy of the output",
-      "body": "The citations this tool produces are a formatting aid. Fields filled by lookup are labelled as found or assumed, and you remain responsible for verifying every field against your actual source before submitting work. This site offers no warranty that a citation is correct or complete."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "What this site is not",
-      "body": "This site is an independent free tool run by its owner. It is not affiliated with, endorsed by or connected to the APA, MLA or Chicago style authorities, or any citation-service company."
+      "title": "Acceptable use",
+      "body": "Do not attempt to overload, scrape en masse or interfere with the site's operation. The site is independent and is not affiliated with, endorsed by, or connected to the American Psychological Association, the Modern Language Association or the University of Chicago Press; their style names are used descriptively."
     },
     {
       "id": "liability",
-      "title": "Limits of responsibility",
-      "body": "The site is provided as is. To the fullest extent the law allows, its owner is not liable for lost marks, academic penalties or other losses arising from citations you did not verify."
-    },
-    {
-      "id": "termination",
-      "title": "Ending your access",
-      "body": "You can stop using the site at any time; deleting your browser data removes everything of yours. The owner may limit or end access to the site for abuse of the terms above."
-    },
-    {
-      "id": "billing-refunds",
-      "title": "Billing & Refunds",
-      "body": "Right now every feature on this site is completely free. We do not charge for anything — there are no paid subscriptions or premium services at this time, and no completed payment or refund transactions exist to report. When paid features launch, the Pro plan will cost USD $4.99 per month. It includes a 7-day free trial, and if you have not used the service within those 7 days you may request a full refund. You can cancel at any time, and cancelling stops all future charges. Refunds follow the policy shown on the pricing page at the time of your purchase."
+      "title": "No warranty",
+      "body": "The service is provided as is, without warranty of any kind. To the extent the law allows, the site's owner is not liable for lost marks, refused submissions or other damage arising from citations the tool generated."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Use",
-    "url": "https://site.example/terms/"
+    "url": "https://citationgeneratoronline.com/terms/"
   }
 }

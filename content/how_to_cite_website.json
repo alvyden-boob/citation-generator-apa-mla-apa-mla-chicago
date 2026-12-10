@@ -1,0 +1,188 @@
+{
+  "title": "How to Cite a Website — APA, MLA & Chicago Examples | Citation Generator",
+  "description": "Cite a website in APA 7, MLA 9 or Chicago with worked examples, in-text citation formats and the hanging-indent rule — then paste the URL into the free generator.",
+  "h1": "How to Cite a Website",
+  "heroText": "A website citation needs the same few facts in every style: author, page title, site name, date and address. The order and punctuation change between APA 7, MLA 9 and Chicago, and this guide shows each one with a worked example — then the free [citation generator](/) on the home page turns a pasted URL into the finished reference.",
+  "ctas": [
+    {
+      "label": "Generate a website citation now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See all citation guides",
+      "href": "/how-to-cite/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-need",
+      "title": "What you need first",
+      "body": "Before you format anything, collect five facts about the page you are citing. Most sit in plain sight on the page itself.",
+      "items": [
+        {
+          "title": "Author",
+          "body": "A person or organisation that wrote the page. When none is shown, the citation starts with the title instead."
+        },
+        {
+          "title": "Page title",
+          "body": "The headline of the specific page, not the name of the whole site. In MLA 9 and APA 7 it appears in italics for a standalone web page."
+        },
+        {
+          "title": "Site name",
+          "body": "The website the page lives on, written in title case. It follows the page title when the two differ."
+        },
+        {
+          "title": "Date",
+          "body": "The page's publish or last-updated date. APA 7 wants the year first; MLA 9 prints the full day-month-year near the end."
+        },
+        {
+          "title": "URL",
+          "body": "The full address in the browser bar. Drop tracking parameters; keep everything after the domain that identifies the page."
+        }
+      ],
+      "image": {
+        "src": "/images/how-it-works-cards.png",
+        "alt": "Study cards on a desk beside an open notebook",
+        "credit": "Ron Lach via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/close-up-of-person-sitting-at-desk-studying-with-cards-8035282/"
+      }
+    },
+    {
+      "id": "apa",
+      "title": "APA 7 website citation",
+      "body": "APA 7 calls the finished list a reference list and puts the year in brackets right after the author. A standalone web page with a named author looks like this:\n\nDeresiewicz, W. (Year, Month Day). The death of the artist—and the birth of the creative entrepreneur. The Atlantic. https://[full page address]\n\nWhen the page names no author, the entry starts with the page title instead, and the site's publisher takes the author's place in the in-text citation."
+    },
+    {
+      "id": "mla",
+      "title": "MLA 9 website citation",
+      "body": "MLA 9 calls the list Works Cited and leads with the author's surname. The same article formats as:\n\nDeresiewicz, William. \"The Death of the Artist—and the Birth of the Creative Entrepreneur.\" The Atlantic, Day Month Year, [full page address].\n\nMLA drops the https:// prefix from the address and places the access date after a comma only when the page itself carries no date."
+    },
+    {
+      "id": "chicago",
+      "title": "Chicago website citation",
+      "body": "Chicago is the only style of the three that works best with footnotes. The bibliography entry (notes-bibliography system) reads:\n\nDeresiewicz, William. \"The Death of the Artist—and the Birth of the Creative Entrepreneur.\" The Atlantic, Month Day, Year. [full page address]\n\nIn a footnote the same facts run in sentence order (first name first) with the page's specific details after a comma, so the two forms are not interchangeable."
+    },
+    {
+      "id": "in-text",
+      "title": "In-text citation for a website",
+      "body": "Inside your essay, each website citation shrinks to a short pointer: author and year in APA 7, author (or the title's first words) in MLA 9, and a numbered footnote in Chicago. Quote exactly what your reader needs to find the same passage."
+    },
+    {
+      "id": "hanging-indent",
+      "title": "The hanging indent rule",
+      "body": "Every style here formats the reference list or bibliography with a hanging indent: the first line of each entry sits at the left margin and every following line is indented about half an inch (1.27 cm). Your word processor does this with a paragraph setting, not the tab key."
+    },
+    {
+      "id": "examples",
+      "title": "Worked citation examples",
+      "body": "These rows come from the MLA Style Center's format guide, the official source MLA 9. Read each row as a pattern: swap in your page's own author, title and date and the shape holds.",
+      "table": {
+        "caption": "Website citation examples by style",
+        "columns": [
+          "Source",
+          "Example entry"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Article on a website",
+              "Deresiewicz, William. \"The Death of the Artist—and the Birth of the Creative Entrepreneur.\" (MLA 9 pattern: author, title in quotes, then site name and access details)"
+            ],
+            "status": "working",
+            "recordKey": "mla-article-on-website",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Book read on a website",
+              "Poe, Edgar Allan. \"The Masque of the Red Death.\" 1902, edited by James A. Harrison — cite the original year, the site as container (MLA 9)"
+            ],
+            "status": "working",
+            "recordKey": "mla-book-on-website",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Journal article found online",
+              "Goldman, Anne. \"Questions of Transport: Reading Primo Levi Reading Dante.\" — a database article keeps its journal details and adds a DOI when one exists (MLA 9)"
+            ],
+            "status": "working",
+            "recordKey": "mla-journal-in-database",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "No author listed",
+              "Beowulf. Pearson, 2004 — start with the title and alphabetise by it; in-text, use a shortened title (MLA 9)"
+            ],
+            "status": "working",
+            "recordKey": "mla-unknown-author",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "site-vs-page",
+      "title": "Site citation or page citation?",
+      "body": "Cite the page you actually read, not the site's home page. If you quote two different pages from one site, each page gets its own entry in the bibliography or reference list. A site name without a specific page is only acceptable when nothing but the site itself was consulted, which is rare in academic writing."
+    },
+    {
+      "id": "mistakes",
+      "title": "Three mistakes to avoid",
+      "body": "Each of these costs marks in a way the fix costs nothing.",
+      "items": [
+        {
+          "title": "Dropping the date",
+          "body": "APA 7 needs the year (and month or day when shown) in the reference; MLA 9 needs the full access date only when the page carries none of its own."
+        },
+        {
+          "title": "Citing a search URL",
+          "body": "Never paste the address of a search results page or a PDF viewer. Copy the address of the page itself, or the DOI for a journal article."
+        },
+        {
+          "title": "ISBN where a URL belongs",
+          "body": "An ISBN identifies a print or ebook edition and goes nowhere in a website citation. If your source is a book on a website, the citation keeps the book's original publication details and adds the site as its container, like the Poe row above."
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Generate the citation instead of typing it",
+      "body": "Paste the page's URL into the generator on the home page: it detects the source, fills what it can find, marks what is missing for you to complete, and returns paste-ready text in APA 7, MLA 9 or Chicago. Nothing is uploaded to an account, and no sign-up is asked."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I write an in-text citation for a website in APA 7?",
+      "answer": "Give the author's surname and the year in parentheses, like (Surname, Year), or work both into the sentence. Add a paragraph or section heading when you quote, since web pages rarely have page numbers."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Cite a Website",
+    "description": "Worked examples and rules for citing a website in APA 7, MLA 9 and Chicago.",
+    "author": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    },
+    "mainEntityOfPage": "https://citationgeneratoronline.com/how-to-cite/website/",
+    "citation": {
+      "@type": "CreativeWork",
+      "name": "MLA Style Center: Citations by Format",
+      "url": "https://style.mla.org/works-cited/citations-by-format/"
+    }
+  }
+}

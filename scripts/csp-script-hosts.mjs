@@ -25,6 +25,8 @@
 // /__shipsite/runtime.js.
 export const SANCTIONED_SCRIPT_URL_PREFIXES = Object.freeze([
   "https://www.googletagmanager.com/gtag/js",
+  // Google Tag Manager's container loader (the owner's analyticsTags.gtm).
+  "https://www.googletagmanager.com/gtm.js",
   "https://www.clarity.ms/tag/",
   "https://plausible.io/js/script.js",
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
@@ -49,10 +51,8 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://*.adtrafficquality.google",
   "https://fundingchoicesmessages.google.com",
   "https://*.clarity.ms",
-  // Cloudflare Web Analytics: the beacon loads from static.cloudflareinsights.com
-  // and reports to cloudflareinsights.com (the owner's analyticsTags.cloudflare).
+  // Cloudflare Web Analytics' beacon (the owner's analyticsTags.cloudflare).
   "https://static.cloudflareinsights.com",
-  "https://cloudflareinsights.com",
 ]);
 
 /**

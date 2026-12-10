@@ -11,6 +11,9 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
+// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
 }
@@ -109,12 +112,6 @@ function latestCheckedAt(content: PageContent): string | null {
   return candidates.at(-1) ?? null;
 }
 
-// Copy may carry a link as markdown ([label](href)); schema text is prose:
-// keep the label, drop the bracket syntax.
-function faqAnswerText(answer: string): string {
-  return answer.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1");
-}
-
 // Copy edits update content.faq independently of the originally authored
 // schema. Keep its FAQ entities current, including @graph/array forms, and
 // retain their IDs so other graph nodes keep resolving to the same entity.
@@ -122,7 +119,7 @@ function synchronizeFaqJsonLd(schema: unknown, entries: PageContent["faq"]) {
   let hasFaq = false;
   const mainEntity = (entries ?? []).map((entry) => ({
     "@type": "Question", name: entry.question,
-    acceptedAnswer: { "@type": "Answer", text: faqAnswerText(entry.answer) },
+    acceptedAnswer: { "@type": "Answer", text: entry.answer },
   }));
   const visit = (value: unknown): unknown => {
     if (Array.isArray(value)) return value.map(visit);
@@ -309,7 +306,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     mainEntity: content.faq.map((entry) => ({
       "@type": "Question",
       name: entry.question,
-      acceptedAnswer: { "@type": "Answer", text: faqAnswerText(entry.answer) },
+      acceptedAnswer: { "@type": "Answer", text: entry.answer },
     })),
   } : null;
   // Answer engines resolve who publishes a page and how it sits in the site
@@ -381,10 +378,14 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   return (
     <html lang={pageLanguage}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
         <meta name="shipsite-version" content={deployedVersionId} />
+        {isHome && typeof config.googleSiteVerification === "string" && /^[A-Za-z0-9_-]{8,200}$/.test(config.googleSiteVerification)
+          ? <meta name="google-site-verification" content={config.googleSiteVerification} />
+          : null}
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />

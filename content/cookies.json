@@ -1,0 +1,30 @@
+{
+  "title": "Cookies — Citation Generator",
+  "description": "What cookies and local storage Citation Generator uses, and what stays on your device only.",
+  "h1": "Cookies",
+  "heroText": "This site keeps its use of cookies and browser storage to a minimum, because the tool needs so little remembered between visits.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What the site stores",
+      "body": "The site sets no advertising or tracking cookies. Any preference the tool remembers between visits (such as a chosen citation style) is kept in your browser's local storage on your own device and never leaves it. You can clear it at any time from your browser settings without affecting the tool."
+    },
+    {
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "If the site embeds any third-party service that sets its own cookies, that appears here first. Today none is embedded."
+    },
+    {
+      "id": "control",
+      "title": "Controlling cookies",
+      "body": "Every modern browser lets you block or delete cookies and site data. Blocking this site's local storage costs nothing: the tool regenerates any preference each visit."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies",
+    "url": "https://citationgeneratoronline.com/cookies/"
+  }
+}

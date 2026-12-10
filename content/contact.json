@@ -1,39 +1,54 @@
 {
-  "title": "Contact | Free Citation Generator (APA, MLA & Chicago)",
-  "description": "Found a citation that looks wrong, or missing a feature? Write to us through the form. Tell us what you pasted and what you expected so we can act on it.",
-  "h1": "Contact",
-  "heroText": "This generator is built and run by its owner as an independent free site. If something looks wrong or a source type you need is missing, write through the form below and we will read it.",
-  "ctas": [],
+  "title": "Contact Citation Generator",
+  "description": "Found a wrong citation, a bug or a missing field? Write to the team through the message form — what to include and what happens next.",
+  "h1": "Contact Citation Generator",
+  "heroText": "The message form on this page reaches the site's owner directly. A citation that came out wrong, a page the tool could not read, a bug or a privacy request all come through the same form, and each has a subject line below so it lands in the right pile.",
+  "ctas": [
+    {
+      "label": "Back to the generator",
+      "href": "/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "The form reaches the site's owner directly. Include what we need to act on your message.",
+      "body": "Every message needs the address you used, so the problem can be reproduced on the same page.",
       "items": [
         {
-          "title": "A citation that looks wrong",
-          "body": "Describe the source you used (URL, DOI or ISBN) and the citation you expected, and tell us what went wrong. The generator runs in your browser and never uploads your sources, so the details reach us only through your message."
+          "title": "A wrong or incomplete citation",
+          "body": "Paste the URL, DOI, ISBN or title you gave the tool, the style you picked, and what the result should have said. The input and the expected output are what makes it fixable."
         },
         {
-          "title": "A source type or style you need",
-          "body": "Tell us the source type and the style, and what fields it should carry."
+          "title": "A page the tool could not read",
+          "body": "Send the address that failed and what you expected to be found. Pages behind logins or paywalls cannot be read by the tool, and knowing which ones fail helps mark them clearly."
         },
         {
-          "title": "A privacy question or deletion request",
-          "body": "Say what you want removed. Your reference list is on your device, so most requests are answered by clearing your browser data."
+          "title": "A bug or a broken page",
+          "body": "Say which browser you used, the page you were on, and what happened versus what you expected."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "The tool runs in your browser and stores no submissions server-side; if you still have a privacy question or want confirmation about data, use the form and say which page it concerns."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help",
-      "title": "What we cannot help with",
-      "body": "This site formats citations only. We cannot check your paper for copied text, give writing or grammar feedback, or tell you which style your course requires — ask your instructor for that. We are also not connected to the APA, MLA or Chicago style authorities and cannot speak for them."
+      "id": "response-time",
+      "title": "What happens next",
+      "body": "Messages are read by the owner of this independent site and answered in the order they arrive, usually within a few days. Fixes that need a metadata source change take longer; you will get a reply either way."
+    },
+    {
+      "id": "not-supported",
+      "title": "What this site cannot help with",
+      "body": "The site formats citations; it does not write, proofread or fact-check essays, and it cannot tell you whether your instructor's institution-specific requirements deviate from standard APA 7, MLA 9 or Chicago. For those, your instructor or writing centre is the right stop."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact",
-    "url": "https://site.example/contact/"
+    "name": "Contact Citation Generator",
+    "url": "https://citationgeneratoronline.com/contact/"
   }
 }
