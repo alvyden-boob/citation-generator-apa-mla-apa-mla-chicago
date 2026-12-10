@@ -149,6 +149,17 @@
       "navLabel": "How to Cite",
       "lastModified": "2026-12-08",
       "canonical": "/how-to-cite/"
+    },
+    {
+      "path": "/ieee-citation-generator/",
+      "contentKey": "ieee-citation-generator",
+      "role": "tool_variant",
+      "title": "IEEE Citation Generator – Free & No Signup",
+      "description": "Free IEEE citation generator in your browser: paste a URL, DOI or ISBN and get a numbered IEEE citation in seconds. No signup, with IEEE format rules and examples.",
+      "index": true,
+      "navLabel": "IEEE Generator",
+      "lastModified": "2026-12-10",
+      "canonical": "/ieee-citation-generator/"
     }
   ],
   "nav": [
@@ -163,6 +174,10 @@
     {
       "label": "Cite a Website",
       "href": "/how-to-cite/website/"
+    },
+    {
+      "label": "IEEE Generator",
+      "href": "/ieee-citation-generator/"
     },
     {
       "label": "Contact",

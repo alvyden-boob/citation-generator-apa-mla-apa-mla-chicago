@@ -168,8 +168,16 @@ function lookupAddress(url: string, host: string, slug: string): LookupResult {
   const fields: Partial<SourceFields> = {};
   const provenance: FieldProvenance = {};
   const site = siteNameFromHost(host);
-  const guessed = titleFromSlug(slug);
+  // A YouTube address carries no title in its path: a /watch URL's last
+  // segment is the path word "watch" and a youtu.be slug is the video id —
+  // neither is the video's title. Leave the title empty and mark it assumed
+  // so the field panel asks the visitor to fill it in (owner request:
+  // 宁可空不可假 — never a misleading guess like "Watch").
+  const isYouTube =
+    /(^|\.)youtube\.com$/.test(host) || /(^|\.)youtu\.be$/.test(host);
+  const guessed = isYouTube ? "" : titleFromSlug(slug);
   if (guessed) (fields.title = guessed), (provenance.title = "assumed");
+  else if (isYouTube) provenance.title = "assumed";
   if (site) (fields.container = site), (provenance.container = "assumed");
   (fields.urlDoi = url), (provenance["url-doi"] = "assumed");
   return { fields, provenance, noteKey: "noteFromAddress", stageKey: "stageAddress" };

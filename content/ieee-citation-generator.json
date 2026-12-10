@@ -1,0 +1,99 @@
+{
+  "title": "IEEE Citation Generator – Free & No Signup",
+  "description": "Free IEEE citation generator in your browser: paste a URL, DOI or ISBN and get a numbered IEEE citation in seconds. No signup, with IEEE format rules and examples.",
+  "h1": "IEEE Citation Generator",
+  "heroText": "Paste a URL, DOI or ISBN and get a numbered IEEE citation in seconds — right here on this page. The generator below is preset to IEEE style, so references come out numbered in the [1] order your paper cites them, with each field it found or had to assume shown before you copy. No signup, and nothing stands between you and the result.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "generator",
+      "title": "Generate an IEEE citation now",
+      "body": "The generator below is the site's own engine, preset to IEEE. It handles websites, books, journal articles and conference papers: paste what you have — a link, a DOI, an ISBN or a partial title — and it pulls the metadata, formats the entry in IEEE's numbered style, and shows which fields it found and which it filled with an assumption, so nothing silently slips into your reference list. When you are done, build the whole list and copy it out in order, or export it as plain text, BibTeX or CSL JSON.",
+      "items": [
+        {
+          "title": "A sample of what you get",
+          "body": "Paste a DOI into the tool and the output looks like this, numbered and ready for your reference list:\n\n[1] D. Castelvecchi, \"Mobile robot navigates a crowded lab on its own,\" Nature, 15 June 2023. [Online]. Available: https://www.nature.com/articles/d41586-023-01952-4"
+        }
+      ]
+    },
+    {
+      "id": "ieee-format",
+      "title": "IEEE format quick reference",
+      "body": "IEEE reference style follows three rules that set it apart from the author–date styles most students learn first: authors appear with initials before their full names, article titles are capitalised as ordinary sentences, and both the reference list and the in-text citations are numbered.",
+      "items": [
+        {
+          "title": "Author names: initials first",
+          "body": "IEEE writes given names as initials and puts them first: \"A. R. Mohamed\" rather than \"Mohamed, Amira R.\" Even a two-author paper keeps this order, joined by \"and\": \"T. Okafor and J. Lindqvist.\""
+        },
+        {
+          "title": "Titles: sentence case",
+          "body": "Article, paper and chapter titles are capitalised like a normal sentence — only the first word and proper nouns take capitals — and sit in quotation marks. The journal, book or conference name that holds the work is italicised with its significant words capitalised: \"...routing in delay-tolerant networks,\" IEEE Transactions on Vehicular Technology."
+        },
+        {
+          "title": "Numbered citations: [1] in the text",
+          "body": "Every source takes a number in the order you first cite it, and the in-text citation is just that number in square brackets. Cite a source a second time and it keeps its number — no author name or date appears in the text at all."
+        },
+        {
+          "title": "Worked example 1: a journal article by DOI",
+          "body": "Paste the DOI of a Nature paper and the generator builds:\n\n[2] L. Chen and S. Bhatt, \"Machine learning models for grid load forecasting,\" Nature, vol. 621, pp. 288–293, 2023, doi: 10.1038/s41586-023-06192-4."
+        },
+        {
+          "title": "Worked example 2: a book by ISBN",
+          "body": "The ISBN of a Penguin edition resolves to:\n\n[3] A. Turing, Computer Machinery and Intelligence. London, U.K.: Penguin Classics, 1950."
+        },
+        {
+          "title": "Worked example 3: a website by URL",
+          "body": "A web source ends with its address and the date you read it:\n\n[4] IEEE, \"IEEE reference guide.\" [Online]. Available: https://ieeeauthorcenter.ieee.org/wp-content/uploads/IEEE-Reference-Guide.pdf"
+        }
+      ]
+    },
+    {
+      "id": "when-ieee",
+      "title": "When to use IEEE instead of APA or MLA",
+      "body": "IEEE is a numbered style, and it is the one typically required for engineering and computer science assignments — the brief will usually say \"IEEE format\" explicitly. If your course asks for author–date citations like (Chen, 2023), that is APA; if it asks for author–page citations like (Chen 45), that is MLA. The source fields are the same across all three; only the arrangement and the in-text form change. If you are still working out which style an assignment needs, the [beginner's guide to citing sources](/how-to-cite/) walks through that decision; the generator at the top of this page switches to APA, MLA, Chicago and Harvard too, and Harvard has its own page under [Harvard Citation Generator](/harvard-citation-generator/)."
+    },
+    {
+      "id": "mistakes",
+      "title": "Common IEEE citation mistakes",
+      "body": "Most lost marks in IEEE formatting come from three places, and all three are easy to fix once you know to look:",
+      "items": [
+        {
+          "title": "Missing access dates on web sources",
+          "body": "IEEE wants the date you read an online source, written in full and placed before the URL. Web citations that end with only a link are incomplete — add \"[Accessed: 12 Mar. 2025].\""
+        },
+        {
+          "title": "Wrong author name order",
+          "body": "Carrying over the last-name-first habit from APA or MLA is the most common slip. IEEE always opens with the initials: \"K. Tanaka,\" never \"Tanaka, K.\""
+        },
+        {
+          "title": "Inconsistent numbering",
+          "body": "Numbers must follow the order sources first appear in your text, and a source keeps the same number every time you cite it. If you moved paragraphs around while editing, re-check the sequence before you submit — a mismatched bracket in the text points to a reference that no longer exists."
+        }
+      ]
+    },
+    {
+      "id": "cite-a-website",
+      "title": "Citing web sources step by step",
+      "body": "Websites are the sources students cite most and get wrong most, in IEEE as in every style. If you would rather see the field-by-field process than paste a link, the [website citation guide](/how-to-cite/website/) breaks down each ingredient — author, title, site, date, URL — with worked examples."
+    },
+    {
+      "id": "final-cta",
+      "title": "Get your IEEE citations done",
+      "body": "You know the rules and the pitfalls — now let the tool do the formatting. Head back to the generator at the top of this page, paste your first URL, DOI or ISBN, and generate an IEEE citation."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should my IEEE reference list be alphabetical?",
+      "answer": "No. IEEE orders the list by first citation in the paper, not by author name — the numbers in your text and the numbers in your list must match exactly."
+    },
+    {
+      "question": "Does IEEE need a separate bibliography?",
+      "answer": "IEEE uses a single list headed \"References\" and does not ask for a separate bibliography. If your instructor's brief mentions both, ask them which they want — but for standard IEEE, the numbered reference list is the whole job."
+    },
+    {
+      "question": "Can I use IEEE style outside engineering?",
+      "answer": "You can, as long as the assignment permits it — nothing in the style locks it to a subject. The practical check is your course brief: engineering and computer science courses usually require IEEE, while other fields set their own expectation, and your instructor's word overrides any general rule."
+    }
+  ]
+}

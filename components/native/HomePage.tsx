@@ -32,6 +32,15 @@ export default function HomePage({
             <div className="hero-grid">
               <div className="hero-main">
                 <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
+                {/* Source-transparency selling point (owner request
+                    orq_rltrtfc1ps): one sentence plus small chips, naming the
+                    three provenance labels the tool itself prints. */}
+                <p className="hero-prov">
+                  <span>Every field tells you where it came from:</span>
+                  <span className="prov-chip prov-found"><span className="prov-field">Found</span><span className="prov-label">checked in a database</span></span>
+                  <span className="prov-chip prov-assumed"><span className="prov-field">Assumed</span><span className="prov-label">the system&rsquo;s guess</span></span>
+                  <span className="prov-chip prov-manual"><span className="prov-field">Typed</span><span className="prov-label">what you entered</span></span>
+                </p>
               </div>
               <figure className="hero-photo">
                 <img src="/images/derived/hero-desk-photo.w960.webp" alt={t.heroPhotoAlt} />

@@ -135,8 +135,21 @@ export default function GuidePage({
           )}
 
           <p className="guide-related">
-            New to citing altogether? The beginner's guide <a href="/how-to-cite/">How to Cite Sources</a>{" "}
-            covers what every citation needs and when a citation is required, across APA 7, MLA 9 and Chicago.
+            {(() => {
+              // A guide page can carry its own related-pages note in its
+              // content JSON ("related"); the website guide keeps the
+              // site-wide default below.
+              const rel = (content as PageContent & { related?: string }).related;
+              return rel ? (
+                renderCopy(rel)
+              ) : (
+                <>
+                  New to citing altogether? The beginner's guide <a href="/how-to-cite/">How to Cite Sources</a>{" "}
+                  covers what every citation needs and when a citation is required, across APA 7, MLA 9 and Chicago. Working in IEEE format? The{" "}
+                  <a href="/ieee-citation-generator/">IEEE Citation Generator</a> gives that numbered engineering style its own page, with worked IEEE examples.
+                </>
+              );
+            })()}
           </p>
 
           <section className="guide-section faq-section" id="faq" aria-label={t.faqHeading}>

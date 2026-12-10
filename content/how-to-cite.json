@@ -175,7 +175,7 @@
         },
         {
           "title": "By style",
-          "body": "If your course has fixed on one style, jump straight to the generator for it: the APA citation generator at /apa-citation-generator/, the MLA citation generator at /mla-citation-generator/, or the Chicago citation generator at /chicago-citation-generator/. For the official rules behind each format, the [MLA Style Center](https://style.mla.org/works-cited/citations-by-format/) and [APA Style](https://apastyle.apa.org/style-grammar-guidelines/references/examples) publish worked examples for every source type."
+          "body": "If your course has fixed on one style, jump straight to the generator for it: the APA citation generator at /apa-citation-generator/, the MLA citation generator at /mla-citation-generator/, or the Chicago citation generator at /chicago-citation-generator/. For IEEE format, the site keeps a dedicated [IEEE citation generator](/ieee-citation-generator/) page. For the official rules behind each format, the [MLA Style Center](https://style.mla.org/works-cited/citations-by-format/) and [APA Style](https://apastyle.apa.org/style-grammar-guidelines/references/examples) publish worked examples for every source type."
         }
       ]
     }

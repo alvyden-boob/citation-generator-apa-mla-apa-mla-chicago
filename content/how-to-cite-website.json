@@ -39,7 +39,7 @@
       {
         "id": "examples",
       "title": "The same page cited three ways",
-      "body": "These worked examples use sample sources so you can compare the formats directly. Notice how the same fields reappear in each style, just reordered and repunctuated. To skip the formatting and go straight to a finished entry, the [citation generator on the homepage](/) takes a pasted URL, a DOI or an ISBN."
+      "body": "These worked examples use sample sources so you can compare the formats directly. Notice how the same fields reappear in each style, just reordered and repunctuated. To skip the formatting and go straight to a finished entry, the [citation generator on the homepage](/) takes a pasted URL, a DOI or an ISBN — and if your assignment asks for IEEE numbered references instead, the [IEEE citation generator](/ieee-citation-generator/) runs the same paste-a-source flow preset to IEEE style."
     },
     {
       "id": "missing-info",

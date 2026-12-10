@@ -92,7 +92,7 @@ function richTextHtml(runs: Run[]): string {
   const body = runs
     .map((r) => (r.italic ? `<em>${escapeHtml(r.text)}</em>` : escapeHtml(r.text)))
     .join("");
-  return `<p style="margin: 0 0 8px 0; padding-left: 36px; text-indent: -36px;">${body}</p>`;
+  return `<p style="margin: 0 0 8px 0; padding-left: 48px; text-indent: -48px;">${body}</p>`;
 }
 
 const EXPORT_FILES: Record<"plain" | "bibtex" | "csljson", { filename: string; mime: string }> = {
@@ -153,9 +153,11 @@ const EXAMPLE_QUERIES: Record<"doi" | "isbn" | "url", string> = {
   url: "https://en.wikipedia.org/wiki/Penguin",
 };
 
-export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
+export function CitationWorkbench({ strings: t, initialStyle }: { strings: UiStrings; initialStyle?: StyleKey }) {
   const [query, setQuery] = useState("");
-  const [style, setStyle] = useState<StyleKey>("apa");
+  // initialStyle presets the workbench for a style-specific page (the IEEE
+  // generator page ships "ieee"); a ?style= query param still wins over it.
+  const [style, setStyle] = useState<StyleKey>(initialStyle ?? "apa");
   const [sourceType, setSourceType] = useState<SourceTypeKey>("journal");
   const [raw, setRaw] = useState<Record<FieldKey, string>>(EMPTY_RAW);
   const [prov, setProv] = useState<FieldProvenance>({});
@@ -957,7 +959,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             <div className="provenance">
               <h4 className="prov-heading">{t.provenanceHeading}</h4>
               <ul className="prov-list">
-                {FIELD_KEYS.filter((k) => isFilled(result.fields, k)).map((k) => {
+                {FIELD_KEYS.filter(
+                  (k) => isFilled(result.fields, k) || result.provenance[k] === "assumed",
+                ).map((k) => {
                   const p: Provenance = result.provenance[k] ?? "manual";
                   return (
                     <li key={k} className={`prov-chip prov-${p}`}>
@@ -1058,7 +1062,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               ) : (
                 list.map((entry) => (
                   <article className="ref-entry" data-ref-entry key={entry.id}>
-                    <p className="ref-citation">{formatCitation(entry.fields, entry.style, entry.sourceType).text}</p>
+                    <p className="ref-citation">{formatCitation(entry.fields, style, entry.sourceType).text}</p>
                     <button type="button" className="btn-quiet" data-tool-action="remove-entry" onClick={() => removeEntry(entry.id)}>
                       {t.removeEntry}
                     </button>

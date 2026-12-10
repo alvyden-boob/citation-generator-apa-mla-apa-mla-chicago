@@ -1,0 +1,99 @@
+{
+  "title": "Harvard Citation Generator – Free & No Signup",
+  "description": "Free Harvard citation generator in your browser: paste a URL, DOI or ISBN and get an author–date Harvard reference in seconds. No signup, with Harvard format rules and examples.",
+  "h1": "Harvard Citation Generator",
+  "heroText": "Paste a URL, DOI or ISBN and get an author–date Harvard reference in seconds — right here on this page. The generator below is preset to Harvard style, so references come out alphabetical with the year in brackets after the author, and each field it found or had to assume is shown before you copy. No signup, and nothing stands between you and the result.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "generator",
+      "title": "Generate a Harvard citation now",
+      "body": "The generator below is the site's own engine, preset to Harvard. It handles websites, books, journal articles and conference papers: paste what you have — a link, a DOI, an ISBN or a partial title — and it pulls the metadata, formats the entry in Harvard's author–date style, and shows which fields it found and which it filled with an assumption, so nothing silently slips into your reference list. When you are done, build the whole list and copy it out in order, or export it as plain text, BibTeX or CSL JSON.",
+      "items": [
+        {
+          "title": "A sample of what you get",
+          "body": "Paste a DOI into the tool and the output looks like this, ready for your alphabetical reference list:\n\nChen, L. and Bhatt, S. (2023) 'Machine learning models for grid load forecasting', Nature. Available at: https://doi.org/10.1038/s41586-023-06192-4."
+        }
+      ]
+    },
+    {
+      "id": "harvard-format",
+      "title": "Harvard format quick reference",
+      "body": "Harvard is an author–date style: every source is cited in the text by the author's surname and the year in brackets, and the full details go into an alphabetical reference list at the end. Three habits set Harvard apart from the styles most students meet first.",
+      "items": [
+        {
+          "title": "In-text: surname and year, no comma",
+          "body": "A Harvard in-text citation is simply (Chen 2023) — no comma between the name and the year, unlike APA's (Chen, 2023). Quote directly and the page number joins the bracket: (Chen 2023, p. 290)."
+        },
+        {
+          "title": "Two authors join with 'and'",
+          "body": "Harvard spells out \"and\" rather than using an ampersand: (Okafor and Lindqvist 2021) in the text, \"Okafor, T. and Lindqvist, J.\" opening the reference entry. Three or more authors usually collapse to the first name plus \"et al.\" — check your institution's guide, since Harvard variants differ here more than anywhere else."
+        },
+        {
+          "title": "The list is alphabetical, not numbered",
+          "body": "Harvard reference lists are sorted by the first author's surname — never numbered. Web sources end with \"Available at:\" followed by the URL, and the entries carry no access date unless your institution asks for one."
+        },
+        {
+          "title": "Worked example 1: a journal article by DOI",
+          "body": "Paste the DOI of a Nature paper and the generator builds:\n\nChen, L. and Bhatt, S. (2023) 'Machine learning models for grid load forecasting', Nature. Available at: https://doi.org/10.1038/s41586-023-06192-4."
+        },
+        {
+          "title": "Worked example 2: a book by ISBN",
+          "body": "The ISBN of a Penguin edition resolves to:\n\nTuring, A. (1950) Computer Machinery and Intelligence. London: Penguin Classics."
+        },
+        {
+          "title": "Worked example 3: a website by URL",
+          "body": "A web source ends with its address:\n\nIEEE (2024) 'IEEE reference guide'. Available at: https://ieeeauthorcenter.ieee.org/wp-content/uploads/IEEE-Reference-Guide.pdf."
+        }
+      ]
+    },
+    {
+      "id": "when-harvard",
+      "title": "When to use Harvard instead of APA",
+      "body": "Harvard and APA are both author–date styles, and at a glance their references look alike — which is exactly why mixing them reads as carelessness. The tells are small but consistent: Harvard writes (Chen 2023) where APA writes (Chen, 2023), Harvard joins two authors with \"and\" where APA uses \"&\", and Harvard lists web sources with \"Available at:\" where APA writes \"Available from\" or just the URL. UK universities are Harvard's natural home — most British institutions name a Harvard variant in their assignment briefs — while APA dominates in the US and in psychology. The source fields are the same either way; only the arrangement changes. If you are still working out which style your assignment needs, the [beginner's guide to citing sources](/how-to-cite/) walks through that decision, and the generator at the top of this page switches to APA, MLA, Chicago and IEEE too."
+    },
+    {
+      "id": "mistakes",
+      "title": "Common Harvard citation mistakes",
+      "body": "Most lost marks in Harvard formatting come from three places, and all three are easy to fix once you know to look:",
+      "items": [
+        {
+          "title": "Copy-pasting an APA reference into a Harvard list",
+          "body": "The two styles look similar enough that a paste goes unnoticed — until the comma in (Chen, 2023) or the ampersand in Smith, J. & Lee, K. gives it away. Harvard opens entries with the surname and initials, puts the year straight after in brackets, and never numbers the list."
+        },
+        {
+          "title": "Missing URLs on web sources",
+          "body": "A Harvard web reference must end with \"Available at:\" and the full address. Entries that stop at the page title leave the reader no way back to the source — paste the link into the generator and it completes the entry for you."
+        },
+        {
+          "title": "An unalphabetised list",
+          "body": "Harvard has no numbering to fall back on: the list is ordered by surname, and an entry filed under its title instead of its author breaks the sequence your in-text citations assume. Re-sort after adding each source, or let the generator build the list in order for you."
+        }
+      ]
+    },
+    {
+      "id": "cite-a-website",
+      "title": "Citing web sources step by step",
+      "body": "Websites are the sources students cite most and get wrong most, in Harvard as in every style. If you would rather see the field-by-field process than paste a link, the [website citation guide](/how-to-cite/website/) breaks down each ingredient — author, title, site, date, URL — with worked examples."
+    },
+    {
+      "id": "final-cta",
+      "title": "Get your Harvard citations done",
+      "body": "You know the rules and the pitfalls — now let the tool do the formatting. Head back to the generator at the top of this page, paste your first URL, DOI or ISBN, and generate a Harvard reference."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there one official Harvard style?",
+      "answer": "No. \"Harvard\" is a family of author–date styles that universities adapt to their own house rules, so small details — \"et al.\" thresholds, access dates, quotation marks — vary between institutions. The generator follows the widely taught core: surname, initials, year in brackets, alphabetical list, \"Available at:\" for web sources. Where your institution's guide differs, its word wins."
+    },
+    {
+      "question": "Should my Harvard reference list be numbered?",
+      "answer": "No. Harvard lists are alphabetical by the first author's surname, with no numbers. Numbered, ordered-by-citation lists belong to IEEE; if your brief says \"numbered references\", you are almost certainly being asked for IEEE or a Vancouver variant, not Harvard."
+    },
+    {
+      "question": "Does Harvard need page numbers in every in-text citation?",
+      "answer": "Only when you quote or paraphrase a specific passage: then the page joins the bracket as (Chen 2023, p. 290). Citations that refer to a whole work — \"as Chen (2023) argues\" — need no page number at all."
+    }
+  ]
+}

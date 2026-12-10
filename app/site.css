@@ -500,6 +500,23 @@ select.field.select {
   color: #56685c;
 }
 
+/* hero source-transparency line (owner request orq_rltrtfc1ps):
+   one sentence plus the tool's three provenance chips, kept small */
+.hero-prov {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
+.hero-prov .prov-chip {
+  padding: 3px 8px;
+  font-size: 12px;
+  gap: 5px;
+}
+
 /* ---------- reference list card ---------- */
 
 .list-card {
