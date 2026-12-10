@@ -1,1 +1,8 @@
-{}
+{
+  "/images/how-it-works-cards.png": {
+    "src": "/images/derived/share/how-it-works-cards.cfaeebab.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "cfaeebab9747a220cec69cb870db1c35728e0f00ecf86d43d2e317fd587a51fa"
+  }
+}

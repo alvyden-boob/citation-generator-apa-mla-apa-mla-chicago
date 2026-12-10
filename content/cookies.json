@@ -1,30 +1,25 @@
 {
-  "title": "Cookies — Citation Generator",
-  "description": "What cookies and local storage Citation Generator uses, and what stays on your device only.",
-  "h1": "Cookies",
-  "heroText": "This site keeps its use of cookies and browser storage to a minimum, because the tool needs so little remembered between visits.",
+  "title": "Cookie Policy — Citation Generator",
+  "description": "Cookie Policy for Citation Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Citation Generator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What the site stores",
-      "body": "The site sets no advertising or tracking cookies. Any preference the tool remembers between visits (such as a chosen citation style) is kept in your browser's local storage on your own device and never leaves it. You can clear it at any time from your browser settings without affecting the tool."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "third-parties",
-      "title": "Third parties",
-      "body": "If the site embeds any third-party service that sets its own cookies, that appears here first. Today none is embedded."
-    },
-    {
-      "id": "control",
-      "title": "Controlling cookies",
-      "body": "Every modern browser lets you block or delete cookies and site data. Blocking this site's local storage costs nothing: the tool regenerates any preference each visit."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookies",
-    "url": "https://citationgeneratoronline.com/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-10"
   }
 }
