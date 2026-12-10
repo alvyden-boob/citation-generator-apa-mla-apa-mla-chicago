@@ -175,7 +175,11 @@
         },
         {
           "title": "By style",
-          "body": "If your course has fixed on one style, jump straight to the generator for it: the APA citation generator at /apa-citation-generator/, the MLA citation generator at /mla-citation-generator/, or the Chicago citation generator at /chicago-citation-generator/. For the official rules behind each format, the [MLA Style Center](https://style.mla.org/works-cited/citations-by-format/) and [APA Style](https://apastyle.apa.org/style-grammar-guidelines/references/examples) publish worked examples for every source type."
+          "body": "If your course has fixed on one style, jump straight to the generator for it: the APA citation generator at /apa-citation-generator/, the MLA citation generator at /mla-citation-generator/, or the Chicago citation generator at /chicago-citation-generator/. If you are writing in IEEE or Harvard style, the [IEEE citation generator](/ieee-citation-generator/) and the [Harvard citation generator](/harvard-citation-generator/) cover those formats. For the official rules behind each format, the [MLA Style Center](https://style.mla.org/works-cited/citations-by-format/) and [APA Style](https://apastyle.apa.org/style-grammar-guidelines/references/examples) publish worked examples for every source type."
+        },
+        {
+          "title": "More source types",
+          "body": "When the source is not a page, a book or a paper, these guides cover it: how to cite a [YouTube video](/how-to-cite/youtube-video/), a [movie](/how-to-cite/movie/) in MLA, a [news article](/how-to-cite/news-article-citation/), or a [thesis or dissertation](/how-to-cite/thesis/)."
         }
       ]
     }

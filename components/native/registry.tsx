@@ -9,6 +9,8 @@ import ContactPage from "./ContactPage";
 import LegalPage from "./LegalPage";
 import GuidePage from "./GuidePage";
 import CiteSourcesGuidePage from "./CiteSourcesGuidePage";
+import StyleGeneratorPage from "./StyleGeneratorPage";
+import SourceGuidePage from "./SourceGuidePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -27,5 +29,11 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": LegalPage,
   "/how-to-cite/website/": GuidePage,
   "/how-to-cite/": CiteSourcesGuidePage,
+  "/ieee-citation-generator/": StyleGeneratorPage,
+  "/harvard-citation-generator/": StyleGeneratorPage,
+  "/how-to-cite/youtube-video/": SourceGuidePage,
+  "/how-to-cite/movie/": SourceGuidePage,
+  "/how-to-cite/news-article-citation/": SourceGuidePage,
+  "/how-to-cite/thesis/": SourceGuidePage,
 };
 

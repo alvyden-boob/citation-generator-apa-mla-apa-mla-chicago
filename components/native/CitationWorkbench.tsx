@@ -153,9 +153,15 @@ const EXAMPLE_QUERIES: Record<"doi" | "isbn" | "url", string> = {
   url: "https://en.wikipedia.org/wiki/Penguin",
 };
 
-export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
+export function CitationWorkbench({
+  strings: t,
+  initialStyle,
+}: {
+  strings: UiStrings;
+  initialStyle?: StyleKey;
+}) {
   const [query, setQuery] = useState("");
-  const [style, setStyle] = useState<StyleKey>("apa");
+  const [style, setStyle] = useState<StyleKey>(initialStyle ?? "apa");
   const [sourceType, setSourceType] = useState<SourceTypeKey>("journal");
   const [raw, setRaw] = useState<Record<FieldKey, string>>(EMPTY_RAW);
   const [prov, setProv] = useState<FieldProvenance>({});

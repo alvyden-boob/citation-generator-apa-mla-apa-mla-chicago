@@ -1,0 +1,83 @@
+{
+  "title": "How to Cite a News Article in APA, MLA & Chicago (Examples)",
+  "description": "How to cite a newspaper article in APA 7, MLA 9 and Chicago, with a real worked example from The New York Times: page sections for print, no page numbers online, and when a news article is a website citation instead.",
+  "h1": "How to cite a news article",
+  "heroText": "A news article citation names the writer, the headline, the newspaper and the date. The differences between styles are small and predictable: APA adds the date into the author position, MLA puts the date after the newspaper, Chicago writes the date before it. The worked example below is one real article in all three shapes.",
+  "ctas": [
+    { "label": "Cite an article with the generator", "href": "/#generator", "primary": true }
+  ],
+  "sections": [
+    {
+      "id": "examples",
+      "title": "One real article in three styles",
+      "body": "Each example cites a real piece of journalism: John Branch's 'Snow Fall: The Avalanche at Tunnel Creek', published by The New York Times on 20 December 2012. The newspaper's name is set in italics in a formatted document in all three styles, and the generator marks it that way too.",
+      "items": [
+        {
+          "title": "APA 7",
+          "body": "Branch, J. (2012, December 20). Snow Fall: The avalanche at Tunnel Creek. The New York Times. https://www.nytimes.com/projects/2012/snow-fall/\n\nIn text: (Branch, 2012)"
+        },
+        {
+          "title": "MLA 9",
+          "body": "Branch, John. \"Snow Fall: The Avalanche at Tunnel Creek.\" The New York Times, 20 Dec. 2012, www.nytimes.com/projects/2012/snow-fall/.\n\nIn text: (Branch 12)"
+        },
+        {
+          "title": "Chicago",
+          "body": "Branch, John. \"Snow Fall: The Avalanche at Tunnel Creek.\" The New York Times, December 20, 2012.\n\nIn a Chicago note: John Branch, \"Snow Fall: The Avalanche at Tunnel Creek,\" The New York Times, December 20, 2012."
+        }
+      ]
+    },
+    {
+      "id": "news-vs-website",
+      "title": "A news article is not quite a website citation",
+      "body": "An online article lives on a website, so the two citations share bones: author, title, date, URL. What changes is that the newspaper is a publication with its own name, and that name is cited in italics like a journal rather than buried as a site title. APA writes the full date in the author position, (2012, December 20), where a web page usually takes only a year; MLA puts the day first, 20 Dec. 2012; Chicago sets the date after the newspaper's name. If the page you are citing carries no newspaper masthead, it is a plain web page: follow the [how to cite a website](/how-to-cite/website/) guide for that shape.",
+      "items": [
+        {
+          "title": "Print articles take a page or section",
+          "body": "A print citation adds the page: MLA writes Branch, John. \"Snow Fall\u2026\" The New York Times, 20 Dec. 2012, pp. 12-13. For a feature spread across sections, name the section, such as the Sports section, instead of page numbers."
+        },
+        {
+          "title": "Online articles usually have no page numbers",
+          "body": "Cite them by author and date, as the examples above do. The URL takes the place a page number would hold in print, which is why every online example closes with the link."
+        },
+        {
+          "title": "Wire stories have a different author",
+          "body": "A piece credited to a wire service (Reuters, Associated Press) takes the service as the author unless a named journalist is listed. Check the byline on the page itself, never from memory."
+        }
+      ]
+    },
+    {
+      "id": "no-author",
+      "title": "When the article has no named writer",
+      "body": "Unsigned editorials and staff reports start with the headline. In APA the entry begins with the article title, then the date and newspaper; in text you quote the headline's first few words instead of a name (\"Snow Fall\", 2012). MLA moves the headline into the author position, unquoted, and Chicago keeps the same order as the note form. Whatever the style, the newspaper and date never disappear: a reader still has to find the piece, and the headline plus masthead plus date is enough to do that.",
+      "items": [
+        {
+          "title": "Editorials are labelled",
+          "body": "When you cite an editorial, say so: MLA adds Editorial after the headline, and APA adds (Editorial) in square brackets after the title. Readers then know the voice is the paper's, not a reporter's."
+        },
+        {
+          "title": "Opinion pieces carry the columnist",
+          "body": "A column is cited to its writer exactly like a news story, with the column's name added where the style allows: the shape is the news article shape, not a new one."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related",
+      "body": "This guide is one of the source-type guides under the beginner's guide [how to cite sources](/how-to-cite/). For the page-shaped citation, see [how to cite a website](/how-to-cite/website/); for video journalism, see [how to cite a YouTube video](/how-to-cite/youtube-video/); for scholarly sources, see [how to cite a thesis or dissertation](/how-to-cite/thesis/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is a news article citation the same as a website citation?",
+      "answer": "No. The newspaper is a named publication, so its name is cited in italics like a journal, and the full date matters in a way it usually does not for a web page. Use this guide when the page carries a masthead, and the [website guide](/how-to-cite/website/) when it does not."
+    },
+    {
+      "question": "How do I cite a newspaper article with no author?",
+      "answer": "Start the entry with the headline: the title moves into the author position, and the in-text citation quotes its first words instead of a name. The newspaper and the date stay exactly where the style puts them."
+    },
+    {
+      "question": "What date do I use for an online article updated after publication?",
+      "answer": "Use the date the article was published, which is what every citation style names, and let the URL carry your reader to the current version. Only a source you actually consulted in an updated form needs the access date that Harvard or a departmental guide asks for."
+    }
+  ]
+}

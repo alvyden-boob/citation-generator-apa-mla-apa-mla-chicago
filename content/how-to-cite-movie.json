@@ -1,0 +1,83 @@
+{
+  "title": "How to Cite a Movie in MLA — Film Citations with Real Examples",
+  "description": "How to cite a movie in MLA 9, with real worked examples for Citizen Kane, The Wizard of Oz and Parasite: the core elements, in-text timestamps, and streaming versus theatrical releases.",
+  "h1": "How to cite a movie in MLA",
+  "heroText": "MLA 9 cites a film by its title, then the people who made it, the distributor and the year. The film's title takes the author position and is set in italics, because the work itself, not a person, is what you cite. The three examples below are real films in the exact shape an MLA Works Cited entry takes.",
+  "ctas": [
+    { "label": "Cite a film with the generator", "href": "/#generator", "primary": true }
+  ],
+  "sections": [
+    {
+      "id": "examples",
+      "title": "Three real movies in MLA 9",
+      "body": "Each example is a real film, cited in the one-element-after-another order MLA 9 asks for: title in italics, contribution and name of the key contributor, distributor, year. When you need to point at the person your essay actually discusses, name them after the title, as the first example does.",
+      "items": [
+        {
+          "title": "A classic, cited by title",
+          "body": "Citizen Kane. Directed by Orson Welles, RKO Radio Pictures, 1941.\n\nIn text: (Citizen Kane) or, for a scene, (Citizen Kane 01:12:30-01:14:00)"
+        },
+        {
+          "title": "Naming the director after the title",
+          "body": "The Wizard of Oz. Directed by Victor Fleming, Metro-Goldwyn-Mayer, 1939.\n\nWhen your essay is about the director's work, open with the name instead: Fleming, Victor, director. The Wizard of Oz, Metro-Goldwyn-Mayer, 1939."
+        },
+        {
+          "title": "A foreign-language film",
+          "body": "Parasite. Directed by Bong Joon Ho, CJ Entertainment, 2019.\n\nCite the film under the title you refer to it by in your essay. If you discuss the original and translated titles, give the original first and the translation in brackets."
+        }
+      ]
+    },
+    {
+      "id": "mla-shape",
+      "title": "The MLA shape, element by element",
+      "body": "MLA 9 builds every entry from core elements, and a film uses five of them. Each element ends with a comma, and the last one ends with a full stop.",
+      "items": [
+        {
+          "title": "Title first, in italics",
+          "body": "The film title opens the entry and takes the author position: readers find it alphabetically in your Works Cited. Capitalise the principal words, whatever capitalisation the poster uses."
+        },
+        {
+          "title": "The contributor that matters to your essay",
+          "body": "Directed by names the director; if you are writing about a performance, write Performed by instead, and if your subject is the screenplay, Written by. Choose the one contributor your argument actually relies on."
+        },
+        {
+          "title": "Distributor and year",
+          "body": "The distributor is the company that released the film (RKO Radio Pictures, Metro-Goldwyn-Mayer, CJ Entertainment), and the year is the release year of the version you watched. A different cut or a re-release gets its own year."
+        }
+      ]
+    },
+    {
+      "id": "streaming-and-in-text",
+      "title": "Streaming versions and in-text citations",
+      "body": "Where you watched the film can change the entry. If you stream it, MLA asks you to close with the service and, if useful, a URL: Citizen Kane. Directed by Orson Welles, RKO Radio Pictures, 1941. Netflix. The in-text citation is the title alone, because films have no page numbers; to cite a moment, give a timestamp range in hours, minutes and seconds, as the first example shows. For the different shapes other styles use, the beginner's guide [how to cite sources](/how-to-cite/) compares the same source across APA, MLA and Chicago, and the [website guide](/how-to-cite/website/) covers the pattern when what you watched is a web page rather than a film.",
+      "items": [
+        {
+          "title": "A film watched in the cinema",
+          "body": "Cite the theatrical distributor and release year, as all three examples above do. No URL or service is added."
+        },
+        {
+          "title": "A film on a physical disc",
+          "body": "Name the production company that issued the disc and, if the edition matters, the year of that edition: Citizen Kane. Directed by Orson Welles, Criterion Collection, 2011."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related",
+      "body": "This guide is one of the source-type guides under the beginner's guide [how to cite sources](/how-to-cite/). For moving pictures on the web, see [how to cite a YouTube video](/how-to-cite/youtube-video/); for print journalism, see [how to cite a news article](/how-to-cite/news-article-citation/); for academic sources, see [how to cite a thesis or dissertation](/how-to-cite/thesis/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I put the movie title or the director first in MLA?",
+      "answer": "The title, unless your essay is specifically about the director's work. The title takes the author position and is italicised; the director enters after it as Directed by. The first example above shows the standard order for Citizen Kane."
+    },
+    {
+      "question": "How do I cite a specific scene or quote from a film?",
+      "answer": "Films have no page numbers, so MLA uses a timestamp in the in-text citation: (Citizen Kane 00:41:10-00:42:30). Give hours, minutes and seconds, and keep the Works Cited entry in the standard shape shown above."
+    },
+    {
+      "question": "Does the citation change if I watched the film on a streaming service?",
+      "answer": "Only at the end: MLA asks you to add the service, and the URL if your reader needs it, after the year. The title, director, distributor and release year of the film itself stay the same as in the theatrical example."
+    }
+  ]
+}

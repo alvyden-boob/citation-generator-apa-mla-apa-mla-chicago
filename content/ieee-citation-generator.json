@@ -1,0 +1,87 @@
+{
+  "title": "IEEE Citation Generator — Free IEEE Style References",
+  "description": "Free IEEE citation generator. Paste a URL, DOI, ISBN or title and get a paste-ready IEEE reference and [1] in-text marker, with real IEEE examples for websites, journal articles and books.",
+  "h1": "IEEE citation generator",
+  "heroText": "Paste a URL, DOI, ISBN or a few details and get a paste-ready IEEE reference, initials before surnames, quoted article titles and the full vol./no./pp. tail included, plus the [1] in-text marker. The generator is the same workbench that powers APA, MLA and Chicago on this site, pre-set to IEEE. Switching style re-formats the whole list instantly.",
+  "ctas": [
+    { "label": "Generate your IEEE citation", "href": "#generator", "primary": true }
+  ],
+  "sections": [
+    {
+      "id": "examples",
+      "title": "Real IEEE examples: a website, a journal article and a book",
+      "body": "Each example cites a real publication, in the exact shape the generator prints. For web pages the pattern is the same as any website citation, and the [how to cite a website](/how-to-cite/website/) guide walks through it step by step. In a formatted document the journal and book titles below are set in italics; the generator marks them the same way.",
+      "items": [
+        {
+          "title": "Website",
+          "body": "Branch, J., 'Snow Fall: The avalanche at Tunnel Creek,' The New York Times, 2012. [Online]. Available: https://www.nytimes.com/projects/2012/snow-fall/"
+        },
+        {
+          "title": "Journal article",
+          "body": "S. Zhang, C. Zhu, J. K. O. Sin, and P. K. T. Mok, 'A novel ultrathin elevated channel low-temperature poly-Si TFT,' IEEE Electron Device Letters, vol. 20, no. 11, pp. 569-571, Nov. 1999."
+        },
+        {
+          "title": "Book",
+          "body": "W. K. Chen, Linear Networks and Systems, Belmont, CA, USA: Wadsworth, 1993."
+        }
+      ]
+    },
+    {
+      "id": "ieee-basics",
+      "title": "How an IEEE reference is built",
+      "body": "IEEE is the citation style of engineering and the technical sciences. It reads differently from APA or MLA, and each difference is a rule the generator applies for you.",
+      "items": [
+        {
+          "title": "Authors come first-name-initial first",
+          "body": "IEEE puts initials before the family name: J. A. Smith, not John A. Smith. Up to six authors are all listed; from seven, the entry names the first author followed by et al."
+        },
+        {
+          "title": "Article titles sit in quotation marks",
+          "body": "The title of a paper, a chapter or a web page is wrapped in single quotation marks, while the journal or book that contains it is set in italics. That two-level structure is what markers check first."
+        },
+        {
+          "title": "Volume, issue and pages use abbreviations",
+          "body": "The tail of a journal entry reads vol. 20, no. 11, pp. 569-571, followed by the month and year. The generator fills this tail from the fields it finds, and leaves a gap you can type into when a field is missing."
+        },
+        {
+          "title": "The reference list is numbered",
+          "body": "Entries are numbered [1], [2], [3] in the order they are first cited in the text, not alphabetically. The generator's reference list panel numbers the entries for you and keeps the order as you add sources."
+        }
+      ]
+    },
+    {
+      "id": "in-text",
+      "title": "IEEE in-text citations are numbers",
+      "body": "Instead of an author-date note, IEEE cites a source by its list number in square brackets: the easiest style to maintain while you draft, because the text never changes when you reorder references. The number usually goes before the closing punctuation: the result matched the model in [1]. When you name the author in the sentence, the number follows the name: Zhang et al. [2] measured the channel directly. Every entry the generator produces carries its number, so what you paste into the text matches the list you paste at the end.",
+      "items": [
+        {
+          "title": "One source, one number",
+          "body": "If you cite the same Snow Fall page three times, all three points in the text carry [1]. The generator shows the number beside each entry so you can copy the right one."
+        },
+        {
+          "title": "Ranges collapse",
+          "body": "Citing three adjacent sources together is written [1]-[3], not [1], [2], [3]. Write the range by hand after pasting, or list them side by side."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related",
+      "body": "New to citing altogether? The beginner's guide [how to cite sources](/how-to-cite/) explains what every citation needs, whichever style your department uses. For the web-page pattern in detail, see [how to cite a website](/how-to-cite/website/), and for the author-date alternative used across UK and Australian universities, try the [Harvard citation generator](/harvard-citation-generator/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the IEEE citation generator free?",
+      "answer": "Yes. The generator runs in your browser, and the IEEE style is one of the five styles it supports with no account, quota or paywall. Your reference list is stored on your own device."
+    },
+    {
+      "question": "How do I cite a website in IEEE?",
+      "answer": "Name the author, put the page title in quotation marks, italicise the site name, add the year, then close with [Online]. Available: and the URL. The generator does this from a pasted URL, and the [website guide](/how-to-cite/website/) shows the pattern in all five styles."
+    },
+    {
+      "question": "Does the generator number my reference list automatically?",
+      "answer": "Yes. Entries are numbered in the order you add them, and when you copy or export the list the [1], [2], [3] markers go with the entries, ready to paste."
+    }
+  ]
+}
