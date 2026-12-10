@@ -1,0 +1,31 @@
+{
+  "title": "Pricing — Citation Generator",
+  "description": "Citation Generator is free and unlimited. Pro adds cloud backup of your reference list for $4.99/month after a 7-day free trial.",
+  "h1": "Pricing",
+  "heroText": "The citation generator is free and unlimited — five styles, every source type, no account. Pro adds cloud backup of your reference list, so your library survives a cleared browser and follows you to another device.",
+  "sections": [],
+  "faq": [
+    {
+      "question": "What does the free trial cost?",
+      "answer": "Nothing. Checkout asks for a payment method so the subscription can start after the trial, but the first charge only happens if you keep Pro past the trial, at $4.99/month."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "In the billing portal, reached from this page while your plan is active. Cancelling stops the next charge; the trial and any paid period you already started are not refunded."
+    },
+    {
+      "question": "Do I need an account to buy Pro?",
+      "answer": "No. Checkout takes your email only, so the cloud backup can be restored by an email link on any device."
+    },
+    {
+      "question": "Does the generator itself ever go behind the paywall?",
+      "answer": "No. Everything that runs in your browser — generating, formatting, copying, exporting — stays free and unlimited. Pro is the cloud backup and the ad-free reading, nothing else."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Pricing",
+    "description": "Citation Generator is free and unlimited. Pro adds cloud backup of your reference list for $4.99/month after a 7-day free trial."
+  }
+}

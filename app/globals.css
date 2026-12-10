@@ -445,3 +445,82 @@ img { max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Pricing page ---------- */
+.pricing-main {
+  max-width: var(--container, 1200px);
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+.pricing-hero { max-width: 720px; }
+.pricing-hero h1 {
+  font-family: var(--font-display, "Newsreader", serif);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+.pricing-lede { font-size: 1.0625rem; line-height: 1.6; margin: 0 0 20px; }
+.pricing-planstatus {
+  font-size: 0.95rem;
+  margin: 0;
+  color: var(--accent, #1b6e62);
+  font-weight: 600;
+}
+.pricing-planstatus a { color: var(--secondary, #31465c); }
+.pricing-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin: 40px 0 56px;
+  max-width: 900px;
+}
+.pricing-card {
+  background: var(--surface, #fff);
+  padding: 32px 28px;
+  border-radius: 14px;
+}
+.pricing-card-featured {
+  background: var(--accent, #1b6e62);
+  color: #f2f7f4;
+}
+.pricing-card h2 {
+  font-family: var(--font-display, "Newsreader", serif);
+  font-size: 1.6rem;
+  margin: 0 0 12px;
+}
+.pricing-price { margin: 0 0 12px; }
+.pricing-amount {
+  font-family: var(--font-display, "Newsreader", serif);
+  font-size: 2.6rem;
+  font-weight: 600;
+  margin-right: 6px;
+}
+.pricing-period { font-size: 0.95rem; opacity: 0.85; }
+.pricing-terms-line { font-size: 0.95rem; margin: 0 0 16px; opacity: 0.9; }
+.pricing-card ul {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  line-height: 1.6;
+  font-size: 0.98rem;
+}
+.pricing-card li + li { margin-top: 8px; }
+.pricing-buy {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+}
+.pricing-card-featured .button-primary {
+  background: #f2f7f4;
+  color: var(--accent, #1b6e62);
+}
+.pricing-card-featured .button-primary:hover { background: #fff; }
+.pricing-fineprint { font-size: 0.85rem; line-height: 1.5; margin: 12px 0 0; opacity: 0.85; }
+.pricing-faq { max-width: 720px; }
+.pricing-faq h2 {
+  font-family: var(--font-display, "Newsreader", serif);
+  font-size: 1.7rem;
+  margin: 0 0 16px;
+}
+.pricing-faq dt { font-weight: 600; margin-top: 18px; }
+.pricing-faq dd { margin: 6px 0 0 0; line-height: 1.6; }

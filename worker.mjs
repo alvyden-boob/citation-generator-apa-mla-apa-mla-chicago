@@ -1,3 +1,6 @@
+import { handlePayApi } from "./backend/pay.mjs";
+import { handleBackupApi } from "./backend/backup.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -193,6 +196,10 @@ function cleanText(value, max) {
 async function handleSiteApi(request, env, url) {
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
   if (pathname === "/api/export-list") return handleExportListPost(request);
+  const pay = await handlePayApi(request, env, url, pathname);
+  if (pay) return pay;
+    const backup = await handleBackupApi(request, env, url, pathname);
+    if (backup) return backup;
   if (pathname !== "/api/_site/contact" && pathname !== "/api/_site/events") return null;
   if (request.method === "GET" || request.method === "HEAD") {
     return new Response(null, {

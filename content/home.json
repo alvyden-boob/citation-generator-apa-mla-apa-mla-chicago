@@ -1,8 +1,8 @@
 {
   "title": "Free Citation Generator — APA, MLA & Chicago | No Sign-Up",
-  "description": "Paste a URL, DOI, ISBN or title and get a paste-ready APA 7, MLA 9 or Chicago citation. Free, no sign-up, runs in your browser.",
+  "description": "Paste a URL, DOI, ISBN or title and get a paste-ready APA 7, MLA 9, Chicago, IEEE or Harvard citation. Free, no sign-up, runs in your browser.",
   "h1": "Free Citation Generator for APA, MLA & Chicago",
-  "heroText": "Paste a link, DOI, ISBN or a few words of a title and Citation Generator builds the citation for you in APA 7, MLA 9 or Chicago style. It shows which details it found and which it could not, so you can fill the gaps before you copy. Free, no sign-up, and the citation is built right on this page.",
+  "heroText": "Paste a link, DOI, ISBN or a few words of a title and Citation Generator builds the citation for you in APA 7, MLA 9, Chicago, IEEE or Harvard style. It shows which details it found and which it could not, so you can fill the gaps before you copy. Free, no sign-up, and the citation is built right on this page.",
   "ctas": [
     {
       "label": "Generate my citation",
@@ -23,19 +23,19 @@
       "items": [
         {
           "title": "It reads what you paste",
-          "body": "The tool detects the input type itself. A web address becomes a website citation, a DOI becomes a journal article citation, an ISBN becomes a book. You do not have to pick the source type first."
+          "body": "The tool detects the input type itself: a web address becomes a website citation, a DOI a journal article, an ISBN a book. Newspaper stories, YouTube videos, theses and AI chatbot conversations are supported source types too, and you can override the detection in the source-type selector if the lookup guesses wrong."
         },
         {
           "title": "It shows what it found",
-          "body": "Every generated citation lists the fields the tool resolved — author, title, publisher, date — and marks the ones it could not, so you never submit a citation with a silent guess inside it."
+          "body": "Every field carries a provenance chip: Found (checked against the Crossref or YouTube database), Assumed (the tool's own inference, left blank rather than guessed where it cannot be inferred), or Typed (you entered it). A missing title on a blocked lookup is left empty and marked assumed — never filled with a misleading placeholder."
         },
         {
           "title": "You edit and copy",
-          "body": "Correct any field inline before copying. A short reference list stays in your browser while you work on this device, so you can build up your assignment one source at a time."
+          "body": "Correct any field inline, then switch style and the whole list re-renders instantly in the new format. Copy gives you plain text; Copy rich text keeps italics and the hanging indent so Word and Google Docs paste it cleanly. Every citation also has a one-click Share link."
         },
         {
           "title": "No account, no uploads",
-          "body": "The citations are built on this page and the finished text goes only where you copy it. There is no account, no quota and no sign-up screen."
+          "body": "The citations are built on this page and nothing is uploaded or stored on a server. The reference list lives in your browser's local storage, written after every change, and Export JSON backup and Import JSON backup move it between devices."
         }
       ],
       "image": {
@@ -48,26 +48,26 @@
     {
       "id": "how-it-works",
       "title": "Three steps, one citation",
-      "body": "Most citations take under a minute from paste to copy.",
+      "body": "Most citations take under a minute from paste to copy, and the tool walks the same path every time.",
       "steps": [
         {
           "title": "Paste your source",
-          "body": "Drop in a link such as an article page, a DOI from a publisher, an ISBN from a book, or a partial title when that is all you have."
+          "body": "Drop in a link such as an article page or a YouTube video, a DOI from a publisher, an ISBN from a book, or a partial title when that is all you have."
         },
         {
           "title": "Pick your style",
-          "body": "Choose APA 7, MLA 9 or Chicago. The tool formats the same metadata to that style's rules, including order, punctuation and italics."
+          "body": "Choose APA 7, MLA 9, Chicago, IEEE or Harvard. The tool formats the same metadata to that style's rules, including order, punctuation and italics."
         },
         {
           "title": "Copy the result",
-          "body": "Read the found-versus-missing list, fix anything the tool could not resolve, and copy the finished citation into your reference list or works cited page."
+          "body": "Read the found-versus-assumed chips, fix anything the tool could not resolve, and copy the finished citation into your reference list or works cited page."
         }
       ]
     },
     {
       "id": "styles",
       "title": "APA, MLA and Chicago at a glance",
-      "body": "The three styles students are asked for most, and where each one puts your sources. Pasting the DOI 10.1038/nature12373, for example, resolves on [Crossref](https://api.crossref.org/works/10.1038/nature12373) to Kucsko and colleagues' 2013 Nature paper on nanometre-scale thermometry in a living cell, and the generator turns that metadata into a journal article citation with authors, journal, volume, pages and year already in place.",
+      "body": "The styles students are asked for most, and where each one puts your sources. The style selector also carries IEEE and Harvard, so the same metadata can be reformatted for an engineering lab report or a social-science essay. Pasting the DOI 10.1038/nature12373, for example, resolves on [Crossref](https://api.crossref.org/works/10.1038/nature12373) to Kucsko and colleagues' 2013 Nature paper on nanometre-scale thermometry in a living cell, and the generator turns that metadata into a journal article citation with authors, journal, volume, pages and year already in place.",
       "table": {
         "caption": "What each style calls its source list, and what this generator produces",
         "columns": [
@@ -127,19 +127,23 @@
   "faq": [
     {
       "question": "Is this citation generator really free?",
-      "answer": "Yes. Every citation, in all three styles, is free for as many sources as your paper needs. There is no account, no sign-up and no paid tier: you paste a source on the page and copy the citation out."
+      "answer": "Yes. Every citation, in all five styles, is free for as many sources as your paper needs. There is no account, no sign-up and no quota: you paste a source on the page and copy the citation out."
     },
     {
       "question": "How accurate are the citations?",
-      "answer": "The tool resolves real metadata and shows you exactly which fields it found and which it left blank, so you can judge each citation yourself. No generator can promise perfect output — always compare a citation against your course's style guide before you submit."
+      "answer": "The tool resolves real metadata and marks every field Found, Assumed or Typed, so you can judge each citation yourself. Fields it cannot verify are left empty rather than guessed. No generator can promise perfect output — always compare a citation against your course's style guide before you submit."
     },
     {
       "question": "What can I paste into it?",
-      "answer": "A web page address, a DOI, an ISBN, or a few words of a title. The tool detects which one you gave it and looks up the matching details, then hands you an editable, paste-ready citation."
+      "answer": "A web page address, a DOI, an ISBN, or a few words of a title. It also handles newspaper stories, YouTube videos, theses and AI chatbot conversations as source types. The tool detects which one you gave it, looks up the matching details, and hands you an editable, paste-ready citation."
     },
     {
       "question": "Does my reference list get saved anywhere?",
-      "answer": "It stays in your own browser on this device, so your sources survive a page reload during a study session. Nothing is sent to a server for storage, and clearing your browser data clears the list."
+      "answer": "It stays in your own browser on this device, saved after every change so a crash cannot lose recent edits. Nothing is sent to a server for storage. Export JSON backup downloads the whole list and Import JSON backup restores it, so changing devices or clearing browser data costs you nothing."
+    },
+    {
+      "question": "Can I paste a citation into Word without losing the formatting?",
+      "answer": "Yes. Use Copy rich text: it keeps the italics on titles and the hanging indent, so Word and Google Docs paste it exactly as formatted. The plain Copy button is there when you want the characters only."
     }
   ],
   "schema": {

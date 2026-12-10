@@ -15,6 +15,7 @@ import { lookupSource, stageKeyFor, type LookupResult } from "../../lib/citation
 import { recognizeQuery } from "../../lib/citation/recognize";
 import { exportList } from "../../lib/citation/export";
 import { loadList, newListEntry, saveList, sameSource } from "../../lib/citation/store";
+import { OfferCard } from "../Paywall";
 import { newAttemptId, recordEvent } from "../../lib/analytics";
 import type {
   FieldKey,
@@ -176,6 +177,10 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   const [richCopied, setRichCopied] = useState(false);
   const [backupStatus, setBackupStatus] = useState<"backupExported" | "backupImported" | null>(null);
   const [backupError, setBackupError] = useState(false);
+  const [cloudEmail, setCloudEmail] = useState("");
+  const [cloudStatus, setCloudStatus] = useState<"cloudSaved" | "cloudRestored" | "cloudNothing" | "cloudEnterEmail" | "cloudBadEmail" | "cloudError" | null>(null);
+  const [cloudBusy, setCloudBusy] = useState(false);
+  const [cloudNeedsPro, setCloudNeedsPro] = useState(false);
   const titleRef = useRef<HTMLInputElement | null>(null);
   // The manual-field group opens itself when the error answer needs the
   // Title input; the visitor can open or close it any time.
@@ -501,9 +506,45 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     }
   }
 
-  // JSON backup (owner request): the whole reference list as one file the
-  // import button restores entry for entry, so clearing the browser or
-  // changing devices cannot destroy the work.
+  // Cloud backup (owner request): the whole list saved to the site's D1 by
+  // the email the visitor paid with, so a cleared browser or a new computer
+  // can restore the work. 403 means the plan gate, which offers Pro below.
+  async function cloudSave() {
+    const email = cloudEmail.trim();
+    if (!email) { setCloudStatus("cloudEnterEmail"); setCloudNeedsPro(false); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setCloudStatus("cloudBadEmail"); setCloudNeedsPro(false); return; }
+    if (!list.length) { setCloudStatus("cloudNothing"); setCloudNeedsPro(false); return; }
+    setCloudBusy(true); setCloudStatus(null); setCloudNeedsPro(false);
+    try {
+      const res = await fetch("/api/backup", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, entries: list }),
+      });
+      if (res.status === 403) { setCloudNeedsPro(true); setCloudStatus(null); }
+      else if (res.ok) setCloudStatus("cloudSaved");
+      else setCloudStatus("cloudError");
+    } catch { setCloudStatus("cloudError"); }
+    setCloudBusy(false);
+  }
+  async function cloudRestore() {
+    const email = cloudEmail.trim();
+    if (!email) { setCloudStatus("cloudEnterEmail"); setCloudNeedsPro(false); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setCloudStatus("cloudBadEmail"); setCloudNeedsPro(false); return; }
+    setCloudBusy(true); setCloudStatus(null); setCloudNeedsPro(false);
+    try {
+      const res = await fetch(`/api/backup?email=${encodeURIComponent(email)}`);
+      if (res.status === 403) { setCloudNeedsPro(true); setCloudStatus(null); }
+      else if (res.ok) {
+        const data: unknown = await res.json();
+        const entries = data && typeof data === "object" && Array.isArray((data as { entries?: unknown }).entries)
+          ? (data as { entries: ListEntry[] }).entries : null;
+        if (entries && entries.length) { setList(entries); saveList(entries); setCloudStatus("cloudRestored"); }
+        else setCloudStatus("cloudNothing");
+      } else setCloudStatus("cloudError");
+    } catch { setCloudStatus("cloudError"); }
+    setCloudBusy(false);
+  }
   function exportBackup() {
     const payload = JSON.stringify(
       { version: 1, exportedAt: new Date().toISOString(), entries: listRef.current },
@@ -682,7 +723,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               id="input-query"
               className="field input query-input"
               type="text"
-              data-tool-input="query"
+              data-tool-input="source"
               data-field="query"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -1040,7 +1081,52 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                   />
                 </label>
               </div>
+              <div className="capability-actions cloud-controls">
+                <label className="field-label" htmlFor="input-cloud-email">{t.cloudEmailLabel}</label>
+                <input
+                  id="input-cloud-email"
+                  className="field input"
+                  type="email"
+                  autoComplete="email"
+                  data-field="cloud-email"
+                  value={cloudEmail}
+                  onChange={(e) => setCloudEmail(e.target.value)}
+                />
+                <div className="capability-actions">
+                  <button
+                    type="button"
+                    className="btn-ghost btn-small"
+                    data-tool-action="cloud-save"
+                    aria-busy={cloudBusy}
+                    onClick={() => void cloudSave()}
+                  >
+                    {t.cloudSaveButton}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-ghost btn-small"
+                    data-tool-action="cloud-restore"
+                    aria-busy={cloudBusy}
+                    onClick={() => void cloudRestore()}
+                  >
+                    {t.cloudRestoreButton}
+                  </button>
+                </div>
+              </div>
             </div>
+            {cloudStatus && (
+              <p className="export-status" role="status">
+                {t[cloudStatus]}
+              </p>
+            )}
+            {cloudNeedsPro && (
+              <OfferCard
+                moment="export"
+                offer={{ id: "pro-intro", tierId: "pro", button: t.cloudProButton, terms: t.cloudProTerms, href: "/api/pay/checkout?plan=pro" }}
+                title={t.cloudProTitle}
+                bullets={[t.cloudProBullet1, t.cloudProBullet2, t.cloudProBullet3]}
+              />
+            )}
             {backupStatus && (
               <p className="export-status" role="status">
                 {t[backupStatus]}
