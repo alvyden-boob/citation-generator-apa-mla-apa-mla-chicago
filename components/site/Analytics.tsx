@@ -26,7 +26,7 @@ declare global {
   interface Window {
     dataLayer?: DataLayerEntry[];
     gtag?: (...args: unknown[]) => void;
-    clarity?: ClarityStub;
+    clarity?: (...args: unknown[]) => void;
   }
 }
 
@@ -61,7 +61,7 @@ export function AnalyticsTags() {
     // Microsoft Clarity.
     if (tags.clarity) {
       win.clarity = win.clarity || function clarity() {
-        const stub = win.clarity as ClarityStub;
+        const stub = win.clarity as unknown as ClarityStub;
         stub.q = stub.q || [];
         (stub.q as unknown[]).push(arguments);
       };
