@@ -1,0 +1,62 @@
+{
+  "title": "Pricing — Free Citation Tools + Pro Supporter Plan ($4.99/month)",
+  "description": "Every citation tool on this site is free. Pro is an optional supporter plan at USD $4.99 per month with a 7-day free trial that funds development and brings early previews and priority help.",
+  "h1": "Pricing",
+  "lastModified": "2026-12-08",
+  "heroText": "The citation generator, the reference list and every export are free and stay free: they run in your browser, and nothing that works there is behind a paywall. Pro is a supporter plan for readers who want to fund what gets built next.",
+  "sections": [
+    {
+      "id": "plan",
+      "title": "Pro — the supporter plan",
+      "body": "Pro does not unlock the tools; it keeps them independent. Subscriptions pay for new source types and citation styles, the library records behind every Found field, and keeping the site free of quotas and accounts.",
+      "items": [
+        {
+          "title": "USD $4.99 per month",
+          "body": "One price, billed monthly. Your first 7 days are a free trial, and the trial charges nothing."
+        },
+        {
+          "title": "Early previews",
+          "body": "New source types and formats land for Pro supporters first, with a say in what gets built next."
+        },
+        {
+          "title": "Priority help",
+          "body": "A citation that looks wrong, or a source type we do not handle yet: Pro questions are answered first through the contact form."
+        },
+        {
+          "title": "Cancel anytime",
+          "body": "Manage or cancel your plan from the billing portal linked on this page. Cancelling stops all future charges at the end of the period already paid."
+        }
+      ]
+    },
+    {
+      "id": "trial",
+      "title": "How the free trial works",
+      "body": "Start the trial from the button above and finish checkout on our payment provider's hosted page — no account on this site is needed. The first 7 days cost nothing. Unless you cancel during the trial, the plan renews automatically at USD $4.99 per month; cancel before day 7 and you are never charged.",
+      "items": []
+    },
+    {
+      "id": "free-vs-pro",
+      "title": "Free vs Pro",
+      "body": "The free site already includes every citation style, every source type, the reference list with JSON backup and export, and rich-text copying. Pro adds no limits to any of that — it is the same tool with the same freedoms, backed by supporters instead of quotas or ads. If a page anywhere implies a feature needs Pro to work, that page is wrong: write and tell us.",
+      "items": []
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need Pro to use the citation generator?",
+      "answer": "No. The generator, all five citation styles, every source type, the reference list, JSON backup and every export are free and unlimited. Pro is a supporter plan, not a key to features."
+    },
+    {
+      "question": "What does the 7-day free trial cost?",
+      "answer": "Nothing. The trial runs 7 days at zero charge. If you cancel during the trial you are never billed; if you stay, the plan renews at USD $4.99 per month from day 8."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "From the billing portal linked on this page. Cancelling stops all future charges at the end of the period you have already paid, and your plan stays active until then."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. Checkout runs on our payment provider's hosted page and your plan is recognised on this device without an account on this site."
+    }
+  ]
+}

@@ -33,7 +33,7 @@
     {
       "id": "billing-refunds",
       "title": "Billing & Refunds",
-      "body": "Right now every feature on this site is completely free. We do not charge for anything — there are no paid subscriptions or premium services at this time, and no completed payment or refund transactions exist to report. When paid features launch, the Pro plan will cost USD $4.99 per month. It includes a 7-day free trial, and if you have not used the service within those 7 days you may request a full refund. You can cancel at any time, and cancelling stops all future charges. Refunds follow the policy shown on the pricing page at the time of your purchase."
+      "body": "Every citation tool on this site runs free in your browser, with no account and no usage limits, and stays that way. Pro is an optional supporter plan for readers who want to fund the site: it costs USD $4.99 per month and begins with a 7-day free trial. The trial charges nothing; if you do not cancel during it, the plan renews automatically at $4.99 each month until you cancel. You can cancel at any time from the billing portal linked on the pricing page, and cancelling stops all future charges at the end of the period already paid. Refunds: if you are charged after a trial you did not use, or a payment is taken in error, write to us through the contact form and we will refund that charge in full. Refunds are returned to the original payment method."
     }
   ],
   "schema": {
