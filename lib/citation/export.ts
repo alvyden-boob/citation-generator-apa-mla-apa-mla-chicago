@@ -2,7 +2,7 @@
 // (same content, delivered straight to the clipboard), BibTeX and CSL JSON.
 // A reference list is submitted alphabetized, so every export sorts first.
 
-import type { ExportFormatKey, ListEntry } from "./types";
+import type { ExportFormatKey, ListEntry, StyleKey } from "./types";
 import { formatCitation } from "./format";
 
 function sortKey(entry: ListEntry): string {
@@ -18,9 +18,12 @@ export function alphabetized(entries: ListEntry[]): ListEntry[] {
   });
 }
 
-export function exportPlain(entries: ListEntry[]): string {
+export function exportPlain(entries: ListEntry[], style?: StyleKey): string {
+  // A list re-renders and re-exports in the style on screen right now
+  // (owner decision orq_r1q47e70fc): a saved entry never keeps the style it
+  // was added under once the visitor switches.
   return alphabetized(entries)
-    .map((entry) => formatCitation(entry.fields, entry.style, entry.sourceType).text)
+    .map((entry) => formatCitation(entry.fields, style ?? entry.style, entry.sourceType).text)
     .join("\n\n");
 }
 
@@ -114,7 +117,7 @@ export function exportCslJson(entries: ListEntry[]): string {
   return JSON.stringify(items, null, 2) + "\n";
 }
 
-export function exportList(entries: ListEntry[], format: ExportFormatKey): string {
+export function exportList(entries: ListEntry[], format: ExportFormatKey, style?: StyleKey): string {
   switch (format) {
     case "bibtex":
       return exportBibtex(entries);
@@ -124,6 +127,6 @@ export function exportList(entries: ListEntry[], format: ExportFormatKey): strin
     case "copy":
     case "plain":
     default:
-      return exportPlain(entries);
+      return exportPlain(entries, style);
   }
 }

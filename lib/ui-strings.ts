@@ -122,6 +122,7 @@ const primary = {
   noteNoDoiRecord: "Crossref has no record for this DOI, so the citation uses the DOI as you pasted it, marked assumed below.",
   noteNoIsbnRecord: "No Open Library record for this ISBN — check the number, or fill the details by hand.",
   noteFromAddress: "Filled from the address only — check the page itself and correct anything below.",
+  noteYoutubeTitleMissing: "The video's title could not be read just now, so it is left empty rather than guessed — type the exact title below.",
   noteTitleMatch: "This is the closest Crossref record for that title — check it is your exact source.",
   noteLongPaste: "That was a long paste — its first line became the title.",
   noteLookupUnavailable: "The lookup service could not be reached just now — the citation is built from the fields below.",

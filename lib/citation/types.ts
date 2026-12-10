@@ -76,6 +76,7 @@ export type NoteKey =
   | "noteNoDoiRecord"
   | "noteNoIsbnRecord"
   | "noteFromAddress"
+  | "noteYoutubeTitleMissing"
   | "noteTitleMatch"
   | "noteLongPaste"
   | "noteLookupUnavailable"

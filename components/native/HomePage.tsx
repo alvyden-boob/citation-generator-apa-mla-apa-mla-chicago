@@ -32,6 +32,15 @@ export default function HomePage({
             <div className="hero-grid">
               <div className="hero-main">
                 <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
+                {/* Source-transparency selling point (owner request
+                    orq_rltrtfc1ps): one line plus the three field marks the
+                    tool itself prints, in the tool's own chip styling. */}
+                <p className="hero-transparency">
+                  Every field tells you where it came from{" "}
+                  <span className="prov-chip prov-found">Found · verified in library records</span>{" "}
+                  <span className="prov-chip prov-assumed">Assumed · the system's best guess</span>{" "}
+                  <span className="prov-chip prov-manual">Typed · you entered it</span>
+                </p>
               </div>
               <figure className="hero-photo">
                 <img src="/images/derived/hero-desk-photo.w960.webp" alt={t.heroPhotoAlt} />

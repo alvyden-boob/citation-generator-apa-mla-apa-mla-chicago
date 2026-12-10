@@ -92,7 +92,7 @@ function richTextHtml(runs: Run[]): string {
   const body = runs
     .map((r) => (r.italic ? `<em>${escapeHtml(r.text)}</em>` : escapeHtml(r.text)))
     .join("");
-  return `<p style="margin: 0 0 8px 0; padding-left: 36px; text-indent: -36px;">${body}</p>`;
+  return `<p style="margin: 0 0 8px 0; padding-left: 48px; text-indent: -48px;">${body}</p>`;
 }
 
 const EXPORT_FILES: Record<"plain" | "bibtex" | "csljson", { filename: string; mime: string }> = {
@@ -168,7 +168,11 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
   const [shared, setShared] = useState(false);
   const [list, setList] = useState<ListEntry[]>([]);
   const [format, setFormat] = useState<ExportFormat>("plain");
-  const [exportBlock, setExportBlock] = useState<string | null>(null);
+  const [exportShown, setExportShown] = useState(false);
+  // The export block is derived at render time from the current list, export
+  // format and style, so a style switch re-renders it with the rest of the
+  // list instead of keeping the format it was exported under (P29).
+  const exportBlock = exportShown ? exportList(list, format, style) : null;
   const [exportStatus, setExportStatus] = useState<
     "exportCopiedStatus" | "exportEmpty" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
   >(null);
@@ -415,7 +419,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     // (empty) export, so the action that finishes the job always produces its
     // file rather than a blocked click (P17: the main action is not greyed
     // out on input the tool can read).
-    const text = exportList(listRef.current, format);
+    const text = exportList(listRef.current, format, style);
     reportJob("export");
     if (format === "copy") {
       const ok = await copyText(text);
@@ -441,7 +445,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
           : null,
       );
     }
-    setExportBlock(text);
+    setExportShown(true);
     setExportCopied(false);
   }
 
@@ -606,7 +610,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     setList(next);
     saveList(next);
     if (!next.length) {
-      setExportBlock(null);
+      setExportShown(false);
       setExportStatus(null);
     }
   }
@@ -615,7 +619,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     listRef.current = [];
     setList([]);
     saveList([]);
-    setExportBlock(null);
+    setExportShown(false);
     setExportStatus(null);
   }
 
@@ -957,7 +961,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             <div className="provenance">
               <h4 className="prov-heading">{t.provenanceHeading}</h4>
               <ul className="prov-list">
-                {FIELD_KEYS.filter((k) => isFilled(result.fields, k)).map((k) => {
+                {FIELD_KEYS.filter((k) => isFilled(result.fields, k) || result.provenance[k] === "assumed").map((k) => {
                   const p: Provenance = result.provenance[k] ?? "manual";
                   return (
                     <li key={k} className={`prov-chip prov-${p}`}>
@@ -1058,7 +1062,7 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
               ) : (
                 list.map((entry) => (
                   <article className="ref-entry" data-ref-entry key={entry.id}>
-                    <p className="ref-citation">{formatCitation(entry.fields, entry.style, entry.sourceType).text}</p>
+                    <p className="ref-citation">{formatCitation(entry.fields, style, entry.sourceType).text}</p>
                     <button type="button" className="btn-quiet" data-tool-action="remove-entry" onClick={() => removeEntry(entry.id)}>
                       {t.removeEntry}
                     </button>

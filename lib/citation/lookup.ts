@@ -175,6 +175,60 @@ function lookupAddress(url: string, host: string, slug: string): LookupResult {
   return { fields, provenance, noteKey: "noteFromAddress", stageKey: "stageAddress" };
 }
 
+/** The watch URL behind any YouTube address shape (watch?v=, youtu.be/,
+ * shorts/live/embed), or null when the address is not a video page.
+ * Mirrored in worker.mjs (youTubeWatchUrl) for the /api/oembed route. */
+function youTubeWatchUrl(url: string): string | null {
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+    if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com") {
+      if (parsed.pathname === "/watch") {
+        const id = parsed.searchParams.get("v") ?? "";
+        return /^[A-Za-z0-9_-]{6,}$/.test(id) ? `https://www.youtube.com/watch?v=${id}` : null;
+      }
+      const special = parsed.pathname.match(/^\/(?:shorts|live|embed)\/([A-Za-z0-9_-]{6,})/);
+      return special ? `https://www.youtube.com/watch?v=${special[1]}` : null;
+    }
+    if (host === "youtu.be") {
+      const id = parsed.pathname.slice(1).split("/")[0];
+      return /^[A-Za-z0-9_-]{6,}$/.test(id) ? `https://www.youtube.com/watch?v=${id}` : null;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+async function lookupYouTube(url: string): Promise<LookupResult> {
+  // Owner decision (orq_re36hul97p): a YouTube title is fetched, never
+  // guessed from the address — a watch page's path word is "watch", which as
+  // a title is a lie. The read goes through the site's own Worker
+  // (/api/oembed), so it works where YouTube itself is unreachable (no CORS,
+  // or a network that blocks it). When it fails, the title stays empty and
+  // is marked assumed in the field panel: better empty than false.
+  const fields: Partial<SourceFields> = {};
+  const provenance: FieldProvenance = {};
+  (fields.urlDoi = url), (provenance["url-doi"] = "assumed");
+  (fields.container = "YouTube"), (provenance.container = "assumed");
+  const videoUrl = youTubeWatchUrl(url);
+  if (videoUrl) {
+    try {
+      const json = (await fetchJson(`/api/oembed?url=${encodeURIComponent(videoUrl)}`)) as {
+        title?: string;
+        author?: string;
+      };
+      if (json.title) (fields.title = json.title), (provenance.title = "found");
+      if (json.author) (fields.channel = json.author), (provenance.channel = "found");
+      if (fields.title) return { fields, provenance, noteKey: null, stageKey: "stageAddress" };
+    } catch {
+      // Fall through to the honest empty state below.
+    }
+  }
+  provenance.title = "assumed";
+  return { fields, provenance, noteKey: "noteYoutubeTitleMissing", stageKey: "stageAddress" };
+}
+
 function tokenOverlap(a: string, b: string): number {
   const words = (s: string) =>
     s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length > 2);
@@ -219,8 +273,10 @@ export async function lookupSource(query: string): Promise<LookupResult> {
       return lookupDoi(recognition.doi);
     case "isbn":
       return lookupIsbn(recognition.isbn);
-    case "url":
+    case "url": {
+      if (youTubeWatchUrl(recognition.url)) return lookupYouTube(recognition.url);
       return lookupAddress(recognition.url, recognition.host, recognition.slug);
+    }
     case "title": {
       const result = await lookupTitle(recognition.text);
       if (recognition.fromLongPaste && !result.fields.title) {

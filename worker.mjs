@@ -19,6 +19,10 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+// The site's own payment routes (Waffo guest selling for the Pro pass) live
+// in backend/payments.mjs; worker.mjs imports it, so it runs with the Worker.
+import { handlePayApi } from "./backend/payments.mjs";
+
 const cspManifestCache = new WeakMap();
 
 function loadCspManifest(env, requestUrl) {
@@ -181,9 +185,63 @@ function siteId(prefix) {
 
 const SITE_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SITE_EVENT_RE = /^[a-z][a-z0-9_]{1,39}$/;
+// Written only by the payment routes and the webhook (backend/payments.mjs).
+const WORKER_ONLY_EVENTS = new Set(["checkout_started", "checkout_completed", "purchase", "refund"]);
 
 function visitorKeyOf(request) {
   return (request.headers.get("x-shipsite-qa-visit") || "").slice(0, 100);
+}
+
+// YouTube oEmbed, read server-side (owner decision orq_re36hul97p): the
+// visitor's browser often cannot reach youtube.com at all (no CORS header on
+// arbitrary fetches, or a network that blocks it), so the tool asks this
+// route instead. Success answers the real title and channel; failure answers
+// 502 and the tool leaves the title empty and marks it assumed — better
+// empty than false. youTubeWatchUrl mirrors lib/citation/lookup.ts.
+function youTubeWatchUrl(raw) {
+  try {
+    const parsed = new URL(raw);
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+    if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com") {
+      if (parsed.pathname === "/watch") {
+        const id = parsed.searchParams.get("v") ?? "";
+        return /^[A-Za-z0-9_-]{6,}$/.test(id) ? `https://www.youtube.com/watch?v=${id}` : null;
+      }
+      const special = parsed.pathname.match(/^\/(?:shorts|live|embed)\/([A-Za-z0-9_-]{6,})/);
+      return special ? `https://www.youtube.com/watch?v=${special[1]}` : null;
+    }
+    if (host === "youtu.be") {
+      const id = parsed.pathname.slice(1).split("/")[0];
+      return /^[A-Za-z0-9_-]{6,}$/.test(id) ? `https://www.youtube.com/watch?v=${id}` : null;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+async function handleOembedGet(request, url) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return siteJson({ ok: false, error: "method_not_allowed" }, 405);
+  }
+  const videoUrl = youTubeWatchUrl(url.searchParams.get("url") ?? "");
+  if (!videoUrl) return siteJson({ ok: false, error: "not_a_youtube_video" }, 400);
+  try {
+    const endpoint = `https://www.youtube.com/oembed?url=${encodeURIComponent(videoUrl)}&format=json`;
+    const response = await fetch(endpoint, {
+      headers: { accept: "application/json" },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!response.ok) throw new Error(`status_${response.status}`);
+    const data = await response.json();
+    const title = typeof data?.title === "string" ? data.title.trim().slice(0, 300) : "";
+    const author = typeof data?.author_name === "string" ? data.author_name.trim().slice(0, 120) : "";
+    if (!title) throw new Error("empty_title");
+    return siteJson({ ok: true, title, author });
+  } catch {
+    // An honest empty answer: the tool shows no title and marks it assumed.
+    return siteJson({ ok: false, error: "oembed_unavailable" }, 502);
+  }
 }
 
 function cleanText(value, max) {
@@ -192,7 +250,10 @@ function cleanText(value, max) {
 
 async function handleSiteApi(request, env, url) {
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
+  const pay = await handlePayApi(request, env, url, pathname);
+  if (pay) return pay;
   if (pathname === "/api/export-list") return handleExportListPost(request);
+  if (pathname === "/api/oembed") return handleOembedGet(request, url);
   if (pathname !== "/api/_site/contact" && pathname !== "/api/_site/events") return null;
   if (request.method === "GET" || request.method === "HEAD") {
     return new Response(null, {
@@ -284,6 +345,10 @@ async function handleContactPost(request, env, body) {
 async function handleEventPost(request, env, body) {
   const name = String(body.name ?? "");
   if (!SITE_EVENT_RE.test(name)) return siteJson({ ok: false, error: "invalid_name" }, 400);
+  // The four funnel revenue events are the Worker's and the webhook's to
+  // write (backend/payments.mjs, with evs_ ids): a browser post of one is a
+  // forged conversion, so it is refused outright.
+  if (WORKER_ONLY_EVENTS.has(name)) return siteJson({ ok: false, error: "forbidden_name" }, 403);
   const sid = visitorKeyOf(request);
   if (sid) {
     const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
