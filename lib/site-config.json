@@ -226,6 +226,17 @@
       "navLabel": "Citation Machine",
       "lastModified": "2026-12-11",
       "canonical": "/citation-machine-online/"
+    },
+    {
+      "path": "/how-to-cite/mla-citation-structure/",
+      "contentKey": "how-to-cite-mla-citation-structure",
+      "role": "guide",
+      "title": "MLA Citation Structure: The 9 Core Elements in Order",
+      "description": "Learn the nine MLA core elements in order — author, title, container, publisher, date, location — and what to do when one is missing, with an example.",
+      "index": true,
+      "navLabel": "MLA Citation Structure",
+      "lastModified": "2026-12-11",
+      "canonical": "/how-to-cite/mla-citation-structure/"
     }
   ],
   "nav": [
@@ -1206,6 +1217,10 @@
         {
           "label": "Cite a Website",
           "href": "/how-to-cite/website/"
+        },
+        {
+          "label": "MLA Citation Structure",
+          "href": "/how-to-cite/mla-citation-structure/"
         }
       ]
     },

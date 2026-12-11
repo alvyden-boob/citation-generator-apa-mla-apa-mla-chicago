@@ -1,0 +1,140 @@
+{
+  "title": "MLA Citation Structure: The 9 Core Elements in Order",
+  "description": "Learn the nine MLA core elements in order — author, title, container, publisher, date, location — and what to do when one is missing, with an example.",
+  "h1": "MLA Citation Structure: The Nine Core Elements in Order",
+  "heroText": "Every MLA citation is built the same way: up to nine core elements arranged in a fixed order, separated by a fixed pattern of periods and commas. Once you can name the slots, any source — a journal article, a web page, a video, a chapter in an edited book — becomes a matter of filling them in. This guide shows the structure on a real entry, walks through all nine elements and their punctuation, explains the container system that trips most writers up, and covers what to do when an element is missing. When you would rather have the entry built for you, the [free citation generator](/) formats MLA from a pasted source.",
+  "ctas": [
+    {
+      "label": "Check a source against this structure",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "annotated-example",
+      "title": "The structure, on a real entry",
+      "body": "Here is a works-cited entry for a journal article found through a database, with every MLA core element labelled in place. Read it as a sequence of slots, not as a sentence:\n\nOkafor, Chidi. \"Reading the City: Street Furniture as Public Text.\" *GreenCity Review*, vol. 12, no. 3, 2023, pp. 44–58. *JSTOR*, www.jstor.org/stable/246091.\n\n- **Okafor, Chidi.** — element 1, the author, last name first, followed by a period.\n- **\"Reading the City: Street Furniture as Public Text.\"** — element 2, the title of the smaller work, in quotation marks, period inside the closing mark.\n- ***GreenCity Review,*** — element 3, the container: the larger whole that holds the article, italicised, followed by a comma.\n- **vol. 12, no. 3,** — element 6, the number: which volume and issue of that container.\n- **2023,** — element 8, the date.\n- **pp. 44–58.** — element 9, the location: the page range inside the container, ending with a period.\n- ***JSTOR*, www.jstor.org/stable/246091.** — a second container with its own location: the database that holds the journal, and the stable URL inside it.\n\nElements 4, 5 and 7 have no work to do here — no other contributors, no named version, no separate publisher — so they are simply left out. MLA never reserves space for an absent element; the entry only contains what the source supplies. That sample, and others like it, are the outputs the generator is tested against, so the [MLA entries](/) it produces follow this exact arrangement."
+    },
+    {
+      "id": "nine-elements",
+      "title": "The nine MLA core elements, in order",
+      "body": "The MLA Style Center publishes this list as the official template: [works-cited core elements](https://style.mla.org/works-cited-list-items/). Each element ends with the same punctuation in every entry — learn the punctuation pattern once and the order follows:",
+      "items": [
+        {
+          "title": "1. Author. (period)",
+          "body": "Last name, then a comma, then the first name: Okafor, Chidi. Two authors keep the second in first-name order joined by *and*; three or more use *et al.* The element ends with a period."
+        },
+        {
+          "title": "2. \"Title of Source.\" (quotation marks, period inside)",
+          "body": "The title of the smaller thing — the article, the web page, the episode, the chapter, the poem — in quotation marks, with the period inside the closing mark. When an entry has no author, this title moves into slot 1."
+        },
+        {
+          "title": "3. Container, (italics, comma)",
+          "body": "The larger thing that holds the source — the journal, the website, the edited book, the TV series — in italics. A comma follows, because everything after it describes the container."
+        },
+        {
+          "title": "4. Other contributors, (comma)",
+          "body": "People beside the author, named with a phrase: *edited by*, *translated by*, *directed by*, *performed by*. Comma at the end."
+        },
+        {
+          "title": "5. Version, (comma)",
+          "body": "When the source identifies a version or edition: *updated ed.*, *kindle ed.*, *director's cut*. Comma at the end."
+        },
+        {
+          "title": "6. Number, (comma)",
+          "body": "Identifying numbers within the container: *vol. 12, no. 3* for journals, *season 2, episode 7* for television. Comma at the end."
+        },
+        {
+          "title": "7. Publisher, (comma)",
+          "body": "The organisation that produced or issued the source — a university press, a film studio, a government agency. Only include it when it differs from the container or the author; journals and most websites have no separate publisher, so this slot is usually empty. Comma at the end."
+        },
+        {
+          "title": "8. Date, (comma)",
+          "body": "The publication date of the source, most specific first: 14 June 2023, or just 2023. Comma at the end."
+        },
+        {
+          "title": "9. Location. (period)",
+          "body": "Where the source sits inside its container: *pp. 44–58* for pages, a DOI or URL for online sources, a timestamp range for a video. The entry ends here with a period."
+        }
+      ]
+    },
+    {
+      "id": "container-system",
+      "title": "The MLA container system",
+      "body": "The container system is what makes MLA one template for every source type: a smaller work always sits inside a larger one, and the entry names both. An article sits in a journal; a page sits in a website; an episode sits in a series; a chapter sits in an edited book. The [parts of an MLA citation](/how-to-cite/) repeat across all of these — what changes is only what fills each slot.",
+      "items": [
+        {
+          "title": "Two containers",
+          "body": "A source can sit inside two containers at once: the journal article above lives in *GreenCity Review*, which itself lives in *JSTOR*. The rule: end the first container's details with a period, then give the second container in italics followed by a comma, then its own details. You will meet the same pattern with a web page you read through a database, or a TV episode watched on a streaming service — the streaming service is the second container."
+        },
+        {
+          "title": "Databases",
+          "body": "A database is a container, not the source. Name the article first — author, title, the original journal, its volume, date and pages — then the database in italics and a DOI or stable URL as the second container's location. Never cite only the database search-result page: your reader needs to find the article, not your search."
+        }
+      ]
+    },
+    {
+      "id": "missing-elements",
+      "title": "When an element is missing",
+      "body": "MLA's rule is consistent: skip what the source does not supply, and the remaining elements keep their order. There are no placeholders and no gaps — the entry closes up around what exists. The three gaps you will meet most often, especially on web sources, each have a settled handling:",
+      "items": [
+        {
+          "title": "No author: start with the title",
+          "body": "Move the source title into slot 1, without quotation marks when it stands alone: *Reading the City: Street Furniture as Public Text*. Alphabetise the works-cited entry by that title, and cite it in text by a shortened form of the title (\"Reading the City\"). Do not credit the website or database as author unless it names itself as the writer."
+        },
+        {
+          "title": "No date: omit it",
+          "body": "MLA leaves the date slot empty — no placeholder fills it. The elements either side close up: publisher, then location. If the page is unstable and likely to change, add your access date at the end of the entry as the location of the version you read; otherwise omit the date and move on."
+        },
+        {
+          "title": "Optional elements: add only when they help",
+          "body": "MLA permits optional additions when they make a source easier to find or your reasoning clearer: a contributor who matters to your argument, the original publication date of a reprinted essay, a series title, an access date for an unstable page. The test is the reader — add nothing that does not help them locate or understand the source."
+        }
+      ]
+    },
+    {
+      "id": "in-text",
+      "title": "How in-text citations map to the entry",
+      "body": "Every in-text citation points back to the works-cited list by its first element — that is the whole logic of the pair. If slot 1 holds an author, the in-text citation is that author's last name, plus a page number when the source has one: (Okafor 47). If slot 1 holds a title because there is no author, the in-text citation is a shortened form of that title: (\"Reading the City\" 47). The rule to hold onto: whatever the works-cited entry starts with, the parenthesis starts with — because the reader uses the parenthesis to alphabetise their way to the entry. When your sentence names the author, only the page number stays in the parenthesis: Okafor argues that street furniture \"records civic values\" (47). The [website citation guide](/how-to-cite/website/) works through this pairing for web pages, where the absence of page numbers makes the in-text form the shortest of any source type."
+    },
+    {
+      "id": "mistakes",
+      "title": "Common order and punctuation mistakes",
+      "body": "Most broken MLA entries fail in the same few places — the punctuation pattern slips, or the container lands in the wrong slot. Each pair below shows the wrong version first:",
+      "items": [
+        {
+          "title": "Container before source title",
+          "body": "Wrong: *GreenCity Review*, Okafor, Chidi. \"Reading the City...\" — the container jumps ahead of the work inside it.\n\nRight: Okafor, Chidi. \"Reading the City: Street Furniture as Public Text.\" *GreenCity Review*, ... — the smaller work always opens the entry."
+        },
+        {
+          "title": "Italics on the wrong title",
+          "body": "Wrong: *\"Reading the City: Street Furniture as Public Text.\"* in *GreenCity Review* — italics and quotation marks swapped.\n\nRight: \"Reading the City: Street Furniture as Public Text.\" *GreenCity Review* — quotation marks for the source, italics for the container."
+        },
+        {
+          "title": "Periods where commas belong",
+          "body": "Wrong: ... *GreenCity Review*. Vol. 12. No. 3. 2023. — each container detail cut off as its own sentence.\n\nRight: ... *GreenCity Review*, vol. 12, no. 3, 2023, pp. 44–58. — commas carry the container's details through, and one period ends the element chain."
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Run one real source through the structure",
+      "body": "The fastest way to make the nine elements stick is to see them filled in on something you actually have to cite. Paste a URL, DOI or ISBN into the [free generator](/) — no signup, no ad before the result — and read the finished MLA entry against the slots above. The result also shows which fields it found and which it had to assume, so a missing author or date is visible rather than silently guessed. From there you can copy the entry, export your whole list as plain text or BibTeX, and move on to the next source. If yours is a web page, the [website citation guide](/how-to-cite/website/) covers the cases this page skips; if it is a video, the [YouTube guide](/how-to-cite/youtube-video/) maps the same nine elements onto creator, video title and platform."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the order of the nine elements the same for every source type?",
+      "answer": "Yes — that is the point of the structure. A journal article, a web page, a film and a podcast episode all use the same template; the slots that do not apply to a given source are simply left out, and the rest keep their order. Only the punctuation pattern and the container rule stay fixed."
+    },
+    {
+      "question": "Does MLA use 'n.d.' when there is no date?",
+      "answer": "No. That convention belongs to APA and Chicago. MLA simply omits the date and lets the surrounding elements close up — no placeholder is written in the works-cited entry."
+    },
+    {
+      "question": "When do I cite a page number in an MLA in-text citation?",
+      "answer": "Whenever the source has stable pages — a PDF, a print book, a journal article. Web pages and most videos do not, so the citation is just the author or shortened title. A paragraph number or timestamp can stand in when the source itself numbers them."
+    }
+  ]
+}

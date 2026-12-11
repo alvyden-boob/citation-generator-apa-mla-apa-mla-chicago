@@ -1,5 +1,5 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { renderCopy } from "../site/Prose";
+import { renderCopy, renderCopyBlocks } from "../site/Prose";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
@@ -38,7 +38,7 @@ function itemSection(section: GuideSection) {
     <section className="guide-section" id={section.id} key={section.id}>
       <h2 className="section-h2">{section.title}</h2>
       {section.body ? (
-        <p className="section-body">{renderCopy(section.body)}</p>
+        <div className="section-body">{renderCopyBlocks(section.body)}</div>
       ) : null}
       {section.items?.length ? (
         <div className="style-cards guide-cards">

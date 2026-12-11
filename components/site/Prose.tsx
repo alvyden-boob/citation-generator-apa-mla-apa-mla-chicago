@@ -3,11 +3,12 @@ import type { ReactNode } from "react";
 // The one copy renderer for frozen prose. Page copy in content/*.json carries
 // three inline marks — [label](href) links, **bold** and *italics* — and every page
 // renders body text through this helper, so raw markdown never reaches the
-// screen and links stay real anchors.
+// screen and links stay real anchors. Bold and italics nest (**…*…*…**, and
+// ***both at once***), so each mark's inner text goes through renderCopy again.
 export function renderCopy(text: string): ReactNode {
   if (!text) return null;
   const parts: ReactNode[] = [];
-  const pattern = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+  const pattern = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([\s\S]+?)\*\*|\*([^*]+?)\*/g;
   let last = 0;
   let key = 0;
   let match: RegExpExecArray | null;
@@ -19,13 +20,37 @@ export function renderCopy(text: string): ReactNode {
           {match[1]}
         </a>,
       );
-    } else if (match[4] !== undefined) {
-      parts.push(<em key={key++}>{match[4]}</em>);
+    } else if (match[3] !== undefined) {
+      parts.push(<strong key={key++}>{renderCopy(match[3])}</strong>);
     } else {
-      parts.push(<strong key={key++}>{match[3]}</strong>);
+      parts.push(<em key={key++}>{renderCopy(match[4])}</em>);
     }
     last = match.index + match[0].length;
   }
   if (last < text.length) parts.push(text.slice(last));
   return parts;
+}
+
+// The same frozen copy as reading blocks: paragraphs split on blank lines,
+// a run of "- " lines as one list. A section body that carries several
+// paragraphs and a bullet list renders as those blocks, not as one run-on
+// paragraph; a single-paragraph body renders exactly the one <p> it always did.
+export function renderCopyBlocks(text: string): ReactNode {
+  const out: ReactNode[] = [];
+  const blocks = text.split(/\n\n+/).filter((block) => block.trim().length > 0);
+  blocks.forEach((block, bi) => {
+    const lines = block.split("\n").filter((line) => line.trim().length > 0);
+    if (lines.every((line) => line.startsWith("- "))) {
+      out.push(
+        <ul key={`ul-${bi}`}>
+          {lines.map((line, li) => (
+            <li key={li}>{renderCopy(line.slice(2))}</li>
+          ))}
+        </ul>,
+      );
+    } else {
+      out.push(<p key={bi}>{renderCopy(block)}</p>);
+    }
+  });
+  return out;
 }
