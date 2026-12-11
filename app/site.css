@@ -1261,6 +1261,22 @@ select.field.select {
 .guide-section .section-body {
   max-width: 58ch;
 }
+/* Section bodies that carry several paragraphs and a bullet list
+   (renderCopyBlocks): each block keeps the reading measure, and consecutive
+   blocks get a visible gap from the spacing scale. */
+.guide-section .section-body > p + p,
+.guide-section .section-body > p + ul,
+.guide-section .section-body > ul + p,
+.guide-section .section-body > ul + ul {
+  margin-top: 8px;
+}
+.guide-section .section-body > ul {
+  margin: 0;
+  padding-left: 22px;
+}
+.guide-section .section-body > ul li + li {
+  margin-top: 6px;
+}
 .guide-section .style-cards {
   grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
 }
