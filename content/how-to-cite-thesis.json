@@ -1,0 +1,83 @@
+{
+  "title": "How to Cite a Thesis or Dissertation in APA, MLA & Chicago (Examples)",
+  "description": "How to cite a thesis or dissertation in APA 7, MLA 9 and Chicago, with a real worked example: degree type, university, databases like ProQuest, and the unpublished-versus-published distinction.",
+  "h1": "How to cite a thesis or dissertation",
+  "heroText": "A thesis citation names the author, the title, the degree, the university and the year. What varies between styles is where the degree and institution sit, and whether a database such as ProQuest or a DOI joins the entry. The worked examples below cite one real thesis in all three shapes.",
+  "ctas": [
+    { "label": "Cite a thesis with the generator", "href": "/#generator", "primary": true }
+  ],
+  "sections": [
+    {
+      "id": "examples",
+      "title": "One real thesis in three styles",
+      "body": "Each example cites a real dissertation: Claude E. Shannon's 'A Symbolic Analysis of Relay and Switching Circuits', the master's thesis he wrote at the Massachusetts Institute of Technology in 1937, the work that founded digital circuit design. Titles of theses are set in italics in a formatted document in all three styles.",
+      "items": [
+        {
+          "title": "APA 7",
+          "body": "Shannon, C. E. (1937). A symbolic analysis of relay and switching circuits [Master's thesis, Massachusetts Institute of Technology]. MIT DSpace. https://dspace.mit.edu/handle/1721.1/11173\n\nIn text: (Shannon, 1937)"
+        },
+        {
+          "title": "MLA 9",
+          "body": "Shannon, Claude E. \"A Symbolic Analysis of Relay and Switching Circuits.\" MA thesis, Massachusetts Institute of Technology, 1937.\n\nIn text: (Shannon 23)"
+        },
+        {
+          "title": "Chicago",
+          "body": "Shannon, Claude E. \"A Symbolic Analysis of Relay and Switching Circuits.\" MA thesis, Massachusetts Institute of Technology, 1937.\n\nIn a Chicago note: Claude E. Shannon, \"A Symbolic Analysis of Relay and Switching Circuits\" (MA thesis, Massachusetts Institute of Technology, 1937)."
+        }
+      ]
+    },
+    {
+      "id": "what-changes",
+      "title": "The fields that change between styles",
+      "body": "The facts never change, only their order and punctuation. Gather these five and any style is one rearrangement away.",
+      "items": [
+        {
+          "title": "Degree type, written out",
+          "body": "Name the degree exactly: MA thesis, PhD dissertation, Master's thesis. APA writes it in brackets after the title; MLA and Chicago place it between the title and the university. A dissertation is doctoral; a thesis usually is not."
+        },
+        {
+          "title": "The awarding university",
+          "body": "The institution grants the degree, so its full name appears in every style. Use the university's name as written on the title page, not an abbreviation."
+        },
+        {
+          "title": "Database or archive, when there is one",
+          "body": "A thesis retrieved from ProQuest, an institutional repository or a university archive names that source after the university, and APA closes with the database URL or the DOI. The example above names MIT DSpace because that is where the thesis is hosted."
+        }
+      ]
+    },
+    {
+      "id": "published-or-not",
+      "title": "Unpublished, published, and everything between",
+      "body": "Most theses you cite sit in a database or a departmental archive and are cited as the examples above show. When a thesis was later published as a book or as articles, cite the published form instead, because that is the version your reader can find; the thesis stays in the entry only if your argument is about the manuscript itself. For a genuinely unpublished thesis, MLA asks for the words Unpublished MA thesis in place of the degree line, and APA says so in the bracketed description. The beginner's guide [how to cite sources](/how-to-cite/) explains this principle in general: cite the version you used.",
+      "items": [
+        {
+          "title": "Theses from outside your country",
+          "body": "Add the country when the university alone would not locate it for your reader, as APA asks for institutions outside the United States: [Master's thesis, University of X, Japan]."
+        },
+        {
+          "title": "Quoting page numbers",
+          "body": "A direct quotation from a thesis takes a page number like any book: MLA in text (Shannon 23), APA in text (Shannon, 1937, p. 23). Numbered chapters count as pages when the pages are numbered."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related",
+      "body": "This guide is one of the source-type guides under the beginner's guide [how to cite sources](/how-to-cite/). For journal-shaped sources, see [how to cite a news article](/how-to-cite/news-article-citation/); for the web-page pattern, see [how to cite a website](/how-to-cite/website/); for films, see [how to cite a movie in MLA](/how-to-cite/movie/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is a dissertation cited differently from a thesis?",
+      "answer": "The shape is identical; only the degree line changes. A dissertation is written for a doctorate (PhD dissertation) and a thesis usually for a master's (MA thesis), and that word is what carries the difference in every style."
+    },
+    {
+      "question": "Do I cite the ProQuest page or the thesis itself?",
+      "answer": "Cite the thesis, with ProQuest named as where you retrieved it: the author, title, degree and university are the citation, and the database or its URL follows in APA. MLA and Chicago need no database mention unless it is the only place the thesis can be found."
+    },
+    {
+      "question": "What if the thesis was later published as a book?",
+      "answer": "Cite the book. Your reader can find and check a published book far more easily than a manuscript, so the published form takes over unless your argument is specifically about the thesis as a document."
+    }
+  ]
+}

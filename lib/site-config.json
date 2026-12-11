@@ -140,6 +140,72 @@
       "canonical": "/how-to-cite/website/"
     },
     {
+      "path": "/ieee-citation-generator/",
+      "contentKey": "ieee-citation-generator",
+      "role": "tool",
+      "title": "IEEE Citation Generator — Free IEEE Style References",
+      "description": "Free IEEE citation generator. Paste a URL, DOI or ISBN, get a formatted IEEE reference and in-text citation instantly, with real worked examples.",
+      "index": true,
+      "navLabel": "IEEE Generator",
+      "lastModified": "2026-12-10",
+      "canonical": "/ieee-citation-generator/"
+    },
+    {
+      "path": "/harvard-citation-generator/",
+      "contentKey": "harvard-citation-generator",
+      "role": "tool",
+      "title": "Harvard Citation Generator — Free Harvard Style References",
+      "description": "Free Harvard citation generator. Paste a URL, DOI or ISBN, get a formatted Harvard reference and in-text citation instantly, with real worked examples.",
+      "index": true,
+      "navLabel": "Harvard Generator",
+      "lastModified": "2026-12-10",
+      "canonical": "/harvard-citation-generator/"
+    },
+    {
+      "path": "/how-to-cite/youtube-video/",
+      "contentKey": "how-to-cite-youtube-video",
+      "role": "guide",
+      "title": "How to Cite a YouTube Video in APA, MLA & Chicago (Examples)",
+      "description": "How to cite a YouTube video in APA 7, MLA 9 and Chicago, with three real worked examples and the missing-info cases handled.",
+      "index": true,
+      "navLabel": "Cite a YouTube Video",
+      "lastModified": "2026-12-10",
+      "canonical": "/how-to-cite/youtube-video/"
+    },
+    {
+      "path": "/how-to-cite/movie/",
+      "contentKey": "how-to-cite-movie",
+      "role": "guide",
+      "title": "How to Cite a Movie in MLA — Film Citations with Real Examples",
+      "description": "How to cite a movie in MLA 9, with three real worked examples covering films, streaming versions and multiple directors.",
+      "index": true,
+      "navLabel": "Cite a Movie",
+      "lastModified": "2026-12-10",
+      "canonical": "/how-to-cite/movie/"
+    },
+    {
+      "path": "/how-to-cite/news-article-citation/",
+      "contentKey": "how-to-cite-news-article-citation",
+      "role": "guide",
+      "title": "How to Cite a News Article in APA, MLA & Chicago (Examples)",
+      "description": "How to cite a newspaper article in APA 7, MLA 9 and Chicago, with three real worked examples from print and online papers.",
+      "index": true,
+      "navLabel": "Cite a News Article",
+      "lastModified": "2026-12-10",
+      "canonical": "/how-to-cite/news-article-citation/"
+    },
+    {
+      "path": "/how-to-cite/thesis/",
+      "contentKey": "how-to-cite-thesis",
+      "role": "guide",
+      "title": "How to Cite a Thesis or Dissertation in APA, MLA & Chicago (Examples)",
+      "description": "How to cite a thesis or dissertation in APA 7, MLA 9 and Chicago, with three real worked examples for published and unpublished works.",
+      "index": true,
+      "navLabel": "Cite a Thesis",
+      "lastModified": "2026-12-10",
+      "canonical": "/how-to-cite/thesis/"
+    },
+    {
       "path": "/how-to-cite/",
       "contentKey": "how-to-cite",
       "role": "guide",
@@ -1125,6 +1191,19 @@
         {
           "label": "Cite a Website",
           "href": "/how-to-cite/website/"
+        }
+      ]
+    },
+    {
+      "title": "Citation styles",
+      "links": [
+        {
+          "label": "IEEE Citation Generator",
+          "href": "/ieee-citation-generator/"
+        },
+        {
+          "label": "Harvard Citation Generator",
+          "href": "/harvard-citation-generator/"
         }
       ]
     },

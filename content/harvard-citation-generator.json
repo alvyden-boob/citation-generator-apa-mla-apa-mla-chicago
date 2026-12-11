@@ -1,0 +1,87 @@
+{
+  "title": "Harvard Citation Generator — Free Harvard Style References",
+  "description": "Free Harvard citation generator. Paste a URL, DOI, ISBN or title and get a paste-ready Harvard reference in the author-date format, with real Harvard examples for websites, journal articles and books.",
+  "h1": "Harvard citation generator",
+  "heroText": "Paste a URL, DOI, ISBN or a few details and get a paste-ready Harvard reference: family name and initials, the year in brackets, single-quoted article titles and an Available at: link for web sources. The generator is the same workbench that powers APA, MLA and Chicago on this site, pre-set to Harvard. Switching style re-formats the whole list instantly.",
+  "ctas": [
+    { "label": "Generate your Harvard citation", "href": "#generator", "primary": true }
+  ],
+  "sections": [
+    {
+      "id": "examples",
+      "title": "Real Harvard examples: a website, a journal article and a book",
+      "body": "Each example cites a real publication, in the exact shape the generator prints. For web pages the pattern is the same as any website citation, and the [how to cite a website](/how-to-cite/website/) guide walks through it step by step. In a formatted document the journal and book titles below are set in italics; the generator marks them the same way.",
+      "items": [
+        {
+          "title": "Website",
+          "body": "Branch, J. (2012) 'Snow Fall: The avalanche at Tunnel Creek', The New York Times. Available at: https://www.nytimes.com/projects/2012/snow-fall/ (Accessed: 8 December 2026)."
+        },
+        {
+          "title": "Journal article",
+          "body": "Turing, A.M. (1950) 'Computing machinery and intelligence', Mind, 59(236), pp. 433-460."
+        },
+        {
+          "title": "Book",
+          "body": "Gould, S.J. (1980) The panda's thumb: more reflections in natural history. New York: W.W. Norton & Company."
+        }
+      ]
+    },
+    {
+      "id": "harvard-basics",
+      "title": "How a Harvard reference is built",
+      "body": "Harvard is the author-date style most common in UK and Australian universities. There is no single official manual, but departmental guides agree on the elements below, and the generator follows them.",
+      "items": [
+        {
+          "title": "Family name first, year in brackets",
+          "body": "An entry opens with the family name and initials, then the year in brackets: Turing, A.M. (1950). That author-date pair is also the in-text form, so reference list and text always agree."
+        },
+        {
+          "title": "Article titles in single quotes, containers in italics",
+          "body": "A chapter or article title is wrapped in single quotation marks; the book or journal that contains it is set in italics. A book's own title is italic and not quoted."
+        },
+        {
+          "title": "Web sources carry an access date",
+          "body": "A Harvard web citation closes with Available at: the URL, then (Accessed: date) in brackets, because pages change. The generator adds the URL from the page you paste and leaves the access date for you to confirm."
+        },
+        {
+          "title": "The list is alphabetical",
+          "body": "Unlike IEEE, a Harvard reference list is ordered alphabetically by family name, and nothing is numbered. The generator's list panel keeps your entries in that order as you add them."
+        }
+      ]
+    },
+    {
+      "id": "in-text",
+      "title": "Harvard in-text citations are author and year",
+      "body": "In the text, Harvard cites the family name and year in brackets, usually before the full stop: the model held in later replications (Turing, 1950). When the author is named in your sentence the year alone sits in brackets: Gould (1980) reads the panda's thumb as a jury-rigged tool. Two works from the same author and year take a letter after the year, (Turing, 1950a), and the generator marks a source as assumed when it could not verify the year, so you never paste a guessed date into a marked assignment.",
+      "items": [
+        {
+          "title": "Page numbers for quotes",
+          "body": "A direct quotation adds the page: (Turing, 1950, p. 435). Add it by hand after pasting the citation, or type the page into the generator's fields so the entry carries it."
+        },
+        {
+          "title": "No author means the title leads",
+          "body": "When a web page names no author, the entry starts with the title and the in-text citation quotes the title's first words instead of a name."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related",
+      "body": "New to citing altogether? The beginner's guide [how to cite sources](/how-to-cite/) explains what every citation needs, whichever style your department uses. For the web-page pattern in detail, see [how to cite a website](/how-to-cite/website/), and for the numbered style used in engineering, try the [IEEE citation generator](/ieee-citation-generator/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the Harvard citation generator free?",
+      "answer": "Yes. The generator runs in your browser, and the Harvard style is one of the five styles it supports with no account, quota or paywall. Your reference list is stored on your own device."
+    },
+    {
+      "question": "Is Harvard the same as APA?",
+      "answer": "They look alike because both are author-date styles, but the punctuation differs: Harvard writes the year straight after the author without a comma, quotes article titles with single quotation marks, and adds an access date to web sources. The generator applies each style's own rules, so switching between them re-formats every entry."
+    },
+    {
+      "question": "Which Harvard variant does the generator follow?",
+      "answer": "The core pattern most departmental guides share: family name and initials, year in brackets, single-quoted article titles, italic book and journal titles, and Available at: links with access dates for web sources. Always check your department's own guide for local rules such as capitalisation of titles."
+    }
+  ]
+}

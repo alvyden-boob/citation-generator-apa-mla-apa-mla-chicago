@@ -1,0 +1,91 @@
+{
+  "title": "How to Cite a YouTube Video in APA, MLA & Chicago (Examples)",
+  "description": "How to cite a YouTube video in APA 7, MLA 9 and Chicago, with real worked examples, the fields to gather (channel, upload date, title, URL) and what to do when the channel name is all you have.",
+  "h1": "How to cite a YouTube video",
+  "heroText": "A YouTube citation needs five facts: the channel that uploaded it, the video's exact title, the upload date, the platform, and the URL. Every style arranges those same five facts differently, and the worked examples below use a real video so you can copy the shape field for field.",
+  "ctas": [
+    { "label": "Cite a YouTube video with the generator", "href": "/#generator", "primary": true }
+  ],
+  "sections": [
+    {
+      "id": "examples",
+      "title": "Real worked examples: the same video in three styles",
+      "body": "Each example cites a real video: jawed's 19-second clip 'Me at the zoo', uploaded on 23 April 2005, the first video ever posted to YouTube. The channel name stands in the author position in every style, because YouTube channels are credited like authors when no individual is named. If the thing you are citing is a plain web page rather than a video, the shape changes: follow the [how to cite a website](/how-to-cite/website/) guide instead.",
+      "items": [
+        {
+          "title": "APA 7",
+          "body": "jawed. (2005, April 23). Me at the zoo [Video]. YouTube. https://www.youtube.com/watch?v=jNQXAC9IVRw\n\nIn text: (jawed, 2005)"
+        },
+        {
+          "title": "MLA 9",
+          "body": "jawed. \"Me at the Zoo.\" YouTube, 23 Apr. 2005, www.youtube.com/watch?v=jNQXAC9IVRw.\n\nIn text: (jawed)"
+        },
+        {
+          "title": "Chicago",
+          "body": "jawed. \"Me at the Zoo.\" YouTube, April 23, 2005. https://www.youtube.com/watch?v=jNQXAC9IVRw.\n\nIn a Chicago note: jawed, \"Me at the Zoo,\" YouTube, April 23, 2005, https://www.youtube.com/watch?v=jNQXAC9IVRw."
+        }
+      ]
+    },
+    {
+      "id": "what-to-gather",
+      "title": "The five fields every YouTube citation needs",
+      "body": "Gather these before you format anything. The generator looks up the first four from the URL you paste and marks any field it could not verify as assumed, so you never paste a guessed value.",
+      "items": [
+        {
+          "title": "The channel, exactly as displayed",
+          "body": "Copy the channel name from the page, not from memory: many channels display a handle that differs from their full name. Use the display name, since that is what a reader sees when they open the link."
+        },
+        {
+          "title": "The video's exact title",
+          "body": "Titles on YouTube are often written in sentence case with creative capitalisation. Copy the title as uploaded; the styles keep the uploader's spelling, and MLA asks you to reproduce capitalisation as given when it is unusual."
+        },
+        {
+          "title": "The full upload date",
+          "body": "APA wants the day, month and year (2005, April 23); MLA and Chicago write the day and month in their own orders (23 Apr. 2005, April 23, 2005). An upload is dated to the day, unlike most web pages."
+        },
+        {
+          "title": "Platform and URL",
+          "body": "YouTube is named as the platform in every style, and the URL goes last in APA and Chicago or after the date in MLA. Use the standard watch URL; it survives channel renames better than a shortened link."
+        }
+      ]
+    },
+    {
+      "id": "special-cases",
+      "title": "Three cases that come up constantly",
+      "body": "Most YouTube citation trouble is one of these. Each has a settled answer in the style guides.",
+      "items": [
+        {
+          "title": "The video has no named individual author",
+          "body": "Credit the channel as the author, as the examples above do. A channel behaves like an organisation author, so you never leave the author slot empty for a channel upload."
+        },
+        {
+          "title": "You are quoting a moment, not the whole video",
+          "body": "MLA asks for a timestamp in the in-text citation instead of a page: (jawed 00:00:12-00:00:19). APA points readers to the moment in prose, for example 'at 0:12, jawed says\u2026'."
+        },
+        {
+          "title": "The title has no capitalisation you can trust",
+          "body": "When a title is written in all capitals or all lower case, styles differ: MLA reproduces it as is; APA and Chicago rewrite it in sentence case. The generator follows APA sentence case and shows you the title it used."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related",
+      "body": "This guide is one of the source-type guides under the beginner's guide [how to cite sources](/how-to-cite/). For pages rather than videos, see [how to cite a website](/how-to-cite/website/); for films, see [how to cite a movie in MLA](/how-to-cite/movie/); for print journalism, see [how to cite a news article](/how-to-cite/news-article-citation/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Who counts as the author of a YouTube video?",
+      "answer": "The channel that uploaded it. YouTube credits uploads to channels, not to individuals, so the channel name takes the author position in APA, MLA and Chicago alike, exactly as the real example above shows with jawed."
+    },
+    {
+      "question": "Do I cite a YouTube video like a website?",
+      "answer": "No. A video citation names the platform and the upload date, and the title belongs to the video rather than to the page. A web page citation instead names the site as the container and usually needs an access date. Start from this guide for videos and from the [website guide](/how-to-cite/website/) for pages."
+    },
+    {
+      "question": "What if the video is private or deleted by the time I cite it?",
+      "answer": "Cite it as it stood when you used it, with the date you accessed it in prose. If your department allows archived copies, cite the archive URL as the source you actually consulted."
+    }
+  ]
+}

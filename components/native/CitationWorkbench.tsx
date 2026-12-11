@@ -92,7 +92,7 @@ function richTextHtml(runs: Run[]): string {
   const body = runs
     .map((r) => (r.italic ? `<em>${escapeHtml(r.text)}</em>` : escapeHtml(r.text)))
     .join("");
-  return `<p style="margin: 0 0 8px 0; padding-left: 36px; text-indent: -36px;">${body}</p>`;
+  return `<p style="margin: 0 0 8px 0; padding-left: 48px; text-indent: -48px;">${body}</p>`;
 }
 
 const EXPORT_FILES: Record<"plain" | "bibtex" | "csljson", { filename: string; mime: string }> = {
@@ -153,9 +153,15 @@ const EXAMPLE_QUERIES: Record<"doi" | "isbn" | "url", string> = {
   url: "https://en.wikipedia.org/wiki/Penguin",
 };
 
-export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
+export function CitationWorkbench({
+  strings: t,
+  initialStyle,
+}: {
+  strings: UiStrings;
+  initialStyle?: StyleKey;
+}) {
   const [query, setQuery] = useState("");
-  const [style, setStyle] = useState<StyleKey>("apa");
+  const [style, setStyle] = useState<StyleKey>(initialStyle ?? "apa");
   const [sourceType, setSourceType] = useState<SourceTypeKey>("journal");
   const [raw, setRaw] = useState<Record<FieldKey, string>>(EMPTY_RAW);
   const [prov, setProv] = useState<FieldProvenance>({});
@@ -228,19 +234,15 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
     listRef.current = saved;
   }, []);
 
-  // Data backup (owner request): with a non-empty reference list, the browser
-  // asks before the page closes or navigates away, so clearing storage or
-  // moving devices never silently destroys the list. One prompt only — the
-  // site adds no other beforeunload handler.
-  useEffect(() => {
-    const handler = (e: BeforeUnloadEvent) => {
-      if (!listRef.current.length) return;
-      e.preventDefault();
-      e.returnValue = t.backupLeaveWarning;
-    };
-    window.addEventListener("beforeunload", handler);
-    return () => window.removeEventListener("beforeunload", handler);
-  }, [t]);
+  // Data backup (owner request): the "download a backup before closing"
+  // reminder is the in-page hint beside the backup controls, shown while the
+  // list is non-empty. It must NOT be a native beforeunload dialog: that
+  // blocks every navigation and reload — it timed out QA's e2e after a
+  // sample added an entry (goto exceeded 30000 ms because the auto-dismissed
+  // dialog cancels the navigation), and it interrupts every visitor who
+  // follows a link out. Nothing is lost by leaving: the list is already
+  // written to localStorage at every change.
+
 
   // The share hook (owner request): a shared link carries the source, the
   // style and the type as query parameters, so the person who opens it sees
@@ -1021,6 +1023,9 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
                   />
                 </label>
               </div>
+              {list.length > 0 && (
+                <p className="tool-hint backup-hint">{t.backupLeaveWarning}</p>
+              )}
             </div>
             {backupStatus && (
               <p className="export-status" role="status">
@@ -1074,10 +1079,13 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
             </div>
           </div>
           </details>
-      {/* The one-click example sits at the bottom edge of the tool card
-          (owner request orq_rirl5rc1sv): it no longer sits beside the input
-          at the top of the card, and the example marker stays inside the
-          tool itself. */}
+      </section>
+      {/* The one-click examples sit below the tool card, outside the
+          instrument itself (owner request orq_rirl5rc1sv + first-screen
+          remedy): the card's first screen carries only the input, the
+          settings and the start, and the examples are one quiet row of
+          underline links under the card. The example marker stays with the
+          tool, and the buttons keep working from where they are. */}
       <div className="tc-example tool-example">
         <button type="button" className="example-btn" data-shipsite-example="doi" onClick={() => onExample("doi")}>
           {t.exampleButtonDoi}
@@ -1092,7 +1100,6 @@ export function CitationWorkbench({ strings: t }: { strings: UiStrings }) {
           {t.exampleCredit}
         </p>
       </div>
-      </section>
     </div>
   );
 }
