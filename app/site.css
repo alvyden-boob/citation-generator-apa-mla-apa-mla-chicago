@@ -1541,3 +1541,88 @@ li {
   }
 }
 
+
+/* ---------- prose blocks (renderCopyBlocks) + the trial table ---------- */
+
+/* Reading copy that arrives as several paragraphs and bullet lists: each
+   block keeps the reading measure it inherits, and consecutive blocks get a
+   visible gap from the spacing scale. A single-paragraph body renders as the
+   one <p> it always was, so nothing else moves. */
+.prose-blocks > * + * {
+  margin-top: 12px;
+}
+.prose-blocks > ul {
+  margin: 0;
+  padding-left: 22px;
+}
+.prose-blocks > ul li + li {
+  margin-top: 6px;
+}
+
+/* Home: the accuracy section keeps its 65ch measure per block. */
+.accuracy-body p {
+  max-width: 65ch;
+  margin: 0;
+  font-size: 17px;
+}
+
+/* Home FAQ: the answer blocks carry the .faq-item p voice. */
+.faq-answer {
+  font-size: 15.5px;
+  color: var(--ink-soft);
+}
+.faq-answer p {
+  margin: 0;
+}
+.faq-answer ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+
+/* Home why-points: the bold lead stays, the body under it is scannable. */
+.why-point-body {
+  margin-top: 4px;
+  font-size: 15.5px;
+  color: var(--ink-soft);
+}
+.why-point-body p {
+  margin: 0;
+}
+
+/* Pricing trial table: a real styled table (columns When / What happens /
+   What it costs), not an unstyled one. */
+.copy-table {
+  width: 100%;
+  max-width: 72ch;
+  border-collapse: collapse;
+  margin: 4px 0 26px;
+  font-size: 15px;
+  background: var(--paper);
+}
+.copy-table th,
+.copy-table td {
+  border: 1px solid var(--edge-strong);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.copy-table thead th {
+  background: var(--chip);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.copy-table tbody th {
+  background: var(--band);
+  white-space: nowrap;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .copy-table {
+    font-size: 14px;
+  }
+  .copy-table th,
+  .copy-table td {
+    padding: 8px 8px;
+  }
+}

@@ -10,7 +10,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SkipLink, SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { renderCopy } from "../site/Prose";
+import { renderCopy, renderCopyBlocks } from "../site/Prose";
 import type { NativeRouteProps } from "./registry";
 
 type PlanState = "unknown" | "free" | "pro";
@@ -166,6 +166,30 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   {trial.title}
                 </h2>
                 <p className="section-body legal-body">{renderCopy(trial.body)}</p>
+                {trial.table ? (
+                  <table className="copy-table">
+                    <thead>
+                      <tr>
+                        {trial.table.columns.map((col) => (
+                          <th key={col} scope="col">{col}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {trial.table.rows.map((row) => (
+                        <tr key={row.cells[0]}>
+                          {row.cells.map((cell, ci) =>
+                            ci === 0 ? (
+                              <th scope="row" key={ci}>{renderCopy(cell)}</th>
+                            ) : (
+                              <td key={ci}>{renderCopy(cell)}</td>
+                            ),
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : null}
               </div>
             </div>
           </section>
@@ -178,7 +202,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                 <h2 id={`section-h-${freeVsPro.id}`} className="section-h2">
                   {freeVsPro.title}
                 </h2>
-                <p className="section-body legal-body">{renderCopy(freeVsPro.body)}</p>
+                <div className="section-body legal-body prose-blocks">{renderCopyBlocks(freeVsPro.body)}</div>
               </div>
             </div>
           </section>

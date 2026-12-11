@@ -3,12 +3,12 @@
   "description": "Every citation tool on this site is free. Pro is an optional supporter plan at USD $4.99 per month with a 7-day free trial that funds development and brings early previews and priority help.",
   "h1": "Pricing",
   "lastModified": "2026-12-08",
-  "heroText": "The citation generator, the reference list and every export are free and stay free: they run in your browser, and nothing that works there is behind a paywall. Pro is a supporter plan for readers who want to fund what gets built next.",
+  "heroText": "The citation generator, the reference list and every export run in your browser and are free to use, with no account on this site. Pro is a supporter plan for readers who want to fund what gets built next.",
   "sections": [
     {
       "id": "plan",
       "title": "Pro — the supporter plan",
-      "body": "Pro does not unlock the tools; it keeps them independent. Subscriptions pay for new source types and citation styles, the library records behind every Found field, and keeping the site free of quotas and accounts.",
+      "body": "Pro does not unlock the tools; it keeps them independent. Subscriptions pay for new source types and citation styles, the library records behind every Found field, and keeping the tools free to use, without accounts.",
       "items": [
         {
           "title": "USD $4.99 per month",
@@ -31,20 +31,28 @@
     {
       "id": "trial",
       "title": "How the free trial works",
-      "body": "Start the trial from the button above and finish checkout on our payment provider's hosted page — no account on this site is needed. The first 7 days cost nothing. Unless you cancel during the trial, the plan renews automatically at USD $4.99 per month; cancel before day 7 and you are never charged.",
-      "items": []
+      "body": "Start the trial from the button above and finish checkout on our payment provider's hosted page — no account on this site is needed. The days then run like this:",
+      "items": [],
+      "table": {
+        "columns": ["When", "What happens", "What it costs"],
+        "rows": [
+          { "cells": ["Day 0", "Press **Start the 7-day free trial** and finish checkout on the provider's hosted page. The trial begins immediately.", "$0"] },
+          { "cells": ["Days 1–7", "The trial runs. Cancel any time from the billing portal linked on this page and you are never charged.", "$0"] },
+          { "cells": ["Day 8 onwards", "Unless you cancelled during the trial, the plan renews automatically and bills monthly until you cancel.", "USD $4.99 / month"] }
+        ]
+      }
     },
     {
       "id": "free-vs-pro",
       "title": "Free vs Pro",
-      "body": "The free site already includes every citation style, every source type, the reference list with JSON backup and export, and rich-text copying. Pro adds no limits to any of that — it is the same tool with the same freedoms, backed by supporters instead of quotas or ads. If a page anywhere implies a feature needs Pro to work, that page is wrong: write and tell us.",
+      "body": "The free site already includes every citation style, every source type, the reference list with JSON backup and export, and rich-text copying.\n\nPro does not change any of that — it is the same tool with the same freedoms, backed by supporters, not ads. If a page anywhere implies a feature needs Pro to work, that page is wrong: write and tell us.",
       "items": []
     }
   ],
   "faq": [
     {
       "question": "Do I need Pro to use the citation generator?",
-      "answer": "No. The generator, all five citation styles, every source type, the reference list, JSON backup and every export are free and unlimited. Pro is a supporter plan, not a key to features."
+      "answer": "No. Pro is a supporter plan, not a key to features — the generator, the citation styles, the reference list and every export listed above run in your browser and are free to use."
     },
     {
       "question": "What does the 7-day free trial cost?",

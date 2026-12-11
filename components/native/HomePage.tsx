@@ -1,5 +1,5 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { renderCopy } from "../site/Prose";
+import { renderCopy, renderCopyBlocks } from "../site/Prose";
 import { CitationWorkbench } from "./CitationWorkbench";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
@@ -117,8 +117,8 @@ export default function HomePage({
                         <ul className="why-points">
                           {(section.items ?? []).map((item) => (
                             <li key={item.title}>
-                              <span className="why-point-title">{item.title}: </span>
-                              <span>{renderCopy(item.body)}</span>
+                              <span className="why-point-title">{item.title}</span>
+                              <div className="prose-blocks why-point-body">{renderCopyBlocks(item.body)}</div>
                             </li>
                           ))}
                         </ul>
@@ -138,7 +138,7 @@ export default function HomePage({
                   <section className="accuracy-section" id={section.id} key={section.id}>
                     <div className="accuracy-prose">
                       <h2 className="section-h2">{section.title}</h2>
-                      <p>{renderCopy(section.body)}</p>
+                      <div className="prose-blocks accuracy-body">{renderCopyBlocks(section.body)}</div>
                       <figure className="section-figure accuracy-figure">
                         <img
                           src="/images/derived/accuracy-checked-entries.w960.webp"
@@ -177,7 +177,7 @@ export default function HomePage({
               {(content.faq ?? []).map((item) => (
                 <div className="faq-item" key={item.question}>
                   <h3>{item.question}</h3>
-                  <p>{renderCopy(item.answer)}</p>
+                  <div className="prose-blocks faq-answer">{renderCopyBlocks(item.answer)}</div>
                 </div>
               ))}
             </div>

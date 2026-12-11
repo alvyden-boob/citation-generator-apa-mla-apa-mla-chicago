@@ -33,7 +33,7 @@
     {
       "id": "billing-refunds",
       "title": "Billing & Refunds",
-      "body": "Every citation tool on this site runs free in your browser, with no account and no usage limits, and stays that way. Pro is an optional supporter plan for readers who want to fund the site: it costs USD $4.99 per month and begins with a 7-day free trial. The trial charges nothing; if you do not cancel during it, the plan renews automatically at $4.99 each month until you cancel. You can cancel at any time from the billing portal linked on the pricing page, and cancelling stops all future charges at the end of the period already paid. Refunds: if you are charged after a trial you did not use, or a payment is taken in error, write to us through the contact form and we will refund that charge in full. Refunds are returned to the original payment method."
+      "body": "Every citation tool on this site runs free in your browser, with no account. Pro is an optional supporter plan for readers who want to fund the site: USD $4.99 per month, beginning with a 7-day free trial.\n\nThe trial charges nothing; if you do not cancel during it, the plan renews automatically at $4.99 each month until you cancel. You can cancel at any time from the billing portal linked on the [pricing page](/pricing/), and cancelling stops all future charges at the end of the period already paid.\n\nRefunds, in full and to the original payment method, when you write to us through the contact form and:\n\n- you are charged after a trial you did not use, or\n- a payment is taken in error."
     }
   ],
   "schema": {

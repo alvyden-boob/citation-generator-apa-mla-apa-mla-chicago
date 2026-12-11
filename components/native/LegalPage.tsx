@@ -1,5 +1,5 @@
 import { SkipLink, SiteHeader, SiteFooter } from "../site/SiteChrome";
-import { renderCopy } from "../site/Prose";
+import { renderCopy, renderCopyBlocks } from "../site/Prose";
 import type { NativeRouteProps } from "./registry";
 
 // The legal pages (privacy policy, terms of use): one quiet reading page
@@ -26,7 +26,7 @@ export default function LegalPage({ route, content, config }: NativeRouteProps) 
                 <h2 id={`legal-h-${section.id}`} className="section-h2">
                   {section.title}
                 </h2>
-                <p className="section-body legal-body">{renderCopy(section.body)}</p>
+                <div className="section-body legal-body prose-blocks">{renderCopyBlocks(section.body)}</div>
               </div>
             </div>
           </section>

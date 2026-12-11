@@ -70,22 +70,22 @@
       "items": [
         {
           "title": "It shows its work",
-          "body": "Autocite tools such as [Scribbr](https://www.scribbr.com/citation/generator/) and [MyBib](https://www.mybib.com/) look up your source by title, URL, DOI or ISBN and fill the fields for you (as of 2 Dec 2026). This generator does the same lookup and then labels every field as found, assumed or you typed, so a wrong guess cannot slip through unnoticed."
+          "body": "Autocite tools such as [Scribbr](https://www.scribbr.com/citation/generator/) and [MyBib](https://www.mybib.com/) look up your source by title, URL, DOI or ISBN and fill the fields for you (as of 2 Dec 2026). This generator does the same lookup, then goes one step further:\n\n- **Every field is labelled** — found, assumed or you typed — so a wrong guess cannot slip through unnoticed."
         },
         {
           "title": "Nothing to sign up for",
-          "body": "There is no account, no trial and no export cap. Every citation and all five styles are free, and so is the export — plain text, BibTeX or CSL JSON."
+          "body": "There is no account, no trial and no export cap.\n\nEvery citation, all five styles and the export — plain text, BibTeX or CSL JSON — are free."
         },
         {
           "title": "Your list stays yours",
-          "body": "The reference list lives in your browser's storage on your own device, never on a server. Clearing your browser data removes it. See the [privacy policy](/privacy/) for exactly what leaves your browser."
+          "body": "The reference list lives in your browser's storage on your own device, never on a server.\n\nClearing your browser data removes it. The [privacy policy](/privacy/) lists exactly what leaves your browser."
         }
       ]
     },
     {
       "id": "accuracy",
       "title": "Check before you hand it in",
-      "body": "A citation generator is a formatting aid, not a guarantee. Metadata records have gaps and style rules have exceptions, so open the 'Where each field came from' panel — found means the field came from Crossref or the Open Library, assumed means the tool filled it from the address or your paste — and check every filled field against your source before you submit. The [Terms of Use](/terms/) spell out that boundary. Spotted a citation that looks wrong? Tell us on the [contact page](/contact/) with the source you pasted and what you expected."
+      "body": "A citation generator is a formatting aid, not a guarantee. Metadata records have gaps and style rules have exceptions, so check every filled field against your source before you submit.\n\nOpen the 'Where each field came from' panel: **found** means the field came from Crossref or the Open Library; **assumed** means the tool filled it from the address or your paste.\n\nThe [Terms of Use](/terms/) spell out that boundary. Spotted a citation that looks wrong? Tell us on the [contact page](/contact/) with the source you pasted and what you expected."
     }
   ],
   "faq": [
@@ -95,7 +95,7 @@
     },
     {
       "question": "What kinds of sources can I cite?",
-      "answer": "Websites, books and journal articles are the source types visitors cite most; newspaper articles, [YouTube videos](/how-to-cite/youtube-video/), [movies](/how-to-cite/movie/) and [theses](/how-to-cite/thesis/) are supported too, each with its own worked guide. Websites are the most common source and the easiest to get wrong — the [How to Cite a Website](/how-to-cite/website/) guide covers the awkward cases, and there is a worked guide for [news articles](/how-to-cite/news-article-citation/) as well. A pasted URL, DOI, ISBN or partial title lets the citation generator fill the fields automatically; anything the lookup misses you can type into the manual fields — title, author, year, publisher, volume, issue, pages, date — before adding it to your list."
+      "answer": "Websites, books and journal articles are the source types visitors cite most; newspaper articles, [YouTube videos](/how-to-cite/youtube-video/), [movies](/how-to-cite/movie/) and [theses](/how-to-cite/thesis/) are supported too, each with its own worked guide.\n\n- Websites are the most common source and the easiest to get wrong — the [How to Cite a Website](/how-to-cite/website/) guide covers the awkward cases, and there is a worked guide for [news articles](/how-to-cite/news-article-citation/) as well.\n- A pasted URL, DOI, ISBN or partial title lets the citation generator fill the fields automatically.\n- Anything the lookup misses you can type into the manual fields — title, author, year, publisher, volume, issue, pages, date — before adding it to your list."
     },
     {
       "question": "Where is my reference list saved?",
