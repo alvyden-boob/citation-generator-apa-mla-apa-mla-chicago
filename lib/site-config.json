@@ -215,6 +215,17 @@
       "navLabel": "How to Cite",
       "lastModified": "2026-12-08",
       "canonical": "/how-to-cite/"
+    },
+    {
+      "path": "/citation-machine-online/",
+      "contentKey": "citation-machine-online",
+      "role": "tool_variant",
+      "title": "Free Online Citation Machine – APA, MLA & Chicago",
+      "description": "Free online citation machine for APA 7, MLA 9 and Chicago. Paste a URL, DOI, ISBN or title, get a formatted citation instantly — no signup, and you see what it assumed.",
+      "index": true,
+      "navLabel": "Citation Machine",
+      "lastModified": "2026-12-11",
+      "canonical": "/citation-machine-online/"
     }
   ],
   "nav": [
@@ -229,6 +240,10 @@
     {
       "label": "Cite a Website",
       "href": "/how-to-cite/website/"
+    },
+    {
+      "label": "Citation Machine",
+      "href": "/citation-machine-online/"
     },
     {
       "label": "Contact",

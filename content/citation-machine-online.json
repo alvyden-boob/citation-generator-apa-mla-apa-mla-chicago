@@ -1,0 +1,137 @@
+{
+  "title": "Free Online Citation Machine – APA, MLA & Chicago",
+  "description": "Free online citation machine for APA 7, MLA 9 and Chicago. Paste a URL, DOI, ISBN or title, get a formatted citation instantly — no signup, and you see what it assumed.",
+  "h1": "Free Online Citation Machine for APA, MLA & Chicago",
+  "heroText": "The generator is right here on this page. Paste a URL, a DOI, an ISBN, or just a partial title, pick your style, and a formatted citation appears instantly — free, with no signup and no ad before the result. Every field it filled in on its own is flagged, so you can check the machine's guesses before anything reaches your paper.",
+  "ctas": [
+    {
+      "label": "Generate a citation now",
+      "href": "/citation-machine-online/",
+      "primary": true
+    },
+    {
+      "label": "Learn the rules behind a citation",
+      "href": "/how-to-cite/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "generator",
+      "title": "Paste a source, get the citation",
+      "body": "The tool above is the whole product, not a preview. Drop in whatever you have — a link from your browser, a DOI copied from an article page, an ISBN from a book's copyright page, or a few words of the title if that is all you remember. Choose APA 7, MLA 9 or Chicago, and the citation appears on the same screen, on a phone as easily as on a laptop. There is no account to create and nothing between you and the result."
+    },
+    {
+      "id": "what-it-does",
+      "title": "What this machine does — and does not do",
+      "body": "Plainly: it formats citations in your browser. It looks up the metadata for the source you paste, arranges it into the rules of the style you picked, and hands back the entry. It does not check your paper for plagiarism, it does not store or sync a library of your sources the way a reference manager does, and it does not write a word of your assignment. It does one job — the formatting — and leaves the judgement to you, with the next section showing exactly where that judgement matters."
+    },
+    {
+      "id": "reference-list",
+      "title": "From one citation to a finished reference list",
+      "body": "One at a time is how most lists get built. Generate a citation, copy it, and the machine keeps it in a running list for the sources in this session. When the last source is in, copy the whole list or export it as plain text ready to paste into Word or Google Docs — hanging indents and all. Everything happens client-side in your browser: no account, nothing uploaded, and the list disappears when you close the tab, so save your export before you go."
+    },
+    {
+      "id": "field-confidence",
+      "title": "Found, Assumed, Typed: check the machine's work",
+      "body": "A silent generator hides its mistakes behind a confident-looking result. This one labels every field it fills, so you know exactly which parts to trust and which to verify:",
+      "items": [
+        {
+          "title": "Found",
+          "body": "The field came from the source itself or a metadata lookup — an author the page credits, a DOI that resolved. Usually safe, still worth a glance."
+        },
+        {
+          "title": "Assumed",
+          "body": "The field is the machine's best guess — an organisation's name pulled from the URL where no author was credited, a date inferred from the page. This is where wrong citations are born. Fix these before pasting."
+        },
+        {
+          "title": "Typed",
+          "body": "You entered it yourself, so it is as right as your typing. The machine leaves it alone."
+        }
+      ]
+    },
+    {
+      "id": "before-you-paste",
+      "title": "The four fields to check on any auto-generated citation",
+      "body": "Whatever tool builds the citation, the same four spots cause almost all the damage — one pass over them takes seconds:",
+      "items": [
+        {
+          "title": "Author",
+          "body": "Make sure it is whoever actually wrote the source, not the site's owner or the search engine that found it. A missing author should mean the title moves into the author slot, not a company name that was merely nearby."
+        },
+        {
+          "title": "Date",
+          "body": "Confirm the date is the publication or last-updated date, not today's date or the copyright year of the site template. A page with no date needs the style's marker for that — n.d. in APA and Chicago, nothing in MLA."
+        },
+        {
+          "title": "Title",
+          "body": "Check capitalisation and that the right element holds it: the page title for websites and articles, the book title for books. An assumed title built from the URL is a classic sign of a guess."
+        },
+        {
+          "title": "DOI or URL",
+          "body": "Paste the link into a browser tab once. It should land on the source itself — not a paywall you did not expect, a redirect, or a page that has moved. If you have a DOI, prefer it over the plain URL."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Worked examples: one source, three styles",
+      "body": "These are the machine's expected outputs for three sample sources — a webpage, a book and a journal article — so you can see exactly what it produces before you paste your own. In your finished list, every entry across all three styles uses a hanging indent: first line at the margin, every following line indented.",
+      "items": [
+        {
+          "title": "A webpage — GreenCity Report sample",
+          "body": "**APA 7:** Rivera, D. (2023, June 14). City trees cut summer heat. GreenCity Report. https://greencityreport.org/city-trees-summer-heat\n\n**MLA 9:** Rivera, Dana. \"City Trees Cut Summer Heat.\" GreenCity Report, 14 June 2023, greencityreport.org/city-trees-summer-heat.\n\n**Chicago:** Rivera, Dana. \"City Trees Cut Summer Heat.\" GreenCity Report. June 14, 2023. https://greencityreport.org/city-trees-summer-heat.\n\nIn text: APA gives (Rivera, 2023); MLA gives (Rivera); Chicago uses a numbered footnote, full on first mention and shortened afterwards."
+        },
+        {
+          "title": "A book — Harbor Press sample",
+          "body": "**APA 7:** Okafor, C. (2021). *Field guide to urban birds*. Harbor Press.\n\n**MLA 9:** Okafor, Chinelo. *Field Guide to Urban Birds*. Harbor Press, 2021.\n\n**Chicago:** Okafor, Chinelo. *Field Guide to Urban Birds*. Harbor Press, 2021.\n\nIn text: APA gives (Okafor, 2021); MLA gives (Okafor 42), with a page number for any quotation or specific passage; Chicago's footnote carries the page too."
+        },
+        {
+          "title": "A journal article — Urban Ecology sample",
+          "body": "**APA 7:** Okoye, T., & Lindqvist, M. (2022). Pollinator corridors in city parks. *Urban Ecology, 12*(3), 45–61. https://doi.org/10.1234/urbaneco.2022.045\n\n**MLA 9:** Okoye, Tomi, and Mats Lindqvist. \"Pollinator Corridors in City Parks.\" *Urban Ecology*, vol. 12, no. 3, 2022, pp. 45–61.\n\n**Chicago:** Okoye, Tomi, and Mats Lindqvist. \"Pollinator Corridors in City Parks.\" *Urban Ecology* 12, no. 3 (2022): 45–61.\n\nIn text: APA gives (Okoye & Lindqvist, 2022); MLA gives (Okoye and Lindqvist 48); Chicago's footnote does the work, so nothing extra sits in the sentence."
+        }
+      ]
+    },
+    {
+      "id": "styles",
+      "title": "A note on each style",
+      "body": "The machine handles the arrangement; these one-line summaries tell you what each style is for. When you want the rule behind a formatting decision rather than the formatted result, the how-to-cite guides walk through it step by step.",
+      "items": [
+        {
+          "title": "APA 7",
+          "body": "The reference-list style of the social sciences: author and date lead each entry, the list is headed 'References'. Generate it directly with the [APA citation generator](/?style=apa), and see it applied to real web sources in the [website citation guide](/how-to-cite/website/)."
+        },
+        {
+          "title": "MLA 9",
+          "body": "The works-cited style of the humanities: full author names, dates near the end, the list headed 'Works Cited'. The [MLA citation generator](/?style=mla) is preset for it."
+        },
+        {
+          "title": "Chicago",
+          "body": "Notes-bibliography style, common in history: numbered footnotes carry the citations in text, and the list is headed 'Bibliography'. The [Chicago citation generator](/?style=chicago) builds both the note and the entry."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Generate your first citation",
+      "body": "Scroll back to the generator at the top of this page, paste the first source on your list, and let the machine do the arranging while the field labels tell you what to double-check. One source or thirty, the job is the same: paste, pick a style, generate — then copy or export the list and get back to your paper."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this citation machine actually free?",
+      "answer": "Yes. There is no paywall, no signup screen and no quota to stay under — the full job, from pasting a source to exporting the finished list, happens on this page without an account. If that ever changes, it will be said here, not sprung on you mid-citation."
+    },
+    {
+      "question": "Is it accurate?",
+      "answer": "It is as accurate as the metadata it finds, which is why nothing is hidden from you. The field labels show what was found from the source, what was assumed, and what you typed, and the outputs above are documented examples you can compare against the published style rules. The machine formats; you verify the four fields listed earlier, and the result is as good as a hand-built one."
+    },
+    {
+      "question": "Which citation styles does it support?",
+      "answer": "APA 7, MLA 9 and Chicago notes-bibliography — the three styles most English-language courses ask for. If your assignment calls for Harvard referencing instead, the [Harvard citation generator](/harvard-citation-generator/) handles that style with the same paste-and-check workflow."
+    },
+    {
+      "question": "How do I see what the machine filled in by itself?",
+      "answer": "Every field on a generated citation carries a label — Found, Assumed or Typed — explained in the field-confidence section above. Glance at anything marked Assumed before pasting: that is where the machine guessed, and a ten-second correction there is what keeps the citation off your marker's list of errors."
+    }
+  ]
+}

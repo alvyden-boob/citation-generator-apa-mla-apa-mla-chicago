@@ -957,7 +957,7 @@ export function CitationWorkbench({
               </p>
             )}
             <div className="provenance">
-              <h4 className="prov-heading">{t.provenanceHeading}</h4>
+              <p className="prov-heading">{t.provenanceHeading}</p>
               <ul className="prov-list">
                 {FIELD_KEYS.filter((k) => isFilled(result.fields, k)).map((k) => {
                   const p: Provenance = result.provenance[k] ?? "manual";
