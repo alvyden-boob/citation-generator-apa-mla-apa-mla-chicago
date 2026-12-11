@@ -524,10 +524,13 @@ select.field.select {
    The credit names the public metadata sources the example reads. */
 .tc-example {
   margin-top: 4px;
-  display: grid;
-  gap: 2px;
-  justify-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
 }
+
+.example-credit { flex-basis: 100%; }
 
 .example-btn {
   display: inline-flex;
@@ -1173,6 +1176,7 @@ select.field.select {
 
 /* JSON backup (owner request): export and import beside the list exports. */
 .backup-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
+.backup-hint { font-size: 13px; color: var(--ink-soft, var(--ink-muted, #5b6472)); margin: 8px 0 0; }
 .backup-import-label { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
 .backup-import-label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .backup-import-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
