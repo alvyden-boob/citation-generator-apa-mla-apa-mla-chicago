@@ -144,7 +144,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   email on your receipt and we will restore it.
                 </p>
               </div>
-              <div className="contact-guides" aria-label="What Pro includes">
+              <div role="group" className="contact-guides" aria-label="What Pro includes">
                 <ul className="guide-list">
                   {plan.items?.map((item) => (
                     <li key={item.title}>
