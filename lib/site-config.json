@@ -226,6 +226,17 @@
       "navLabel": "Citation Machine",
       "lastModified": "2026-12-11",
       "canonical": "/citation-machine-online/"
+    },
+    {
+      "path": "/apa-in-text-citation-before-period/",
+      "contentKey": "apa-in-text-citation-before-period",
+      "role": "guide",
+      "title": "APA In-Text Citation: Before or After the Period? (Examples)",
+      "description": "One rule for where a parenthetical citation goes in APA: before the period. Copy-ready examples for narrative, multi-author, no-author, no-date and quotes.",
+      "index": true,
+      "navLabel": "APA In-Text Placement",
+      "lastModified": "2026-12-11",
+      "canonical": "/apa-in-text-citation-before-period/"
     }
   ],
   "nav": [
@@ -1206,6 +1217,10 @@
         {
           "label": "Cite a Website",
           "href": "/how-to-cite/website/"
+        },
+        {
+          "label": "APA In-Text Placement",
+          "href": "/apa-in-text-citation-before-period/"
         }
       ]
     },

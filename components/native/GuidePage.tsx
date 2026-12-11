@@ -134,10 +134,15 @@ export default function GuidePage({
             ),
           )}
 
-          <p className="guide-related">
-            New to citing altogether? The beginner's guide <a href="/how-to-cite/">How to Cite Sources</a>{" "}
-            covers what every citation needs and when a citation is required, across APA 7, MLA 9 and Chicago.
-          </p>
+          {route.path === "/apa-in-text-citation-before-period/" ? null : (
+            <p className="guide-related">
+              New to citing altogether? The beginner's guide <a href="/how-to-cite/">How to Cite Sources</a>{" "}
+              covers what every citation needs and when a citation is required, across APA 7, MLA 9 and Chicago.{" "}
+              Unsure where the parenthetical citation itself goes?{" "}
+              <a href="/apa-in-text-citation-before-period/">APA In-Text Citation: Before or After the Period?</a>{" "}
+              gives the one placement rule with copy-ready examples.
+            </p>
+          )}
 
           <section className="guide-section faq-section" id="faq" aria-label={t.faqHeading}>
             <h2 className="section-h2">{t.faqHeading}</h2>

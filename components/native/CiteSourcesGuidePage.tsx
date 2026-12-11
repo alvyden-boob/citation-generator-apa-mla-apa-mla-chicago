@@ -166,6 +166,11 @@ export default function CiteSourcesGuidePage({
             Citing a web page right now? The focused guide <a href="/how-to-cite/website/">How to Cite a Website</a>{" "}
             works through the same three styles for one URL, including the no-author and no-date cases.
           </p>
+          <p className="guide-related">
+            Unsure where the parenthetical citation itself goes?{" "}
+            <a href="/apa-in-text-citation-before-period/">APA In-Text Citation: Before or After the Period?</a>{" "}
+            gives the one placement rule with copy-ready examples.
+          </p>
           <section className="guide-section faq-section" id="faq" aria-label={t.faqHeading}>
             <h2 className="section-h2">{t.faqHeading}</h2>
             <div className="faq-list">

@@ -1,0 +1,91 @@
+{
+  "title": "APA In-Text Citation: Before or After the Period? (Examples)",
+  "description": "One rule for where a parenthetical citation goes in APA: before the period. Copy-ready examples for narrative, multi-author, no-author, no-date and quotes.",
+  "h1": "APA In-Text Citation: Before or After the Period?",
+  "heroText": "One rule covers almost every case in APA 7: a parenthetical citation always goes before the period that closes the sentence, and the whole citation — author and year — sits inside the parentheses. The period is the last mark on the line, after the closing bracket. This page walks through that rule in every situation you are likely to meet: narrative citations, multiple authors, missing authors, missing dates, and direct quotes, with correct and incorrect sentences side by side so you can check your own draft against them.",
+  "ctas": [
+    {
+      "label": "Generate an APA citation",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-rule",
+      "title": "The one rule, stated once",
+      "body": "A parenthetical citation is a citation carried entirely inside parentheses: (Author, Year). In APA 7 it sits inside the sentence, before the period — the parentheses and the period are neighbours, with nothing between them and nothing after the period.\n\nCorrect: Urban green space measurably lowers summer street temperatures (Rivera, 2023).\n\nIncorrect: Urban green space measurably lowers summer street temperatures. (Rivera, 2023)\n\nThe second version strands the citation outside the sentence it supports, which is the single most common placement mistake in student drafts. If the citation ends with a full stop inside the parentheses, that is also wrong — the period belongs outside the closing bracket, and only there."
+    },
+    {
+      "id": "narrative-citations",
+      "title": "Narrative citations: the year still comes before the period",
+      "body": "A narrative citation names the author in the sentence itself, so the parentheses carry only the year, placed straight after the name. The period still closes the sentence after the closing bracket:\n\nRivera (2023) found that urban green space measurably lowers summer street temperatures.\n\nThe mistake here is doubling up — writing the year both after the name and again at the end, or letting the sentence's period drift inside. Choose one form per sentence: either the narrative form above, or the parenthetical form from the rule. Never both for the same source in the same sentence."
+    },
+    {
+      "id": "multiple-authors",
+      "title": "Two authors, three or more",
+      "body": "Author count changes what goes inside the parentheses, not where the parentheses go. Two authors are cited together, joined by an ampersand, every time the source appears; three or more collapse to the first author plus et al. from the first citation onward. Placement before the period stays exactly the same:\n\nTwo authors: Street trees reduce peak surface temperatures by several degrees (Rivera & Chen, 2023).\n\nThree or more: The same cooling effect appears across climates (Okafor et al., 2021).\n\nIn a narrative citation the same contents follow the names in the sentence: Rivera and Chen (2023) showed... and Okafor et al. (2021) measured... — the period still lands after the bracket, or after the year if the sentence ends there."
+    },
+    {
+      "id": "no-author",
+      "title": "No author: the title moves inside the parentheses",
+      "body": "When a source credits no person or organisation as author, the title takes the author's place — inside the same parentheses, in the same spot before the period. Use a shortened form of the title so the parenthesis stays readable, and keep the title's own formatting: plain text with quotation marks for articles and web pages, italics for books and reports.\n\n(\"Urban gardens,\" 2023)\n\nEverything else about placement is unchanged: the shortened title and the year sit together inside the brackets, and the sentence's period follows the closing bracket as before."
+    },
+    {
+      "id": "no-date",
+      "title": "No date: n.d. sits where the year would go",
+      "body": "If the source shows no publication or revision date, write n.d. — no date — inside the parentheses, exactly where the year would stand:\n\n(Harbor Times, n.d.)\n\nThat is the whole change. The n.d. combines with the author, or with the shortened title when the author is also missing — (\"Urban gardens,\" n.d.) — and the citation still closes before the sentence's period."
+    },
+    {
+      "id": "direct-quotes",
+      "title": "Direct quotes: add a page number, still before the period",
+      "body": "A direct quote adds one more element inside the same parentheses: the page number, after the year, introduced by p. — or pp. for a span. For a web source with no page numbers, use the paragraph number instead, marked para.:\n\nQuoted with a page: \"Shade corridors cut pedestrian-level heat by a full margin\" (Rivera, 2023, p. 14).\n\nQuoted on an unpaginated page: \"Shade corridors cut pedestrian-level heat by a full margin\" (Rivera, 2023, para. 4).\n\nThe order inside the brackets is author, year, then locator, and the period still comes after the closing bracket — adding the page number never moves the citation past it."
+    },
+    {
+      "id": "right-or-wrong",
+      "title": "Right and wrong, side by side",
+      "body": "Six sentences, each with a one-line fix for the wrong ones. Compare your own draft against the right column before you submit:",
+      "items": [
+        {
+          "title": "Wrong: citation stranded after the period",
+          "body": "Incorrect: Pollinator numbers rebounded within two seasons. (Chen, 2022)\n\nCorrect: Pollinator numbers rebounded within two seasons (Chen, 2022).\n\nFix: pull the citation inside the sentence, directly before the period."
+        },
+        {
+          "title": "Wrong: period inside the parentheses",
+          "body": "Incorrect: Pollinator numbers rebounded within two seasons (Chen, 2022.)\n\nCorrect: Pollinator numbers rebounded within two seasons (Chen, 2022).\n\nFix: move the period outside the closing bracket — it is the sentence's mark, not the citation's."
+        },
+        {
+          "title": "Wrong: narrative citation with a trailing parenthetical",
+          "body": "Incorrect: Chen (2022) documented the rebound (Chen, 2022).\n\nCorrect: Chen (2022) documented the rebound.\n\nFix: pick one form — the year after a named author already is the citation."
+        },
+        {
+          "title": "Right: two authors before the period",
+          "body": "Correct: Canopy cover correlated with lower hospital admissions (Rivera & Chen, 2021).\n\nBoth names, an ampersand between them, brackets closed, then the period."
+        },
+        {
+          "title": "Right: et al. before the period",
+          "body": "Correct: Cooling effects held across every district sampled (Okafor et al., 2020).\n\nFirst author plus et al., same position, same period after the bracket."
+        },
+        {
+          "title": "Right: quote with a paragraph locator",
+          "body": "Correct: One planner called the corridor \"the cheapest climate infrastructure we have\" (Okafor, 2020, para. 7).\n\nAuthor, year and paragraph number together inside the brackets — the period outside."
+        }
+      ]
+    },
+    {
+      "id": "generate-it",
+      "title": "Let the tool place it for you",
+      "body": "Every placement on this page is applied automatically when you generate the citation: paste a DOI or URL into the [citation generator on the homepage](/) and you get the full reference-list entry together with its in-text form, with the author, year and any locator already in the right positions — free, no signup, and the result exports without an account. If you also need the entry that the in-text citation points to, the [How to Cite Sources](/how-to-cite/) guide covers books and journals alongside websites, and the [website citation guide](/how-to-cite/website/) works through the missing-author and missing-date cases for web pages in full."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the rule change for long block quotes?",
+      "answer": "Yes — a block quote of forty words or more is the one exception. It is set off from your text as its own indented passage, and the citation comes after the quote's final punctuation mark, not before it. The before-the-period rule applies to citations woven into your own sentences, which is what every other example on this page shows."
+    },
+    {
+      "question": "Does MLA put the citation in the same place?",
+      "answer": "The placement is the same — parentheses close before the period — but the contents differ. MLA carries no year inside the citation: it is author and page number, as (Rivera 14), with no p. and no comma. So the punctuation habit you learn here transfers directly; only what goes inside the brackets changes between the styles."
+    }
+  ]
+}
