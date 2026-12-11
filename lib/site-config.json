@@ -237,6 +237,17 @@
       "navLabel": "MLA Citation Structure",
       "lastModified": "2026-12-11",
       "canonical": "/how-to-cite/mla-citation-structure/"
+    },
+    {
+      "path": "/how-to-cite/apa-access-date/",
+      "contentKey": "how-to-cite-apa-access-date",
+      "role": "guide",
+      "title": "Access Date in APA Citations: Rules and Exceptions",
+      "description": "When does an APA citation need an access date? Learn the APA 7 rule, the exceptions for changing content, the exact format, and how MLA and Chicago differ.",
+      "index": true,
+      "navLabel": "APA access date",
+      "lastModified": "2026-12-11",
+      "canonical": "/how-to-cite/apa-access-date/"
     }
   ],
   "nav": [
@@ -1221,6 +1232,10 @@
         {
           "label": "MLA Citation Structure",
           "href": "/how-to-cite/mla-citation-structure/"
+        },
+        {
+          "label": "APA access date",
+          "href": "/how-to-cite/apa-access-date/"
         }
       ]
     },

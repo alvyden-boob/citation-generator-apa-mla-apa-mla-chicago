@@ -37,5 +37,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/how-to-cite/news-article-citation/": SourceGuidePage,
   "/how-to-cite/thesis/": SourceGuidePage,
   "/how-to-cite/mla-citation-structure/": GuidePage,
+  "/how-to-cite/apa-access-date/": GuidePage,
 };
 
