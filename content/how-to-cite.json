@@ -167,7 +167,7 @@
     {
       "id": "generate-instantly",
       "title": "Skip the manual formatting",
-      "body": "Once you know the shape of an entry, the fastest way to produce one is to let the citation generator do it: paste a URL, a DOI or an ISBN into the [citation generator on the homepage](/), pick your style, and get a paste-ready citation with each found or missing field shown. No signup, and it stays free. The tool also exports your whole reference list when the paper is finished. And when an instructor asks you to show how to cite sources by hand first, the worked examples above are the three templates to copy.",
+      "body": "Once you know the shape of an entry, the fastest way to produce one is to let the citation generator do it: paste a URL, a DOI or an ISBN into the [citation generator on the homepage](/), pick your style, and get a paste-ready citation with each found or missing field shown. No signup, and it stays free. The tool also exports your whole reference list when the paper is finished. And when an instructor asks you to show how to cite sources by hand first, the worked examples above are the three templates to copy. If you would rather read about the tool before using it — what it looks up, what it flags, and what it leaves to your judgement — the [online citation generator](/citation-machine-online/) page walks through that end to end.",
       "items": [
         {
           "title": "Going deeper on websites",
