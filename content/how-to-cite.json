@@ -187,7 +187,7 @@
   "faq": [
     {
       "question": "What are the 5 parts of a citation?",
-      "answer": "Author, title, container (the website, journal or publisher that holds the work), year, and a URL or DOI. Every style arranges those same five fields, so the styles differ in order and punctuation rather than in content. The first section of this guide explains what each part does."
+      "answer": "Author, title, container (the website, journal or publisher that holds the work), year, and a URL or DOI. Every style arranges those same five fields, so the styles differ in order and punctuation rather than in content. The first section of this guide explains what each part does. For the [basic structure of an MLA citation](/how-to-cite/mla-citation-structure/) in particular, the MLA guide walks the elements through in order."
     },
     {
       "question": "Do I have to cite paraphrasing?",
@@ -199,7 +199,7 @@
     },
     {
       "question": "Is a URL enough for a citation?",
-      "answer": "No. A URL is only the locator; a citation still needs an author, a title, the site or publication that holds the page, and a date. When a page hides one of those fields, our [citation generator](/) shows what it found and what is missing instead of inventing an entry."
+      "answer": "No. A URL is only the locator; a citation still needs an author, a title, the site or publication that holds the page, and a date. When a page hides one of those fields, our [citation generator](/) shows what it found and what is missing instead of inventing an entry. And when the style is APA, the [access date APA citation](/how-to-cite/apa-access-date/) guide sets out when the date you accessed the page belongs in the entry."
     }
   ]
 }
