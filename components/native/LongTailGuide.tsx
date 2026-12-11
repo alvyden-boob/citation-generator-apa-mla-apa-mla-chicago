@@ -47,17 +47,30 @@ export default function LongTailGuide({
   route,
   config,
   workbenchStyle,
+  closingHref,
 }: {
   content: PageContent;
   route: { path: string; lastModified?: string };
   config: SiteConfig;
   workbenchStyle?: StyleKey;
+  /** Where the closing action points; pages with their own tool point at it. */
+  closingHref?: string;
 }) {
   const t = uiStringsFor(config.language);
   const primaryCta = content.ctas?.find((cta) => cta.primary) ?? content.ctas?.[0];
   const h = content.h1;
   // Tint the keyword tail of the headline, as the website guide tints "APA...".
-  const tintAt = h.toLowerCase().indexOf("generator");
+  // "citation machine" is tried first so the tool-variant headline tints its
+  // own phrase; every other headline in the family tints "generator" as before.
+  const low = h.toLowerCase();
+  const machineAt = low.indexOf("citation machine");
+  const tintAt = machineAt > 0 ? machineAt : low.indexOf("generator");
+  // A content section whose id matches the embedded tool's anchor ("generator")
+  // belongs under the tool itself, not beside it: its words render inside the
+  // tool section and its id is never duplicated.
+  const toolNote = workbenchStyle
+    ? content.sections.find((section) => section.id === "generator")
+    : undefined;
   return (
     <>
       <SkipLink config={config} />
@@ -88,10 +101,21 @@ export default function LongTailGuide({
           {workbenchStyle ? (
             <section className="tool-section" id="generator">
               <CitationWorkbench strings={t} initialStyle={workbenchStyle} />
+              {toolNote ? (
+                <>
+                  <h2 className="section-h2">{toolNote.title}</h2>
+                  {toolNote.body ? (
+                    <p className="section-body">{renderCopy(toolNote.body)}</p>
+                  ) : null}
+                </>
+              ) : null}
             </section>
           ) : null}
 
           {content.sections.map((section) => {
+            if (workbenchStyle && toolNote && section.id === "generator") {
+              return null;
+            }
             if (section.id === "related") {
               return (
                 <p className="guide-related" key={section.id}>
@@ -112,7 +136,7 @@ export default function LongTailGuide({
                         <figcaption className="cite-style">{item.title}</figcaption>
                         <blockquote className="cite-entry">
                           {item.body.split("\n\n").map((para, i) => (
-                            <p key={i}>{para}</p>
+                            <p key={i}>{renderCopy(para)}</p>
                           ))}
                         </blockquote>
                       </figure>
@@ -139,7 +163,7 @@ export default function LongTailGuide({
         <section className="closing-section" aria-label={t.closingLine}>
           <div className="shell closing-row">
             <p className="closing-line">{t.closingLine}</p>
-            <a className="btn-primary" href="/#generator">
+            <a className="btn-primary" href={closingHref ?? "/#generator"}>
               {t.closingCta}
             </a>
           </div>
