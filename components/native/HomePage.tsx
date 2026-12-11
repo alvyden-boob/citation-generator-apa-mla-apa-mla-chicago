@@ -32,6 +32,17 @@ export default function HomePage({
             <div className="hero-grid">
               <div className="hero-main">
                 <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
+                {/* Owner request orq_rltrtfc1ps: the hero states the site's
+                    source-transparency promise in one line and three small
+                    provenance badges (Found / Assumed / Typed). */}
+                <div className="hero-transparency">
+                  <p className="hero-transparency-line">{t.heroTransparencyLine}</p>
+                  <div className="hero-prov-badges">
+                    <span className="prov-chip prov-found"><span className="prov-label">{t.heroProvBadgeFound}</span><span className="prov-note">{t.heroProvFoundNote}</span></span>
+                    <span className="prov-chip prov-assumed"><span className="prov-label">{t.heroProvBadgeAssumed}</span><span className="prov-note">{t.heroProvAssumedNote}</span></span>
+                    <span className="prov-chip prov-manual"><span className="prov-label">{t.heroProvBadgeTyped}</span><span className="prov-note">{t.heroProvTypedNote}</span></span>
+                  </div>
+                </div>
               </div>
               <figure className="hero-photo">
                 <img src="/images/derived/hero-desk-photo.w960.webp" alt={t.heroPhotoAlt} />

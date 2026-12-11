@@ -164,12 +164,26 @@ async function lookupIsbn(isbn: string): Promise<LookupResult> {
   }
 }
 
+function isYouTubeHost(host: string): boolean {
+  const clean = host.toLowerCase().replace(/^(www|m|music)\./, "");
+  return clean === "youtube.com" || clean === "youtu.be" || clean === "youtube-nocookie.com";
+}
+
 function lookupAddress(url: string, host: string, slug: string): LookupResult {
   const fields: Partial<SourceFields> = {};
   const provenance: FieldProvenance = {};
   const site = siteNameFromHost(host);
-  const guessed = titleFromSlug(slug);
-  if (guessed) (fields.title = guessed), (provenance.title = "assumed");
+  if (isYouTubeHost(host)) {
+    // A YouTube address carries no title we can trust: the slug is "watch"
+    // or a video id, and youtube.com's oEmbed endpoint sends no CORS header
+    // so the browser cannot read the real title either. Leave the title
+    // unset and mark it assumed — better an empty field the visitor types
+    // than a fake one like "Watch" (owner request orq_re36hul97p).
+    provenance.title = "assumed";
+  } else {
+    const guessed = titleFromSlug(slug);
+    if (guessed) (fields.title = guessed), (provenance.title = "assumed");
+  }
   if (site) (fields.container = site), (provenance.container = "assumed");
   (fields.urlDoi = url), (provenance["url-doi"] = "assumed");
   return { fields, provenance, noteKey: "noteFromAddress", stageKey: "stageAddress" };
