@@ -337,6 +337,13 @@ export function CitationWorkbench({
       nextRaw.title = lf.title;
       mark("title");
     }
+    // A lookup that could not read a title marks it assumed but leaves it
+    // empty (a YouTube address): the provenance travels so the empty field
+    // shows why it is empty and asks the visitor to type the title (owner
+    // request orq_re36hul97p: better empty than a fake "Watch").
+    if (!nextRaw.title.trim() && wasEmpty("title") && lookup.provenance.title) {
+      nextProv.title = lookup.provenance.title;
+    }
     if (lf.container && wasEmpty("container")) {
       nextRaw.container = lf.container;
       mark("container");
@@ -740,7 +747,16 @@ export function CitationWorkbench({
               />
             </div>
             <div>
-              <label className="field-label" htmlFor="input-title">{t.titleLabel}</label>
+              <label className="field-label" htmlFor="input-title">
+                {t.titleLabel}
+                {raw.title.trim() === "" && prov.title ? (
+                  <span className={`prov-chip prov-${prov.title} field-prov-chip`}>
+                    <span className="prov-label">
+                      {prov.title === "found" ? t.provFound : prov.title === "assumed" ? t.provAssumed : t.provManual}
+                    </span>
+                  </span>
+                ) : null}
+              </label>
               <input
                 id="input-title"
                 className="field input"
@@ -1063,7 +1079,7 @@ export function CitationWorkbench({
               ) : (
                 list.map((entry) => (
                   <article className="ref-entry" data-ref-entry key={entry.id}>
-                    <p className="ref-citation">{formatCitation(entry.fields, entry.style, entry.sourceType).text}</p>
+                    <p className="ref-citation">{formatCitation(entry.fields, style, entry.sourceType).text}</p>
                     <button type="button" className="btn-quiet" data-tool-action="remove-entry" onClick={() => removeEntry(entry.id)}>
                       {t.removeEntry}
                     </button>
