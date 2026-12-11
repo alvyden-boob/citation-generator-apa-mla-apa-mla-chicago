@@ -98,15 +98,15 @@
       "items": [
         {
           "title": "APA 7",
-          "body": "The reference-list style of the social sciences: author and date lead each entry, the list is headed 'References'. Generate it directly with the [APA citation generator](/apa-citation-generator/), and see it applied to real web sources in the [website citation guide](/how-to-cite/website/)."
+          "body": "The reference-list style of the social sciences: author and date lead each entry, the list is headed 'References'. Generate it directly with the [APA citation generator](/?style=apa), and see it applied to real web sources in the [website citation guide](/how-to-cite/website/)."
         },
         {
           "title": "MLA 9",
-          "body": "The works-cited style of the humanities: full author names, dates near the end, the list headed 'Works Cited'. The [MLA citation generator](/mla-citation-generator/) is preset for it."
+          "body": "The works-cited style of the humanities: full author names, dates near the end, the list headed 'Works Cited'. The [MLA citation generator](/?style=mla) is preset for it."
         },
         {
           "title": "Chicago",
-          "body": "Notes-bibliography style, common in history: numbered footnotes carry the citations in text, and the list is headed 'Bibliography'. The [Chicago citation generator](/chicago-citation-generator/) builds both the note and the entry."
+          "body": "Notes-bibliography style, common in history: numbered footnotes carry the citations in text, and the list is headed 'Bibliography'. The [Chicago citation generator](/?style=chicago) builds both the note and the entry."
         }
       ]
     },
