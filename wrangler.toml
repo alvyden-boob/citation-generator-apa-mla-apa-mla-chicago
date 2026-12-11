@@ -43,6 +43,10 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-a17b5611-664-citation-genera.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_a17b5611-664"
+# Waffo (test mode): this site's own store and the Pro monthly product the
+# preview checkout charges with (backend/pay.mjs payConfig/productIdFor).
+WAFFO_STORE_ID = "STO_6jimD2FMCjeWD6zb9JUYfb"
+WAFFO_PRODUCT_PRO = "PROD_1apiAUvo8OVeRPMM1ZX26g"
 
 [env.production]
 name = "shipsite-site-prj-a17b5611-664-citation-genera"
@@ -64,6 +68,9 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://citationgeneratoronline.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_a17b5611-664"
+# Waffo (live mode): same store, the live Pro monthly product.
+WAFFO_STORE_ID = "STO_6jimD2FMCjeWD6zb9JUYfb"
+WAFFO_PRODUCT_PRO = "PROD_5WmDRbS0nHhnknPnKChvMv"
 
 # The site's own D1: contact messages and first-party events (migrations/).
 # A separate database per environment, so QA's test rows never reach

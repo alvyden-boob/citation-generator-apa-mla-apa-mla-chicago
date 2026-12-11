@@ -19,6 +19,8 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+import { handlePayApi } from "./backend/pay.mjs";
+
 const cspManifestCache = new WeakMap();
 
 function loadCspManifest(env, requestUrl) {
@@ -115,6 +117,9 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const siteUrl = new URL(request.url);
+    const payApi = await handlePayApi(request, env, siteUrl);
+    if (payApi) return payApi;
+
     const siteApi = await handleSiteApi(request, env, siteUrl);
     if (siteApi) return siteApi;
 
@@ -284,6 +289,11 @@ async function handleContactPost(request, env, body) {
 async function handleEventPost(request, env, body) {
   const name = String(body.name ?? "");
   if (!SITE_EVENT_RE.test(name)) return siteJson({ ok: false, error: "invalid_name" }, 400);
+  // purchase / refund / checkout_started / checkout_completed are written by
+  // the pay backend only (with evs_ ids); the public events route refuses them.
+  if (["purchase", "refund", "checkout_started", "checkout_completed"].includes(name)) {
+    return siteJson({ ok: false, error: "reserved_name" }, 400);
+  }
   const sid = visitorKeyOf(request);
   if (sid) {
     const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();

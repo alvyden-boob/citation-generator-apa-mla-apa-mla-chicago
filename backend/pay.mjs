@@ -107,7 +107,7 @@ async function recordSiteEvent(env, name, path, props, sid) {
   if (!env.DB) return;
   const bytes = new Uint8Array(8);
   crypto.getRandomValues(bytes);
-  const id = "evt_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  const id = "evs_" + Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
   const clean = {};
   for (const [key, value] of Object.entries(props || {}).slice(0, 12)) {
     if (value === null || value === undefined) continue;
@@ -169,11 +169,39 @@ function browserWants(request) {
   return accept.includes("text/html");
 }
 
+// A search engine or preview fetcher must never open a checkout: its GET is
+// refused 403 before any provider session is created or a checkout_started
+// event is written.
+function isCrawler(request) {
+  const ua = (request.headers.get("user-agent") || "").toLowerCase();
+  return /googlebot|bingbot|yandexbot|duckduckbot|baiduspider|sogou|slurp|facebookexternalhit|twitterbot|linkedinbot|embedly|slackbot|whatsapp|telegrambot|pinterest|gptbot|claudebot|ccbot|applebot|semrush|ahrefs|mj12bot|petalbot|bytespider|lighthouse/.test(ua);
+}
+
+// The selling funnel's checkout query (owner-accounts.md): sfr exactly 16 hex
+// characters, offer/variant short and plain, moment one of the known list,
+// landing a plain site path. Anything else is dropped, never guessed.
+const MOMENTS = new Set(["wait", "limit", "result", "export", "return", "page"]);
+function funnelParamsOf(url) {
+  const out = {};
+  const ref = url.searchParams.get("sfr");
+  if (ref && /^[0-9a-f]{16}$/.test(ref)) out.ref = ref;
+  const offer = url.searchParams.get("offer");
+  if (offer && /^[a-z0-9][a-z0-9_.-]{0,39}$/.test(offer)) out.offer = offer;
+  const variant = url.searchParams.get("variant");
+  if (variant && /^[a-z0-9][a-z0-9_.-]{0,39}$/.test(variant)) out.variant = variant;
+  const moment = url.searchParams.get("moment");
+  if (moment && MOMENTS.has(moment)) out.moment = moment;
+  const landing = url.searchParams.get("landing");
+  if (landing && /^\/[A-Za-z0-9/_.-]{0,79}$/.test(landing)) out.landing = landing;
+  return out;
+}
+
 // POST /api/pay/webhook — Waffo calls this with purchase, renewal,
 // cancellation and refund events. The payload is verified with the SDK
 // before anything is applied, and each event id is applied once.
 async function handleWebhook(request, env) {
   const client = clientFor(env);
+  const config = payConfig(env);
   if (!client) return payJson({ ok: false, error: "keys_unbound" }, 503);
   const raw = await request.text();
   const signature = request.headers.get("x-waffo-signature") || request.headers.get("x-signature") || "";
@@ -216,11 +244,16 @@ async function handleWebhook(request, env) {
   } else if (buyerIdentity && /refund|cancel|expire|fail/.test(type)) {
     await upsertPurchase(env, { buyerIdentity, orderId, tier, status: "canceled", amountUsd: Number.isFinite(amountUsd) ? amountUsd : undefined, buyerEmail, lastEvent: type });
   }
+  const funnelProps = {};
+  for (const [meta, prop] of [["shipsite_plan", "plan_id"], ["shipsite_offer", "offer_id"], ["shipsite_variant", "variant"], ["shipsite_moment", "moment"], ["shipsite_ref", "ref"], ["shipsite_landing", "landing"]]) {
+    if (metadata && metadata[meta]) funnelProps[prop] = metadata[meta];
+  }
+  const testMode = config.mode === "test";
   if (/purchase|paid|renew/.test(type)) {
-    await recordSiteEvent(env, "purchase", path, { tier, amount_usd: Number.isFinite(amountUsd) ? amountUsd : TIERS[tier].amountUsd, order_id: orderId }, buyerIdentity);
-    await recordSiteEvent(env, "checkout_completed", path, { tier, order_id: orderId }, buyerIdentity);
+    await recordSiteEvent(env, "purchase", path, { tier, amount_usd: Number.isFinite(amountUsd) ? amountUsd : TIERS[tier].amountUsd, order_id: orderId, test: testMode, ...funnelProps }, buyerIdentity);
+    await recordSiteEvent(env, "checkout_completed", path, { plan: tier, amount_usd: Number.isFinite(amountUsd) ? amountUsd : TIERS[tier].amountUsd, order_id: orderId, test: testMode }, buyerIdentity);
   } else if (/refund/.test(type)) {
-    await recordSiteEvent(env, "refund", path, { tier, amount_usd: Number.isFinite(amountUsd) ? amountUsd : TIERS[tier].amountUsd, order_id: orderId }, buyerIdentity);
+    await recordSiteEvent(env, "refund", path, { tier, amount_usd: Number.isFinite(amountUsd) ? amountUsd : TIERS[tier].amountUsd, order_id: orderId, test: testMode, ...funnelProps }, buyerIdentity);
   } else if (/cancel|expire|fail/.test(type)) {
     await recordSiteEvent(env, "purchase_canceled", path, { tier, order_id: orderId }, buyerIdentity);
   } else {
@@ -245,7 +278,7 @@ export async function handlePayApi(request, env, url) {
       keysBound: config.keysBound,
       mode: config.mode,
       project: env.SHIPSITE_PROJECT_ID,
-      products: env.WAFFO_PRODUCT_PRO ? [env.WAFFO_PRODUCT_PRO] : [],
+      products: env.WAFFO_PRODUCT_PRO ? { pro: env.WAFFO_PRODUCT_PRO } : {},
       tier: { id: "pro", amountUsd: TIERS.pro.amountUsd, trialDays: TIERS.pro.trialDays, currency: TIERS.pro.currency },
     });
   }
@@ -267,6 +300,10 @@ export async function handlePayApi(request, env, url) {
       if (browserWants(request)) return payRedirect(new URL("/pricing/?billing=unavailable", url.origin).toString());
       return payJson({ ok: false, error: "product_missing" }, 503);
     }
+    if (isCrawler(request)) {
+      return payJson({ ok: false, error: "crawler_refused" }, 403);
+    }
+    const funnel = funnelParamsOf(url);
     // A guest identity cookie: the same device reaches checkout, the return
     // page and the billing portal with the same plan, and the webhook keys
     // the purchase to it (orderMerchantExternalId carries it).
@@ -293,10 +330,23 @@ export async function handlePayApi(request, env, url) {
           trialDays: String(tier.trialDays),
           buyer_identity: buyerIdentity,
           tier: tierId,
+          ...(funnel.offer ? { shipsite_offer: funnel.offer } : {}),
+          ...(funnel.variant ? { shipsite_variant: funnel.variant } : {}),
+          ...(funnel.moment ? { shipsite_moment: funnel.moment } : {}),
+          ...(funnel.ref ? { shipsite_ref: funnel.ref } : {}),
+          ...(funnel.landing ? { shipsite_landing: funnel.landing } : {}),
         },
       });
       if (!result?.checkoutUrl) throw new Error("no_checkout_url");
-      await recordSiteEvent(env, "checkout_started", kept, { tier: tierId, amount_usd: tier.amountUsd }, buyerIdentity);
+      await recordSiteEvent(env, "checkout_started", kept, {
+        plan_id: tierId,
+        amount_usd: tier.amountUsd,
+        ...(funnel.offer ? { offer_id: funnel.offer } : {}),
+        ...(funnel.variant ? { variant: funnel.variant } : {}),
+        ...(funnel.moment ? { moment: funnel.moment } : {}),
+        ...(funnel.ref ? { ref: funnel.ref } : {}),
+        ...(funnel.landing ? { landing: funnel.landing } : {}),
+      }, buyerIdentity);
       return payRedirect(result.checkoutUrl, cookies);
     } catch (error) {
       await recordSiteEvent(env, "checkout_failed", kept, { tier: tierId, reason: String(error?.message || error).slice(0, 200) }, buyerIdentity);
@@ -326,13 +376,17 @@ export async function handlePayApi(request, env, url) {
     const sessionId = url.searchParams.get("session_id");
     let row = null;
     if (env.DB) {
-      if (sessionId) {
-        row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE order_id = ?1").bind(String(sessionId).slice(0, 128)).first();
-      } else {
-        const identity = buyerIdentityOf(request, url);
-        if (identity) {
-          row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE buyer_identity = ?1 AND status = 'active'").bind(identity).first();
+      try {
+        if (sessionId) {
+          row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE order_id = ?1").bind(String(sessionId).slice(0, 128)).first();
+        } else {
+          const identity = buyerIdentityOf(request, url);
+          if (identity) {
+            row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE buyer_identity = ?1 AND status = 'active'").bind(identity).first();
+          }
         }
+      } catch {
+        row = null; // a missing or unreachable store reports the free plan, never a 500
       }
     }
     const paid = Boolean(row && row.status === "active");
