@@ -25,16 +25,14 @@ export default function StyleGeneratorPage({
   config: SiteConfig;
 }) {
   const workbenchStyle: StyleKey = styleByRoute[route.path] ?? "apa";
-  // A page that embeds the tool closes back to its own generator, not the
-  // home page's.
-  const closingHref = route.path === "/citation-machine-online/" ? "#generator" : undefined;
+  // A page that embeds the tool closes back to its own generator; LongTailGuide
+  // defaults the closing action to "#generator" whenever it embeds the workbench.
   return (
     <LongTailGuide
       content={content}
       route={route}
       config={config}
       workbenchStyle={workbenchStyle}
-      closingHref={closingHref}
     />
   );
 }

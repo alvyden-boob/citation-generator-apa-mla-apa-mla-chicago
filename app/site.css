@@ -1202,7 +1202,8 @@ select.field.select {
 /* Reading measure.                                                   */
 .section-body,
 .accuracy-prose p,
-.why-prose > p { max-width: 72ch; }
+.why-prose > p,
+.guide-related { max-width: 72ch; }
 
 /* Phone: headline, then the tool in the upper half; the lede and the */
 /* calls to action read below the tool.                               */
@@ -1217,7 +1218,8 @@ select.field.select {
   /* The calls to action live inside .tool-section now; they follow the lede
      in DOM order, so no order override is needed. */
   .tool-ctas { margin-top: 12px; }
-  .shell > section:not(.hero):not(.tool-section) { order: 10; }
+  .hero-ctas { order: 4; margin: 12px 0 0; }
+  .shell > :is(section, p):not(.hero):not(.tool-section) { order: 10; }
   .closing-row { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 960px) {
