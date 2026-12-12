@@ -11,6 +11,7 @@ import GuidePage from "./GuidePage";
 import CiteSourcesGuidePage from "./CiteSourcesGuidePage";
 import StyleGeneratorPage from "./StyleGeneratorPage";
 import SourceGuidePage from "./SourceGuidePage";
+import PricingPage from "./PricingPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -25,6 +26,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
+  "/pricing/": PricingPage,
   "/privacy/": LegalPage,
   "/terms/": LegalPage,
   "/how-to-cite/website/": GuidePage,

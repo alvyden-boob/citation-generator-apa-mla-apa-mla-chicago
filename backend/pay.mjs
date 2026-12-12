@@ -5,11 +5,11 @@
 // [env.production] live keys), never by which keys it finds.
 //
 // This site sells one supporter tier: Pro, USD $4.99/month with a 7-day
-// free trial. The tools themselves are free and unlimited (no paywall on
-// anything that runs in the visitor's browser); Pro funds development and
-// brings early previews and priority help. /api/pay/plan therefore reports
-// unlimited tool limits for everyone and the entitlements Pro actually
-// adds, so no paid limit is ever hidden from the plan table.
+// free trial. The tools themselves are free with no quotas and no usage
+// counters (no paywall on anything that runs in the visitor's browser);
+// Pro funds development and brings early previews and priority help.
+// /api/pay/plan therefore reports the entitlements Pro actually adds, so
+// no paid entitlement is ever hidden from the plan table.
 import { WaffoPancake } from "@waffo/pancake-ts";
 
 const TIERS = {
@@ -336,8 +336,8 @@ export async function handlePayApi(request, env, url) {
       }
     }
     const paid = Boolean(row && row.status === "active");
-    const freeLimits = { generations: "unlimited", exports: "unlimited", styles: 5, priority_support: false, early_previews: false };
-    const proLimits = { generations: "unlimited", exports: "unlimited", styles: 5, priority_support: true, early_previews: true };
+    const freeLimits = { styles: 5, priority_support: false, early_previews: false };
+    const proLimits = { styles: 5, priority_support: true, early_previews: true };
     return payJson({
       paid,
       plan: paid ? row.tier : null,

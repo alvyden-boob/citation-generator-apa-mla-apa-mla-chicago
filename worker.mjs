@@ -110,6 +110,8 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+import { handlePayApi } from "./backend/pay.mjs";
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -117,6 +119,8 @@ export default {
     const siteUrl = new URL(request.url);
     const siteApi = await handleSiteApi(request, env, siteUrl);
     if (siteApi) return siteApi;
+    const payApi = await handlePayApi(request, env, siteUrl);
+    if (payApi) return payApi;
 
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

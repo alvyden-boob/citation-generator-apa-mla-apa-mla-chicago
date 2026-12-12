@@ -73,6 +73,18 @@
       "lastModified": "2026-12-03"
     },
     {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing — Free Citation Tools + Pro Supporter Plan ($4.99/month)",
+      "description": "Every citation tool on this site is free. Pro is an optional supporter plan at USD $4.99 per month with a 7-day free trial that funds development and brings early previews and priority help.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "landing",
+      "routeArchetype": "pricing",
+      "lastModified": "2026-12-08"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy | Free Citation Generator (APA, MLA & Chicago)",
@@ -268,10 +280,14 @@
       "href": "/citation-machine-online/"
     },
     {
-      "label": "Contact",
-      "href": "/contact/"
-    }
-  ],
+   "label": "Pricing",
+   "href": "/pricing/"
+  },
+  {
+   "label": "Contact",
+   "href": "/contact/"
+  }
+ ],
   "navGroups": [],
   "navMore": [],
   "design": {
