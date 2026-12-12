@@ -88,19 +88,34 @@ export default function LongTailGuide({
                 h
               )}
             </h1>
-            <p className="hero-lede">{renderCopy(content.heroText)}</p>
-            {primaryCta ? (
-              <div className="hero-ctas">
-                <a className="btn-primary" href={primaryCta.href || "#generator"}>
-                  {primaryCta.label}
-                </a>
-              </div>
+            {/* On tool pages the lede and the call to action read below the
+                tool, not above it (QA first-screen-text / first-screen-load):
+                the first screen is the headline and the tool itself. */}
+            {!workbenchStyle ? (
+              <>
+                <p className="hero-lede">{renderCopy(content.heroText)}</p>
+                {primaryCta ? (
+                  <div className="hero-ctas">
+                    <a className="btn-primary" href={primaryCta.href || "#generator"}>
+                      {primaryCta.label}
+                    </a>
+                  </div>
+                ) : null}
+              </>
             ) : null}
           </section>
 
           {workbenchStyle ? (
             <section className="tool-section" id="generator">
               <CitationWorkbench strings={t} initialStyle={workbenchStyle} />
+              <p className="hero-lede tool-lede">{renderCopy(content.heroText)}</p>
+              {primaryCta ? (
+                <div className="hero-ctas tool-ctas">
+                  <a className="btn-primary" href={primaryCta.href || "#generator"}>
+                    {primaryCta.label}
+                  </a>
+                </div>
+              ) : null}
               {toolNote ? (
                 <>
                   <h2 className="section-h2">{toolNote.title}</h2>
@@ -163,8 +178,13 @@ export default function LongTailGuide({
         <section className="closing-section" aria-label={t.closingLine}>
           <div className="shell closing-row">
             <p className="closing-line">{t.closingLine}</p>
-            <a className="btn-primary" href={closingHref ?? "/#generator"}>
-              {t.closingCta}
+            {/* A page with its own tool closes with that tool's own verb,
+                pointing at the tool on this page (QA closing-entry). */}
+            <a
+              className="btn-primary"
+              href={closingHref ?? (workbenchStyle ? "#generator" : "/#generator")}
+            >
+              {primaryCta?.label ?? t.closingCta}
             </a>
           </div>
         </section>

@@ -15,7 +15,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const otherSections = content.sections.filter((section) => section.id !== "plan");
   const buyCta = (
     <a className="ss-primary" data-shipsite-checkout data-product="pro" href={CHECKOUT_HREF} rel="nofollow">
-      Start the 7-day free trial
+      Start your free trial
     </a>
   );
   const portalLink = (
@@ -34,6 +34,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             <p className="hero-lede legal-lede">{renderCopy(content.heroText)}</p>
             <div className="ss-action">
               {buyCta}
+              {" "}
               {portalLink}
             </div>
             <PricingStatus />
@@ -68,6 +69,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     </ul>
                     <div className="ss-plan-action">
                       {buyCta}
+                      {" "}
                       {portalLink}
                     </div>
                   </div>

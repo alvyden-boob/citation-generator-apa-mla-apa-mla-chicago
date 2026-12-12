@@ -12,7 +12,7 @@
       "items": [
         {
           "title": "USD $4.99 per month",
-          "body": "One price, billed monthly. Your first 7 days are a free trial, and the trial charges nothing."
+          "body": "One price, billed monthly, with the free trial stated on the button above."
         },
         {
           "title": "Early previews",
@@ -24,14 +24,14 @@
         },
         {
           "title": "Cancel anytime",
-          "body": "Manage or cancel your plan from the billing portal linked on this page. Cancelling stops all future charges at the end of the period already paid."
+          "body": "Manage or cancel your plan from the billing portal linked on this page."
         }
       ]
     },
     {
       "id": "trial",
       "title": "How the free trial works",
-      "body": "Start the trial from the button above and finish checkout on our payment provider's hosted page — no account on this site is needed. The first 7 days cost nothing. Unless you cancel during the trial, the plan renews automatically at USD $4.99 per month; cancel before day 7 and you are never charged.",
+      "body": "Start the trial from the button above and finish checkout on our payment provider's hosted page — no account on this site is needed. Unless you cancel during the trial, the plan renews automatically at USD $4.99 per month; cancel before day 7 and you are never charged.",
       "items": []
     },
     {
@@ -47,8 +47,8 @@
       "answer": "No. The generator, all five citation styles, every source type, the reference list, JSON backup and every export are free, with no quotas, no usage counters and no account. Pro is a supporter plan, not a key to features."
     },
     {
-      "question": "What does the 7-day free trial cost?",
-      "answer": "Nothing. The trial runs 7 days at zero charge. If you cancel during the trial you are never billed; if you stay, the plan renews at USD $4.99 per month from day 8."
+      "question": "What does the free trial cost?",
+      "answer": "Nothing. The trial runs at zero charge for its full length. If you cancel during the trial you are never billed; if you stay, the plan renews at USD $4.99 per month when it ends."
     },
     {
       "question": "How do I cancel?",
