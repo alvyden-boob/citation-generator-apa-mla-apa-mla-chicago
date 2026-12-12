@@ -105,15 +105,15 @@
       "items": [
         {
           "title": "Container before source title",
-          "body": "Wrong: *GreenCity Review*, Okafor, Chidi. \"Reading the City...\" — the container jumps ahead of the work inside it.\n\nRight: Okafor, Chidi. \"Reading the City: Street Furniture as Public Text.\" *GreenCity Review*, ... — the smaller work always opens the entry."
+          "body": "Wrong: *GreenCity Review*, Okafor, Chidi. \"Reading the City...\" — the container jumps ahead of the work inside it.\n\nRight: the author opens the entry and the container follows the quoted title — the order the annotated entry at the top of this page shows, element for element."
         },
         {
           "title": "Italics on the wrong title",
-          "body": "Wrong: *\"Reading the City: Street Furniture as Public Text.\"* in *GreenCity Review* — italics and quotation marks swapped.\n\nRight: \"Reading the City: Street Furniture as Public Text.\" *GreenCity Review* — quotation marks for the source, italics for the container."
+          "body": "Wrong: *\"Reading the City...\"* in *GreenCity Review* — italics and quotation marks swapped.\n\nRight: \"Reading the City...\" *GreenCity Review* — quotation marks wrap the source title, italics mark the container."
         },
         {
           "title": "Periods where commas belong",
-          "body": "Wrong: ... *GreenCity Review*. Vol. 12. No. 3. 2023. — each container detail cut off as its own sentence.\n\nRight: ... *GreenCity Review*, vol. 12, no. 3, 2023, pp. 44–58. — commas carry the container's details through, and one period ends the element chain."
+          "body": "Wrong: ... *GreenCity Review*. Vol. 12. No. 3. 2023. — each container detail cut off as its own sentence.\n\nRight: let commas carry the container's details through exactly as the annotated entry does — volume, issue, date and pages — and one period ends the element chain."
         }
       ]
     },

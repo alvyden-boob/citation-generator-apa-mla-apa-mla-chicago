@@ -1,10 +1,14 @@
 {
   "title": "Harvard Citation Generator — Free Harvard Style References",
-  "description": "Free Harvard citation generator. Paste a URL, DOI, ISBN or title and get a paste-ready Harvard reference in the author-date format, with real Harvard examples for websites, journal articles and books.",
+  "description": "Free Harvard citation generator: paste a URL, DOI, ISBN or title and get a paste-ready Harvard reference in the author-date format, with real examples.",
   "h1": "Harvard citation generator",
   "heroText": "Paste a URL, DOI, ISBN or a few details and get a paste-ready Harvard reference: family name and initials, the year in brackets, single-quoted article titles and an Available at: link for web sources. The generator is the same workbench that powers APA, MLA and Chicago on this site, pre-set to Harvard. Switching style re-formats the whole list instantly.",
   "ctas": [
-    { "label": "Generate your Harvard citation", "href": "#generator", "primary": true }
+    {
+      "label": "Generate your Harvard citation",
+      "href": "#generator",
+      "primary": true
+    }
   ],
   "sections": [
     {
