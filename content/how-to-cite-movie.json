@@ -1,10 +1,14 @@
 {
   "title": "How to Cite a Movie in MLA — Film Citations with Real Examples",
-  "description": "How to cite a movie in MLA 9, with real worked examples for Citizen Kane, The Wizard of Oz and Parasite: the core elements, in-text timestamps, and streaming versus theatrical releases.",
+  "description": "How to cite a movie in MLA 9, with real MLA examples for Citizen Kane, The Wizard of Oz and Parasite: core elements, timestamps, streaming vs theatrical.",
   "h1": "How to cite a movie in MLA",
   "heroText": "MLA 9 cites a film by its title, then the people who made it, the distributor and the year. The film's title takes the author position and is set in italics, because the work itself, not a person, is what you cite. The three examples below are real films in the exact shape an MLA Works Cited entry takes.",
   "ctas": [
-    { "label": "Cite a film with the generator", "href": "/#generator", "primary": true }
+    {
+      "label": "Cite a film with the generator",
+      "href": "/#generator",
+      "primary": true
+    }
   ],
   "sections": [
     {
@@ -48,7 +52,7 @@
     {
       "id": "streaming-and-in-text",
       "title": "Streaming versions and in-text citations",
-      "body": "Where you watched the film can change the entry. If you stream it, MLA asks you to close with the service and, if useful, a URL: Citizen Kane. Directed by Orson Welles, RKO Radio Pictures, 1941. Netflix. The in-text citation is the title alone, because films have no page numbers; to cite a moment, give a timestamp range in hours, minutes and seconds, as the first example shows. For the different shapes other styles use, the beginner's guide [how to cite sources](/how-to-cite/) compares the same source across APA, MLA and Chicago, and the [website guide](/how-to-cite/website/) covers the pattern when what you watched is a web page rather than a film.",
+      "body": "Where you watched the film can change the entry. If you stream it, MLA asks you to close with the service and, if useful, a URL: the theatrical entry from the first example above stays exactly as it is, and the service's name — Netflix, for this film — follows the year. The in-text citation is the title alone, because films have no page numbers; to cite a moment, give a timestamp range in hours, minutes and seconds, as the first example shows. For the different shapes other styles use, the beginner's guide [how to cite sources](/how-to-cite/) compares the same source across APA, MLA and Chicago, and the [website guide](/how-to-cite/website/) covers the pattern when what you watched is a web page rather than a film.",
       "items": [
         {
           "title": "A film watched in the cinema",

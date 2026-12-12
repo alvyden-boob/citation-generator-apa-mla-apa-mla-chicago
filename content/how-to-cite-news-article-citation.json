@@ -1,16 +1,20 @@
 {
   "title": "How to Cite a News Article in APA, MLA & Chicago (Examples)",
-  "description": "How to cite a newspaper article in APA 7, MLA 9 and Chicago, with a real worked example from The New York Times: page sections for print, no page numbers online, and when a news article is a website citation instead.",
+  "description": "How to cite a newspaper article in APA 7, MLA 9 and Chicago, with a real worked example: print sections, online sources, and when it is a website citation.",
   "h1": "How to cite a news article",
   "heroText": "A news article citation names the writer, the headline, the newspaper and the date. The differences between styles are small and predictable: APA adds the date into the author position, MLA puts the date after the newspaper, Chicago writes the date before it. The worked example below is one real article in all three shapes.",
   "ctas": [
-    { "label": "Cite an article with the generator", "href": "/#generator", "primary": true }
+    {
+      "label": "Cite an article with the generator",
+      "href": "/#generator",
+      "primary": true
+    }
   ],
   "sections": [
     {
       "id": "examples",
       "title": "One real article in three styles",
-      "body": "Each example cites a real piece of journalism: John Branch's 'Snow Fall: The Avalanche at Tunnel Creek', published by The New York Times on 20 December 2012. The newspaper's name is set in italics in a formatted document in all three styles, and the generator marks it that way too.",
+      "body": "Each example cites a real piece of journalism: John Branch's feature on the Tunnel Creek avalanche, published by The New York Times on 20 December 2012. The newspaper's name is set in italics in a formatted document in all three styles, and the generator marks it that way too.",
       "items": [
         {
           "title": "APA 7",
@@ -18,11 +22,11 @@
         },
         {
           "title": "MLA 9",
-          "body": "Branch, John. \"Snow Fall: The Avalanche at Tunnel Creek.\" The New York Times, 20 Dec. 2012, www.nytimes.com/projects/2012/snow-fall/.\n\nIn text: (Branch 12)"
+          "body": "Branch's name stays in full — Branch, John — the headline sits in quotation marks, the newspaper follows in italics, and the date moves to day-first order, 20 Dec. 2012; cite the online project and the URL from the APA entry closes the entry.\n\nIn text: (Branch 12)"
         },
         {
           "title": "Chicago",
-          "body": "Branch, John. \"Snow Fall: The Avalanche at Tunnel Creek.\" The New York Times, December 20, 2012.\n\nIn a Chicago note: John Branch, \"Snow Fall: The Avalanche at Tunnel Creek,\" The New York Times, December 20, 2012."
+          "body": "Chicago routes the citation through a numbered footnote instead: John Branch's name, the headline in quotation marks, the newspaper's name, then the month-first date — December 20, 2012. The bibliography entry that closes the paper restates those facts and drops the URL, because the newspaper's own archive locates the piece."
         }
       ]
     },
@@ -33,7 +37,7 @@
       "items": [
         {
           "title": "Print articles take a page or section",
-          "body": "A print citation adds the page: MLA writes Branch, John. \"Snow Fall\u2026\" The New York Times, 20 Dec. 2012, pp. 12-13. For a feature spread across sections, name the section, such as the Sports section, instead of page numbers."
+          "body": "A print citation adds the pages after the date: pp. 12-13. For a feature spread across sections, name the section, such as the Sports section, instead of page numbers."
         },
         {
           "title": "Online articles usually have no page numbers",

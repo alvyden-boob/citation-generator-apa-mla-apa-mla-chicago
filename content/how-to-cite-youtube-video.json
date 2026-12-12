@@ -1,10 +1,14 @@
 {
   "title": "How to Cite a YouTube Video in APA, MLA & Chicago (Examples)",
-  "description": "How to cite a YouTube video in APA 7, MLA 9 and Chicago, with real worked examples, the fields to gather (channel, upload date, title, URL) and what to do when the channel name is all you have.",
+  "description": "How to cite a YouTube video in APA 7, MLA 9 and Chicago, with real worked examples and the fields to gather: channel, upload date, title and URL.",
   "h1": "How to cite a YouTube video",
   "heroText": "A YouTube citation needs five facts: the channel that uploaded it, the video's exact title, the upload date, the platform, and the URL. Every style arranges those same five facts differently, and the worked examples below use a real video so you can copy the shape field for field.",
   "ctas": [
-    { "label": "Cite a YouTube video with the generator", "href": "/#generator", "primary": true }
+    {
+      "label": "Cite a YouTube video with the generator",
+      "href": "/#generator",
+      "primary": true
+    }
   ],
   "sections": [
     {
@@ -18,11 +22,11 @@
         },
         {
           "title": "MLA 9",
-          "body": "jawed. \"Me at the Zoo.\" YouTube, 23 Apr. 2005, www.youtube.com/watch?v=jNQXAC9IVRw.\n\nIn text: (jawed)"
+          "body": "jawed. \"Me at the Zoo.\" YouTube, 23 Apr. 2005, finished with the watch URL shown in the APA entry — MLA leaves the URL optional, so keep it when your reader needs help reaching the clip.\n\nIn text: (jawed)"
         },
         {
           "title": "Chicago",
-          "body": "jawed. \"Me at the Zoo.\" YouTube, April 23, 2005. https://www.youtube.com/watch?v=jNQXAC9IVRw.\n\nIn a Chicago note: jawed, \"Me at the Zoo,\" YouTube, April 23, 2005, https://www.youtube.com/watch?v=jNQXAC9IVRw."
+          "body": "jawed. \"Me at the Zoo.\" YouTube, April 23, 2005, followed by the URL from the APA entry.\n\nIn a Chicago note: jawed, \"Me at the Zoo,\" YouTube, April 23, 2005 — the URL drops out of the note, because the bibliography entry at the end of the paper already carries it."
         }
       ]
     },
@@ -60,7 +64,7 @@
         },
         {
           "title": "You are quoting a moment, not the whole video",
-          "body": "MLA asks for a timestamp in the in-text citation instead of a page: (jawed 00:00:12-00:00:19). APA points readers to the moment in prose, for example 'at 0:12, jawed says\u2026'."
+          "body": "MLA asks for a timestamp in the in-text citation instead of a page: (jawed 00:00:12-00:00:19). APA points readers to the moment in prose, for example 'at 0:12, jawed says…'."
         },
         {
           "title": "The title has no capitalisation you can trust",

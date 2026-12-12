@@ -1,16 +1,20 @@
 {
   "title": "How to Cite a Thesis or Dissertation in APA, MLA & Chicago (Examples)",
-  "description": "How to cite a thesis or dissertation in APA 7, MLA 9 and Chicago, with a real worked example: degree type, university, databases like ProQuest, and the unpublished-versus-published distinction.",
+  "description": "How to cite a thesis or dissertation in APA 7, MLA 9 and Chicago, with real worked examples: degree type, university, ProQuest, published vs unpublished.",
   "h1": "How to cite a thesis or dissertation",
   "heroText": "A thesis citation names the author, the title, the degree, the university and the year. What varies between styles is where the degree and institution sit, and whether a database such as ProQuest or a DOI joins the entry. The worked examples below cite one real thesis in all three shapes.",
   "ctas": [
-    { "label": "Cite a thesis with the generator", "href": "/#generator", "primary": true }
+    {
+      "label": "Cite a thesis with the generator",
+      "href": "/#generator",
+      "primary": true
+    }
   ],
   "sections": [
     {
       "id": "examples",
       "title": "One real thesis in three styles",
-      "body": "Each example cites a real dissertation: Claude E. Shannon's 'A Symbolic Analysis of Relay and Switching Circuits', the master's thesis he wrote at the Massachusetts Institute of Technology in 1937, the work that founded digital circuit design. Titles of theses are set in italics in a formatted document in all three styles.",
+      "body": "Each example cites a real thesis: Claude E. Shannon's 1937 MIT master's thesis, the work that founded digital circuit design. Titles of theses are set in italics in a formatted document in all three styles.",
       "items": [
         {
           "title": "APA 7",
@@ -18,11 +22,11 @@
         },
         {
           "title": "MLA 9",
-          "body": "Shannon, Claude E. \"A Symbolic Analysis of Relay and Switching Circuits.\" MA thesis, Massachusetts Institute of Technology, 1937.\n\nIn text: (Shannon 23)"
+          "body": "MLA spells the author's name out — Shannon, Claude E. — then quotes the title, places the degree between title and university (MA thesis), and ends on the year: 1937.\n\nIn text: (Shannon 23)"
         },
         {
           "title": "Chicago",
-          "body": "Shannon, Claude E. \"A Symbolic Analysis of Relay and Switching Circuits.\" MA thesis, Massachusetts Institute of Technology, 1937.\n\nIn a Chicago note: Claude E. Shannon, \"A Symbolic Analysis of Relay and Switching Circuits\" (MA thesis, Massachusetts Institute of Technology, 1937)."
+          "body": "Chicago separates the note from the bibliography, and it is the only one of the three styles that does: the note carries the author's full name, the quoted title, and the degree and university inside parentheses before the year — the same facts the APA entry shows, repunctuated — while the bibliography entry restates them without the parentheses."
         }
       ]
     },

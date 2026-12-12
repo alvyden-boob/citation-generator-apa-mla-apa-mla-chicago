@@ -1,10 +1,14 @@
 {
   "title": "IEEE Citation Generator — Free IEEE Style References",
-  "description": "Free IEEE citation generator. Paste a URL, DOI, ISBN or title and get a paste-ready IEEE reference and [1] in-text marker, with real IEEE examples for websites, journal articles and books.",
+  "description": "Free IEEE citation generator: paste a URL, DOI, ISBN or title and get a paste-ready IEEE reference with its [1] in-text marker and real worked examples.",
   "h1": "IEEE citation generator",
   "heroText": "Paste a URL, DOI, ISBN or a few details and get a paste-ready IEEE reference, initials before surnames, quoted article titles and the full vol./no./pp. tail included, plus the [1] in-text marker. The generator is the same workbench that powers APA, MLA and Chicago on this site, pre-set to IEEE. Switching style re-formats the whole list instantly.",
   "ctas": [
-    { "label": "Generate your IEEE citation", "href": "#generator", "primary": true }
+    {
+      "label": "Generate your IEEE citation",
+      "href": "#generator",
+      "primary": true
+    }
   ],
   "sections": [
     {
