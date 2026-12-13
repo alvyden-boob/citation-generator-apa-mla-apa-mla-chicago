@@ -181,7 +181,7 @@ export default function CiteSourcesGuidePage({
         <section className="closing-section" aria-label={t.closingLine}>
           <div className="shell closing-row">
             <p className="closing-line">{t.closingLine}</p>
-            <a className="btn-primary" href="/#generator">
+            <a className="btn-primary" href="/#tool">
               {t.closingCta}
             </a>
           </div>

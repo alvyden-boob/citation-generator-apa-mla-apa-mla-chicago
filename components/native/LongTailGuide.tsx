@@ -191,7 +191,7 @@ export default function LongTailGuide({
                 pointing at the tool on this page (QA closing-entry). */}
             <a
               className="btn-primary"
-              href={closingHref ?? (workbenchStyle ? "#generator" : "/#generator")}
+              href={closingHref ?? (workbenchStyle ? "#generator" : "/#tool")}
             >
               {primaryCta?.label ?? t.closingCta}
             </a>

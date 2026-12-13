@@ -35,7 +35,7 @@ export default function HomePage({
           <section className="hero">
             <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
           </section>
-          <section className="tool-section" id="generator" aria-label={t.instrumentLabel}>
+          <section className="tool-section" id="tool" aria-label={t.instrumentLabel}>
             <CitationWorkbench strings={t} />
             {/* The limits-and-privacy lede reads after the tool, not before
                 it (owner request): the first screen stays the tool. */}
@@ -149,8 +149,9 @@ export default function HomePage({
                 );
               default:
                 return (
-                  /* The tool section already owns the `generator` anchor; this copy
-                     block sits right below it, so it must not take a second id. */
+                  /* The tool section owns the `tool` anchor (the `generator`
+                   content id belongs to this copy block's words); this copy
+                   block sits right below the tool, so it takes no second id. */
                   <section
                     className="section generator-section"
                     id={section.id === "generator" ? undefined : section.id}
@@ -216,8 +217,9 @@ export default function HomePage({
         <section className="closing-section" aria-label={t.closingLine}>
           <div className="shell closing-row">
             <p className="closing-line">{t.closingLine}</p>
-            {/* The page's last action: the tool's own verb, pointing at the tool. */}
-            <a className="btn-primary" href="#generator">
+            {/* The page's last action: the tool's own verb, pointing at the tool
+                above (QA closing-entry: the closing action stays on this page). */}
+            <a className="btn-primary" href="#tool">
               {t.closingCta}
             </a>
           </div>
