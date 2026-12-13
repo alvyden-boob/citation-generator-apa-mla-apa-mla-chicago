@@ -84,7 +84,7 @@ export function SiteHeader({
             ))}
           </ul>
         </nav>
-        <a className="btn-outline header-action" href="/#generator">
+        <a className="btn-outline header-action" href="/#tool">
           {t.headerAction}
         </a>
         <button
@@ -136,7 +136,7 @@ export function SiteHeader({
               </li>
             ))}
           </ul>
-          <a className="btn-primary menu-action" href="/#generator" onClick={() => setMenuOpen(false)}>
+          <a className="btn-primary menu-action" href="/#tool" onClick={() => setMenuOpen(false)}>
             {t.headerAction}
           </a>
       </nav>

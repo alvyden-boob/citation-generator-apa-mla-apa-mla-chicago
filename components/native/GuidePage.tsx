@@ -79,7 +79,7 @@ export default function GuidePage({
             <p className="hero-lede">{renderCopy(content.heroText)}</p>
             <div className="hero-ctas">
               {primaryCta ? (
-                <a className="btn-primary" href="/#generator">
+                <a className="btn-primary" href="/#tool">
                   {primaryCta.label}
                 </a>
               ) : null}
@@ -139,7 +139,7 @@ export default function GuidePage({
         <section className="closing-section" aria-label={t.closingLine}>
           <div className="shell closing-row">
             <p className="closing-line">{t.closingLine}</p>
-            <a className="btn-primary" href="/#generator">
+            <a className="btn-primary" href="/#tool">
               {t.closingCta}
             </a>
           </div>

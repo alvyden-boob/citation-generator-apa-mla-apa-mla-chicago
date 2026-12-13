@@ -68,7 +68,7 @@ export default function AboutPage({
             {ctas.length ? (
               <div className="hero-ctas">
                 {primaryCta ? (
-                  <a className="btn-primary" href={primaryCta.href || "/#generator"}>
+                  <a className="btn-primary" href={primaryCta.href || "/#tool"}>
                     {primaryCta.label}
                   </a>
                 ) : null}
@@ -100,7 +100,7 @@ export default function AboutPage({
         <section className="closing-section" aria-label={t.closingLine}>
           <div className="shell closing-row">
             <p className="closing-line">{t.closingLine}</p>
-            <a className="btn-primary" href={primaryCta?.href || "/#generator"}>
+            <a className="btn-primary" href={primaryCta?.href || "/#tool"}>
               {primaryCta?.label ?? t.closingCta}
             </a>
           </div>

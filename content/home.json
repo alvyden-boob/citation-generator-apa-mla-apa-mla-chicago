@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "Generate a citation now",
-      "href": "/#generator",
+      "href": "/#tool",
       "primary": true
     },
     {
