@@ -19,12 +19,14 @@
     },
     {
       "id": "three-steps",
+      "anchors": ["what-changes"],
       "title": "The three-step universal process",
       "body": "Before you cite a web page in any style, collect the same five fields — every citation below is built from them:\n\n- **1. Author.** Whoever the page itself credits: a named writer, or the organisation for an organisational page. If no one is credited, use the no-author rule in the section below.\n- **2. Page title.** Exactly as the page shows it; the styles change only its case and punctuation.\n- **3. Site name.** The website or publication the page sits on — the thing that holds the page.\n- **4. Date.** The publication or last-updated date shown on the page. If there is none, each style has a marker for it.\n- **5. URL.** Copied from the page itself after you click through — never from the search-results bar.\n\nWith the five fields in hand, pick your style below. The MLA field order has a deeper logic — nine core elements — that [MLA Citation Structure](/how-to-cite/mla-citation-structure/) explains, and the [APA access date guide](/how-to-cite/apa-access-date/) covers when a retrieval date is actually required.\n\nOr skip the typing: paste the URL into the [citation generator on the homepage](/) — adding the title or author only if the page does not state them — and it builds the APA, MLA and Chicago citations for the same page, ready to copy as rich text with the italics and hanging indent intact.",
       "image": { "src": "/images/derived/how-it-works-cards.w960.webp", "alt": "Hands writing a citation on an index card at a desk." }
     },
     {
       "id": "apa",
+      "anchors": ["in-text", "reference-list"],
       "title": "APA 7: citing a web page (reference + in-text)",
       "body": "If you are looking up how to cite a website APA style, the rule set is short. An **APA website citation** has two parts: the reference list entry, and a short in-text citation in the body of your paper. APA 7 dropped the old \"Retrieved from\" wording — a plain URL closes the entry, with no period after it.",
       "items": [
@@ -60,7 +62,7 @@
       "items": [
         {
           "title": "Bibliography entry",
-          "body": "Author Surname, First Name. \"Title of the Page.\" *Site Name*. Month Day, Year. URL.\n\nWhen the page shows no date at all, close with an access date instead: Accessed Month Day, Year."
+          "body": "The bibliography reuses the works-cited skeleton above — surname first, quoted title, italic site name — with two changes: the date prints as Month Day, Year before the URL, and the URL keeps its full https:// address.\n\nWhen the page shows no date at all, close with an access date instead: Accessed Month Day, Year."
         },
         {
           "title": "Footnote — the first note",
@@ -125,7 +127,7 @@
         },
         {
           "title": "Repeating the organisation twice",
-          "body": "The site name is required in MLA and Chicago. In APA, when the organisation is both the author and the site, the name is written once, as the author — the site name slot stays empty. MLA goes further: when the site publishes the page itself, the entry starts with the title."
+          "body": "The site name is required in MLA and Chicago. APA handles an organisational page differently — its reference shape above gives the name a single slot. MLA goes further: when the site publishes the page itself, the entry starts with the title."
         },
         {
           "title": "Citing the homepage instead of the page",

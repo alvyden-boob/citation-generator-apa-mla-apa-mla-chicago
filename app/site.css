@@ -14,6 +14,8 @@
   --paper: #fffdf9;
   --amber-wash: #f7efd8;
   --amber-deep: #5e4700;
+  /* One reading measure for every flow of body text on the site. */
+  --measure: 660px;
 }
 
 /* ---------- base ---------- */
@@ -258,7 +260,7 @@ select.field.select {
 
 .hero-lede {
   font-size: 18px;
-  max-width: 72ch;
+  max-width: var(--measure);
   margin: 0 0 22px;
   color: var(--ink-soft);
 }
@@ -557,6 +559,7 @@ select.field.select {
 
 .example-credit {
   margin: 0;
+  max-width: var(--measure);
   font-size: 12.5px;
   color: var(--ink-mute);
 }
@@ -648,10 +651,13 @@ select.field.select {
 .faq-section h2 {
   font-size: clamp(25px, 3vw, 33px);
   margin: 0 0 10px;
+  /* One heading width across the page: headings run on the container (the
+     hero title's width) while reading text keeps its own measure, so the
+     right edge only changes once, between the two. */
 }
 
 .section-body {
-  max-width: 72ch;
+  max-width: var(--measure);
   margin: 0 0 26px;
   font-size: 17px;
   color: var(--ink-soft);
@@ -719,7 +725,7 @@ select.field.select {
 }
 
 .why-prose p {
-  max-width: 65ch;
+  max-width: var(--measure);
   margin: 0 0 14px;
   font-size: 17px;
 }
@@ -762,7 +768,7 @@ select.field.select {
 }
 
 .accuracy-prose p {
-  max-width: 65ch;
+  max-width: var(--measure);
   margin: 0;
   font-size: 17px;
 }
@@ -922,7 +928,7 @@ select.field.select {
 .hero-lede {
   font-size: 16.5px;
   line-height: 1.55;
-  max-width: 72ch;
+  max-width: var(--measure);
   margin: 0 0 14px;
 }
 
@@ -1203,7 +1209,7 @@ select.field.select {
 .section-body,
 .accuracy-prose p,
 .why-prose > p,
-.guide-related { max-width: 72ch; }
+.guide-related { max-width: var(--measure); }
 
 /* Phone: headline, then the tool in the upper half; the lede and the */
 /* calls to action read below the tool.                               */
@@ -1254,14 +1260,14 @@ select.field.select {
    gap between paragraphs */
 .style-card p,
 .cite-entry p {
-  max-width: 58ch;
+  max-width: var(--measure);
 }
 .cite-entry p + p {
   margin-top: 8px;
 }
 .guide-hero .hero-lede,
 .guide-section .section-body {
-  max-width: 58ch;
+  max-width: var(--measure);
 }
 /* Section bodies that carry several paragraphs and a bullet list
    (renderCopyBlocks): each block keeps the reading measure, and consecutive
@@ -1359,7 +1365,7 @@ select.field.select {
   border-radius: 12px;
 }
 .legal-body {
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 .tc-more {
   border: 1px solid var(--edge-strong);
@@ -1547,7 +1553,7 @@ li {
    promise — where every field comes from — as one line and three small
    badges reusing the tool's provenance chip styles. */
 .hero-transparency { margin: -8px 0 0; }
-.hero-transparency-line { margin: 0 0 8px; font-size: 15px; color: var(--ink-soft); }
+.hero-transparency-line { margin: 0 0 8px; max-width: var(--measure); font-size: 15px; color: var(--ink-soft); }
 .hero-prov-badges { display: flex; flex-wrap: wrap; gap: 8px; }
 .hero-prov-badges .prov-note { color: var(--ink-soft); font-size: 12.5px; }
 .hero-prov-badges .prov-chip { padding: 3px 9px; font-size: 12.5px; }
@@ -1558,3 +1564,62 @@ li {
 .field-label .prov-chip { margin-left: 8px; padding: 2px 8px; font-size: 12px; }
 .field-label .field-prov-chip { vertical-align: middle; }
 
+
+/* ---------- jump targets and the drawn result table ---------- */
+
+/* Frozen section ids the copy's internal links point at: zero-height
+   markers the browser scrolls to, clear of the header. */
+.anchor-target {
+  display: block;
+  height: 0;
+  scroll-margin-top: 20px;
+}
+
+/* The product's own result drawn as a table (home, "Cite a source"
+   run): the five fields the generator fills, with the guide's real
+   WHO entry, so the reading run has something to land on. */
+.fields-figure {
+  margin: 0 0 26px;
+  max-width: var(--measure);
+}
+.fields-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  background: var(--paper);
+  border: 1px solid var(--band);
+}
+.fields-table caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding: 0 0 8px;
+}
+.fields-table th,
+.fields-table td {
+  border: 1px solid var(--band);
+  padding: 7px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.fields-table thead th {
+  background: var(--chip);
+  font-size: 13.5px;
+  color: var(--ink-mute);
+}
+.fields-table tbody th[scope="row"] {
+  width: 112px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.fields-table td {
+  overflow-wrap: anywhere;
+}
+.fields-figure figcaption {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--ink-mute);
+}

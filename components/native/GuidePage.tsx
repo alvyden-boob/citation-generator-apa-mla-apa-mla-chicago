@@ -17,6 +17,9 @@ type GuideSection = PageContent["sections"][number];
 function itemSection(section: GuideSection) {
   return (
     <section className="guide-section" id={section.id} key={section.id}>
+      {section.anchors?.map((anchor) => (
+        <span key={anchor} id={anchor} className="anchor-target" aria-hidden="true" />
+      ))}
       <h2 className="section-h2">{section.title}</h2>
       {section.body ? (
         <div className="section-body">{renderCopyBlocks(section.body)}</div>
@@ -91,6 +94,9 @@ export default function GuidePage({
           {content.sections.map((section) =>
             section.id === "examples" ? (
               <section className="guide-section" id={section.id} key={section.id}>
+                {section.anchors?.map((anchor) => (
+                  <span key={anchor} id={anchor} className="anchor-target" aria-hidden="true" />
+                ))}
                 <h2 className="section-h2">{section.title}</h2>
                 {section.body ? (
                   <p className="section-body">{renderCopy(section.body)}</p>
