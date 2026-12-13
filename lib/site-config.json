@@ -260,6 +260,17 @@
       "navLabel": "APA access date",
       "lastModified": "2026-12-11",
       "canonical": "/how-to-cite/apa-access-date/"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Citation Generator — How It Works & Why It's Free",
+      "description": "Who runs this free citation generator, how it builds APA 7, MLA 9, Chicago, Harvard and IEEE citations in your browser, and why there is no signup or paywall.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-13",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -280,14 +291,18 @@
       "href": "/citation-machine-online/"
     },
     {
-   "label": "Pricing",
-   "href": "/pricing/"
-  },
-  {
-   "label": "Contact",
-   "href": "/contact/"
-  }
- ],
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
@@ -1284,6 +1299,10 @@
     {
       "title": "Site",
       "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
         {
           "label": "Contact",
           "href": "/contact/"
