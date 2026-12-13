@@ -40,7 +40,41 @@ export function renderCopyBlocks(text: string): ReactNode {
   const blocks = text.split(/\n\n+/).filter((block) => block.trim().length > 0);
   blocks.forEach((block, bi) => {
     const lines = block.split("\n").filter((line) => line.trim().length > 0);
-    if (lines.every((line) => line.startsWith("- "))) {
+    if (lines.every((line) => line.trim().startsWith("|"))) {
+      const rows = lines
+        .map((line) =>
+          line
+            .trim()
+            .replace(/^\|/, "")
+            .replace(/\|$/, "")
+            .split("|")
+            .map((cell) => cell.trim()),
+        )
+        .filter((cells) => !cells.every((cell) => /^:?-{2,}:?$/.test(cell)));
+      const [header, ...body] = rows;
+      out.push(
+        <div key={`table-${bi}`} className="ss-scroll">
+          <table className="copy-table">
+            <thead>
+              <tr>
+                {header.map((cell, ci) => (
+                  <th key={ci}>{renderCopy(cell)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {body.map((cells, ri) => (
+                <tr key={ri}>
+                  {cells.map((cell, ci) => (
+                    <td key={ci}>{renderCopy(cell)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>,
+      );
+    } else if (lines.every((line) => line.startsWith("- "))) {
       out.push(
         <ul key={`ul-${bi}`}>
           {lines.map((line, li) => (

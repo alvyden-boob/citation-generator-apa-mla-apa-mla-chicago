@@ -115,7 +115,7 @@ export default function HomePage({
                         <ul className="why-points">
                           {(section.items ?? []).map((item) => (
                             <li key={item.title}>
-                              <span className="why-point-title">{item.title}: </span>
+                              <span className="why-point-title">{item.title}</span>
                               <span>{renderCopy(item.body)}</span>
                             </li>
                           ))}

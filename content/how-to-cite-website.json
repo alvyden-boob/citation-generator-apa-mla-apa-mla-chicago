@@ -28,7 +28,7 @@
       "id": "apa",
       "anchors": ["in-text", "reference-list"],
       "title": "APA 7: citing a web page (reference + in-text)",
-      "body": "If you are looking up how to cite a website APA style, the rule set is short. An **APA website citation** has two parts: the reference list entry, and a short in-text citation in the body of your paper. APA 7 dropped the old \"Retrieved from\" wording — a plain URL closes the entry, with no period after it.",
+      "body": "If you are looking up how to cite a website APA style, the rule set is short. An **APA website citation** has two parts: the reference list entry, and a short in-text citation in the body of your paper. APA 7 dropped the old \"Retrieved from\" wording — a plain URL closes the entry, with no period after it.\n\nThe five fields from the universal process above, in APA's slots:\n\n| Field | APA 7 slot for a web page |\n| --- | --- |\n| Author | Surname and initials — or the organisation once, when it is both author and site |\n| Date | (Year, Month Day) in parentheses right after it; (n.d.) when the page shows none |\n| Title | The page title in sentence case, in italics |\n| Site name | Plain text after the title; left empty when it repeats the author |\n| URL | A plain URL, no \"Retrieved from\", no period after it |",
       "items": [
         {
           "title": "Reference list entry",
@@ -43,7 +43,7 @@
     {
       "id": "mla",
       "title": "MLA 9: citing a web page (works cited + in-text)",
-      "body": "Looking up how to cite a website MLA style gets you two things: the Works Cited entry, and the shortest in-text form of the three styles. MLA 9 arranges every source into nine core elements, and a web page usually fills five of them.",
+      "body": "Looking up how to cite a website MLA style gets you two things: the Works Cited entry, and the shortest in-text form of the three styles. MLA 9 arranges every source into nine core elements, and a web page usually fills five of them.\n\nWhere those fields sit in MLA 9:\n\n| Field | MLA 9 slot for a web page |\n| --- | --- |\n| Author | Surname, First Name — spelled out, as the page prints it |\n| Title | \"In quotation marks,\" title case |\n| Site name | In italics, after the title |\n| Date | Day Month Year, last among the descriptive elements |\n| URL | Without the https://, closing the entry |",
       "items": [
         {
           "title": "Works Cited entry",
@@ -77,7 +77,7 @@
     {
       "id": "missing-info",
       "title": "No author or no date?",
-      "body": "Web sources are the most likely place you will meet an incomplete citation. Each style has a rule for the common gaps:",
+      "body": "Web sources are the most likely place you will meet an incomplete citation. Each style has a rule for the common gaps:\n\n| The gap | APA 7 | MLA 9 | Chicago |\n| --- | --- | --- | --- |\n| No author | The title moves into the author slot; cite by the shortened title in text | The entry starts with the title in quotation marks | — |\n| No date | (n.d.) in its place | The date is skipped; an access date only for unstable pages such as unedited wikis | n.d., or an access date when the page shows no date at all |\n| Retrieval date | Only when the page is designed to change over time and is not archived — \"Retrieved June 14, 2023, from\" before the URL | An access date only for unstable pages, such as unedited wikis | Accessed Month Day, Year, when the page shows no publication date |",
       "items": [
         {
           "title": "No author: start with the title",
@@ -115,25 +115,7 @@
     {
       "id": "mistakes",
       "title": "Common mistakes and FAQ",
-      "body": "Most wrong website citations come from letting the browser do the thinking. Check yours against these four before it reaches your paper:",
-      "items": [
-        {
-          "title": "Naming Google as the author",
-          "body": "Google found the page; it did not write it. The author is whoever the page itself credits — a named journalist, a blogger, an organisation. If no one is credited, start with the title instead."
-        },
-        {
-          "title": "Citing the search-result URL",
-          "body": "A google.com/search link points to your search, not the source. Copy the URL from the page itself, after you click through, and paste that into your citation."
-        },
-        {
-          "title": "Repeating the organisation twice",
-          "body": "The site name is required in MLA and Chicago. APA handles an organisational page differently — its reference shape above gives the name a single slot. MLA goes further: when the site publishes the page itself, the entry starts with the title."
-        },
-        {
-          "title": "Citing the homepage instead of the page",
-          "body": "The entry describes one URL. If your sentence draws on a specific article, its citation carries that article's title and address — the site's homepage is cited only when you refer to the site as a whole."
-        }
-      ]
+      "body": "Most wrong website citations come from letting the browser do the thinking. Check yours against these four before it reaches your paper:\n\n| The mistake | What to check instead |\n| --- | --- |\n| Naming Google as the author | Google found the page; it did not write it. The author is whoever the page itself credits — a named journalist, a blogger, an organisation. If no one is credited, start with the title instead. |\n| Citing the search-result URL | A google.com/search link points to your search, not the source. Copy the URL from the page itself, after you click through, and paste that into your citation. |\n| Repeating the organisation twice | The site name is required in MLA and Chicago. APA handles an organisational page differently — its reference shape above gives the name a single slot. MLA goes further: when the site publishes the page itself, the entry starts with the title. |\n| Citing the homepage instead of the page | The entry describes one URL. If your sentence draws on a specific article, its citation carries that article's title and address — the site's homepage is cited only when you refer to the site as a whole. |"
     }
   ],
   "faq": [
@@ -147,7 +129,7 @@
     },
     {
       "question": "Do I need to add the date I accessed the page?",
-      "answer": "Usually not. APA asks for a retrieval date only when the page is designed to change over time and has no archived version; MLA adds an access date only for unstable pages; Chicago uses one when no publication date is given and the page keeps changing. The [APA access date guide](/how-to-cite/apa-access-date/) walks through every case."
+      "answer": "Usually not — the three styles ask for it only in narrow cases:\n\n| Style | When an access or retrieval date is needed |\n| --- | --- |\n| APA 7 | Only when the page is designed to change over time and has no archived version |\n| MLA 9 | Only for unstable pages, such as unedited wikis |\n| Chicago | When no publication date is given and the page keeps changing |\n\nThe [APA access date guide](/how-to-cite/apa-access-date/) walks through every case."
     },
     {
       "question": "Can the generator fill in an author or date the page does not show?",
