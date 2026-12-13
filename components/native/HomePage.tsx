@@ -181,8 +181,7 @@ export default function HomePage({
             {/* Related reading: the site's website-citation guide. */}
             <p className="guide-related">
               Citing web sources? Read the guide:{" "}
-              <a href="/how-to-cite/website/">How to Cite a Website in APA, MLA &amp; Chicago</a>
-              , with worked citation examples for every style. For a journal article citation, book or news source, the same lookup works here.
+              <a href="/how-to-cite/website/">How to Cite a Website in APA, MLA &amp; Chicago</a>.
             </p>
           </section>
         </div>

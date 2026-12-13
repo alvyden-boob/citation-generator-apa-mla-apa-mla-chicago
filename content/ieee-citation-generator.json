@@ -5,7 +5,7 @@
   "heroText": "Paste a URL, DOI, ISBN or a few details and get a paste-ready IEEE reference, initials before surnames, quoted article titles and the full vol./no./pp. tail included, plus the [1] in-text marker. The generator is the same workbench that powers APA, MLA and Chicago on this site, pre-set to IEEE. Switching style re-formats the whole list instantly.",
   "ctas": [
     {
-      "label": "Generate your IEEE citation",
+      "label": "Add your IEEE source",
       "href": "#generator",
       "primary": true
     }
