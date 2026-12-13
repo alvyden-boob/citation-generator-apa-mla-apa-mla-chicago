@@ -58,6 +58,9 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
+  /** Extra jump targets the copy's internal links point at (rendered as
+   *  invisible anchor spans at the top of the section). */
+  anchors?: string[];
   items?: { title: string; body: string }[];
   image?: PageImage;
   video?: PageVideo;

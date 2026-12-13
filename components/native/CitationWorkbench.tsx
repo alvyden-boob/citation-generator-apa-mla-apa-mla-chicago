@@ -504,6 +504,15 @@ export function CitationWorkbench({
       2,
     );
     const saved = downloadTextFile(payload, "reference-backup.json", "application/json");
+    // The backup download is an export too: record it so the event record
+    // shows every file a visitor saves from the tool (finding: the D1 event
+    // log held no export for a real download-and-save session).
+    recordEvent("export", {
+      format: "backup",
+      entries: listRef.current.length,
+      saved,
+      ua: navigator.userAgent.slice(0, 60),
+    });
     setBackupError(false);
     setBackupStatus(saved ? "backupExported" : null);
   }

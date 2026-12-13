@@ -28,26 +28,12 @@ export default function HomePage({
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="shell">
+          {/* Post-launch finding: at 1440 the first screen keeps one thing as
+              its subject — a one-line headline directly under the header, then
+              the tool. The transparency line, badges and photo are moved below
+              the tool (not cut); the lede already read there. */}
           <section className="hero">
-            <div className="hero-grid">
-              <div className="hero-main">
-                <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
-                {/* Owner request orq_rltrtfc1ps: the hero states the site's
-                    source-transparency promise in one line and three small
-                    provenance badges (Found / Assumed / Typed). */}
-                <div className="hero-transparency">
-                  <p className="hero-transparency-line">{t.heroTransparencyLine}</p>
-                  <div className="hero-prov-badges">
-                    <span className="prov-chip prov-found"><span className="prov-label">{t.heroProvBadgeFound}</span><span className="prov-note">{t.heroProvFoundNote}</span></span>
-                    <span className="prov-chip prov-assumed"><span className="prov-label">{t.heroProvBadgeAssumed}</span><span className="prov-note">{t.heroProvAssumedNote}</span></span>
-                    <span className="prov-chip prov-manual"><span className="prov-label">{t.heroProvBadgeTyped}</span><span className="prov-note">{t.heroProvTypedNote}</span></span>
-                  </div>
-                </div>
-              </div>
-              <figure className="hero-photo">
-                <img src="/images/derived/hero-desk-photo.w960.webp" alt={t.heroPhotoAlt} />
-              </figure>
-            </div>
+            <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
           </section>
           <section className="tool-section" id="generator" aria-label={t.instrumentLabel}>
             <CitationWorkbench strings={t} />
@@ -69,6 +55,21 @@ export default function HomePage({
                 </a>
               ) : null}
             </div>
+            {/* Owner request orq_rltrtfc1ps: the hero states the site's
+                source-transparency promise in one line and three small
+                provenance badges (Found / Assumed / Typed) — read below the
+                tool so the first screen stays the workbench itself. */}
+            <div className="hero-transparency">
+              <p className="hero-transparency-line">{t.heroTransparencyLine}</p>
+              <div className="hero-prov-badges">
+                <span className="prov-chip prov-found"><span className="prov-label">{t.heroProvBadgeFound}</span><span className="prov-note">{t.heroProvFoundNote}</span></span>
+                <span className="prov-chip prov-assumed"><span className="prov-label">{t.heroProvBadgeAssumed}</span><span className="prov-note">{t.heroProvAssumedNote}</span></span>
+                <span className="prov-chip prov-manual"><span className="prov-label">{t.heroProvBadgeTyped}</span><span className="prov-note">{t.heroProvTypedNote}</span></span>
+              </div>
+            </div>
+            <figure className="hero-photo">
+              <img src="/images/derived/hero-desk-photo.w960.webp" alt={t.heroPhotoAlt} />
+            </figure>
           </section>
           {content.sections.map((section) => {
             switch (section.id) {
@@ -157,6 +158,33 @@ export default function HomePage({
                   >
                     <h2 className="section-h2">{section.title}</h2>
                     <p className="section-body">{renderCopy(section.body)}</p>
+                    {/* Post-launch finding: the reading run that follows the
+                        tool held over a screen of plain text with nothing to
+                        land on. This table draws the product's own result —
+                        the same entry the generator builds — field by field,
+                        so every screen of the section has something the eye
+                        can rest on. The example values are the guide's real
+                        WHO fact-sheet entry, not a made-up record. */}
+                    <figure className="fields-figure">
+                      <table className="fields-table">
+                        <caption>The five fields, one entry: a web page in APA 7</caption>
+                        <thead>
+                          <tr><th scope="col">Field</th><th scope="col">Example</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr><th scope="row">Author</th><td>World Health Organization</td></tr>
+                          <tr><th scope="row">Date</th><td>(2026, July 31)</td></tr>
+                          <tr><th scope="row">Title</th><td>Heat and health</td></tr>
+                          <tr><th scope="row">Site name</th><td>World Health Organization</td></tr>
+                          <tr><th scope="row">URL</th><td>https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health</td></tr>
+                        </tbody>
+                      </table>
+                      <figcaption>
+                        The same fields the generator fills — and labels Found,
+                        Assumed or Typed — assembled into the APA 7 entry the
+                        WHO heat-and-health fact sheet produces.
+                      </figcaption>
+                    </figure>
                     {/* The three source-type marks (original icons) sit under
                         the tool's copy: a quiet label of what the tool takes. */}
                     <div className="source-icon-row">

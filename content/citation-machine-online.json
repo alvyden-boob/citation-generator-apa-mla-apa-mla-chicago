@@ -17,11 +17,13 @@
   "sections": [
     {
       "id": "three-steps",
+      "anchors": ["what-it-does", "start"],
       "title": "Three steps, open and go",
       "body": "The generator sits at the top of this page — nothing to install, no account, no trial. The whole job is three moves:\n\n- **1. Paste your source.** A URL, a DOI, an ISBN, or a few words of the title — whatever you have.\n- **2. Pick a style.** The dropdown sets the format; switch it at any point and every citation already on the page re-formats on the spot.\n- **3. Copy.** One click for plain text, one for rich text — the rich-text copy carries italics and the standard 0.5-inch hanging indent straight into Word or Google Docs.\n\nNo signup sits between you and any of the three. The result appears on the same screen, on a phone as easily as on a laptop."
     },
     {
       "id": "supported",
+      "anchors": ["styles"],
       "title": "Supported styles and source types",
       "body": "One machine covering the formats and sources most courses and papers ask for. Pick a style first; everything after that adapts to it.",
       "items": [
@@ -41,6 +43,7 @@
     },
     {
       "id": "differences",
+      "anchors": ["field-confidence"],
       "title": "How it differs from common citation machines",
       "body": "Citation machines tend to look alike and differ in what happens after the paste. Four differences decide whether the output can be trusted:",
       "items": [
@@ -64,12 +67,13 @@
     },
     {
       "id": "examples",
+      "anchors": ["before-you-paste"],
       "title": "Real source examples",
       "body": "Three expected outputs for three real, checkable sources — a web page, a book and a journal article — so you know exactly what the machine produces before you paste your own. In your finished list, every entry across all styles uses a hanging indent: first line at the margin, every following line indented.",
       "items": [
         {
           "title": "A web page — WHO fact sheet",
-          "body": "**APA 7:** World Health Organization. (2026, July 31). *Heat and health*. https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health\n\n**MLA 9:** the organisation is both author and publisher, so MLA starts with the title and moves the organisation behind it: \"Heat and Health.\" World Health Organization, 31 July 2026, www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health.\n\n**Chicago:** the bibliography keeps the organisation as author: World Health Organization. \"Heat and Health.\" July 31, 2026. https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health.\n\nIn text: APA gives (World Health Organization, 2026); MLA gives (\"Heat and Health\"); Chicago uses a numbered footnote — full on first mention, shortened afterwards."
+          "body": "**APA 7:** World Health Organization. (2026, July 31). *Heat and health*. https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health\n\n**MLA 9:** the organisation is both author and publisher, so MLA starts with the title and moves the organisation behind it: \"Heat and Health.\" World Health Organization, 31 July 2026, www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health.\n\n**Chicago:** the bibliography keeps the organisation as author and closes with the date, then the same full https:// address the APA entry above ends with: World Health Organization. \"Heat and Health.\" July 31, 2026. ⟨URL as in the APA entry⟩.\n\nIn text: APA gives (World Health Organization, 2026); MLA gives (\"Heat and Health\"); Chicago uses a numbered footnote — full on first mention, shortened afterwards."
         },
         {
           "title": "A book — Jane Jacobs, 1961",
@@ -83,6 +87,7 @@
     },
     {
       "id": "export",
+      "anchors": ["reference-list"],
       "title": "Export and formatting that survives pasting",
       "body": "A citation is not finished until it pastes cleanly into the document you are writing. The machine keeps the formatting the whole way through:\n\n- **Copy rich text** keeps the italics on titles and journal names and applies the standard 0.5-inch hanging indent, so Word or Google Docs shows the list the way a style manual prescribes — first line at the margin, every following line indented.\n- **Export the list** in plain text, BibTeX or CSL JSON — or copy the whole list straight to the clipboard — ready to drop under References, Works Cited or Bibliography.\n- **Export and import a JSON backup** so a cleared browser or a new laptop can restore the whole list exactly as you left it.\n\nThe list also saves itself to your browser after every change, so a crash cannot take the entries you have just added — and the reminder beside the backup controls tells you to download the backup before you close a long session."
     }
@@ -98,7 +103,7 @@
     },
     {
       "question": "Which citation styles does it support?",
-      "answer": "Five: APA 7, MLA 9, Chicago notes-bibliography, IEEE and Harvard — the dropdown on the generator switches between them, and everything you have already built re-formats on the spot. If you want a page dedicated to one of them, the [Harvard citation generator](/harvard-citation-generator/) and the [IEEE citation generator](/ieee-citation-generator/) walk through those styles' rules with the same machine embedded."
+      "answer": "Every style the machine covers — the full five-style list sits in the \"Five citation styles\" card above — is one dropdown change away, and everything you have already built re-formats on the spot. If you want a page dedicated to one of them, the [Harvard citation generator](/harvard-citation-generator/) and the [IEEE citation generator](/ieee-citation-generator/) walk through those styles' rules with the same machine embedded."
     },
     {
       "question": "How do I see what the machine filled in by itself?",
