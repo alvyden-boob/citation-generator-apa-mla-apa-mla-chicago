@@ -48,6 +48,7 @@ export default function LongTailGuide({
   config,
   workbenchStyle,
   closingHref,
+  faqHeading,
 }: {
   content: PageContent;
   route: { path: string; lastModified?: string };
@@ -55,6 +56,8 @@ export default function LongTailGuide({
   workbenchStyle?: StyleKey;
   /** Where the closing action points; pages with their own tool point at it. */
   closingHref?: string;
+  /** The FAQ heading override; unset keeps the shared "Frequently asked questions". */
+  faqHeading?: string;
 }) {
   const t = uiStringsFor(config.language);
   const primaryCta = content.ctas?.find((cta) => cta.primary) ?? content.ctas?.[0];
@@ -164,7 +167,7 @@ export default function LongTailGuide({
           })}
 
           <section className="guide-section faq-section" id="faq" aria-label={t.faqHeading}>
-            <h2 className="section-h2">{t.faqHeading}</h2>
+            <h2 className="section-h2">{faqHeading ?? t.faqHeading}</h2>
             <div className="faq-list">
               {(content.faq ?? []).map((item) => (
                 <div className="faq-item" key={item.question}>

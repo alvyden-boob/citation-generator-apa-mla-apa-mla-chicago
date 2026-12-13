@@ -25,6 +25,9 @@ export default function StyleGeneratorPage({
   config: SiteConfig;
 }) {
   const workbenchStyle: StyleKey = styleByRoute[route.path] ?? "apa";
+  // The citation machine page's approved copy names its questions section
+  // "FAQ"; the other tool pages keep the shared heading.
+  const faqHeading = route.path === "/citation-machine-online/" ? "FAQ" : undefined;
   // A page that embeds the tool closes back to its own generator; LongTailGuide
   // defaults the closing action to "#generator" whenever it embeds the workbench.
   return (
@@ -33,6 +36,7 @@ export default function StyleGeneratorPage({
       route={route}
       config={config}
       workbenchStyle={workbenchStyle}
+      faqHeading={faqHeading}
     />
   );
 }
