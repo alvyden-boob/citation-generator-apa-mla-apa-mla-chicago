@@ -738,8 +738,18 @@ select.field.select {
   gap: 12px;
 }
 
+/* Each point scans as its own small card: the bold phrase is the line the
+   eye lands on, the rest of the sentence sits below it. */
+.why-points li {
+  background: var(--surface);
+  border-radius: var(--radius-card, 10px);
+  padding: 14px 16px;
+}
+
 .why-point-title {
+  display: block;
   font-weight: 700;
+  color: var(--text, #16241e);
 }
 
 .why-points span {
@@ -795,6 +805,12 @@ select.field.select {
   margin: 0;
   font-size: 15.5px;
   color: var(--ink-soft);
+}
+
+/* A FAQ answer that carries a copy table needs the full row — a
+   two-column grid cell is too narrow for it. */
+.faq-item:has(.copy-table) {
+  grid-column: 1 / -1;
 }
 
 /* ---------- footer ---------- */
@@ -1275,8 +1291,55 @@ select.field.select {
 .guide-section .section-body > p + p,
 .guide-section .section-body > p + ul,
 .guide-section .section-body > ul + p,
-.guide-section .section-body > ul + ul {
-  margin-top: 8px;
+.guide-section .section-body > ul + ul,
+.guide-section .section-body > p + .ss-scroll,
+.guide-section .section-body > .ss-scroll + p,
+.guide-section .section-body > ul + .ss-scroll,
+.guide-section .section-body > .ss-scroll + ul,
+.guide-section .section-body > .ss-scroll + .ss-scroll,
+.faq-answer > p + p,
+.faq-answer > p + ul,
+.faq-answer > ul + p,
+.faq-answer > ul + ul,
+.faq-answer > p + .ss-scroll,
+.faq-answer > .ss-scroll + p,
+.faq-answer > ul + .ss-scroll,
+.faq-answer > .ss-scroll + ul,
+.faq-answer > .ss-scroll + .ss-scroll {
+  margin-top: 16px;
+}
+
+/* A code-drawn table inside rendered copy: the landing the eye needs in a
+   long text run (the field anatomy, the mistake-to-fix check). It keeps the
+   reading measure and the site's card fill. */
+.section-body > .ss-scroll {
+  max-width: var(--measure);
+}
+
+.copy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  background: var(--surface);
+}
+
+.copy-table th,
+.copy-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--edge, #c9cec4);
+}
+
+.copy-table th {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  background: var(--chip);
+  color: var(--ink-soft);
+}
+
+.copy-table tbody tr:last-child td {
+  border-bottom: 0;
 }
 .guide-section .section-body > ul {
   margin: 0;

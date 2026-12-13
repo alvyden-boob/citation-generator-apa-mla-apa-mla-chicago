@@ -14,7 +14,7 @@
 }
 
 .legal-lede {
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 
 .legal-section {
@@ -22,7 +22,7 @@
 }
 
 .legal-col {
-  max-width: 72ch;
+  max-width: var(--measure);
   margin-inline: auto;
 }
 
@@ -39,7 +39,7 @@
 }
 
 .contact-lede {
-  max-width: 62ch;
+  max-width: var(--measure);
 }
 
 .contact-main {
@@ -133,14 +133,18 @@
   padding: 0;
 }
 
-/* Each item reads as one paragraph: the bold lead flows inline into the
-   text, the way a visitor reads a sentence, not as a stacked heading. */
+/* Each item scans as its own small card: the bold lead is the line the eye
+   lands on, the sentence continues below it. */
 .guide-list li {
   margin: 0 0 0.75rem;
+  background: var(--surface, #fbfaf7);
+  border-radius: 10px;
+  padding: 12px 16px;
 }
 
 .guide-list strong {
-  font-weight: 650;
+  display: block;
+  font-weight: 700;
 }
 
 .guide-list span {

@@ -130,7 +130,7 @@ export default function GuidePage({
               {(content.faq ?? []).map((item) => (
                 <div className="faq-item" key={item.question}>
                   <h3>{item.question}</h3>
-                  <p>{renderCopy(item.answer)}</p>
+                  <div className="faq-answer">{renderCopyBlocks(item.answer)}</div>
                 </div>
               ))}
             </div>
