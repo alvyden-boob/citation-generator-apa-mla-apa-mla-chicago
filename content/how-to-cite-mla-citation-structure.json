@@ -17,6 +17,11 @@
       "body": "Here is a works-cited entry for a journal article found through a database, with every MLA core element labelled in place. Read it as a sequence of slots, not as a sentence:\n\nOkafor, Chidi. \"Reading the City: Street Furniture as Public Text.\" *GreenCity Review*, vol. 12, no. 3, 2023, pp. 44–58. *JSTOR*, www.jstor.org/stable/246091.\n\n- **Okafor, Chidi.** — element 1, the author, last name first, followed by a period.\n- **\"Reading the City: Street Furniture as Public Text.\"** — element 2, the title of the smaller work, in quotation marks, period inside the closing mark.\n- ***GreenCity Review,*** — element 3, the container: the larger whole that holds the article, italicised, followed by a comma.\n- **vol. 12, no. 3,** — element 6, the number: which volume and issue of that container.\n- **2023,** — element 8, the date.\n- **pp. 44–58.** — element 9, the location: the page range inside the container, ending with a period.\n- ***JSTOR*, www.jstor.org/stable/246091.** — a second container with its own location: the database that holds the journal, and the stable URL inside it.\n\nElements 4, 5 and 7 have no work to do here — no other contributors, no named version, no separate publisher — so they are simply left out. MLA never reserves space for an absent element; the entry only contains what the source supplies. That sample, and others like it, are the outputs the generator is tested against, so the [MLA entries](/) it produces follow this exact arrangement."
     },
     {
+      "id": "element-order",
+      "title": "What order the nine elements go in",
+      "body": "The basic structure of an MLA citation is one fixed sequence: nine slots that fill in the same order for every source type. What the source is decides what goes into each slot, never the order of the slots themselves — which is why a journal article, a web page and a film all begin with an author or a title and end with a location.\n\n- **Skip, don't shuffle.** When an element has nothing to fill it, leave it out; the elements that remain keep their relative order. A journal article with no separate publisher simply runs container, number, date, location.\n- **Only the front can change.** With no author, the title moves into slot 1 — the sequence behind it still holds, and the entry still ends in the same place.\n- **Entries run in sequence; the list runs on letters.** Inside an entry the elements follow the sequence below; the works-cited list itself is ordered alphabetically by each entry's first element, not by element number."
+    },
+    {
       "id": "nine-elements",
       "title": "The nine MLA core elements, in order",
       "body": "The MLA Style Center publishes this list as the official template: [works-cited core elements](https://style.mla.org/works-cited-list-items/). Each element ends with the same punctuation in every entry — learn the punctuation pattern once and the order follows:",
@@ -60,6 +65,48 @@
       ]
     },
     {
+      "id": "author-forms",
+      "title": "Writing the author: one person and several",
+      "body": "The first slot of the MLA citation structure has a handful of spellings, and the number of names on the source decides which one applies. Whichever form you use, the element still ends with its period, and in an in-text citation only the surname or surnames appear.",
+      "items": [
+        {
+          "title": "One author",
+          "body": "Inverted: surname first, a comma, the given name, then the period that closes the element.\n\nOkafor, Chidi.\n\nIn the text, the surname alone does the pointing: (Okafor 24)."
+        },
+        {
+          "title": "Two authors",
+          "body": "Only the first name is inverted; the second appears in normal order, and the two are joined by *and* in the order the source prints them.\n\nDavidson, Ruth, and Marcus Bell.\n\nIn the text: (Davidson and Bell 12)."
+        },
+        {
+          "title": "Three or more",
+          "body": "Give the first author inverted, followed by et al., then the period.\n\nNjeri, Wanjiku, et al.\n\nIn the text: (Njeri et al. 44)."
+        },
+        {
+          "title": "An organisation as author",
+          "body": "The organisation is named in normal order, inverted for nothing.\n\nWorld Health Organization.\n\nWhen the organisation is also the publisher, begin the entry with the title instead and leave the organisation to the publisher slot — naming the same body twice adds nothing for the reader."
+        }
+      ]
+    },
+    {
+      "id": "title-marks",
+      "title": "When a title takes quotation marks and when it takes italics",
+      "body": "One rule settles the marks on every title: quotation marks go around a work that is *part of a larger whole*, italics go around a work that stands *self-contained*. Whichever pair applies, the words come in title case — principal words capitalised, articles, conjunctions and short prepositions left small.",
+      "items": [
+        {
+          "title": "Quotation marks: titles of parts",
+          "body": "A journal article, a web page, a chapter, an episode, a poem, a short story, a song — anything that lives inside something else.\n\n\"Reading the City: Street Furniture as Public Text.\""
+        },
+        {
+          "title": "Italics: titles of wholes",
+          "body": "A book, a film, a journal, a website, an album, a television series — anything that stands as a work of its own.\n\nAtwood, Margaret. *The Testaments*.\n\nWhen a self-contained work is the thing being cited, it fills the title slot itself — italics, and no quotation marks anywhere in the element."
+        },
+        {
+          "title": "A title inside a title",
+          "body": "Keep the inner title's own marks untouched inside the outer title, and let the closing punctuation sit inside the outer quotation marks.\n\n\"Reading *Vertigo* against the City.\""
+        }
+      ]
+    },
+    {
       "id": "container-system",
       "title": "The MLA container system",
       "body": "The container system is what makes MLA one template for every source type: a smaller work always sits inside a larger one, and the entry names both. An article sits in a journal; a page sits in a website; an episode sits in a series; a chapter sits in an edited book. The [parts of an MLA citation](/how-to-cite/) repeat across all of these — what changes is only what fills each slot.",
@@ -71,6 +118,53 @@
         {
           "title": "Databases",
           "body": "A database is a container, not the source. Name the article first — author, title, the original journal, its volume, date and pages — then the database in italics and a DOI or stable URL as the second container's location. Never cite only the database search-result page: your reader needs to find the article, not your search."
+        }
+      ]
+    },
+    {
+      "id": "container-types",
+      "title": "Containers: journals, websites and collections",
+      "body": "Every container, whatever it is, supplies the same details in the same order after the comma: the container's title in italics, its other contributors, its version or number, its publisher or sponsor, its date, its location. The three containers below fill most entries you will write.",
+      "items": [
+        {
+          "title": "A journal",
+          "body": "Volume, issue, year, pages — always in that order, each with its own introducing word.\n\n*GreenCity Review*, vol. 12, no. 3, 2023, pp. 44–58."
+        },
+        {
+          "title": "A website",
+          "body": "The site's name in italics, its publisher or sponsor when it differs from the site's own name, the publication date, then the URL.\n\n*GreenCity Atlas*, 14 June 2023, www.greencityatlas.org/street-furniture.\n\nThe site names no publisher beside itself? Leave the publisher slot out and run straight from the title to the date."
+        },
+        {
+          "title": "A collection",
+          "body": "An anthology or an edited book: the title, the editors introduced by *edited by*, the publisher, the year, and the pages your piece fills.\n\n*The City in Pieces*, edited by Rosa Lim, Bathurst Press, 2019, pp. 102–118."
+        }
+      ]
+    },
+    {
+      "id": "date-and-location",
+      "title": "Where the date, the pages and the DOI or URL go",
+      "body": "The last details of an entry each have one settled position, and the table holds for every source type: the date fills slot 8, and the pages and the DOI or URL close the entry as its location — a DOI whenever the source carries one, otherwise a URL written without its *https://*.\n\n| Detail | Where it sits | How it looks |\n| --- | --- | --- |\n| Date | Slot 8 — after the publisher, before the location | 14 June 2023, |\n| Page range | The location of a paginated source, after the date | pp. 44–58, |\n| DOI | The location of an online source — preferred over a URL | https://doi.org/10.1038/171737a0. |\n| URL | The location when no DOI exists — *https://* is dropped | www.jstor.org/stable/246091. |\n| Access date | After the location, only for an undated, changeable page | Accessed 12 Dec. 2026. |"
+    },
+    {
+      "id": "punctuation-templates",
+      "title": "Punctuation templates you can copy",
+      "body": "Fill the slots, keep the marks. These four patterns cover the sources most entries cite; copy one, replace the placeholders, and delete a slot's text together with its trailing mark when your source lacks it — the entry keeps the shape of the basic structure of an MLA citation either way.",
+      "items": [
+        {
+          "title": "Book",
+          "body": "Author, First Name. *Book Title*. Publisher, Year.\n\nA self-contained work: the title fills slot 2 in italics, with no quotation marks, and the publisher and date close the entry."
+        },
+        {
+          "title": "Journal article",
+          "body": "Author, First Name. \"Article Title.\" *Journal Name*, vol. #, no. #, Year, pp. ##–##.\n\nOnline, a DOI ends the entry where the pages leave off: ... pp. ##–##, https://doi.org/xx.xxxx/xxxxx. Read through a database, the database becomes a second container after a period, with the DOI or stable URL as its location."
+        },
+        {
+          "title": "Web page",
+          "body": "Author, First Name. \"Page Title.\" *Site Name*, Day Month Year, URL.\n\nNo author? The page title opens the entry. No date? Skip the date slot — the entry runs site name, then URL."
+        },
+        {
+          "title": "Chapter in an edited book",
+          "body": "Author, First Name. \"Chapter Title.\" *Book Title*, edited by Editor First Last, Publisher, Year, pp. ##–##.\n\nThe chapter's author, not the editor, opens the entry; the editor joins the container, introduced by *edited by*."
         }
       ]
     },
@@ -116,6 +210,30 @@
           "body": "Wrong: ... *GreenCity Review*. Vol. 12. No. 3. 2023. — each container detail cut off as its own sentence.\n\nRight: let commas carry the container's details through exactly as the annotated entry does — volume, issue, date and pages — and one period ends the element chain."
         }
       ]
+    },
+    {
+      "id": "examples",
+      "title": "Three real sources, field by field",
+      "body": "The parts of an MLA citation do not change from source to source — the three real, findable sources below fill the same slots differently. Read each entry, then the field notes under it: the sequence never moves; only what each slot carries does.",
+      "items": [
+        {
+          "title": "Journal article — two authors, a page range, a DOI",
+          "body": "Watson, J. D., and F. H. C. Crick. \"Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid.\" *Nature*, vol. 171, no. 4356, 1953, pp. 737–738, https://doi.org/10.1038/171737a0.\n\n**Author — Watson, J. D., and F. H. C. Crick.** Two authors: the first inverted, the second in normal order, joined by *and*, the names exactly as the article prints them.\n\n**Title — \"Molecular Structure of Nucleic Acids...\"** The title of a part, so quotation marks, in title case, period inside the closing mark.\n\n**Container — *Nature*, vol. 171, no. 4356, 1953:** the journal in italics, then volume, issue, year — the number before the date.\n\n**Location — pp. 737–738, https://doi.org/10.1038/171737a0.:** the printed page range and the DOI, which outranks any URL and ends the entry."
+        },
+        {
+          "title": "Web page — no author, no date",
+          "body": "\"Works Cited: A Quick Guide.\" *The MLA Style Center*, Modern Language Association, style.mla.org/works-cited/works-cited-a-quick-guide/. Accessed 12 Dec. 2026.\n\n**Author — none.** With no author, the title moves into slot 1, and no gap is left behind it.\n\n**Title — \"Works Cited: A Quick Guide.\"** A page that is part of a site: quotation marks, period inside the closing mark.\n\n**Container — *The MLA Style Center*, Modern Language Association:** the site in italics, then its sponsor, named because it differs from the site's own name.\n\n**Date — none.** The page carries no publication date, so the slot is skipped and the URL closes the entry; because the page is undated and can change, the access date follows it.\n\n**Location — style.mla.org/works-cited/works-cited-a-quick-guide/.** The URL with its *https://* dropped, and the entry ends."
+        },
+        {
+          "title": "Video — the platform as the container",
+          "body": "jawed. \"Me at the zoo.\" *YouTube*, 23 Apr. 2005, www.youtube.com/watch?v=jNQXAC9IVRw.\n\n**Author — jawed.** The uploader's account name fills the author slot, in normal order.\n\n**Title — \"Me at the zoo.\"** The video is a part, not the platform: quotation marks.\n\n**Container — *YouTube*, 23 Apr. 2005:** the platform in italics, then the upload date in day-month-year form.\n\n**Location — www.youtube.com/watch?v=jNQXAC9IVRw.:** the URL, *https://* dropped, ends the entry."
+        }
+      ]
+    },
+    {
+      "id": "order-check",
+      "title": "Common order mistakes — and a check with the generator",
+      "body": "Punctuation slips are easy to see; sequence slips are quieter, and they are the ones that make an entry read wrong even when every element is spelled right. Three order mistakes account for most of them:\n\n- **Date moved up beside the container.** The year lands right after the journal's name, and the volume and issue trail behind. Wrong: *GreenCity Review*, 2023, vol. 12, no. 3. The number always precedes the date: *GreenCity Review*, vol. 12, no. 3, 2023.\n- **A URL parked in the middle of the entry.** Wrong: ... *JSTOR*, www.jstor.org/stable/246091, pp. 44–58. The location is the last slot — the pages of the first container come first, then the second container closes the entry.\n- **Second container before the first is finished.** Wrong: ... *GreenCity Review* *JSTOR*, vol. 12, ... The first container runs to its full stop — volume, issue, date, pages — before the second begins.\n\nWhen a slot still has you unsure, stop hand-matching: paste the fields you have into the site's [citation generator](/#tool). Its MLA 9 mode assembles the entry in exactly this element order and tags every field with where it came from — **found** in a source database, **assumed** by the system, or **typed** by you — so the place where your hand-built entry drifts from the sequence sits next to a chip that says what happened there."
     },
     {
       "id": "try-it",
