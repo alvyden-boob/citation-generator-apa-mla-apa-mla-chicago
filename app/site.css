@@ -746,9 +746,9 @@ select.field.select {
 .faq-section h2 {
   font-size: clamp(25px, 3vw, 33px);
   margin: 0 0 10px;
-  /* One heading width across the page: headings run on the container (the
-     hero title's width) while reading text keeps its own measure, so the
-     right edge only changes once, between the two. */
+  /* One heading width across the page: headings share the reading measure,
+     so the right edge never jumps between heading and body blocks. */
+  max-width: var(--measure);
 }
 
 .section-body {
@@ -907,12 +907,14 @@ select.field.select {
   font-size: 16.5px;
   font-weight: 700;
   margin: 0 0 6px;
+  max-width: var(--measure);
 }
 
 .faq-item p {
   margin: 0;
   font-size: 15.5px;
   color: var(--ink-soft);
+  max-width: var(--measure);
 }
 
 /* A FAQ answer that carries a copy table needs the full row — a
@@ -1889,10 +1891,27 @@ li {
   font-size: 13.5px;
   color: var(--ink-mute);
 }
-.export-chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+/* Export figure ("Why use this one"): each format as a card — the chip plus
+   where the format goes — so the figure column carries content of its own
+   instead of a bare chip row beside the long prose column. */
+.export-target-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.export-target-list li {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border-radius: var(--radius, 10px);
+}
+.export-target {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-mute);
 }
 .export-chip {
   display: inline-flex;

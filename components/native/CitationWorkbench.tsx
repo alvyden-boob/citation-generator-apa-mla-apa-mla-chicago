@@ -776,7 +776,7 @@ export function CitationWorkbench({
           >
             <summary>{t.moreOptionsLabel}</summary>
           <div className="tc-fields">
-            <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
+            <h2 className="fields-heading">{t.manualFieldsHeading}</h2>
           <div className="field-grid">
             <div className="row-duo">
             <div>
@@ -1036,7 +1036,7 @@ export function CitationWorkbench({
         )}
           <details className="tc-more tc-export-more" open={list.length > 0 || undefined}>
             <summary>
-              <h3 className="list-heading">{t.listHeading}</h3>
+              <h2 className="list-heading">{t.listHeading}</h2>
             </summary>
           <div className="tc-export" role="region" aria-label={t.listHeading} data-capability="reference-list-export" data-operation="tool-spec" data-state={list.length ? "ready" : "empty"}>
             <div className="tc-export-main">

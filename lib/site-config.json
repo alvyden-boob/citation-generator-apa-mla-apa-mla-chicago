@@ -152,12 +152,170 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing — Free Citation Tools + Pro Supporter Plan ($4.99/month)",
+      "description": "Every citation tool on this site is free. Pro is an optional supporter plan at USD $4.99 per month with a 7-day free trial and a full refund guarantee that funds development and brings early previews and priority help.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "routeArchetype": "pricing",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/citation-machine-online/",
+      "contentKey": "citation-machine-online",
+      "title": "Free Online Citation Machine – APA, MLA & Chicago",
+      "description": "Free online citation machine for APA 7, MLA 9 and Chicago. Paste a URL, DOI, ISBN or title, get a formatted citation instantly — no signup, and you see what it assumed.",
+      "index": true,
+      "canonical": "/citation-machine-online/",
+      "navLabel": "Free Online Citation Machine",
+      "routeArchetype": "tool",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/how-to-cite/",
+      "contentKey": "how-to-cite",
+      "title": "How to Cite Sources: Beginner Guide (APA, MLA, Chicago)",
+      "description": "Learn how to cite sources step by step: what every citation needs, APA 7 vs MLA 9 vs Chicago examples for a website, book and journal, and in-text vs reference list.",
+      "index": true,
+      "canonical": "/how-to-cite/",
+      "navLabel": "How to Cite Sources",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/how-to-cite/youtube-video/",
+      "contentKey": "how-to-cite-youtube-video",
+      "title": "How to Cite a YouTube Video in APA, MLA & Chicago (Examples)",
+      "description": "How to cite a YouTube video in APA 7, MLA 9 and Chicago, with real worked examples and the fields to gather: channel, upload date, title and URL.",
+      "index": true,
+      "canonical": "/how-to-cite/youtube-video/",
+      "navLabel": "How to Cite a YouTube Video in APA, MLA & Chicago",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/how-to-cite/movie/",
+      "contentKey": "how-to-cite-movie",
+      "title": "How to Cite a Movie in MLA — Film Citations with Real Examples",
+      "description": "How to cite a movie in MLA 9, with real MLA examples for Citizen Kane, The Wizard of Oz and Parasite: core elements, timestamps, streaming vs theatrical.",
+      "index": true,
+      "canonical": "/how-to-cite/movie/",
+      "navLabel": "How to Cite a Movie in MLA",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/how-to-cite/news-article-citation/",
+      "contentKey": "how-to-cite-news-article-citation",
+      "title": "How to Cite a News Article in APA, MLA & Chicago (Examples)",
+      "description": "How to cite a newspaper article in APA 7, MLA 9 and Chicago, with a real worked example: print sections, online sources, and when it is a website citation.",
+      "index": true,
+      "canonical": "/how-to-cite/news-article-citation/",
+      "navLabel": "How to Cite a News Article in APA, MLA & Chicago",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/how-to-cite/thesis/",
+      "contentKey": "how-to-cite-thesis",
+      "title": "How to Cite a Thesis or Dissertation in APA, MLA & Chicago (Examples)",
+      "description": "How to cite a thesis or dissertation in APA 7, MLA 9 and Chicago, with real worked examples: degree type, university, ProQuest, published vs unpublished.",
+      "index": true,
+      "canonical": "/how-to-cite/thesis/",
+      "navLabel": "How to Cite a Thesis or Dissertation in APA, MLA & Chicago",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/how-to-cite/apa-access-date/",
+      "contentKey": "how-to-cite-apa-access-date",
+      "title": "Access Date in APA Citations: Rules and Exceptions",
+      "description": "When does an APA citation need an access date? Learn the APA 7 rule, the exceptions for changing content, the exact format, and how MLA and Chicago differ.",
+      "index": true,
+      "canonical": "/how-to-cite/apa-access-date/",
+      "navLabel": "Access Date in APA Citations",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/how-to-cite/mla-citation-structure/",
+      "contentKey": "how-to-cite-mla-citation-structure",
+      "title": "MLA Citation Structure: The 9 Core Elements in Order",
+      "description": "Learn the nine MLA core elements in order — author, title, container, publisher, date, location — and what to do when one is missing, with an example.",
+      "index": true,
+      "canonical": "/how-to-cite/mla-citation-structure/",
+      "navLabel": "MLA Citation Structure",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/ieee-citation-generator/",
+      "contentKey": "ieee-citation-generator",
+      "title": "IEEE Citation Generator — Free IEEE Style References",
+      "description": "Free IEEE citation generator: paste a URL, DOI, ISBN or title and get a paste-ready IEEE reference with its [1] in-text marker and real worked examples.",
+      "index": true,
+      "canonical": "/ieee-citation-generator/",
+      "navLabel": "IEEE Citation Generator",
+      "routeArchetype": "tool",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/harvard-citation-generator/",
+      "contentKey": "harvard-citation-generator",
+      "title": "Harvard Citation Generator — Free Harvard Style References",
+      "description": "Free Harvard citation generator: paste a URL, DOI, ISBN or title and get a paste-ready Harvard reference in the author-date format, with real examples.",
+      "index": true,
+      "canonical": "/harvard-citation-generator/",
+      "navLabel": "Harvard Citation Generator",
+      "routeArchetype": "tool",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-14"
     }
   ],
   "nav": [
     {
       "label": "Citation Generator",
       "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
     }
   ],
   "navGroups": [],
@@ -1148,6 +1306,35 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Free Online Citation Machine",
+          "href": "/citation-machine-online/"
+        },
+        {
+          "label": "IEEE Citation Generator",
+          "href": "/ieee-citation-generator/"
+        },
+        {
+          "label": "Harvard Citation Generator",
+          "href": "/harvard-citation-generator/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "How to Cite Sources",
+          "href": "/how-to-cite/"
+        },
+        {
+          "label": "How to Cite a Website",
+          "href": "/how-to-cite/website/"
         }
       ]
     },

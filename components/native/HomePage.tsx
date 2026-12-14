@@ -235,11 +235,20 @@ export default function HomePage({
                         </ul>
                       </div>
                       <figure className="split-media exports-figure">
-                        <div className="export-chip-row">
-                          <span className="export-chip">{t.exportFormatPlain}</span>
-                          <span className="export-chip">{t.exportFormatBibtex}</span>
-                          <span className="export-chip">{t.exportFormatCsljson}</span>
-                        </div>
+                        <ul className="export-target-list">
+                          <li>
+                            <span className="export-chip">{t.exportFormatPlain}</span>
+                            <span className="export-target">{t.exportTargetPlain}</span>
+                          </li>
+                          <li>
+                            <span className="export-chip">{t.exportFormatBibtex}</span>
+                            <span className="export-target">{t.exportTargetBibtex}</span>
+                          </li>
+                          <li>
+                            <span className="export-chip">{t.exportFormatCsljson}</span>
+                            <span className="export-target">{t.exportTargetCsljson}</span>
+                          </li>
+                        </ul>
                         <figcaption>{t.exportsFigureCaption}</figcaption>
                       </figure>
                     </div>
