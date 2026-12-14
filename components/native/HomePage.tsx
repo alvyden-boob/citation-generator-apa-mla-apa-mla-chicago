@@ -149,12 +149,11 @@ export default function HomePage({
                 );
               default:
                 return (
-                  /* The tool section owns the `tool` anchor (the `generator`
-                   content id belongs to this copy block's words); this copy
-                   block sits right below the tool, so it takes no second id. */
+                  /* The copy block below the tool carries the frozen
+                   `generator` anchor its internal links point at. */
                   <section
                     className="section generator-section"
-                    id={section.id === "generator" ? undefined : section.id}
+                    id={section.id}
                     key={section.id}
                   >
                     <h2 className="section-h2">{section.title}</h2>
