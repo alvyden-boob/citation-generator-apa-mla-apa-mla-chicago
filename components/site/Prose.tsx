@@ -8,7 +8,8 @@ import type { ReactNode } from "react";
 export function renderCopy(text: string): ReactNode {
   if (!text) return null;
   const parts: ReactNode[] = [];
-  const pattern = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([\s\S]+?)\*\*|\*([^*]+?)\*/g;
+  const pattern =
+    /\[([^\]]+)\]\(([^)\s]+)\)|\*\*\*([\s\S]+?)\*\*\*|\*\*([\s\S]+?)\*\*|\*([^*]+?)\*/g;
   let last = 0;
   let key = 0;
   let match: RegExpExecArray | null;
@@ -21,9 +22,15 @@ export function renderCopy(text: string): ReactNode {
         </a>,
       );
     } else if (match[3] !== undefined) {
-      parts.push(<strong key={key++}>{renderCopy(match[3])}</strong>);
+      parts.push(
+        <strong key={key++}>
+          <em>{renderCopy(match[3])}</em>
+        </strong>,
+      );
+    } else if (match[4] !== undefined) {
+      parts.push(<strong key={key++}>{renderCopy(match[4])}</strong>);
     } else {
-      parts.push(<em key={key++}>{renderCopy(match[4])}</em>);
+      parts.push(<em key={key++}>{renderCopy(match[5])}</em>);
     }
     last = match.index + match[0].length;
   }
