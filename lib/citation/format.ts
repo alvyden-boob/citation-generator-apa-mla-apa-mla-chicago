@@ -25,6 +25,13 @@ function initialsOf(given: string): string {
     .join(" ");
 }
 
+// APA: the author element closes with a period. Initials carry their own
+// ("Smith, J. M."); an organisation name with none gains one —
+// "World Health Organization. (2026, July 31). Heat and health."
+function withFullStop(name: string): string {
+  return name && !name.endsWith(".") ? `${name}.` : name;
+}
+
 // APA: family + initials — "Smith, J. M."
 export function authorsApa(authors: AuthorName[]): string {
   const names = authors.map((a) => {
@@ -178,8 +185,16 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
   const database = fields.database.trim();
 
   if (style === "apa") {
-    const y = sourceType === "newspaper" || sourceType === "youtube" ? apaDateOf(date, year) : year || ND;
-    const authorPart = authorsApa(authors);
+    // A typed full date is part of the reference for dated web pages too
+    // (APA 7: "World Health Organization. (2026, July 31). …"); sites without
+    // one keep the year alone, because apaDateOf falls back to the year.
+    const y =
+      sourceType === "newspaper" || sourceType === "youtube" || sourceType === "website"
+        ? apaDateOf(date, year)
+        : year || ND;
+    // withFullStop: the author element always ends in a period (APA 7) —
+    // "Lin, M." already does; "World Health Organization" gains one.
+    const authorPart = withFullStop(authorsApa(authors));
     if (sourceType === "book") {
       if (authorPart) {
         pushPlain(runs, `${authorPart} (${y}). `);
@@ -196,7 +211,7 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
       if (container) pushItalic(runs, container);
       pushPlain(runs, pages ? `, p. ${pages}. ` : ". ");
     } else if (sourceType === "youtube") {
-      const who = channel || authorPart;
+      const who = channel ? withFullStop(channel) : authorPart;
       if (who) pushPlain(runs, `${who} (${y}). `);
       else pushPlain(runs, `${title}. (${y}). `);
       pushItalic(runs, title);
@@ -277,7 +292,8 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
       const segs: string[] = [];
       if (volume) segs.push(`vol. ${volume}`);
       if (issue) segs.push(`no. ${issue}`);
-      if (year) segs.push(year);
+      // A web page's typed full date ("31 July 2026") outranks the bare year.
+      if (date || year) segs.push(date || year);
       if (pages) segs.push(`pp. ${pages}`);
       if (url) segs.push(url);
       pushPlain(runs, segs.length ? `${container ? ", " : " "}${segs.join(", ")}.` : ".");
@@ -315,7 +331,7 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
       // A bare source (an AI chat reply, a page with no container or year)
       // closes the quoted title with its full stop; anything after it takes
       // the comma before the next element.
-      const hasTail = Boolean(container || year);
+      const hasTail = Boolean(container || date || year);
       pushPlain(runs, `\u201C${title}${hasTail ? "," : "."}\u201D `);
       if (sourceType === "journal") {
         if (container) {
@@ -331,9 +347,9 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
         }
       } else if (container) {
         pushItalic(runs, container);
-        pushPlain(runs, `${year ? `, ${year}` : ""}.`);
-      } else if (year) {
-        pushPlain(runs, `${year}.`);
+        pushPlain(runs, `${date || year ? `, ${date || year}` : ""}.`);
+      } else if (date || year) {
+        pushPlain(runs, `${date || year}.`);
       }
     }
     appendUrl(runs, url);

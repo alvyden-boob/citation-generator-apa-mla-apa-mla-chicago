@@ -184,6 +184,24 @@ const primary = {
   contactNameLabel: "Your name (optional)",
   contactStatusInvalid: "Add your reply address and a message, then send it again.",
   contactPrivacyNote: "This form stores your message and your reply address so the owner can answer you. Nothing else is collected on this site.",
+
+  // Legal pages' sticky summary cards, one variant per page (privacy: the
+  // visitor's choices in short; terms: the accuracy boundary as a reminder
+  // beside the text). Terse on purpose — the sections carry the policy's
+  // own words.
+  legalAsideChoicesAria: "Your choices at a glance",
+  legalChoicesTitle: "Your choices",
+  legalChoicesFilesLabel: "Your files",
+  legalChoicesFilesValue: "never uploaded",
+  legalChoicesDeleteLabel: "Delete your list",
+  legalChoicesDeleteValue: "clear your browser's site data",
+  legalChoicesAskLabel: "Questions",
+  legalChoicesAskValue: "use the contact form",
+  legalAsideBoundaryAria: "Accuracy boundary",
+  legalBoundaryTitle: "Before you submit",
+  legalBoundaryCheck: "Check every field against your actual source before you submit.",
+  legalBoundaryChips: "The chip on each field says whether its value was found, assumed or typed by you.",
+  legalBoundaryLink: "Jump to the accuracy section",
   whyImageAlt: "A university reading room: the desks and open books this generator is built for",
   menuOpen: "Menu",
   menuClose: "Close",
@@ -194,6 +212,18 @@ const primary = {
   stylesImageAlt: "A shelf of style manuals: APA, MLA, Chicago, IEEE and Harvard side by side",
   heroBandAlt: "A study desk with books and notes open beside a laptop, ready for citing",
   closingCta: "Generate & add to list",
+
+  // Home figures: the page computes its own evidence from the engine — the
+  // fields table, one entry rendered in the three styles, the export formats.
+  fieldsTableCaption: "The five fields, one entry: a web page in APA 7",
+  fieldsTableColField: "Field",
+  fieldsTableColExample: "Example",
+  fieldsFigureCaption:
+    "The same fields the generator fills — and labels Found, Assumed or Typed — assembled into the APA 7 entry the WHO heat-and-health fact sheet produces.",
+  stylesFigureCaption:
+    "One source, three styles: the WHO heat-and-health fact sheet as the generator renders it in APA 7, MLA 9 and Chicago — italics and the in-text form included.",
+  exportsFigureCaption:
+    "The reference list exports in one click, from your browser: plain text for a document, BibTeX for LaTeX, CSL JSON for Zotero.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
