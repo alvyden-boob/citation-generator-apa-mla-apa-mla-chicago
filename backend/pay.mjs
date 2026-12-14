@@ -245,7 +245,7 @@ export async function handlePayApi(request, env, url) {
       keysBound: config.keysBound,
       mode: config.mode,
       project: env.SHIPSITE_PROJECT_ID,
-      products: env.WAFFO_PRODUCT_PRO ? [env.WAFFO_PRODUCT_PRO] : [],
+      products: env.WAFFO_PRODUCT_PRO ? { pro: env.WAFFO_PRODUCT_PRO } : {},
       tier: { id: "pro", amountUsd: TIERS.pro.amountUsd, trialDays: TIERS.pro.trialDays, currency: TIERS.pro.currency },
     });
   }
