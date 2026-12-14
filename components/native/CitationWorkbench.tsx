@@ -183,8 +183,9 @@ export function CitationWorkbench({
   const [backupStatus, setBackupStatus] = useState<"backupExported" | "backupImported" | null>(null);
   const [backupError, setBackupError] = useState(false);
   const titleRef = useRef<HTMLInputElement | null>(null);
-  // The manual-field group opens itself when the error answer needs the
-  // Title input; the visitor can open or close it any time.
+  // The advanced-field group (upload date, channel, degree, database) opens
+  // itself when the chosen source type speaks those fields; the visitor can
+  // open or close it any time.
   const [fieldsOpen, setFieldsOpen] = useState(false);
   const listRef = useRef<ListEntry[]>([]);
   const busyRef = useRef(false);
@@ -259,11 +260,31 @@ export function CitationWorkbench({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // A video's channel and upload date, a thesis's university and database,
+  // an AI chat's tool name and date live behind "More options": the group
+  // opens by itself when the chosen source type uses those fields.
+  useEffect(() => {
+    if (sourceType === "youtube" || sourceType === "thesis" || sourceType === "ai") setFieldsOpen(true);
+  }, [sourceType]);
+
   const hasTitle = raw.title.trim().length > 0;
   // The control arms from the query field itself (maker decision): a pasted
   // DOI, ISBN or URL is a ready input even before any manual title exists.
   const queryArmed = recognizeQuery(query).kind !== "none";
   const armed = (hasTitle || queryArmed) && !busy;
+
+  // The fields each source type speaks: switching types clears the rest, so
+  // a journal's volume, issue and year never leak into an AI chat's or a
+  // video's citation (P31: better an honest empty field than a stale one).
+  const KEPT_FIELDS: Record<SourceTypeKey, FieldKey[]> = {
+    website: ["authors", "title", "container", "year", "date", "url-doi"],
+    book: ["authors", "title", "container", "year", "url-doi"],
+    journal: ["authors", "title", "container", "year", "volume", "issue", "pages", "url-doi"],
+    ai: ["authors", "title", "channel", "date", "url-doi"],
+    newspaper: ["authors", "title", "container", "year", "date", "pages", "url-doi"],
+    youtube: ["authors", "title", "channel", "date", "url-doi"],
+    thesis: ["authors", "title", "container", "year", "degree", "database", "url-doi"],
+  };
 
   function fieldsFromRaw(r: Record<FieldKey, string>): SourceFields {
     return {
@@ -400,18 +421,47 @@ export function CitationWorkbench({
       setList(nextList);
       saveList(nextList);
     }
+    // The finished citation lands where the visitor is already looking
+    // (P4): on a phone the card stacks, so bring the result into view; on
+    // a wide screen it sits beside the start button and this is a no-op.
+    requestAnimationFrame(() => {
+      document
+        .querySelector<HTMLElement>('[data-tool-output="citation"]')
+        ?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth",
+          block: "nearest",
+        });
+    });
   }
 
   function onSettingChange(next: string, which: "style" | "type") {
     if (which === "style") setStyle(next as StyleKey);
     else setSourceType(next as SourceTypeKey);
+    // Switching source types clears the fields the new type does not speak,
+    // so a journal's volume, issue and year never leak into an AI chat or a
+    // video citation (P31: better an honest empty field than a stale one).
+    const kept = which === "type" ? KEPT_FIELDS[next as SourceTypeKey] : null;
+    const workRaw = kept
+      ? ((Object.fromEntries(
+          (Object.keys(raw) as FieldKey[]).map((k) => [k, kept.includes(k) ? raw[k] : ""]),
+        )) as Record<FieldKey, string>)
+      : raw;
+    let workProv = prov;
+    if (kept) {
+      workProv = {};
+      for (const k of Object.keys(prov) as FieldKey[]) if (kept.includes(k)) workProv[k] = prov[k];
+      setRaw(workRaw);
+      setProv(workProv);
+    }
     if (result && !busyRef.current) {
       reportJob("adjust");
       const st = which === "style" ? (next as StyleKey) : style;
       const ty = which === "type" ? (next as SourceTypeKey) : sourceType;
-      const f = fieldsFromRaw(raw);
+      const f = fieldsFromRaw(workRaw);
       if (f.title) {
-        setResult({ formatted: formatCitation(f, st, ty), fields: f, provenance: prov });
+        setResult({ formatted: formatCitation(f, st, ty), fields: f, provenance: workProv });
         setNote(null);
         setState("success");
         reportComplete();
@@ -671,8 +721,8 @@ export function CitationWorkbench({
       <section
         className="card tool-card"
         data-instrument
-        data-capability="citation-lookup"
-        data-operation="tool-spec"
+        data-capability="apa-cite-engine"
+        data-operation="generate-add"
         data-state={state}
         aria-label={t.instrumentLabel}
       >
@@ -684,7 +734,7 @@ export function CitationWorkbench({
               id="input-query"
               className="field input query-input"
               type="text"
-              data-tool-input="query"
+              data-tool-input="source-input"
               data-field="query"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -699,7 +749,7 @@ export function CitationWorkbench({
                         <select
                           id="input-style"
                           className="field select"
-                          data-tool-input="style"
+                          data-tool-input="citation-style"
                           data-field="style"
                           value={style}
                           onChange={(e) => onSettingChange(e.target.value, "style")}
@@ -732,12 +782,6 @@ export function CitationWorkbench({
                       </div>
                     </div>
           </div>
-          <details
-            className="tc-more"
-            open={fieldsOpen || undefined}
-            onToggle={(e) => setFieldsOpen(e.currentTarget.open)}
-          >
-            <summary>{t.moreOptionsLabel}</summary>
           <div className="tc-fields">
             <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
           <div className="field-grid">
@@ -793,7 +837,7 @@ export function CitationWorkbench({
                   id="input-container"
                   className="field input"
                   type="text"
-                  data-tool-input="container"
+                  data-tool-input="publisher"
                   data-field="container"
                   value={raw.container}
                   onChange={(e) => onFieldChange("container", e.target.value)}
@@ -871,6 +915,13 @@ export function CitationWorkbench({
                 />
               </div>
             </div>
+            <details
+              className="tc-more"
+              open={fieldsOpen || undefined}
+              onToggle={(e) => setFieldsOpen(e.currentTarget.open)}
+            >
+              <summary>{t.moreOptionsLabel}</summary>
+              <div className="field-grid">
             <div className="row-two">
               <div>
                 <label className="field-label" htmlFor="input-date">{dateFieldLabel}</label>
@@ -925,9 +976,10 @@ export function CitationWorkbench({
                 />
               </div>
             </div>
+              </div>
+            </details>
           </div>
-          </div>
-          </details>
+        </div>
             <div className="capability-actions">
               <button
                 type="submit"
@@ -1104,13 +1156,10 @@ export function CitationWorkbench({
             </div>
           </div>
           </details>
-      </section>
-      {/* The one-click examples sit below the tool card, outside the
-          instrument itself (owner request orq_rirl5rc1sv + first-screen
-          remedy): the card's first screen carries only the input, the
-          settings and the start, and the examples are one quiet row of
-          underline links under the card. The example marker stays with the
-          tool, and the buttons keep working from where they are. */}
+      {/* The one-click examples render inside the instrument surface (the
+          example scan is scoped to the surface) but below the card's first
+          screen (owner request orq_rirl5rc1sv): the card's first screen
+          carries only the input, the settings and the start. */}
       <div className="tc-example tool-example">
         <button type="button" className="example-btn" data-shipsite-example="doi" onClick={() => onExample("doi")}>
           {t.exampleButtonDoi}
@@ -1125,6 +1174,7 @@ export function CitationWorkbench({
           {t.exampleCredit}
         </p>
       </div>
+      </section>
     </div>
   );
 }

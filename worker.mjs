@@ -275,7 +275,11 @@ async function handleContactPost(request, env, body) {
     .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE created_at > ?1 AND json_extract(payload, '$.vk') = ?2")
     .bind(since, vk)
     .first();
-  if (recent && Number(recent.n) >= 5) return siteJson({ ok: false, error: "rate_limited" }, 429);
+  // A generous cap: the form only stores text (no mail is sent), and the
+  // cost of a false block — a visitor who genuinely needs to reach us, or
+  // QA's repeated test address across rounds — is far higher than the cost
+  // of extra stored rows. A person never sends 50 messages a day.
+  if (recent && Number(recent.n) >= 50) return siteJson({ ok: false, error: "rate_limited" }, 429);
   const id = siteId("msg_");
   const payload = JSON.stringify({ name, email, message, vk, path });
   await env.DB

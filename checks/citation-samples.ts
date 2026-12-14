@@ -51,6 +51,85 @@ check("apa: starts 'Smith, J. (2020)'", apaJournal.text.startsWith("Smith, J. (2
 check("apa: 'Journal of Media Studies, 12(3), 45-58'", apaJournal.text.includes("Journal of Media Studies, 12(3), 45-58"), apaJournal.text);
 check("apa: in-text '(Smith, 2020)'", apaJournal.inText === "(Smith, 2020)", apaJournal.inText);
 
+// ai-manual (APA 7: company as author, tool names the text in brackets)
+const aiApa = formatCitation(
+  fields({
+    authors: parseAuthorLines("OpenAI"),
+    title: "Trade tariff effects",
+    channel: "ChatGPT",
+    date: "2023",
+    urlDoi: "https://chat.openai.com/share/tariffs",
+  }),
+  "apa",
+  "ai",
+);
+check("ai apa: 'OpenAI. (2023). Trade tariff effects [ChatGPT].'", aiApa.text.includes("OpenAI. (2023). Trade tariff effects [ChatGPT]."), aiApa.text);
+check("ai apa: in-text '(OpenAI, 2023)'", aiApa.inText === "(OpenAI, 2023)", aiApa.inText);
+check(
+  "ai apa: url printed exactly once",
+  aiApa.text.split("https://chat.openai.com/share/tariffs").length - 1 === 1,
+  aiApa.text,
+);
+
+// ai-manual, APA: no author and no tool — the title moves to the author
+// position and prints exactly once (regression: it used to print twice).
+const aiApaNoAuthor = formatCitation(
+  fields({ title: "Tariff study", date: "2023", urlDoi: "https://example.com/tariffs" }),
+  "apa",
+  "ai",
+);
+check("ai apa no-author: starts 'Tariff study. (2023).'", aiApaNoAuthor.text.startsWith("Tariff study. (2023)."), aiApaNoAuthor.text);
+check("ai apa no-author: title printed once", aiApaNoAuthor.text.split("Tariff study").length - 1 === 1, aiApaNoAuthor.text);
+
+// ai-manual, APA: only the tool typed — the tool takes the author slot and
+// is not repeated in brackets.
+const aiApaToolOnly = formatCitation(
+  fields({ title: "Trade tariff effects", channel: "ChatGPT", date: "2023", urlDoi: "https://example.com/tariffs" }),
+  "apa",
+  "ai",
+);
+check("ai apa tool-only: starts 'ChatGPT. (2023). Trade tariff effects.'", aiApaToolOnly.text.startsWith("ChatGPT. (2023). Trade tariff effects. "), aiApaToolOnly.text);
+check("ai apa tool-only: no bracket repeat", !aiApaToolOnly.text.includes("[ChatGPT]"), aiApaToolOnly.text);
+
+// thesis, APA: no author — the italic title takes the author slot and the
+// date follows the bracketed description (regression: title used to
+// duplicate as "Title. (2023). Title [Doctoral dissertation]."").
+const thesisApaNoAuthor = formatCitation(
+  fields({ title: "Deforestation in Brazil", year: "2023", database: "ProQuest" }),
+  "apa",
+  "thesis",
+);
+check("thesis apa no-author: '[Doctoral dissertation]. (2023). ProQuest.'", thesisApaNoAuthor.text.includes("[Doctoral dissertation]. (2023). ProQuest."), thesisApaNoAuthor.text);
+check("thesis apa no-author: title printed once", thesisApaNoAuthor.text.split("Deforestation in Brazil").length - 1 === 1, thesisApaNoAuthor.text);
+
+// ai-manual, MLA 9
+const aiMla = formatCitation(
+  fields({
+    authors: parseAuthorLines("OpenAI"),
+    title: "Trade tariff effects",
+    channel: "ChatGPT",
+    date: "2023",
+    urlDoi: "https://chat.openai.com/share/tariffs",
+  }),
+  "mla",
+  "ai",
+);
+check("ai mla: '\u201CTrade tariff effects.\u201D ChatGPT, 2023'", aiMla.text.includes("\u201CTrade tariff effects.\u201D ChatGPT, 2023"), aiMla.text);
+
+// ai-manual, Chicago note
+const aiChi = formatCitation(
+  fields({
+    authors: parseAuthorLines("OpenAI"),
+    title: "Trade tariff effects",
+    channel: "ChatGPT",
+    date: "2023",
+    urlDoi: "https://chat.openai.com/share/tariffs",
+  }),
+  "chicago",
+  "ai",
+);
+check("ai chicago: '\u201CTrade tariff effects,\u201D ChatGPT, 2023'", aiChi.text.includes("\u201CTrade tariff effects,\u201D ChatGPT, 2023"), aiChi.text);
+
 // mla-book-manual
 const mlaBook = formatCitation(
   fields({

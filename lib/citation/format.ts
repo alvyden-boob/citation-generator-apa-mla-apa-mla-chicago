@@ -165,7 +165,10 @@ function harvardAvailable(runs: Run[], url: string): void {
 
 // APA's running date: "(2023, June 14)" from a typed "June 14, 2023".
 function apaDateOf(date: string, year: string): string {
-  const m = /^([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})$/.exec(date.trim());
+  const d = date.trim();
+  // A bare year typed into the date field ("2023") is still a date.
+  if (/^\d{4}$/.test(d)) return d;
+  const m = /^([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})$/.exec(d);
   return m ? `${m[3]}, ${m[1].replace(/\.$/, "")} ${m[2]}` : year || ND;
 }
 
@@ -189,7 +192,7 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
     // (APA 7: "World Health Organization. (2026, July 31). …"); sites without
     // one keep the year alone, because apaDateOf falls back to the year.
     const y =
-      sourceType === "newspaper" || sourceType === "youtube" || sourceType === "website"
+      sourceType === "newspaper" || sourceType === "youtube" || sourceType === "website" || sourceType === "ai"
         ? apaDateOf(date, year)
         : year || ND;
     // withFullStop: the author element always ends in a period (APA 7) —
@@ -220,12 +223,34 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
       pushPlain(runs, ". ");
     } else if (sourceType === "thesis") {
       if (authorPart) pushPlain(runs, `${authorPart} (${y}). `);
-      else pushPlain(runs, `${title}. (${y}). `);
+      // The italic title always follows (or leads when no author was
+      // identified — printed exactly once). With no author the title takes
+      // the author position, so APA 7 puts the date after the bracket.
       pushItalic(runs, title);
       pushPlain(runs, ` [${degree || "Doctoral dissertation"}${container ? `, ${container}` : ""}].`);
+      if (!authorPart) pushPlain(runs, ` (${y}).`);
       if (database) pushPlain(runs, ` ${database}.`);
+    } else if (sourceType === "ai") {
+      // APA 7: the company is the author and the tool names the generated
+      // text in brackets — OpenAI. (2023). Trade tariff effects [ChatGPT]. URL
+      const who = authorPart || (channel ? withFullStop(channel) : "");
+      if (who) pushPlain(runs, `${who} (${y}). `);
+      if (!who) {
+        // APA 7, no author and no tool typed: the title moves to the author
+        // position — Title. (2023). URL — printed exactly once.
+        pushPlain(runs, `${title}. (${y}). `);
+      } else if (authorPart && channel) {
+        // The bracket names the tool only when the tool is not already the
+        // author slot (an author-less entry with just a tool typed would
+        // otherwise read "ChatGPT. (2023). Title [ChatGPT].").
+        pushPlain(runs, `${title} [${channel}]. `);
+      } else {
+        pushPlain(runs, `${title}. `);
+      }
+      // The URL is appended once for every APA source by the shared
+      // appendUrl after this chain — calling it here printed it twice.
     } else {
-      // website, journal article, AI chatbot reply (unchanged APA behaviour)
+      // website and journal article (unchanged APA behaviour)
       if (authorPart) {
         pushPlain(runs, `${authorPart} (${y}). `);
         pushPlain(runs, `${title}. `);
@@ -282,8 +307,17 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
       segs.push(degree || "PhD dissertation");
       pushPlain(runs, `. ${segs.join(", ")}.`);
       appendUrl(runs, url);
+    } else if (sourceType === "ai") {
+      // MLA 9, simplified: OpenAI. "Trade tariff effects." ChatGPT, 2023, URL
+      if (authorPart) pushPlain(runs, `${authorPart}. `);
+      pushPlain(runs, `\u201C${title}.\u201D `);
+      const segs: string[] = [];
+      if (channel) segs.push(channel);
+      if (date || year) segs.push(date || year);
+      if (url) segs.push(url);
+      pushPlain(runs, segs.length ? `${segs.join(", ")}.` : ".");
     } else {
-      // website, journal article, AI chatbot reply (unchanged MLA behaviour)
+      // website and journal article (unchanged MLA behaviour)
       if (authorPart) pushPlain(runs, `${authorPart}. `);
       pushPlain(runs, `\u201C${title}.\u201D `);
       if (container) pushItalic(runs, container);
@@ -325,8 +359,18 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
       pushItalic(runs, title);
       const segs = [degree || "PhD dissertation", container, year].filter(Boolean);
       pushPlain(runs, segs.length ? `, ${segs.join(", ")}.` : ".");
+    } else if (sourceType === "ai") {
+      // Chicago note, simplified: OpenAI, "Trade tariff effects," ChatGPT,
+      // 2023, URL. The quoted title keeps its comma while elements follow.
+      if (natural) pushPlain(runs, `${natural}, `);
+      const tail: string[] = [];
+      if (channel) tail.push(channel);
+      if (date || year) tail.push(date || year);
+      if (url) tail.push(url);
+      pushPlain(runs, tail.length ? `\u201C${title},\u201D ` : `\u201C${title}.\u201D `);
+      pushPlain(runs, `${tail.join(", ")}.`);
     } else {
-      // website, journal article, AI chatbot reply (unchanged behaviour)
+      // website and journal article (unchanged behaviour)
       if (natural) pushPlain(runs, `${natural}, `);
       // A bare source (an AI chat reply, a page with no container or year)
       // closes the quoted title with its full stop; anything after it takes
@@ -487,7 +531,8 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
   const p1 = firstPage(pages);
   let inText = "";
   if (style === "apa") {
-    const y = year || ND;
+    // The in-text date follows the reference: a typed full date counts.
+    const y = apaDateOf(date, year);
     inText = fams ? `(${fams}, ${y})` : `(${shortenTitle(title)}, ${y})`;
   } else if (style === "mla") {
     inText = fams ? `(${fams}${p1 ? ` ${p1}` : ""})` : `("${shortenTitle(title)}"${p1 ? ` ${p1}` : ""})`;

@@ -1302,6 +1302,12 @@ select.field.select {
     "actions fields"
     "result export";
 }
+/* The reference-list/export block is a <details> without a grid area, so it
+   auto-placed into the first free cell and sat ABOVE the source input,
+   pushing the whole loop down the page (the after-run screen showed the
+   export panel first and the result below the fold). Pin it to the export
+   area: it sits beside the result and reads last. */
+.tc-export-more { grid-area: export; align-self: start; min-width: 0; }
 .tc-export { grid-template-columns: 1fr; gap: 8px; }
 
 /* JSON backup (owner request): export and import beside the list exports. */
@@ -1313,13 +1319,18 @@ select.field.select {
 .tc-export .capability-actions { grid-area: auto; }
 .export-controls {
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "label label" "select actions";
+  grid-template-areas: "label label" "select actions" "backup backup";
   gap: 4px 12px;
   align-items: center;
 }
 .export-controls .field-label { grid-area: label; }
 .export-controls .field.select { grid-area: select; }
 .export-controls .capability-actions { grid-area: actions; }
+/* The backup row must NOT share the "actions" cell: .backup-controls also
+   carries .capability-actions, and two items in one cell stack on top of
+   each other — the backup buttons then intercept every click meant for
+   "Export the list" (hit-test fails, download step times out). */
+.export-controls .backup-controls { grid-area: backup; justify-self: start; }
 .list-heading { margin: 0; }
 .export-block { max-height: 170px; overflow: auto; }
 .ref-entry { padding: 9px 12px; }
