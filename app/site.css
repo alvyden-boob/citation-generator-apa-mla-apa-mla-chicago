@@ -6,14 +6,20 @@
    spacing scale, one button family. */
 
 :root {
-  --edge-strong: #6e7d73;
-  --ink-soft: #3d4a42;
-  --ink-mute: #4a5a50;
-  --band: #e3e8df;
-  --chip: #eff2ec;
-  --paper: #fffdf9;
-  --amber-wash: #f7efd8;
-  --amber-deep: #5e4700;
+  /* The sheet's local tokens, restated on the recipe's dark green ground:
+     edges are steps of --line, inks are the light text steps, and --paper
+     is the recipe's cream index card with its own dark ink (--on-paper). */
+  --edge: #2e5044;
+  --edge-strong: #7b9a89;
+  --ink-soft: #c4c9bd;
+  --ink-mute: #9aa79e;
+  --band: #163429;
+  --chip: #24463b;
+  --paper: #f4f1e6;
+  --on-paper: #23312b;
+  --amber-wash: #332f26;
+  --amber-deep: #eebd63;
+  --annotation: #eebd63;
   /* One reading measure for every flow of body text on the site. */
   --measure: 660px;
 }
@@ -74,12 +80,49 @@ a.ss-secondary {
   color: var(--text, inherit);
 }
 
-a.ss-secondary:hover {
-  background: var(--chip, #eff2ec);
+a.ss-secondary:hover,
+a.ss-secondary:focus-visible {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface, #1b382f));
 }
 
-a.ss-secondary:focus-visible {
-  background: var(--chip, #eff2ec);
+/* The tool's primary button. The recipe draws .ss-primary with this same
+   fill and these same states; the site's components carry .btn-primary, so
+   the shape is stated here too, unlayered, keeping both in one look. */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: var(--accent);
+  color: var(--on-accent, #231703);
+  border: 0;
+  border-radius: var(--radius-control, 8px);
+  padding: 12px 24px;
+  font: inherit;
+  font-weight: 700;
+  min-height: 44px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary:hover:not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--accent) 88%, #000);
+}
+
+.btn-primary:active:not([aria-disabled="true"]) {
+  background: color-mix(in srgb, var(--accent) 76%, #000);
+}
+
+.btn-primary:focus-visible {
+  background: color-mix(in srgb, var(--accent) 88%, #000);
+}
+
+/* Content cards: one fill, one step above the page ground, the recipe's
+   own line on the edge; each card carries its own layout below. */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 10px);
 }
 
 /* Links inside frozen reading copy are underlined, so they never rely
@@ -97,7 +140,7 @@ summary:focus-visible {
 }
 
 ::placeholder {
-  color: #66756b;
+  color: #93a79b;
   opacity: 1;
 }
 
@@ -115,7 +158,7 @@ summary:focus-visible {
   transition: transform 120ms ease-out;
   z-index: 60;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent, #231703);
   padding: 10px 16px;
   border-radius: var(--radius-control, 6px);
   font: 600 15px var(--font-body, sans-serif);
@@ -221,11 +264,11 @@ a.btn-outline {
 
 .btn-outline:hover {
   border-color: var(--accent);
-  background: rgba(29, 106, 80, 0.07);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .btn-outline:active {
-  background: rgba(29, 106, 80, 0.14);
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .btn-ghost {
@@ -243,7 +286,7 @@ a.btn-outline {
 
 .btn-ghost:hover {
   border-color: var(--accent);
-  background: rgba(29, 106, 80, 0.07);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .btn-quiet {
@@ -260,7 +303,7 @@ a.btn-outline {
 }
 
 .btn-quiet:hover {
-  color: #155540;
+  color: #f0b452;
 }
 
 /* ---------- fields (recipe owns shape; this fixes edge contrast) ---------- */
@@ -269,7 +312,8 @@ a.btn-outline {
 .field.select,
 .field.textarea {
   border-color: var(--edge-strong);
-  background: var(--paper);
+  background: var(--surface-alt);
+  color: var(--text);
   width: 100%;
   font-size: 16px;
   line-height: 1.45;
@@ -282,7 +326,7 @@ textarea.field.textarea {
 
 select.field.select {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231D6A50' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23c4c9bd' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   padding-right: 38px;
@@ -386,7 +430,7 @@ select.field.select {
   display: block;
   height: 6px;
   border-radius: 3px;
-  background: #dfe5dd;
+  background: var(--surface-alt);
   overflow: hidden;
 }
 
@@ -549,7 +593,7 @@ select.field.select {
 }
 
 .prov-manual .prov-label {
-  color: #56685c;
+  color: var(--ink-soft);
 }
 
 /* ---------- reference list card ---------- */
@@ -647,6 +691,7 @@ select.field.select {
 .export-block {
   margin: 0;
   background: var(--paper);
+  color: var(--on-paper, var(--text));
   border: 1px solid var(--edge-strong);
   border-radius: var(--radius-control, 6px);
   padding: 12px;
@@ -670,6 +715,7 @@ select.field.select {
 
 .ref-entry {
   background: var(--paper);
+  color: var(--on-paper, var(--text));
   border-radius: var(--radius-control, 6px);
   padding: 10px 12px;
 }
@@ -790,10 +836,23 @@ select.field.select {
 
 /* Each point scans as its own small card: the bold phrase is the line the
    eye lands on, the rest of the sentence sits below it. */
+/* Plain list, not cards: the why points read as prose in the split column,
+   so three sections in a row do not all render card grids. */
 .why-points li {
-  background: var(--surface);
-  border-radius: var(--radius-card, 10px);
-  padding: 14px 16px;
+  background: transparent;
+  border-radius: 0;
+  padding: 0 0 0 20px;
+  position: relative;
+}
+.why-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--amber-deep);
 }
 
 .why-point-title {
@@ -1017,7 +1076,7 @@ select.field.select {
 }
 
 .btn-quiet:hover {
-  color: #155540;
+  color: #f0b452;
 }
 
 .btn-quiet:focus-visible,
@@ -1059,7 +1118,7 @@ select.field.select {
   .menu-panel {
     display: block; position: absolute; top: 100%; left: 0; right: 0; z-index: 70;
     background: var(--surface); border-top: 1px solid var(--edge);
-    box-shadow: 0 16px 32px rgba(22, 36, 30, 0.16);
+    box-shadow: 0 16px 32px rgba(4, 12, 9, 0.55);
     padding: 10px clamp(16px, 4vw, 32px) 18px;
   }
   .menu-list { list-style: none; margin: 0; padding: 0; }
@@ -1096,7 +1155,7 @@ select.field.select {
 .field-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 10px; }
 .field-grid > * { grid-column: 1 / -1; }
 .tool-progress, .tool-error, .citation-result { grid-area: result; margin-top: 0; }
-.citation-result { background: var(--paper, var(--surface)); border-left: 3px solid var(--accent); }
+.citation-result { background: var(--paper, var(--surface)); color: var(--on-paper, var(--text)); border-left: 3px solid var(--accent); }
 .tc-export {
   grid-area: export; display: grid; gap: 10px 24px;
   grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); padding-top: 2px;
@@ -1119,8 +1178,8 @@ select.field.select {
 .result-heading { margin: 0 0 4px; }
 .citation-full { font-size: 14.5px; line-height: 1.45; margin: 0 0 6px; }
 .citation-in-text { font-size: 13.5px; margin: 2px 0; }
-.prov-heading { margin: 0 0 6px; font-size: 12px; }
-.prov-chip { padding: 3px 7px; font-size: 11.5px; }
+.prov-heading { margin: 0 0 6px; font-size: 13px; }
+.prov-chip { padding: 3px 7px; font-size: 13px; }
 .list-heading { font-size: 14px; }
 .export-controls .field-label { font-size: 13px; }
 .export-status { font-size: 13px; }
@@ -1206,18 +1265,18 @@ select.field.select {
    label must still read at AA contrast). Hover and active hold the quiet
    fill instead of deepening into the ready state. */
 .generate-btn[data-ready="false"] {
-  background: #1c624a;
-  color: #f4faf7;
+  background: color-mix(in srgb, var(--accent) 30%, var(--surface));
+  color: var(--text);
   cursor: pointer;
 }
 /* Hover must always read as hover (owner request orq_rpuj77bqz1): the quiet
    not-ready state deepens clearly on hover and darker still on press, and an
    inset ring marks hover in the ready state too. */
 .generate-btn[data-ready="false"]:hover {
-  background: #0e4433;
+  background: color-mix(in srgb, var(--accent) 44%, var(--surface));
 }
 .generate-btn[data-ready="false"]:active {
-  background: #093222;
+  background: color-mix(in srgb, var(--accent) 56%, var(--surface));
 }
 .generate-btn:hover {
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22);
@@ -1690,13 +1749,13 @@ li {
 .hero-transparency { margin: -8px 0 0; }
 .hero-transparency-line { margin: 0 0 8px; max-width: var(--measure); font-size: 15px; color: var(--ink-soft); }
 .hero-prov-badges { display: flex; flex-wrap: wrap; gap: 8px; }
-.hero-prov-badges .prov-note { color: var(--ink-soft); font-size: 12.5px; }
-.hero-prov-badges .prov-chip { padding: 3px 9px; font-size: 12.5px; }
+.hero-prov-badges .prov-note { color: var(--ink-soft); font-size: 13px; }
+.hero-prov-badges .prov-chip { padding: 3px 9px; font-size: 13px; }
 
 /* Owner request orq_re36hul97p: a Title the lookup could not read stays
    empty and shows its "assumed" chip beside the field label, so the
    visitor knows to type it. */
-.field-label .prov-chip { margin-left: 8px; padding: 2px 8px; font-size: 12px; }
+.field-label .prov-chip { margin-left: 8px; padding: 2px 8px; font-size: 13px; }
 .field-label .field-prov-chip { vertical-align: middle; }
 
 
@@ -1722,6 +1781,7 @@ li {
   border-collapse: collapse;
   font-size: 15px;
   background: var(--paper);
+  color: var(--on-paper, var(--text));
   border: 1px solid var(--band);
 }
 .fields-table caption {
@@ -1729,7 +1789,9 @@ li {
   text-align: left;
   font-weight: 700;
   font-size: 14px;
-  color: var(--ink-soft);
+  /* The caption paints inside the table's cream fill, so it takes the
+     on-paper ink like the cells — not the light ink the dark ground uses. */
+  color: var(--on-paper, var(--text));
   padding: 0 0 8px;
 }
 .fields-table th,
@@ -1742,12 +1804,12 @@ li {
 .fields-table thead th {
   background: var(--chip);
   font-size: 13.5px;
-  color: var(--ink-mute);
+  color: var(--ink-soft);
 }
 .fields-table tbody th[scope="row"] {
   width: 112px;
   font-weight: 600;
-  color: var(--ink-soft);
+  color: var(--on-paper);
   white-space: nowrap;
 }
 .fields-table td {
@@ -1757,4 +1819,94 @@ li {
   margin-top: 8px;
   font-size: 13.5px;
   color: var(--ink-mute);
+}
+
+/* Split rows (home composition): a prose column beside a figure the page
+   computes itself from the engine — the fields table ("Cite a source"), one
+   entry rendered in the three styles, the export formats. No stock photos
+   below the tool: every picture below it is the product's own output. */
+.split-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px 40px;
+  align-items: start;
+}
+.split-row.flip {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.split-row.flip .split-media {
+  order: -1;
+}
+.split-prose {
+  min-width: 0;
+}
+.split-media {
+  min-width: 0;
+  margin: 0;
+}
+.split-media.fields-figure {
+  margin: 0;
+  max-width: none;
+}
+.split-media figcaption {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--ink-mute);
+}
+.style-cite-cards {
+  display: grid;
+  gap: 14px;
+}
+.style-cite-cards .cite-card {
+  padding: 14px 16px;
+  background: var(--surface);
+  /* One tone step from the band, no outline: cards read by their fill. */
+  border-radius: var(--radius, 10px);
+}
+.style-cite-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.style-cite-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  /* The cite cards sit on the dark band section; the page's dark text ink
+     would vanish on their dark surface fill, so they take the section's
+     light ink (same as .style-card p). */
+  color: var(--ink-soft);
+}
+.style-cite-intext {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-mute);
+}
+.export-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.export-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 1px solid var(--edge-strong);
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+@media (max-width: 880px) {
+  .split-row,
+  .split-row.flip {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .split-row .split-media {
+    order: 2;
+  }
 }
