@@ -1328,6 +1328,7 @@ select.field.select {
 .cite-entry p {
   max-width: var(--measure);
 }
+.style-card p + p,
 .cite-entry p + p {
   margin-top: 8px;
 }
@@ -1338,6 +1339,15 @@ select.field.select {
 /* Section bodies that carry several paragraphs and a bullet list
    (renderCopyBlocks): each block keeps the reading measure, and consecutive
    blocks get a visible gap from the spacing scale. */
+.legal-body > p + p,
+.legal-body > p + ul,
+.legal-body > ul + p,
+.legal-body > ul + ul,
+.legal-body > p + .ss-scroll,
+.legal-body > .ss-scroll + p,
+.legal-body > ul + .ss-scroll,
+.legal-body > .ss-scroll + ul,
+.legal-body > .ss-scroll + .ss-scroll,
 .guide-section .section-body > p + p,
 .guide-section .section-body > p + ul,
 .guide-section .section-body > ul + p,
@@ -1379,6 +1389,18 @@ select.field.select {
   vertical-align: top;
   padding: 10px 14px;
   border-bottom: 1px solid var(--edge, #c9cec4);
+  /* Long unbreakable strings (a full fact-sheet URL, a DOI) set the table's
+     min-content width past its container and pushed 11 elements past the
+     viewport; cells may break anywhere so the table fits its wrapper. */
+  overflow-wrap: anywhere;
+}
+
+/* The label column holds the field names ("Site name"); on a 390px screen
+   the value column squeezed it to 84px and broke a term across two lines.
+   The first column keeps room for its longest term on one line. */
+.copy-table th:first-child,
+.copy-table td:first-child {
+  min-width: 112px;
 }
 
 .copy-table th {
