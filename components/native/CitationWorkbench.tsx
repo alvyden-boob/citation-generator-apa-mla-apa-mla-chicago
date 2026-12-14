@@ -183,6 +183,7 @@ export function CitationWorkbench({
   const [backupStatus, setBackupStatus] = useState<"backupExported" | "backupImported" | null>(null);
   const [backupError, setBackupError] = useState(false);
   const titleRef = useRef<HTMLInputElement | null>(null);
+  const rootRef = useRef<HTMLElement | null>(null);
   // The manual-field group opens itself when the error answer needs the
   // Title input; the visitor can open or close it any time.
   const [fieldsOpen, setFieldsOpen] = useState(false);
@@ -282,6 +283,37 @@ export function CitationWorkbench({
     };
   }
 
+  const STYLE_KEYS: StyleKey[] = ["apa", "mla", "chicago", "ieee", "harvard"];
+  const SOURCE_TYPE_KEYS: SourceTypeKey[] = ["website", "book", "journal", "ai", "newspaper", "youtube", "thesis"];
+
+  // A value typed or bound before React hydrated (a fast visitor, a probe)
+  // fires no controlled onChange, so the state stays empty while the DOM
+  // holds the text. At press time the DOM is the source of truth: every
+  // non-empty [data-tool-input] value is merged over the state before the
+  // lookup or the validation reads anything, and the merged values are
+  // committed back so the fields show exactly what was used.
+  function reconcileFromDom(): { raw: Record<FieldKey, string>; style: StyleKey; sourceType: SourceTypeKey } {
+    let mergedRaw = { ...raw };
+    let mergedStyle = style;
+    let mergedSourceType = sourceType;
+    rootRef.current?.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-tool-input]").forEach((el) => {
+      const key = el.getAttribute("data-field");
+      const value = typeof el.value === "string" ? el.value : "";
+      if (!key || !value.trim()) return;
+      if (key === "style") {
+        if (STYLE_KEYS.includes(value as StyleKey)) mergedStyle = value as StyleKey;
+      } else if (key === "source-type") {
+        if (SOURCE_TYPE_KEYS.includes(value as SourceTypeKey)) mergedSourceType = value as SourceTypeKey;
+      } else if ((FIELD_KEYS as string[]).includes(key)) {
+        mergedRaw = { ...mergedRaw, [key]: value };
+      }
+    });
+    setRaw(mergedRaw);
+    setStyle(mergedStyle);
+    setSourceType(mergedSourceType);
+    return { raw: mergedRaw, style: mergedStyle, sourceType: mergedSourceType };
+  }
+
   function onFieldChange(k: FieldKey, value: string) {
     setRaw((prev) => ({ ...prev, [k]: value }));
     if (k === "title") setState((s) => (s === "error" ? "empty" : s));
@@ -304,6 +336,10 @@ export function CitationWorkbench({
     if (busyRef.current) return;
     reportAttemptStart();
     setNote(null);
+    // Reconcile before anything reads the fields (see reconcileFromDom):
+    // values bound before hydration exist only in the DOM, and the D01
+    // lookup-then-validate order below must see them.
+    const cur = reconcileFromDom();
     const queryText = overrideQuery ?? query;
     // D01: the lookup runs before any validation — a pasted DOI, URL, ISBN or
     // title exists precisely to fill the fields, so it gets its chance first.
@@ -321,10 +357,10 @@ export function CitationWorkbench({
       busyRef.current = false;
       setBusy(false);
     }
-    const nextRaw = { ...raw };
+    const nextRaw = { ...cur.raw };
     const nextProv: FieldProvenance = { ...prov };
     const lf = lookup.fields;
-    const wasEmpty = (k: FieldKey) => !raw[k].trim();
+    const wasEmpty = (k: FieldKey) => !cur.raw[k].trim();
     const mark = (k: FieldKey) => {
       const p = lookup.provenance[k];
       if (p) nextProv[k] = p;
@@ -386,12 +422,12 @@ export function CitationWorkbench({
       return;
     }
     const entryFields = fieldsFromRaw(nextRaw);
-    const formatted = formatCitation(entryFields, style, sourceType);
+    const formatted = formatCitation(entryFields, cur.style, cur.sourceType);
     setResult({ formatted, fields: entryFields, provenance: nextProv });
     setState("success");
     reportComplete();
     setNote(lookup.noteKey);
-    const candidate = newListEntry({ style, sourceType, fields: entryFields, provenance: nextProv });
+    const candidate = newListEntry({ style: cur.style, sourceType: cur.sourceType, fields: entryFields, provenance: nextProv });
     if (listRef.current.some((e) => sameSource(e, candidate))) {
       setNote("noteAlreadyListed");
     } else {
@@ -669,6 +705,7 @@ export function CitationWorkbench({
   return (
     <div className="tool-grid">
       <section
+        ref={rootRef}
         className="card tool-card"
         data-instrument
         data-capability="citation-lookup"
@@ -699,7 +736,7 @@ export function CitationWorkbench({
                         <select
                           id="input-style"
                           className="field select"
-                          data-tool-input="style"
+                          data-tool-input="citation-style"
                           data-field="style"
                           value={style}
                           onChange={(e) => onSettingChange(e.target.value, "style")}
@@ -793,7 +830,7 @@ export function CitationWorkbench({
                   id="input-container"
                   className="field input"
                   type="text"
-                  data-tool-input="container"
+                  data-tool-input="publisher"
                   data-field="container"
                   value={raw.container}
                   onChange={(e) => onFieldChange("container", e.target.value)}
