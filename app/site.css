@@ -32,6 +32,56 @@ a {
   color: var(--accent);
 }
 
+/* The checkout and billing-portal controls are anchors carrying the kit's
+   button classes (.ss-primary / .ss-secondary). The kit's rules sit in
+   @layer components, and this sheet's unlayered link resets beat them, so
+   on /pricing the two buttons read as plain text links. State the button
+   shape again here, unlayered: only .ss-primary/.ss-secondary change, no
+   other link, and no layout or position moves. */
+a.ss-primary,
+a.ss-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs, 8px);
+  box-sizing: border-box;
+  min-block-size: var(--ss-control, 40px);
+  padding-block: var(--space-3xs, 6px);
+  padding-inline: var(--space-m, 16px);
+  border-radius: var(--radius-control, 8px);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+a.ss-primary {
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+}
+
+a.ss-primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, #000);
+}
+
+a.ss-primary:focus-visible {
+  background: color-mix(in srgb, var(--accent) 88%, #000);
+}
+
+a.ss-secondary {
+  border: 1px solid var(--edge-strong, #6e7d73);
+  background: var(--surface, var(--paper));
+  color: var(--text, inherit);
+}
+
+a.ss-secondary:hover {
+  background: var(--chip, #eff2ec);
+}
+
+a.ss-secondary:focus-visible {
+  background: var(--chip, #eff2ec);
+}
+
 /* Links inside frozen reading copy are underlined, so they never rely
    on colour alone to stand apart from the prose around them. */
 .copy-link {
