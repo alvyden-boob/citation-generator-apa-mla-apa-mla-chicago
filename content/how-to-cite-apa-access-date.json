@@ -1,6 +1,6 @@
 {
-  "title": "Access Date in APA Citations: Rules and Exceptions",
-  "description": "When does an APA citation need an access date? Learn the APA 7 rule, the exceptions for changing content, the exact format, and how MLA and Chicago differ.",
+  "title": "APA Access Date: When to Add a Retrieval Date (APA 7)",
+  "description": "When does an APA citation need an access date? The APA 7 rule, the one exception, the exact format, and MLA vs Chicago — with a filled-in example.",
   "h1": "Does an APA Citation Need an Access Date? Rules and Exceptions",
   "heroText": "In APA 7, the date you visited a page almost never belongs in your citation. A normal web page — a news article, a blog post, a journal article online — needs only its publication date and URL, because that content is stable and archived. The access date, which APA calls a retrieval date, appears in exactly one situation: when the page is designed to change over time and has no archived version. This guide walks through that rule, its exceptions, the exact wording, the three ways students most often get it wrong, and how MLA and Chicago treat the same question differently.",
   "ctas": [
@@ -102,7 +102,7 @@
         },
         {
           "title": "Formatting it inside the URL",
-          "body": "Wrong: ...Retrieved from https://cityhealth.gov/aqi-liveRetrieved June 14, 2023\n\nRight: the retrieval phrase precedes the URL as its own element, and the URL ends the entry untouched: Retrieved June 14, 2023, from https://cityhealth.gov/aqi-live"
+          "body": "Wrong: ...Retrieved from https://countywater.gov/reservoir-levels Retrieved June 14, 2023\n\nRight: the retrieval phrase precedes the URL as its own element, and the URL ends the entry untouched: County Water Authority. (n.d.). Reservoir levels: Live readings. Retrieved June 14, 2023, from https://countywater.gov/reservoir-levels"
         }
       ]
     },
