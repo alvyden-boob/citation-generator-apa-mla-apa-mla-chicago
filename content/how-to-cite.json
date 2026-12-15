@@ -103,7 +103,7 @@
         },
         {
           "title": "Step 4: Place the in-text citation and build the reference list",
-          "body": "As you write, drop the short in-text form (the next section shows each style's) wherever a borrowed idea appears, and collect the full entries into one list at the end. Sort the list alphabetically by the first element of each entry, apply the style's hanging indent, and check every in-text citation has a matching entry and the reverse. If you would rather not format each entry by hand, the [citation generator](/) builds both the in-text form and the list entry from a URL, a DOI or an ISBN."
+          "body": "As you write, drop the short in-text form (the next section shows each style's) wherever a borrowed idea appears, and collect the full entries into one list at the end. Sort the list alphabetically by the first element of each entry, apply the style's hanging indent, and check every in-text citation has a matching entry and the reverse. If you would rather not format each entry by hand, the [citation generator](/) builds both the in-text form and the list entry from a URL, a DOI or an ISBN. Citing a book? The [book citation generator](/book-citation-generator/) takes an ISBN straight to a finished entry."
         }
       ]
     },
