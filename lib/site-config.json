@@ -841,7 +841,7 @@
   }
 ],
   "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Turn a pasted URL, DOI, ISBN or partial title into a paste-ready APA 7, MLA 9 or Chicago citation, filling fields by keyless public lookup with manual-entry fallback and showing found vs missing fields."],"requiresAuth":false,"requiresBilling":false},
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "freeFirstLaunch": null,
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "c833fd6eeed04f516d88de211573dd37ac6d1032221d05e77edee0aa98a9d68e",

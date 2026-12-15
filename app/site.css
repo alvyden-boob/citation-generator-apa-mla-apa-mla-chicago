@@ -5,15 +5,65 @@
    surface and every state the recipe does not draw. One container, one
    spacing scale, one button family. */
 
+/* The site's own layer on the recipe tokens (components/native/
+   recipe-styles.ts): the reading-room green and brass palette, restated so
+   every rule in this sheet resolves even where the recipe link loads after
+   it. Old palette names (edge, band, chip, amber) keep their names and take
+   the new values, so no page's classes lose their styles. */
 :root {
-  --edge-strong: #6e7d73;
-  --ink-soft: #3d4a42;
-  --ink-mute: #4a5a50;
-  --band: #e3e8df;
-  --chip: #eff2ec;
-  --paper: #fffdf9;
-  --amber-wash: #f7efd8;
-  --amber-deep: #5e4700;
+  --background: #f0efe9;
+  --surface: #ffffff;
+  --text: #1c2a24;
+  --accent: #1e6b52;
+  --accent-deep: #14503d;
+  --on-accent: #ffffff;
+  --brass: #b3862c;
+  --brass-ink: #4a3a12;
+  --line: #d8d6cd;
+  --edge: var(--line);
+  --edge-strong: #6f7a72;
+  --ink-soft: #33443c;
+  --ink-mute: #52655b;
+  --text-muted: #52655b;
+  --band: #e9e6dc;
+  --chip: #f1efe6;
+  --paper: #ffffff;
+  --surface-alt: #f7f6f2;
+  --field-ground: #f7f6f2;
+  --amber-wash: #f5edda;
+  --amber-deep: #4a3a12;
+  --accent-ink: #14503d;
+  --accent-soft: #e2ebe5;
+  --accent-line: #b9cdc2;
+  --secondary: #b3862c;
+  --secondary-ink: #4a3a12;
+  --secondary-soft: #f5edda;
+  --secondary-line: #d9c79e;
+  --ok: #1e6b52;
+  --ok-ink: #14503d;
+  --ok-soft: #e2ebe5;
+  --ok-line: #b9cdc2;
+  --warn: #b3862c;
+  --warn-ink: #4a3a12;
+  --warn-soft: #f5edda;
+  --warn-line: #d9c79e;
+  --bad: #a63a2a;
+  --bad-ink: #8a2e1d;
+  --bad-soft: #f7e6e1;
+  --bad-line: #e3c4bb;
+  --radius: 10px;
+  --radius-ctrl: 6px;
+  --radius-control: var(--radius-ctrl);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body: "Public Sans", "Segoe UI", sans-serif;
+  --type-display: clamp(2.125rem, 1.6rem + 1.8vw, 2.75rem);
+  --type-title: 1.5rem;
+  --type-heading: 1.25rem;
+  --type-lead: 1.125rem;
+  --space-related: 16px;
+  --space-group: 24px;
+  --space-section: 64px;
   /* One reading measure for every flow of body text on the site. */
   --measure: 660px;
 }
@@ -1742,3 +1792,78 @@ li {
   font-size: 13.5px;
   color: var(--ink-mute);
 }
+
+/* ---------- site-owned recipe classes ----------
+   The recipe sheet (components/native/recipe-styles.ts) now ships the ss-*
+   controls; these are the same looks under the class names the pages were
+   built with, restated in the reading-room palette. Site-owned since the
+   recipe change. */
+
+.tint {
+  background: var(--accent-soft);
+  border-radius: var(--radius-ctrl);
+  padding: 0.1em 0.35em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+
+.card--amber {
+  background: var(--amber-wash);
+  border-color: var(--secondary-line);
+}
+
+.label-found,
+.label-assumed {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font: 600 12.5px/1.6 var(--font-body, sans-serif);
+  vertical-align: 1px;
+}
+
+.label-found { background: var(--accent); color: var(--on-accent); }
+.label-assumed { background: var(--brass); color: var(--brass-ink); }
+
+.field {
+  background: var(--field-ground);
+  border: 1px solid var(--edge-strong);
+  border-radius: var(--radius-ctrl);
+  color: var(--text);
+  min-height: 44px;
+}
+
+.field:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.btn-primary,
+.btn-outline {
+  font: 600 15.5px/1.2 var(--font-body, sans-serif);
+  border-radius: var(--radius);
+  min-height: 44px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+}
+
+.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn-primary:active { background: #0f4030; border-color: #0f4030; }
+.btn-primary:disabled,
+.btn-primary[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--edge-strong);
+}
+
+.btn-outline:hover { border-color: var(--accent); color: var(--accent-deep); background: var(--surface); }
+.btn-outline:active { border-color: var(--accent-deep); background: var(--accent-soft); }
