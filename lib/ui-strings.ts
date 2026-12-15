@@ -126,6 +126,10 @@ const primary = {
   heroPhotoAlt: "A student working through notes at a library desk, books within reach",
   accuracyImageAlt: "Open books and checked notes on a desk — the entry-by-entry review this section describes",
   errorTitleMissing: "Add a title — it is the one field every citation needs. Type it in the highlighted field and generate again.",
+  // D01: the lookup ran on something it could not read (or nothing came back
+  // with a title), so the answer names both ways out: a readable link or a
+  // typed title (frozen acceptance sample "lookup-error").
+  errorLookupNoTitle: "Paste a link we can look up, or fill in at least a title — a URL, DOI or ISBN gives the verified fields; otherwise type the title yourself.",
   noteNoDoiRecord: "Crossref has no record for this DOI, so the citation uses the DOI as you pasted it, marked assumed below.",
   noteNoIsbnRecord: "No Open Library record for this ISBN — check the number, or fill the details by hand.",
   noteFromAddress: "Filled from the address only — check the page itself and correct anything below.",
@@ -192,6 +196,9 @@ const primary = {
   closingLine: "The next source on your list is one paste away.",
   stepsImageAlt: "Step-by-step cards: paste a source, check the details, generate, add to your list",
   stylesImageAlt: "A shelf of style manuals: APA, MLA, Chicago, IEEE and Harvard side by side",
+  stylesSampleNote: "Every card cites the same book — Hilary Mantel's Wolf Hall — through this generator's own formatter, so the three styles compare at a glance.",
+  stylesSampleInTextLabel: "In-text:",
+  whyFigureCaption: "Sources open, laptop on: the reference list this generator builds stays in this browser, not on a server.",
   heroBandAlt: "A study desk with books and notes open beside a laptop, ready for citing",
   closingCta: "Generate & add to list",
 } satisfies Record<string, string>;

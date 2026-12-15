@@ -19,6 +19,7 @@ const styleByRoute: Record<string, StyleKey> = {
 // engine's ISBN lookup covers it); every other page in the family keeps the
 // workbench's own "journal" default.
 const sourceTypeByRoute: Record<string, SourceTypeKey> = {
+  "/apa-website-citation-generator/": "website",
   "/book-citation-generator/": "book",
 };
 

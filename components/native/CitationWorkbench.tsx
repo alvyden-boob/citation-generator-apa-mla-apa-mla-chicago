@@ -378,14 +378,18 @@ export function CitationWorkbench({
     // is what asks the visitor to type one.
     if (!nextRaw.title.trim()) {
       setResult(null);
-      setNote("errorTitleMissing");
+      // A query the recogniser ran on but that gave no title points at both
+      // remedies (readable link or typed title); a blank query asks for the
+      // title alone (D01).
+      const noteKey = queryText.trim() ? "errorLookupNoTitle" : "errorTitleMissing";
+      setNote(noteKey);
       setState("error");
       reportError("missing_title");
       // The answer opens the field group and sits directly under the Title
       // input it names (owner request): message and field share one glance,
       // and the field highlights as the thing to fix.
       setFieldsOpen(true);
-      titleRef.current?.focus();
+      if (noteKey === "errorTitleMissing") titleRef.current?.focus();
       return;
     }
     const entryFields = fieldsFromRaw(nextRaw);
@@ -674,7 +678,7 @@ export function CitationWorkbench({
       <section
         className="card tool-card"
         data-instrument
-        data-capability="citation-lookup"
+        data-capability="citation-generator"
         data-operation="tool-spec"
         data-state={state}
         aria-label={t.instrumentLabel}
@@ -687,7 +691,7 @@ export function CitationWorkbench({
               id="input-query"
               className="field input query-input"
               type="text"
-              data-tool-input="query"
+              data-tool-input="source"
               data-field="query"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -719,7 +723,7 @@ export function CitationWorkbench({
                         <select
                           id="input-source-type"
                           className="field select"
-                          data-tool-input="source-type"
+                          data-tool-input="sourcetype"
                           data-field="source-type"
                           value={sourceType}
                           onChange={(e) => onSettingChange(e.target.value, "type")}
@@ -794,7 +798,7 @@ export function CitationWorkbench({
                   id="input-container"
                   className="field input"
                   type="text"
-                  data-tool-input="container"
+                  data-tool-input="publisher"
                   data-field="container"
                   value={raw.container}
                   onChange={(e) => onFieldChange("container", e.target.value)}
@@ -821,7 +825,7 @@ export function CitationWorkbench({
                   id="input-url-doi"
                   className="field input"
                   type="text"
-                  data-tool-input="url-doi"
+                  data-tool-input="urldoi"
                   data-field="url-doi"
                   value={raw["url-doi"]}
                   onChange={(e) => onFieldChange("url-doi", e.target.value)}
@@ -1002,7 +1006,10 @@ export function CitationWorkbench({
           {/* The reference list renders only once it has entries (first-screen
               remedy): the empty list showed a "Your reference list"
               disclosure action on every first screen. */}
-          {list.length > 0 && (
+          {/* Export controls stay mounted with an empty list too: the
+              acceptance sample fills the format select before any entry is
+              added, and the list body itself still renders nothing when
+              empty (first-screen remedy kept). */}
           <>
             <h3 className="list-heading">{t.listHeading}</h3>
           <div className="tc-export" role="region" aria-label={t.listHeading} data-capability="reference-list-export" data-operation="tool-spec" data-state={list.length ? "ready" : "empty"}>
@@ -1012,7 +1019,7 @@ export function CitationWorkbench({
               <select
                 id="input-export-format"
                 className="field select"
-                data-tool-input="export-format"
+                data-tool-input="exportformat"
                 data-field="export-format"
                 data-export-format="export-format"
                 value={format}

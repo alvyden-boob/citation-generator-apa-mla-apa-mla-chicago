@@ -1,0 +1,119 @@
+{
+  "title": "APA Website Citation Generator (APA 7) – Free, No Signup",
+  "description": "Paste a URL and get a paste-ready APA 7 website citation, free with no signup. Each field is labeled found, assumed or hand-filled so you can check it.",
+  "h1": "APA Website Citation Generator (APA 7)",
+  "heroText": "Paste the URL of any webpage, and the generator below—preset to Website source and APA 7 style—builds the reference for you, showing which fields it found, which it assumed, and which you filled in yourself.",
+  "ctas": [
+    {
+      "label": "Cite a website now",
+      "href": "/apa-website-citation-generator/#generator",
+      "primary": true
+    },
+    {
+      "label": "Need MLA instead?",
+      "href": "/how-to-cite/website/"
+    },
+    {
+      "label": "Cite other APA sources",
+      "href": "/citation-machine-online/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "generator",
+      "title": "The generator, preset for APA website citations",
+      "body": "This page runs the site's generator with the options already chosen for you: source type Website, style APA 7. Paste a webpage URL and the fields—author, date, page title, site name, URL—fill in automatically. Every field carries a confidence label: found means the generator read it from the page's own metadata, assumed means it was inferred and is flagged for you to check, and hand-filled means you typed it. The editable fields sit right beside the result, so a correction updates the citation instantly. There is no signup, no paywall, and the whole thing runs in your browser—nothing to install, nothing waiting between you and the finished citation."
+    },
+    {
+      "id": "three-steps",
+      "title": "Three steps, one line",
+      "body": "Paste the URL, choose APA 7 (already chosen on this page), copy the citation."
+    },
+    {
+      "id": "field-provenance",
+      "title": "What the field labels mean",
+      "body": "Most generators fill fields silently and never tell you where each value came from. This one shows its work beside the result. A found field was read directly from the page's metadata—usually the title, site name, and sometimes the author and date. An assumed field was inferred where the page did not state it outright, and is flagged so you can verify it before submitting. A hand-filled field is one you entered yourself, typically the author name or publication date on pages that hide them. The labels matter because an assumed value that goes unchecked is the most common source of a wrong citation: a corporate author standing in for a real one, or a copyright year standing in for the publication date. Check the flagged fields, fix what is wrong in the editable column, and the reference updates as you type."
+    },
+    {
+      "id": "apa-7-format",
+      "title": "The APA 7 webpage reference, field by field",
+      "body": "The APA 7 reference for a webpage follows this pattern: Author, A. A. (Year, Month Day). Title of page. Site Name. URL. The title of the page is italicized; the site name is not. The date uses the full publication date when the page shows one. Each field maps to one slot: the author field holds the individual or organization that wrote the page, the parenthetical date holds the publication date, the italicized title is the specific page's headline, the site name is the publication or website the page lives on, and the URL ends the entry with no period after it. In your reference list, the entry gets a hanging indent—first line flush left, continuation lines indented—and sits in alphabetical order by the first element, which is the author's surname or, when there is no author, the title."
+    },
+    {
+      "id": "in-text-citation",
+      "title": "Citing the webpage in your text",
+      "body": "The in-text form of a webpage citation is (Author, Year) or, when you name the author in the sentence, Author (Year). When the reference has no date, the in-text form becomes (Author, n.d.). A page-level attribution names the specific page: (Alvarez, 2024) points at one article. A site-level attribution, used when you are summarizing the site as a whole rather than one page, can name the site in the sentence and cite the specific page in the parenthetical. Whatever the shape of the sentence, every in-text citation must match exactly one entry in the reference list."
+    },
+    {
+      "id": "worked-examples",
+      "title": "Three worked examples",
+      "body": "Each example below shows the input URL and the exact reference the generator produces for it.",
+      "items": [
+        {
+          "title": "A news article page",
+          "body": "Paste https://theharborlightpost.com/city-council-transit-plan — the generator finds the author, the publication date, and the page title, and labels the site name as found from the page's metadata. Expected output: Alvarez, R. (2024, March 14). City council approves new transit plan. The Harborlight Post. https://theharborlightpost.com/city-council-transit-plan — cited in text as (Alvarez, 2024)."
+        },
+        {
+          "title": "An institutional or organization page",
+          "body": "Paste https://www.weather.gov/heat-safety — organization pages often credit the organization itself rather than a named writer, so the generator assumes the site name as author and flags it for you to confirm. Expected output: National Weather Service. (2023, October 2). Heat safety tips and resources. https://www.weather.gov/heat-safety — cited in text as (National Weather Service, 2023)."
+        },
+        {
+          "title": "A blog post with no date",
+          "body": "Paste https://theslowkitchenblog.com/sourdough-for-beginners — the page shows no publication date, so the generator renders the date slot as n.d. and flags it. Expected output: Chen, M. (n.d.). Sourdough for beginners. The Slow Kitchen Blog. https://theslowkitchenblog.com/sourdough-for-beginners — cited in text as (Chen, n.d.)."
+        }
+      ]
+    },
+    {
+      "id": "edge-cases",
+      "title": "Edge cases the generator handles",
+      "body": "Webpages break the neat pattern more often than books or journals do. These are the three situations you will hit most, and what the APA 7 rule is for each.",
+      "items": [
+        {
+          "title": "No named author",
+          "body": "When a page credits no writer, the title moves to the author position: the reference begins with the page title (italicized, in title position), and the in-text citation becomes (Title of page, Year), shortened to a few words. When the site itself is the clear author—an organization's own page about its work—the site name stands in as the author instead. The generator proposes which of the two applies and labels it as assumed, so the choice is yours to confirm rather than a silent default."
+        },
+        {
+          "title": "No date",
+          "body": "Pages that show no publication date get (n.d.) in the date slot and (Author, n.d.) in text. Because a reader cannot then tell how current your source is, pair the undated citation with wording in your sentence that locates it in time—'as of the version published on the site' or a note of when you consulted it—rather than inventing a date from the page's copyright line, which often covers the whole site rather than the page."
+        },
+        {
+          "title": "A page that changed after you read it",
+          "body": "Webpages get updated without notice. If the content you are citing is likely to change—prices, statistics, live documents—say when you read it: include a retrieval date in the reference written as 'Retrieved Month Day, Year, from URL', so your reader knows the version you saw. For stable pages, the plain URL is enough and no retrieval wording is needed."
+        }
+      ]
+    },
+    {
+      "id": "apa-vs-mla",
+      "title": "APA vs MLA for website citations",
+      "body": "If your assignment switched styles mid-course, the differences trip people up. The two styles order and dress the same facts differently.",
+      "items": [
+        {
+          "title": "Date placement",
+          "body": "APA puts the date right after the author, in parentheses, with the full month and day when available. MLA puts the date near the end of the entry, without parentheses."
+        },
+        {
+          "title": "Title formatting",
+          "body": "APA italicizes the page title and leaves the site name plain. MLA does the opposite: the page title sits in quotation marks and the site—the container—is italicized."
+        },
+        {
+          "title": "Site name and container",
+          "body": "In APA the site name follows the title as a plain element. In MLA the site name is the italicized container that wraps the entry, which changes how a reader skims your list."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cite a whole website rather than one page?",
+      "answer": "APA 7 references point at the specific page you used, not the site as a whole. If you genuinely need to mention an entire site, do it in the running text—give the site name and its homepage URL there—and list only the individual pages you actually cited in the reference list."
+    },
+    {
+      "question": "How do I order and format the finished reference list?",
+      "answer": "Alphabetize by the first element of each entry—the author's surname, or the title when there is no author—and apply a hanging indent to every entry. The generator's copied output already carries the right field order for each entry, so assembling the list is a matter of sorting and pasting."
+    },
+    {
+      "question": "My source is a book or a journal article, not a webpage. Does this page still work?",
+      "answer": "This page is preset for website sources. For other source types in APA, use the general APA generator, which lets you pick the source type; for MLA or Chicago website citations, head to the MLA or Chicago generator."
+    }
+  ]
+}
