@@ -4,7 +4,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { CitationWorkbench } from "./CitationWorkbench";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
-import type { StyleKey } from "../../lib/citation/types";
+import type { StyleKey, SourceTypeKey } from "../../lib/citation/types";
 
 // One renderer for the long-tail pages of batch 2: the two style-specific
 // generator pages (/ieee-citation-generator/, /harvard-citation-generator/)
@@ -50,6 +50,7 @@ export default function LongTailGuide({
   route,
   config,
   workbenchStyle,
+  workbenchSourceType,
   closingHref,
   faqHeading,
 }: {
@@ -57,6 +58,8 @@ export default function LongTailGuide({
   route: { path: string; lastModified?: string };
   config: SiteConfig;
   workbenchStyle?: StyleKey;
+  /** Preset the workbench's source-type select for a source-specific page. */
+  workbenchSourceType?: SourceTypeKey;
   /** Where the closing action points; pages with their own tool point at it. */
   closingHref?: string;
   /** The FAQ heading override; unset keeps the shared "Frequently asked questions". */
@@ -113,7 +116,11 @@ export default function LongTailGuide({
 
           {workbenchStyle ? (
             <section className="tool-section" id="generator">
-              <CitationWorkbench strings={t} initialStyle={workbenchStyle} />
+              <CitationWorkbench
+                strings={t}
+                initialStyle={workbenchStyle}
+                initialSourceType={workbenchSourceType}
+              />
               <p className="hero-lede tool-lede">{renderCopy(content.heroText)}</p>
               {primaryCta ? (
                 <div className="hero-ctas tool-ctas">

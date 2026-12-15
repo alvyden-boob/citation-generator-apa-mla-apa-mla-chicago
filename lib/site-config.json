@@ -271,6 +271,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-13",
       "canonical": "/about/"
+    },
+    {
+      "path": "/book-citation-generator/",
+      "contentKey": "book-citation-generator",
+      "role": "tool_variant",
+      "title": "Book Citation Generator — APA, MLA & Chicago | Free",
+      "description": "Generate book citations in APA 7, MLA 9 and Chicago by ISBN, author or title. Free, no signup, and see which fields the tool found or assumed.",
+      "index": true,
+      "navLabel": "Book Citation Generator",
+      "lastModified": "2026-12-15",
+      "canonical": "/book-citation-generator/"
     }
   ],
   "nav": [
@@ -1280,6 +1291,10 @@
         {
           "label": "Harvard Citation Generator",
           "href": "/harvard-citation-generator/"
+        },
+        {
+          "label": "Book Citation Generator",
+          "href": "/book-citation-generator/"
         }
       ]
     },
