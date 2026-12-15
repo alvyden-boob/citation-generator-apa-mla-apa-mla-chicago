@@ -156,13 +156,16 @@ const EXAMPLE_QUERIES: Record<"doi" | "isbn" | "url", string> = {
 export function CitationWorkbench({
   strings: t,
   initialStyle,
+  initialSourceType,
 }: {
   strings: UiStrings;
   initialStyle?: StyleKey;
+  /** Preset the source-type select for a source-specific page (unset keeps "journal"). */
+  initialSourceType?: SourceTypeKey;
 }) {
   const [query, setQuery] = useState("");
   const [style, setStyle] = useState<StyleKey>(initialStyle ?? "apa");
-  const [sourceType, setSourceType] = useState<SourceTypeKey>("journal");
+  const [sourceType, setSourceType] = useState<SourceTypeKey>(initialSourceType ?? "journal");
   const [raw, setRaw] = useState<Record<FieldKey, string>>(EMPTY_RAW);
   const [prov, setProv] = useState<FieldProvenance>({});
   const [state, setState] = useState<GenerateState>("empty");

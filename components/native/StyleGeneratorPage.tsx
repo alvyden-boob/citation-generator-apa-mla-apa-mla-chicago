@@ -1,7 +1,7 @@
 import LongTailGuide from "./LongTailGuide";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
-import type { StyleKey } from "../../lib/citation/types";
+import type { StyleKey, SourceTypeKey } from "../../lib/citation/types";
 
 // The style-specific generator pages (/ieee-citation-generator/,
 // /harvard-citation-generator/) and the tool-variant landing
@@ -15,6 +15,13 @@ const styleByRoute: Record<string, StyleKey> = {
   "/harvard-citation-generator/": "harvard",
 };
 
+// The book page presets the same engine's source-type select to "book" (the
+// engine's ISBN lookup covers it); every other page in the family keeps the
+// workbench's own "journal" default.
+const sourceTypeByRoute: Record<string, SourceTypeKey> = {
+  "/book-citation-generator/": "book",
+};
+
 export default function StyleGeneratorPage({
   content,
   route,
@@ -25,6 +32,7 @@ export default function StyleGeneratorPage({
   config: SiteConfig;
 }) {
   const workbenchStyle: StyleKey = styleByRoute[route.path] ?? "apa";
+  const workbenchSourceType = sourceTypeByRoute[route.path];
   // The citation machine page's approved copy names its questions section
   // "FAQ"; the other tool pages keep the shared heading.
   const faqHeading = route.path === "/citation-machine-online/" ? "FAQ" : undefined;
@@ -36,6 +44,7 @@ export default function StyleGeneratorPage({
       route={route}
       config={config}
       workbenchStyle={workbenchStyle}
+      workbenchSourceType={workbenchSourceType}
       faqHeading={faqHeading}
     />
   );
