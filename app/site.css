@@ -1089,6 +1089,7 @@ select.field.select {
 .capability-actions { grid-area: actions; margin: 0; min-width: 0; }
 .generate-btn { width: 100%; min-height: 48px; }
 .tc-fields { grid-area: fields; align-self: start; display: grid; gap: 8px; min-width: 0; }
+.tc-fields[hidden] { display: none; }
 .fields-heading {
   font-family: var(--font-body, sans-serif); font-size: 13.5px; font-weight: 700;
   color: var(--ink-mute); margin: 0;
@@ -1502,24 +1503,14 @@ select.field.select {
 .legal-body {
   max-width: var(--measure);
 }
+/* "More options" opens from a quiet link in the row under the card
+   (first-screen remedy); what it opens is the manual-fields panel, which
+   keeps the card's bordered panel look in the fields grid area. */
 .tc-more {
   border: 1px solid var(--edge-strong);
   border-radius: 10px;
   padding: 10px 12px;
   min-width: 0;
-}
-.tc-more summary {
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 13.5px;
-  color: var(--text);
-  min-height: 24px;
-}
-.tc-more[open] summary {
-  margin-bottom: 10px;
-}
-details.tc-more:not([open]) > *:not(summary) {
-  display: none;
 }
 .tool-example {
   margin-top: 18px;
@@ -1646,16 +1637,9 @@ li {
   border-color: var(--annotation);
 }
 
-/* Reference list & export fold behind their own heading until the list has
-   entries; the group opens itself the moment an entry lands, so the export
-   actions are beside the result when they matter. */
-.tc-export-more summary {
-  cursor: pointer;
-  min-height: 24px;
-}
-.tc-export-more[open] summary {
-  margin-bottom: 10px;
-}
+/* Reference list & export render only once the list has entries
+   (first-screen remedy): no disclosure action on an empty first screen,
+   and the export actions sit beside the result the moment they matter. */
 
 /* The hero photo: a two-column hero row (title and calls to action beside a
    real photograph) sized so the tool keeps the first screen (P2, P7). */
