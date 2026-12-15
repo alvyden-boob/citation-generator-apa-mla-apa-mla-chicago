@@ -14,6 +14,8 @@ import { authorsToRaw } from "../../lib/citation/parse";
 import { lookupSource, stageKeyFor, type LookupResult } from "../../lib/citation/lookup";
 import { recognizeQuery } from "../../lib/citation/recognize";
 import { exportList } from "../../lib/citation/export";
+import { buildDocx, DOCX_MIME } from "../../lib/citation/docx";
+import { OfferCard } from "../Paywall";
 import { loadList, newListEntry, saveList, sameSource } from "../../lib/citation/store";
 import { newAttemptId, recordEvent } from "../../lib/analytics";
 import type {
@@ -31,7 +33,7 @@ import type {
 } from "../../lib/citation/types";
 import { EMPTY_FIELDS } from "../../lib/citation/types";
 
-type ExportFormat = "plain" | "bibtex" | "csljson" | "copy";
+type ExportFormat = "plain" | "bibtex" | "csljson" | "copy" | "docx";
 type UiStringKey = keyof UiStrings;
 
 const FIELD_KEYS: FieldKey[] = ["authors", "title", "container", "year", "volume", "issue", "pages", "url-doi", "date", "channel", "degree", "database"];
@@ -105,18 +107,12 @@ const EXPORT_FILES: Record<"plain" | "bibtex" | "csljson", { filename: string; m
 // inside the click, from the bytes the client already holds, through an
 // <a download> anchor on a blob URL. No network sits between the press and
 // the save (a delayed programmatic download can be silently dropped once
-// the click's transient activation has passed). This site's own
-// /api/export-list is still called in the background so the Worker sees the
-// export, but the saved file never waits on it.
+// the click's transient activation has passed), and the bytes never leave
+// the browser: the privacy policy's "processing runs on your device, no
+// file is uploaded" is checked against this path, so no request carries
+// the exported text.
 function downloadTextFile(text: string, filename: string, mime: string): boolean {
-  const ok = saveBlob(new Blob([text], { type: mime }), filename);
-  const body = new URLSearchParams({ text, filename, mime });
-  void fetch("/api/export-list", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-    body: body.toString(),
-  }).catch(() => {});
-  return ok;
+  return saveBlob(new Blob([text], { type: mime }), filename);
 }
 
 function saveBlob(blob: Blob, filename: string): boolean {
@@ -177,14 +173,52 @@ export function CitationWorkbench({
   const [shared, setShared] = useState(false);
   const [list, setList] = useState<ListEntry[]>([]);
   const [format, setFormat] = useState<ExportFormat>("plain");
-  const [exportBlock, setExportBlock] = useState<string | null>(null);
   const [exportStatus, setExportStatus] = useState<
-    "exportCopiedStatus" | "exportEmpty" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null
+    "exportCopiedStatus" | "exportEmpty" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | "exportSavedDocx" | null
   >(null);
   const [exportCopied, setExportCopied] = useState(false);
   const [richCopied, setRichCopied] = useState(false);
   const [backupStatus, setBackupStatus] = useState<"backupExported" | "backupImported" | null>(null);
   const [backupError, setBackupError] = useState(false);
+  // The Pro entitlement word_export, read from the site's own /api/pay/plan,
+  // gates the Word (.docx) export. After a checkout return (?checkout=success)
+  // it polls briefly the way the pricing page does, because the purchase
+  // lands through the payment webhook a moment after the redirect home.
+  const [wordExport, setWordExport] = useState(false);
+  const [wordPaywall, setWordPaywall] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const check = () => {
+      fetch("/api/pay/plan", { headers: { accept: "application/json" } })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data: { paid?: boolean } | null) => {
+          if (!cancelled && data && data.paid) setWordExport(true);
+        })
+        .catch(() => {});
+    };
+    const returning =
+      new URLSearchParams(window.location.search).get("checkout") === "success";
+    check();
+    if (!returning) {
+      return () => {
+        cancelled = true;
+      };
+    }
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      tries += 1;
+      check();
+      if (tries >= 20) {
+        window.clearInterval(timer);
+        window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+      }
+    }, 1500);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+    };
+  }, []);
   const titleRef = useRef<HTMLInputElement | null>(null);
   // The manual-field group opens itself when the error answer needs the
   // Title input; the visitor can open or close it any time.
@@ -375,7 +409,20 @@ export function CitationWorkbench({
     setProv(nextProv);
     // The title is required only when the lookup returned none (D01): an
     // identifier the recogniser cannot read, or a record without a title,
-    // is what asks the visitor to type one.
+    // is what asks the visitor to type one. Exception (JTBD: a partial
+    // title is a real input): title words that matched nothing become the
+    // title as typed, marked assumed, and the note says what would have
+    // looked the source up properly. A pasted URL keeps the old path — a
+    // YouTube address stays empty-on-purpose (owner request orq_re36hul97p).
+    let usedQueryAsTitle = false;
+    const titleRec = recognizeQuery(queryText);
+    if (!nextRaw.title.trim() && !lookup.provenance.title && titleRec.kind === "title") {
+      usedQueryAsTitle = true;
+      nextRaw.title = titleRec.text;
+      nextProv.title = "assumed";
+      setRaw(nextRaw);
+      setProv(nextProv);
+    }
     if (!nextRaw.title.trim()) {
       setResult(null);
       setNote("errorTitleMissing");
@@ -390,10 +437,15 @@ export function CitationWorkbench({
     }
     const entryFields = fieldsFromRaw(nextRaw);
     const formatted = formatCitation(entryFields, style, sourceType);
+    // A citation built without a date assumes "no date" (APA and Harvard
+    // print n.d., MLA omits the element): the Year field is marked assumed —
+    // the same empty-field-with-assumed-chip rule as a YouTube title — so the
+    // visitor adds the real year if the source has one (owner principle P31).
+    if (!entryFields.year && !nextProv.year) nextProv.year = "assumed";
     setResult({ formatted, fields: entryFields, provenance: nextProv });
     setState("success");
     reportComplete();
-    setNote(lookup.noteKey);
+    setNote(lookup.noteKey ?? (usedQueryAsTitle ? "noteQueryAsTitle" : null));
     const candidate = newListEntry({ style, sourceType, fields: entryFields, provenance: nextProv });
     if (listRef.current.some((e) => sameSource(e, candidate))) {
       setNote("noteAlreadyListed");
@@ -427,8 +479,28 @@ export function CitationWorkbench({
     // (empty) export, so the action that finishes the job always produces its
     // file rather than a blocked click (P17: the main action is not greyed
     // out on input the tool can read).
-    const text = exportList(listRef.current, format);
     reportJob("export");
+    if (format === "docx") {
+      // The one paid entitlement (the confirmed Pro card: Word & text
+      // export). Free visitors meet the offer card at this control; paid
+      // visitors get the file. The bytes are built synchronously inside the
+      // click, so the save keeps the click's transient activation.
+      if (!wordExport) {
+        // The offer card carries data-shipsite-paywall plus the moment and
+        // offer marks; the funnel delegate reports paywall_shown from them
+        // the moment the card is on screen (never hand-coded: the selling
+        // funnel in owner-accounts.md).
+        setWordPaywall(true);
+        return;
+      }
+      const bytes = buildDocx(listRef.current, style);
+      const saved = saveBlob(new Blob([bytes], { type: DOCX_MIME }), "references.docx");
+      recordEvent("export", { format, entries: listRef.current.length, saved });
+      if (saved) recordEvent("first_paid_use", { feature: "word_export" });
+      setExportStatus(saved ? "exportSavedDocx" : null);
+      return;
+    }
+    const text = exportList(listRef.current, format);
     if (format === "copy") {
       const ok = await copyText(text);
       setExportStatus(ok ? "exportCopiedStatus" : null);
@@ -437,12 +509,7 @@ export function CitationWorkbench({
       // visible export block that stays on the page.
       const file = EXPORT_FILES[format];
       const saved = await downloadTextFile(text, file.filename, file.mime);
-      recordEvent("export", {
-        format,
-        entries: listRef.current.length,
-        saved,
-        ua: navigator.userAgent.slice(0, 60),
-      });
+      recordEvent("export", { format, entries: listRef.current.length, saved });
       setExportStatus(
         saved
           ? format === "plain"
@@ -453,7 +520,6 @@ export function CitationWorkbench({
           : null,
       );
     }
-    setExportBlock(text);
     setExportCopied(false);
   }
 
@@ -613,8 +679,10 @@ export function CitationWorkbench({
   }
 
   async function copyExport() {
-    if (!exportBlock) return;
-    const ok = await copyText(exportBlock);
+    if (!list.length) return;
+    const text = exportList(list, format);
+    if (!text) return;
+    const ok = await copyText(text);
     if (ok) {
       setExportCopied(true);
       window.setTimeout(() => setExportCopied(false), 2000);
@@ -627,7 +695,6 @@ export function CitationWorkbench({
     setList(next);
     saveList(next);
     if (!next.length) {
-      setExportBlock(null);
       setExportStatus(null);
     }
   }
@@ -636,7 +703,6 @@ export function CitationWorkbench({
     listRef.current = [];
     setList([]);
     saveList([]);
-    setExportBlock(null);
     setExportStatus(null);
   }
 
@@ -987,7 +1053,7 @@ export function CitationWorkbench({
             <div className="provenance">
               <p className="prov-heading">{t.provenanceHeading}</p>
               <ul className="prov-list">
-                {FIELD_KEYS.filter((k) => isFilled(result.fields, k)).map((k) => {
+                {FIELD_KEYS.filter((k) => isFilled(result.fields, k) || result.provenance[k] === "assumed").map((k) => {
                   const p: Provenance = result.provenance[k] ?? "manual";
                   return (
                     <li key={k} className={`prov-chip prov-${p}`}>
@@ -1004,8 +1070,8 @@ export function CitationWorkbench({
               remedy): the empty list showed a "Your reference list"
               disclosure action on every first screen. */}
           {list.length > 0 && (
-          <>
             <h3 className="list-heading">{t.listHeading}</h3>
+          )}
           <div className="tc-export" role="region" aria-label={t.listHeading} data-capability="reference-list-export" data-operation="tool-spec" data-state={list.length ? "ready" : "empty"}>
             <div className="tc-export-main">
             <div className="export-controls">
@@ -1022,6 +1088,7 @@ export function CitationWorkbench({
                 <option value="plain">{t.exportFormatPlain}</option>
                 <option value="bibtex">{t.exportFormatBibtex}</option>
                 <option value="csljson">{t.exportFormatCsljson}</option>
+                <option value="docx">{t.exportFormatWord}</option>
                 <option value="copy">{t.exportFormatClipboard}</option>
               </select>
               <div className="capability-actions">
@@ -1057,6 +1124,21 @@ export function CitationWorkbench({
                 <p className="tool-hint backup-hint">{t.backupLeaveWarning}</p>
               )}
             </div>
+            {wordPaywall && !wordExport && (
+              <OfferCard
+                moment="export"
+                offer={{
+                  id: "pro-trial",
+                  tierId: "pro",
+                  button: t.proTrialButton,
+                  terms: t.proTrialTerms,
+                  href: "/api/pay/checkout?plan=pro",
+                }}
+                title={t.paywallWordTitle}
+                bullets={[t.paywallWordBulletGenerations, t.paywallWordBulletFormats, t.paywallWordBulletAds]}
+                workaround={t.paywallWordWorkaround}
+              />
+            )}
             {backupStatus && (
               <p className="export-status" role="status">
                 {t[backupStatus]}
@@ -1072,7 +1154,7 @@ export function CitationWorkbench({
                 {t[exportStatus]}
               </p>
             )}
-            {exportBlock !== null && (
+            {list.length > 0 && (
               <div className="export-block-wrap">
                 <div className="export-block-head">
                   <span className="export-block-label">{t.exportBlockLabel}</span>
@@ -1081,11 +1163,12 @@ export function CitationWorkbench({
                   </button>
                 </div>
                 <pre className="export-block" data-export-block data-tool-output="export" data-state="result">
-                  {exportBlock}
+                  {exportList(list, format)}
                 </pre>
               </div>
             )}
             </div>
+            {list.length > 0 && (
             <div className="tc-export-list">
             <div className="ref-list" data-ref-list>
               {list.length === 0 ? (
@@ -1101,15 +1184,12 @@ export function CitationWorkbench({
                 ))
               )}
             </div>
-            {list.length > 0 && (
               <button type="button" className="btn-quiet clear-list" data-tool-action="clear-list" onClick={clearList}>
                 {t.clearList}
               </button>
-            )}
             </div>
+            )}
           </div>
-          </>
-          )}
       {/* The one-click examples and the "More options" fold render inside the
           tool's data-capability root — the example contract reads markers
           only inside the surface — styled as the same quiet row below the

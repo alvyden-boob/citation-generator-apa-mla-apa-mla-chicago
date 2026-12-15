@@ -76,6 +76,7 @@ export type NoteKey =
   | "noteNoDoiRecord"
   | "noteNoIsbnRecord"
   | "noteFromAddress"
+  | "noteQueryAsTitle"
   | "noteTitleMatch"
   | "noteLongPaste"
   | "noteLookupUnavailable"
@@ -98,4 +99,4 @@ export type ListEntry = {
   addedAt: number;
 };
 
-export type ExportFormatKey = "plain" | "clipboard" | "copy" | "bibtex" | "csljson";
+export type ExportFormatKey = "plain" | "clipboard" | "copy" | "bibtex" | "csljson" | "docx";

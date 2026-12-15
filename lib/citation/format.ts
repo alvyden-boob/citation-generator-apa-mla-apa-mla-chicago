@@ -249,7 +249,9 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
       const segs: string[] = [];
       if (date || year) segs.push(date || year);
       if (pages) segs.push(`p. ${pages}`);
-      pushPlain(runs, segs.length ? `${container ? ", " : " "}${segs.join(", ")}.` : ".");
+      // A quoted title's full stop is terminal: with no container and no
+      // tail the citation is complete — a bare "." after `.”` duplicates it.
+      pushPlain(runs, segs.length ? `${container ? ", " : " "}${segs.join(", ")}.` : container ? "." : "");
       appendUrl(runs, url);
     } else if (sourceType === "youtube") {
       const who = channel || authorPart;
@@ -280,7 +282,9 @@ export function formatCitation(fields: SourceFields, style: StyleKey, sourceType
       if (year) segs.push(year);
       if (pages) segs.push(`pp. ${pages}`);
       if (url) segs.push(url);
-      pushPlain(runs, segs.length ? `${container ? ", " : " "}${segs.join(", ")}.` : ".");
+      // Same rule as the newspaper branch: a quoted title ends itself, and
+      // an empty tail after a bare web page must not add a second ".".
+      pushPlain(runs, segs.length ? `${container ? ", " : " "}${segs.join(", ")}.` : container ? "." : "");
     }
   } else if (style === "chicago") {
     // Chicago note style: the form pasted into a footnote.

@@ -4,12 +4,13 @@
 // and product by the environment it runs in ([env.preview] test keys,
 // [env.production] live keys), never by which keys it finds.
 //
-// This site sells one supporter tier: Pro, USD $4.99/month with a 7-day
-// free trial. The tools themselves are free with no quotas and no usage
-// counters (no paywall on anything that runs in the visitor's browser);
-// Pro funds development and brings early previews and priority help.
-// /api/pay/plan therefore reports the entitlements Pro actually adds, so
-// no paid entitlement is ever hidden from the plan table.
+// This site sells one tier: Pro, USD $4.99/month, monthly only, with a
+// 7-day free trial and a full refund of an unused month. The tools are
+// free with no quotas and no usage counters; Pro's entitlements are the
+// confirmed pricing card's own — unlimited generations, all formats,
+// Word & text export, no ads — and the Word (.docx) file is the one
+// thing Pro adds. /api/pay/plan therefore reports the entitlements Pro
+// actually adds, so no paid entitlement is ever hidden from the plan table.
 import { WaffoPancake } from "@waffo/pancake-ts";
 
 const TIERS = {
@@ -336,8 +337,25 @@ export async function handlePayApi(request, env, url) {
       }
     }
     const paid = Boolean(row && row.status === "active");
-    const freeLimits = { styles: 5, priority_support: false, early_previews: false };
-    const proLimits = { styles: 5, priority_support: true, early_previews: true };
+    // Entitlements per the confirmed Pro card: unlimited generations, all
+    // formats, Word & text export, no ads. Free keeps every export it has
+    // always had; Pro adds the Word (.docx) file — the one paid entitlement.
+    const freeLimits = {
+      generations: "unlimited",
+      formats: "all",
+      export_formats: ["txt", "bibtex", "csljson", "clipboard"],
+      word_export: false,
+      text_export: true,
+      ads: false,
+    };
+    const proLimits = {
+      generations: "unlimited",
+      formats: "all",
+      export_formats: ["txt", "bibtex", "csljson", "clipboard", "docx"],
+      word_export: true,
+      text_export: true,
+      ads: false,
+    };
     return payJson({
       paid,
       plan: paid ? row.tier : null,
