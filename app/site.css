@@ -5,15 +5,65 @@
    surface and every state the recipe does not draw. One container, one
    spacing scale, one button family. */
 
+/* The site's own layer on the recipe tokens (components/native/
+   recipe-styles.ts): the reading-room green and brass palette, restated so
+   every rule in this sheet resolves even where the recipe link loads after
+   it. Old palette names (edge, band, chip, amber) keep their names and take
+   the new values, so no page's classes lose their styles. */
 :root {
-  --edge-strong: #6e7d73;
-  --ink-soft: #3d4a42;
-  --ink-mute: #4a5a50;
-  --band: #e3e8df;
-  --chip: #eff2ec;
-  --paper: #fffdf9;
-  --amber-wash: #f7efd8;
-  --amber-deep: #5e4700;
+  --background: #f0efe9;
+  --surface: #ffffff;
+  --text: #1c2a24;
+  --accent: #1e6b52;
+  --accent-deep: #14503d;
+  --on-accent: #ffffff;
+  --brass: #b3862c;
+  --brass-ink: #4a3a12;
+  --line: #d8d6cd;
+  --edge: var(--line);
+  --edge-strong: #6f7a72;
+  --ink-soft: #33443c;
+  --ink-mute: #52655b;
+  --text-muted: #52655b;
+  --band: #e9e6dc;
+  --chip: #f1efe6;
+  --paper: #ffffff;
+  --surface-alt: #f7f6f2;
+  --field-ground: #f7f6f2;
+  --amber-wash: #f5edda;
+  --amber-deep: #4a3a12;
+  --accent-ink: #14503d;
+  --accent-soft: #e2ebe5;
+  --accent-line: #b9cdc2;
+  --secondary: #b3862c;
+  --secondary-ink: #4a3a12;
+  --secondary-soft: #f5edda;
+  --secondary-line: #d9c79e;
+  --ok: #1e6b52;
+  --ok-ink: #14503d;
+  --ok-soft: #e2ebe5;
+  --ok-line: #b9cdc2;
+  --warn: #b3862c;
+  --warn-ink: #4a3a12;
+  --warn-soft: #f5edda;
+  --warn-line: #d9c79e;
+  --bad: #a63a2a;
+  --bad-ink: #8a2e1d;
+  --bad-soft: #f7e6e1;
+  --bad-line: #e3c4bb;
+  --radius: 10px;
+  --radius-ctrl: 6px;
+  --radius-control: var(--radius-ctrl);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-heading: "Fraunces", Georgia, serif;
+  --font-body: "Public Sans", "Segoe UI", sans-serif;
+  --type-display: clamp(2.125rem, 1.6rem + 1.8vw, 2.75rem);
+  --type-title: 1.5rem;
+  --type-heading: 1.25rem;
+  --type-lead: 1.125rem;
+  --space-related: 16px;
+  --space-group: 24px;
+  --space-section: 64px;
   /* One reading measure for every flow of body text on the site. */
   --measure: 660px;
 }
@@ -171,7 +221,7 @@ summary:focus-visible {
   font-size: 16px;
   line-height: 1;
   display: inline-block;
-  padding: 14px 2px;
+  padding: 14px 12px;
 }
 
 .site-nav a:hover {
@@ -503,7 +553,7 @@ select.field.select {
 
 .prov-heading {
   font-family: var(--font-body, sans-serif);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-mute);
   margin: 0 0 8px;
@@ -610,7 +660,7 @@ select.field.select {
 .example-credit {
   margin: 0;
   max-width: var(--measure);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--ink-mute);
 }
 
@@ -639,7 +689,7 @@ select.field.select {
 }
 
 .export-block-label {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-mute);
 }
@@ -688,8 +738,7 @@ select.field.select {
 
 /* ---------- sections below the tool ---------- */
 
-.steps-section,
-.styles-section {
+.steps-section {
   padding: 44px 0 10px;
 }
 
@@ -1120,8 +1169,8 @@ select.field.select {
 .result-heading { margin: 0 0 4px; }
 .citation-full { font-size: 14.5px; line-height: 1.45; margin: 0 0 6px; }
 .citation-in-text { font-size: 13.5px; margin: 2px 0; }
-.prov-heading { margin: 0 0 6px; font-size: 12px; }
-.prov-chip { padding: 3px 7px; font-size: 11.5px; }
+.prov-heading { margin: 0 0 6px; font-size: 13px; }
+.prov-chip { padding: 3px 7px; font-size: 13px; }
 .list-heading { font-size: 14px; }
 .export-controls .field-label { font-size: 13px; }
 .export-status { font-size: 13px; }
@@ -1494,12 +1543,6 @@ select.field.select {
   max-height: 320px;
   object-fit: cover;
 }
-.styles-section {
-  background: var(--band);
-}
-.styles-section .section-figure img {
-  border-radius: 12px;
-}
 .legal-body {
   max-width: var(--measure);
 }
@@ -1588,22 +1631,6 @@ select.field.select {
   border-radius: 8px;
 }
 
-/* The two portrait photos read as walls at full column width; cap them so a
-   section keeps its shape. */
-.styles-section .section-figure img {
-  max-width: 460px;
-  margin: 22px auto 0;
-}
-
-.accuracy-figure img {
-  max-height: 480px;
-  object-fit: cover;
-}
-
-/* ================================================================ */
-/* owner requests carried by this build                              */
-/* ================================================================ */
-
 /* Titles and leads break between phrases instead of leaving a short
    orphan last line (owner request orq_rvopfw51y6). */
 h1,
@@ -1674,13 +1701,13 @@ li {
 .hero-transparency { margin: -8px 0 0; }
 .hero-transparency-line { margin: 0 0 8px; max-width: var(--measure); font-size: 15px; color: var(--ink-soft); }
 .hero-prov-badges { display: flex; flex-wrap: wrap; gap: 8px; }
-.hero-prov-badges .prov-note { color: var(--ink-soft); font-size: 12.5px; }
-.hero-prov-badges .prov-chip { padding: 3px 9px; font-size: 12.5px; }
+.hero-prov-badges .prov-note { color: var(--ink-soft); font-size: 13px; }
+.hero-prov-badges .prov-chip { padding: 3px 9px; font-size: 13px; }
 
 /* Owner request orq_re36hul97p: a Title the lookup could not read stays
    empty and shows its "assumed" chip beside the field label, so the
    visitor knows to type it. */
-.field-label .prov-chip { margin-left: 8px; padding: 2px 8px; font-size: 12px; }
+.field-label .prov-chip { margin-left: 8px; padding: 2px 8px; font-size: 13px; }
 .field-label .field-prov-chip { vertical-align: middle; }
 
 
@@ -1741,4 +1768,204 @@ li {
   margin-top: 8px;
   font-size: 13.5px;
   color: var(--ink-mute);
+}
+
+/* ---------- site-owned recipe classes ----------
+   The recipe sheet (components/native/recipe-styles.ts) now ships the ss-*
+   controls; these are the same looks under the class names the pages were
+   built with, restated in the reading-room palette. Site-owned since the
+   recipe change. */
+
+.tint {
+  background: var(--accent-soft);
+  border-radius: var(--radius-ctrl);
+  padding: 0.1em 0.35em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+
+.card--amber {
+  background: var(--amber-wash);
+  border-color: var(--secondary-line);
+}
+
+.label-found,
+.label-assumed {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font: 600 12.5px/1.6 var(--font-body, sans-serif);
+  vertical-align: 1px;
+}
+
+.label-found { background: var(--accent); color: var(--on-accent); }
+.label-assumed { background: var(--brass); color: var(--brass-ink); }
+
+.field {
+  background: var(--field-ground);
+  border: 1px solid var(--edge-strong);
+  border-radius: var(--radius-ctrl);
+  color: var(--text);
+  min-height: 44px;
+}
+
+.field:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.btn-primary,
+.btn-outline {
+  font: 600 15.5px/1.2 var(--font-body, sans-serif);
+  border-radius: var(--radius);
+  min-height: 44px;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+}
+
+.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn-primary:active { background: #0f4030; border-color: #0f4030; }
+.btn-primary:disabled,
+.btn-primary[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--edge-strong);
+}
+
+.btn-outline:hover { border-color: var(--accent); color: var(--accent-deep); background: var(--surface); }
+.btn-outline:active { border-color: var(--accent-deep); background: var(--accent-soft); }
+
+/* ---------- home page, approved drawing ----------
+   The first screen: headline and tool panel on a deep reading-room green
+   field, the page's own ground returning below it. The tool's panel is the
+   paper-white card centred on the field; the title and the provenance line
+   sit on the green and take their light-ink colours from it. */
+
+.hero-field {
+  background: var(--accent-deep);
+  padding: 0 0 34px;
+}
+
+.hero-field .hero { padding: clamp(20px, 3vw, 36px) 0 2px; }
+.hero-field .hero-title { color: var(--on-accent); }
+.hero-field .tint {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+  color: #e7cf9a;
+}
+
+.hero-field .tool-section { padding: 18px 0 0; }
+.hero-field .tool-grid {
+  max-width: 960px;
+  margin-inline: auto;
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 30px 28px 26px;
+}
+/* The paper panel is the one painted surface here; the workbench card
+   inside it paints nothing of its own, and the tool leads the screen. */
+.hero-field .tool-card { background: none; border: 0; padding: 0; gap: 16px 28px; }
+.hero-field .generate-btn { min-height: 54px; }
+.hero-field .tool-card input,
+.hero-field .tool-card select { min-height: 52px; }
+
+.hero-field .hero-transparency { margin: 14px 0 0; }
+.hero-field .hero-transparency-line { color: #d7e4dc; }
+.hero-field .hero-prov-badges .prov-note { color: var(--ink-mute); }
+
+/* The lede and calls to action read on the page ground, after the field. */
+.tool-lede { margin-top: 30px; }
+
+/* how-it-works: numbered steps beside the index-card photograph. */
+.steps-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.steps-list {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 16px;
+  max-width: var(--measure);
+}
+
+.steps-list li::marker { color: var(--accent); font-weight: 700; }
+.steps-list h3 { font-size: 17px; margin: 0 0 4px; }
+.steps-list p { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+
+.steps-media { margin: 0; }
+.steps-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+}
+
+/* styles: full-bleed band; each card cites the same real book through the
+   generator's own formatter, so the three samples are the product's output. */
+.styles-band {
+  background: var(--band);
+  padding: 40px 0 44px;
+  margin-top: 24px;
+}
+
+.styles-band .section-body { margin-bottom: 8px; }
+
+.style-sample-note {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--ink-mute);
+}
+
+.style-sample {
+  margin-top: 14px;
+  background: none;
+  padding: 0;
+}
+
+.style-sample-cite {
+  margin: 0 0 6px;
+  font-family: var(--font-heading, serif);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.style-sample-intext {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-mute);
+  overflow-wrap: anywhere;
+}
+
+/* why-this-one: the portrait crop of the night study-desk photograph. */
+.why-media img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.why-media-caption {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-mute);
+}
+
+@media (max-width: 880px) {
+  .steps-row { grid-template-columns: 1fr; }
+  .steps-media { order: 2; }
+  .hero-field .tool-grid { padding: 14px 12px 12px; }
 }

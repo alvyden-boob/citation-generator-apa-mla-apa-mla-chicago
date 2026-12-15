@@ -192,6 +192,9 @@ const primary = {
   closingLine: "The next source on your list is one paste away.",
   stepsImageAlt: "Step-by-step cards: paste a source, check the details, generate, add to your list",
   stylesImageAlt: "A shelf of style manuals: APA, MLA, Chicago, IEEE and Harvard side by side",
+  stylesSampleNote: "Every card cites the same book — Hilary Mantel's Wolf Hall — through this generator's own formatter, so the three styles compare at a glance.",
+  stylesSampleInTextLabel: "In-text:",
+  whyFigureCaption: "Sources open, laptop on: the reference list this generator builds stays in this browser, not on a server.",
   heroBandAlt: "A study desk with books and notes open beside a laptop, ready for citing",
   closingCta: "Generate & add to list",
 } satisfies Record<string, string>;

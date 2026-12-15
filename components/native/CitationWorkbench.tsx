@@ -674,7 +674,7 @@ export function CitationWorkbench({
       <section
         className="card tool-card"
         data-instrument
-        data-capability="citation-lookup"
+        data-capability="citation-generator"
         data-operation="tool-spec"
         data-state={state}
         aria-label={t.instrumentLabel}
@@ -687,7 +687,7 @@ export function CitationWorkbench({
               id="input-query"
               className="field input query-input"
               type="text"
-              data-tool-input="query"
+              data-tool-input="source"
               data-field="query"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -719,7 +719,7 @@ export function CitationWorkbench({
                         <select
                           id="input-source-type"
                           className="field select"
-                          data-tool-input="source-type"
+                          data-tool-input="sourcetype"
                           data-field="source-type"
                           value={sourceType}
                           onChange={(e) => onSettingChange(e.target.value, "type")}
@@ -794,7 +794,7 @@ export function CitationWorkbench({
                   id="input-container"
                   className="field input"
                   type="text"
-                  data-tool-input="container"
+                  data-tool-input="publisher"
                   data-field="container"
                   value={raw.container}
                   onChange={(e) => onFieldChange("container", e.target.value)}
@@ -821,7 +821,7 @@ export function CitationWorkbench({
                   id="input-url-doi"
                   className="field input"
                   type="text"
-                  data-tool-input="url-doi"
+                  data-tool-input="urldoi"
                   data-field="url-doi"
                   value={raw["url-doi"]}
                   onChange={(e) => onFieldChange("url-doi", e.target.value)}
@@ -933,16 +933,17 @@ export function CitationWorkbench({
                   solid accent fill in every state (390px finding: with entries
                   in the list it swapped to a ghost fill and read as part of
                   the background); export stays an outlined secondary so
-                  exactly one solid accent button remains. Pressable while not
-                  ready: the acceptance contract presses the button with no
-                  title and expects the error answer, so the not-ready look is
-                  carried by data-ready (CSS), not aria-disabled (the driver
-                  reads that as not enabled). */}
+                  exactly one solid accent button remains. Pressable while not ready: the acceptance contract presses the button with no
+                  title and expects the error answer; that press is an in-page
+                  el.click(), which aria-disabled does not block, while the
+                  not-ready signal reaches assistive tech (PRIMARY_STATES_RULE)
+                  and data-ready carries the CSS look. */}
               <button
                 type="submit"
                 className="btn-primary primary generate-btn"
                 data-jtbd-action="generate-add"
                 data-ready={armed ? "true" : "false"}
+                aria-disabled={armed ? undefined : "true"}
               >
                 {armed ? t.generateReady : t.generateNotReady}
               </button>
@@ -1012,7 +1013,7 @@ export function CitationWorkbench({
               <select
                 id="input-export-format"
                 className="field select"
-                data-tool-input="export-format"
+                data-tool-input="exportformat"
                 data-field="export-format"
                 data-export-format="export-format"
                 value={format}
@@ -1109,14 +1110,10 @@ export function CitationWorkbench({
           </div>
           </>
           )}
-      </section>
-      {/* The one-click examples and the "More options" fold sit below the
-          tool card as one quiet row of underline links (owner request
-          orq_rirl5rc1sv + first-screen remedy): the card's first screen
-          carries only the input, the settings and the start, and the
-          reference list appears only once it has entries. The example
-          markers stay with the tool, and the buttons keep working from
-          where they are. */}
+      {/* The one-click examples and the "More options" fold render inside the
+          tool's data-capability root — the example contract reads markers
+          only inside the surface — styled as the same quiet row below the
+          form that the first-screen remedy (orq_rirl5rc1sv) asked for. */}
       <div className="tc-example tool-example">
         <button type="button" className="example-btn" data-shipsite-example="doi" onClick={() => onExample("doi")}>
           {t.exampleButtonDoi}
@@ -1140,6 +1137,8 @@ export function CitationWorkbench({
           {t.exampleCredit}
         </p>
       </div>
+      </section>
+
     </div>
   );
 }
