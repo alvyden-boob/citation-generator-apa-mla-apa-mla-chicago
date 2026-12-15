@@ -1115,7 +1115,6 @@ export function CitationWorkbench({
             </div>
           </div>
           </>
-          )}
       </section>
       {/* The one-click examples and the "More options" fold sit below the
           tool card as one quiet row of underline links (owner request
