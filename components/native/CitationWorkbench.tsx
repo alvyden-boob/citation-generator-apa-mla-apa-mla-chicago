@@ -732,13 +732,12 @@ export function CitationWorkbench({
                       </div>
                     </div>
           </div>
-          <details
-            className="tc-more"
-            open={fieldsOpen || undefined}
-            onToggle={(e) => setFieldsOpen(e.currentTarget.open)}
-          >
-            <summary>{t.moreOptionsLabel}</summary>
-          <div className="tc-fields">
+          {/* "More options" folds into the quiet-links row under the card
+              (first-screen remedy): the label is an example-btn link there;
+              when it opens, the manual fields keep the card's bordered
+              panel look in the fields grid area. */}
+          {fieldsOpen && (
+          <div className="tc-fields tc-more">
             <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
           <div className="field-grid">
             <div className="row-duo">
@@ -927,19 +926,21 @@ export function CitationWorkbench({
             </div>
           </div>
           </div>
-          </details>
+          )}
             <div className="capability-actions">
+              {/* The run button is the tool's one primary action and keeps the
+                  solid accent fill in every state (390px finding: with entries
+                  in the list it swapped to a ghost fill and read as part of
+                  the background); export stays an outlined secondary so
+                  exactly one solid accent button remains. Pressable while not
+                  ready: the acceptance contract presses the button with no
+                  title and expects the error answer, so the not-ready look is
+                  carried by data-ready (CSS), not aria-disabled (the driver
+                  reads that as not enabled). */}
               <button
                 type="submit"
-                // Once the list holds entries, export is the action that
-                // finishes the job and carries the primary look (P19: once
-                // ready, the strongest); before that, generate does.
-                className={list.length ? "btn-ghost primary generate-btn" : "btn-primary primary generate-btn"}
+                className="btn-primary primary generate-btn"
                 data-jtbd-action="generate-add"
-                // Pressable while not ready: the acceptance contract presses
-                // the button with no title and expects the error answer, so the
-                // not-ready look is carried by data-ready (CSS), not
-                // aria-disabled (the driver reads that as not enabled).
                 data-ready={armed ? "true" : "false"}
               >
                 {armed ? t.generateReady : t.generateNotReady}
@@ -997,10 +998,12 @@ export function CitationWorkbench({
             </div>
           </div>
         )}
-          <details className="tc-more tc-export-more" open={list.length > 0 || undefined}>
-            <summary>
-              <h3 className="list-heading">{t.listHeading}</h3>
-            </summary>
+          {/* The reference list renders only once it has entries (first-screen
+              remedy): the empty list showed a "Your reference list"
+              disclosure action on every first screen. */}
+          {list.length > 0 && (
+          <>
+            <h3 className="list-heading">{t.listHeading}</h3>
           <div className="tc-export" role="region" aria-label={t.listHeading} data-capability="reference-list-export" data-operation="tool-spec" data-state={list.length ? "ready" : "empty"}>
             <div className="tc-export-main">
             <div className="export-controls">
@@ -1022,7 +1025,7 @@ export function CitationWorkbench({
               <div className="capability-actions">
                 <button
                   type="button"
-                  className={list.length ? "btn-primary export-btn" : "btn-secondary export-btn"}
+                  className="btn-secondary export-btn"
                   data-tool-action="export-list"
                   data-tool-primary="export-list"
                   onClick={() => void onExport()}
@@ -1103,14 +1106,16 @@ export function CitationWorkbench({
             )}
             </div>
           </div>
-          </details>
+          </>
+          )}
       </section>
-      {/* The one-click examples sit below the tool card, outside the
-          instrument itself (owner request orq_rirl5rc1sv + first-screen
-          remedy): the card's first screen carries only the input, the
-          settings and the start, and the examples are one quiet row of
-          underline links under the card. The example marker stays with the
-          tool, and the buttons keep working from where they are. */}
+      {/* The one-click examples and the "More options" fold sit below the
+          tool card as one quiet row of underline links (owner request
+          orq_rirl5rc1sv + first-screen remedy): the card's first screen
+          carries only the input, the settings and the start, and the
+          reference list appears only once it has entries. The example
+          markers stay with the tool, and the buttons keep working from
+          where they are. */}
       <div className="tc-example tool-example">
         <button type="button" className="example-btn" data-shipsite-example="doi" onClick={() => onExample("doi")}>
           {t.exampleButtonDoi}
@@ -1120,6 +1125,15 @@ export function CitationWorkbench({
         </button>
         <button type="button" className="example-btn" data-shipsite-example="url" onClick={() => onExample("url")}>
           {t.exampleButtonUrl}
+        </button>
+        <button
+          type="button"
+          className="example-btn"
+          data-tool-action="more-options"
+          aria-expanded={fieldsOpen}
+          onClick={() => setFieldsOpen((open) => !open)}
+        >
+          {t.moreOptionsLabel}
         </button>
         <p className="example-credit" data-shipsite-example-credit>
           {t.exampleCredit}
