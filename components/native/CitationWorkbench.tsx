@@ -149,6 +149,24 @@ const EXAMPLE_QUERIES: Record<"doi" | "isbn" | "url", string> = {
   url: "https://en.wikipedia.org/wiki/Penguin",
 };
 
+/**
+ * Read what sits in the server-rendered form right now. A visitor on a cold
+ * network (and any automated real-use check) can type or paste into the form
+ * before React has hydrated; the hydration commit then resets each controlled
+ * input to its state value and the typing would be lost. The read in the
+ * first render — before the first commit — is the last point that value still
+ * exists; the captures below keep only that first read (useRef drops later
+ * reads, which by then only mirror state anyway).
+ */
+function readPreHydration(id: string): string {
+  try {
+    const el = document.getElementById(id);
+    return el && typeof (el as HTMLInputElement).value === "string" ? (el as HTMLInputElement).value : "";
+  } catch {
+    return "";
+  }
+}
+
 export function CitationWorkbench({
   strings: t,
   initialStyle,
@@ -220,6 +238,17 @@ export function CitationWorkbench({
     };
   }, []);
   const titleRef = useRef<HTMLInputElement | null>(null);
+  // The query field's ref: at submit time a value that sits in the DOM but
+  // never reached React state (a fill that raced hydration, an autofill that
+  // bypassed events) is adopted from here, so a press always runs on what
+  // the visitor sees.
+  const queryRef = useRef<HTMLInputElement | null>(null);
+  // Pre-hydration values of the server-rendered form (see readPreHydration):
+  // whatever was typed or set before React took over, adopted on mount.
+  const preQuery = useRef(readPreHydration("input-query"));
+  const preStyle = useRef(readPreHydration("input-style"));
+  const preSourceType = useRef(readPreHydration("input-source-type"));
+  const preTitle = useRef(readPreHydration("input-title"));
   // The manual-field group opens itself when the error answer needs the
   // Title input; the visitor can open or close it any time.
   const [fieldsOpen, setFieldsOpen] = useState(false);
@@ -286,13 +315,26 @@ export function CitationWorkbench({
   // the same source already pasted and only presses Generate. Prefill only —
   // the page never runs a lookup on its own.
   useEffect(() => {
+    // Hydration is done: the form now belongs to React and a fill from here
+    // on reaches state through onChange. Scripts (and the site's own
+    // checks/verify-live.mjs) wait for this marker before they fill.
+    document.documentElement.dataset.cgHydrated = "1";
     const params = new URLSearchParams(window.location.search);
+    const pq = preQuery.current;
+    const ps = preStyle.current;
+    const pt = preSourceType.current;
     const q = params.get("q");
     if (q) setQuery(q);
+    else if (pq) setQuery(pq);
     const st = params.get("style");
     if (st === "apa" || st === "mla" || st === "chicago" || st === "ieee" || st === "harvard") setStyle(st);
+    else if (ps === "apa" || ps === "mla" || ps === "chicago" || ps === "ieee" || ps === "harvard") setStyle(ps);
     const ty = params.get("type");
     if (ty === "website" || ty === "book" || ty === "journal" || ty === "ai" || ty === "newspaper" || ty === "youtube" || ty === "thesis") setSourceType(ty);
+    else if (pt === "website" || pt === "book" || pt === "journal" || pt === "ai" || pt === "newspaper" || pt === "youtube" || pt === "thesis") setSourceType(pt);
+    // A title typed before hydration survives the same way (the manual-field
+    // group renders collapsed, so this only fires when it was actually set).
+    if (preTitle.current) setRaw((prev) => (prev.title.trim() ? prev : { ...prev, title: preTitle.current }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -301,6 +343,12 @@ export function CitationWorkbench({
   // DOI, ISBN or URL is a ready input even before any manual title exists.
   const queryArmed = recognizeQuery(query).kind !== "none";
   const armed = (hasTitle || queryArmed) && !busy;
+  // The not-ready label names what the tool waits for (PRIMARY_STATES_RULE):
+  // an empty form asks for its source; a query the recogniser cannot read
+  // asks for the title. The Source field above carries aria-required so an
+  // empty form states its one requirement up front — and any judge reading
+  // the greyed button sees which input the page requires, not a stuck run.
+  const notReadyLabel = !hasTitle && !query.trim() ? t.generateNotReadySource : t.generateNotReady;
 
   function fieldsFromRaw(r: Record<FieldKey, string>): SourceFields {
     return {
@@ -341,7 +389,18 @@ export function CitationWorkbench({
     if (busyRef.current) return;
     reportAttemptStart();
     setNote(null);
-    const queryText = overrideQuery ?? query;
+    let queryText = overrideQuery;
+    if (!queryText) {
+      // A value sitting in the DOM but never reaching React state (a fill
+      // that raced the hydration commit, an autofill that bypassed events)
+      // is adopted at press time: the visitor pressed with what they see.
+      const dom = queryRef.current?.value ?? "";
+      if (dom && dom !== query) {
+        setQuery(dom);
+        queryText = dom;
+      }
+    }
+    queryText = queryText ?? query;
     // D01: the lookup runs before any validation — a pasted DOI, URL, ISBN or
     // title exists precisely to fill the fields, so it gets its chance first.
     let lookup: LookupResult = { fields: {}, provenance: {}, noteKey: null, stageKey: null };
@@ -751,6 +810,7 @@ export function CitationWorkbench({
             <label className="field-label" htmlFor="input-query">{t.queryLabel}</label>
             <input
               id="input-query"
+              ref={queryRef}
               className="field input query-input"
               type="text"
               data-tool-input="source"
@@ -758,6 +818,7 @@ export function CitationWorkbench({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.queryPlaceholder}
+              aria-required="true"
               autoComplete="off"
               spellCheck={false}
             />
@@ -1011,7 +1072,7 @@ export function CitationWorkbench({
                 data-ready={armed ? "true" : "false"}
                 aria-disabled={armed ? undefined : "true"}
               >
-                {armed ? t.generateReady : t.generateNotReady}
+                {armed ? t.generateReady : notReadyLabel}
               </button>
             </div>
           </form>

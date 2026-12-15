@@ -1312,6 +1312,10 @@ select.field.select {
 .export-controls .field-label { grid-area: label; }
 .export-controls .field.select { grid-area: select; }
 .export-controls .capability-actions { grid-area: actions; }
+/* The backup row takes its own full-width row. Two divs sharing one grid
+   cell sat exactly on top of each other, so real clicks landed on "Export
+   JSON backup" instead of the export button (real-use finding). */
+.export-controls .capability-actions.backup-controls { grid-area: auto; grid-column: 1 / -1; }
 .list-heading { margin: 0; }
 .export-block { max-height: 170px; overflow: auto; }
 .ref-entry { padding: 9px 12px; }

@@ -66,7 +66,9 @@ async function waitForNewResult(page, prev, timeout = 8000) {
     await page.waitForFunction(
       (p) => {
         const el = document.querySelector('[data-tool-output="citation"]');
-        return !!el && el.dataset.state === "result" && el.textContent.trim() !== p;
+        // The workbench's result state is "success" (GenerateState); QA's
+        // real-use contract likewise treats any non-idle state as done.
+        return !!el && el.dataset.state === "success" && el.textContent.trim() !== p;
       },
       prev,
       { timeout },
@@ -77,6 +79,16 @@ async function waitForNewResult(page, prev, timeout = 8000) {
   }
 }
 
+// The workbench sets html[data-cg-hydrated] once React owns the
+// server-rendered form. A fill before that races the hydration commit: React
+// resets the controlled input to its state value and the typing is lost
+// (QA's real-use run hit exactly this on a cold network: the primary button
+// stayed "Add a title" 120 s after its input was filled). Fill only after
+// hydration; the site itself adopts any pre-hydration value as a fallback.
+async function waitHydrated(page, timeout = 30000) {
+  await page.waitForFunction(() => document.documentElement.dataset.cgHydrated === "1", null, { timeout });
+}
+
 async function coreFlow(page, label, tmp, opts = {}) {
   const isChromium = BROWSER === "chromium";
   const out = {};
@@ -84,12 +96,17 @@ async function coreFlow(page, label, tmp, opts = {}) {
   // --- primary button states ---
   await page.goto(`${URL_BASE}/`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#input-query", { timeout: 20000 });
+  await waitHydrated(page);
   const gen = page.locator('[data-jtbd-action="generate-add"]');
   ok(`${label}: input visible`, await page.isVisible("#input-query"));
   ok(`${label}: style select visible`, await page.isVisible("#input-style"));
   const notReadyLabel = (await gen.textContent()).trim();
   const ariaDisabled = await gen.getAttribute("aria-disabled");
-  record(`${label}: primary not-ready state`, notReadyLabel === "Add a title" && ariaDisabled === "true",
+  // The not-ready label comes from ui-strings: generateNotReadySource when
+  // both the query and the title are empty, generateNotReady once a source
+  // is pasted but the title is still missing. Both name the missing input.
+  record(`${label}: primary not-ready state`,
+    /^(Add a title|Paste a source or add a title)$/.test(notReadyLabel) && ariaDisabled === "true",
     `label="${notReadyLabel}" aria-disabled=${ariaDisabled}`);
 
   // --- real lookup: Nature paper by DOI (Crossref), one retry ---
@@ -98,7 +115,7 @@ async function coreFlow(page, label, tmp, opts = {}) {
     await page.fill("#input-query", "10.1038/s41586-020-2649-2");
     await gen.click();
     try {
-      await page.waitForSelector('[data-tool-output="citation"][data-state="result"]', { timeout: 45000 });
+      await page.waitForSelector('[data-tool-output="citation"][data-state="success"]', { timeout: 45000 });
       citation = await resultText(page);
       if (citation.length > 30) break;
     } catch { if (attempt === 2) throw new Error("DOI lookup produced no result"); }
@@ -110,6 +127,7 @@ async function coreFlow(page, label, tmp, opts = {}) {
 
   // --- style switching re-renders the result AND the list (P32 / orq_r1q47e70fc) ---
   const seen = new Set([citation]);
+  const listByText = {};
   const listBefore = (await page.locator('[data-ref-entry] .ref-citation').first().textContent()).trim();
   for (const style of ["ieee", "harvard", "mla", "apa"]) {
     await page.selectOption("#input-style", style);
@@ -117,10 +135,17 @@ async function coreFlow(page, label, tmp, opts = {}) {
     const t = await resultText(page);
     ok(`${label}: style ${style} re-renders`, changed && t.length > 20, t.slice(0, 60));
     seen.add(t);
+    listByText[style] = (await page.locator('[data-ref-entry] .ref-citation').first().textContent()).trim();
+    // The list entry is the same citation the result panel shows, under the
+    // style now selected (P32: everything already produced re-renders).
+    ok(`${label}: list entry follows style ${style}`,
+      listByText[style].length > 20 && t.includes(listByText[style]),
+      `"${listByText[style].slice(0, 40)}"`);
   }
   ok(`${label}: 4 distinct style renders`, seen.size >= 4, `${seen.size} distinct`);
-  const listAfter = (await page.locator('[data-ref-entry] .ref-citation').first().textContent()).trim();
-  ok(`${label}: list follows the style switch`, listAfter !== listBefore, `"${listBefore.slice(0, 30)}" -> "${listAfter.slice(0, 30)}"`);
+  ok(`${label}: list follows the style switch (mla differs from apa)`,
+    listByText.mla !== listByText.apa && listByText.apa === listBefore,
+    `mla="${listByText.mla.slice(0, 28)}" apa="${listByText.apa.slice(0, 28)}"`);
   await page.selectOption("#input-style", "apa");
   await page.waitForTimeout(400);
 
@@ -129,7 +154,14 @@ async function coreFlow(page, label, tmp, opts = {}) {
     await page.click('[data-tool-action="copy-citation"]');
     await page.waitForTimeout(300);
     const plain = await page.evaluate(() => navigator.clipboard.readText());
-    ok(`${label}: plain copy matches result`, plain.trim() === (await resultText(page)).trim(), plain.slice(0, 60));
+    // Compare with the citation paragraph itself (.citation-full), not the
+    // whole result panel (its heading and Copy/Share buttons are chrome).
+    const shown = await page.evaluate(() => {
+      const el = document.querySelector('[data-tool-output="citation"] .citation-full');
+      return el ? el.textContent.trim() : "";
+    });
+    ok(`${label}: plain copy matches result`, plain.trim() === shown,
+      `plain="${plain.slice(0, 40)}" shown="${shown.slice(0, 40)}"`);
     await page.click('[data-tool-action="copy-citation-rich"]');
     await page.waitForTimeout(300);
     const html = await page.evaluate(async () => {
@@ -185,7 +217,8 @@ async function coreFlow(page, label, tmp, opts = {}) {
     const path = join(tmp, `export-${format}`);
     await download.saveAs(path);
     const bytes = readFileSync(path);
-    const good = bytes.length > 0 && (expect.test ? expect.test(bytes.toString("utf8")) : expect(bytes));
+    const text = bytes.toString("utf8");
+    const good = bytes.length > 0 && (expect.test ? expect.test(text) : expect(text));
     results.downloads.push({ name, ok: good, type: format, bytes: bytes.length });
     if (!good) hardFail = true;
     return path;
@@ -206,6 +239,26 @@ async function coreFlow(page, label, tmp, opts = {}) {
     ok(`${label}: clipboard export holds the list`, clip.includes("10.1038") || clip.includes("Cities of Glass"), clip.slice(0, 60));
   }
 
+  // Word (.docx) export is the one Pro entitlement (the confirmed pricing
+  // card): as a free visitor the press must meet the offer card at this
+  // control — with its checkout link — and never hand out a file (P33/P46:
+  // the paid gate is real, the offer is the entry plan's).
+  await page.selectOption("#input-export-format", "docx");
+  await page.click('[data-tool-action="export-list"]');
+  await page.waitForTimeout(600);
+  const paywall = await page.evaluate(() => {
+    const card = document.querySelector("[data-shipsite-paywall]");
+    return card
+      ? {
+          shown: true,
+          checkout: !!card.querySelector("[data-shipsite-checkout][data-product]"),
+          words: card.textContent.trim().slice(0, 90),
+        }
+      : { shown: false, checkout: false, words: "" };
+  });
+  ok(`${label}: Word export offers Pro to free visitors`, paywall.shown && paywall.checkout,
+    paywall.shown ? paywall.words : "no offer card at the export control");
+
   // backup export -> clear -> import (orq_r6eifkbmxs)
   const [backupDownload] = await Promise.all([
     page.waitForEvent("download", { timeout: 20000 }),
@@ -223,7 +276,7 @@ async function coreFlow(page, label, tmp, opts = {}) {
   const storedAfterClear = await page.evaluate(() => JSON.parse(localStorage.getItem("cg-reference-list-v1") || "[]"));
   ok(`${label}: clear empties storage too`, storedAfterClear.length === 0, `${storedAfterClear.length} left`);
 
-  await page.setInputFiles(".backup-import-input", plainPath === bibPath ? backupPath : backupPath);
+  await page.setInputFiles(".backup-import-input", backupPath);
   await page.waitForFunction((n) => document.querySelectorAll("[data-ref-entry]").length === n, count, { timeout: 15000 });
   ok(`${label}: backup import restores the list`, (await page.locator("[data-ref-entry]").count()) === count);
 
@@ -259,7 +312,7 @@ async function coreFlow(page, label, tmp, opts = {}) {
       const res = document.querySelector('[data-tool-output="citation"]');
       return { err: err ? err.textContent.trim().slice(0, 90) : "", res: res ? res.dataset.state : "" };
     });
-    ok(`${label}: junk input answers in a definitive state`, !!errOrResult.err || errOrResult.res === "result",
+    ok(`${label}: junk input answers in a definitive state`, !!errOrResult.err || errOrResult.res === "success",
       `err="${errOrResult.err}" result-state=${errOrResult.res}`);
   }
   return out;
@@ -277,12 +330,13 @@ async function phoneFlow(browser) {
   try {
     await page.goto(`${URL_BASE}/`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector("#input-query", { timeout: 20000 });
+    await waitHydrated(page);
     await page.fill("#input-query", "9780141439518"); // Pride and Prejudice, Open Library
     const gen = page.locator('[data-jtbd-action="generate-add"]');
     const genBottom = await gen.evaluate((el) => Math.round(el.getBoundingClientRect().bottom));
     ok("phone: start control on the first screen with input loaded", genBottom <= 844, `bottom=${genBottom}`);
     await gen.click();
-    await page.waitForSelector('[data-tool-output="citation"][data-state="result"]', { timeout: 45000 });
+    await page.waitForSelector('[data-tool-output="citation"][data-state="success"]', { timeout: 45000 });
     const t = await resultText(page);
     ok("phone: result arrives", t.length > 20, t.slice(0, 60));
     const routes = ["/", "/pricing/", "/privacy/", "/terms/", "/contact/", "/how-to-cite/website/"];
