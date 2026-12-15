@@ -1089,6 +1089,7 @@ select.field.select {
 .capability-actions { grid-area: actions; margin: 0; min-width: 0; }
 .generate-btn { width: 100%; min-height: 48px; }
 .tc-fields { grid-area: fields; align-self: start; display: grid; gap: 8px; min-width: 0; }
+.tc-fields[hidden] { display: none; }
 .fields-heading {
   font-family: var(--font-body, sans-serif); font-size: 13.5px; font-weight: 700;
   color: var(--ink-mute); margin: 0;

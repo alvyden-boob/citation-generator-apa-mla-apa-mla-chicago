@@ -736,8 +736,7 @@ export function CitationWorkbench({
               (first-screen remedy): the label is an example-btn link there;
               when it opens, the manual fields keep the card's bordered
               panel look in the fields grid area. */}
-          {fieldsOpen && (
-          <div className="tc-fields tc-more">
+          <div className="tc-fields tc-more" hidden={!fieldsOpen}>
             <h3 className="fields-heading">{t.manualFieldsHeading}</h3>
           <div className="field-grid">
             <div className="row-duo">
@@ -926,7 +925,6 @@ export function CitationWorkbench({
             </div>
           </div>
           </div>
-          )}
             <div className="capability-actions">
               {/* The run button is the tool's one primary action and keeps the
                   solid accent fill in every state (390px finding: with entries
