@@ -5,47 +5,57 @@ import { run as textTransform } from "./capability-ops/text-transform";
 export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
-    "title": "Write to the site",
-    "summary": "The contact form's message field with a live character count, delivered by the platform contact handler.",
+    "title": "Contact the team",
+    "summary": "Send the site owner a message about a wrong-looking citation or a missing feature.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
-        "count"
+        "strip-html",
+        "trim"
       ],
       "sourceInput": "message"
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "The message goes to the site owner only.",
+    "privacyNote": "The message goes to the site owner only; nothing else is stored.",
     "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name",
+        "required": true
+      },
       {
         "id": "message",
         "kind": "text",
-        "label": "Your message",
+        "label": "What did you paste, what did you expect?",
         "required": true
       }
     ],
     "outputs": [
       {
-        "kind": "value",
-        "label": "Characters written"
+        "kind": "text",
+        "label": "Message sent"
       }
     ],
     "states": {
-      "idle": "Form empty, character count 0",
-      "working": "Working…",
-      "success": "Status line confirms the message was sent",
-      "error": "Status line asks for the missing field",
-      "empty": "No result yet"
+      "idle": "the form waits, empty",
+      "working": "a short line says the message is sending",
+      "success": "the status line confirms the message was sent",
+      "error": "the status line names what was missing or wrong",
+      "empty": "empty fields, no result area drawn"
     },
     "validation": [
       {
-        "id": "msg-length",
-        "rule": "message must not be empty",
-        "message": "Write a few words so we can act on it."
+        "id": "email-shape",
+        "rule": "email address format",
+        "message": "Enter an email we can reply to."
       }
     ],
-    "limits": {},
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "plain text only"
+    },
     "telemetry": [
       "contact-submit"
     ]
