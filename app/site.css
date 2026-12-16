@@ -602,6 +602,28 @@ select.field.select {
   text-decoration-thickness: 2px;
 }
 
+/* Pro bulk processing panel (secondary tab under the tool card). */
+.bulk-panel {
+  margin-top: 16px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid var(--line, #dcd9cf);
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+}
+.bulk-card { display: grid; gap: 12px; }
+.bulk-input {
+  width: 100%;
+  min-height: 160px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.bulk-progress { color: var(--muted, #6b675c); }
+.bulk-results { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.bulk-line.bulk-failed .ref-citation { color: #a83232; }
+
 .example-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

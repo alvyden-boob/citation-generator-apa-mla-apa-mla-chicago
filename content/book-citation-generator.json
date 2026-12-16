@@ -18,7 +18,7 @@
     {
       "id": "how-it-works",
       "title": "How the book generator works",
-      "body": "Everything happens on this page, in your browser. Three moves:\n\n- **1. Find your book.** Type the ISBN — the lookup fetches the title, author, year and publisher from Open Library — or fill in the author and title fields yourself if you are working from a copy without an ISBN in reach.\n- **2. Review the fields.** The form fills with what the lookup found. Every field stays editable, and each one is labelled so you know what came from the database and what was assumed.\n- **3. Pick a style and copy.** APA 7, MLA 9 or Chicago — switch at any point and the citation re-formats on the spot, then one click sends it to your clipboard.\n\nNothing to install, no trial, no account between you and the result."
+      "body": "Everything happens on this page, in your browser. Three moves:\n\n- **1. Find your book.** Type the ISBN — the lookup fetches the title, author, year and publisher from Open Library — or fill in the author and title fields yourself if you are working from a copy without an ISBN in reach.\n- **2. Review the fields.** The form fills with what the lookup found. Every field stays editable, and each one is labelled so you know what came from the database and what was assumed.\n- **3. Pick a style and copy.** APA 7, MLA 9 or Chicago — switch at any point and the citation re-formats on the spot, then one click sends it to your clipboard.\n\nNothing to install, no account between you and the result."
     },
     {
       "id": "field-confidence",

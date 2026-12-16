@@ -28,10 +28,13 @@ SHIPSITE_PROJECT_ID = "prj_a17b5611-664"
 # Both environments sell from this one store; the environment's keys
 # (PAYMENT_TEST_* on preview, PAYMENT_* on production) pick test vs live.
 WAFFO_STORE_ID = "STO_1DkIE6yFJrw0ZfPZfLxQ5Q"
-# The Pro subscription product in that store (USD 4.99/month, 7-day free
-# trial, tagged shipsite_project_id + shipsite_tier_id=pro), created by
-# the owner in the production-approved store above. One product id
-# serves both modes; the environment's keys decide test vs live charging.
+# The Pro subscription product in that store (USD 4.99/month, no trial —
+# 7-day full-refund guarantee instead, tagged shipsite_project_id +
+# shipsite_tier_id=pro). The store's product catalogs are mode-scoped, so
+# each environment names its own product id: PROD_2h9cEeAK8Rl7AumYr1C61A
+# ("Pro Supporter Plan") is the live-mode product; the preview charges with
+# the test-mode product PROD_0LukgG41yt7c6sDkcy32Mz ("Citation Generator
+# Pro") declared under [env.preview.vars].
 WAFFO_PRODUCT_PRO = "PROD_2h9cEeAK8Rl7AumYr1C61A"
 
 [env.preview]
@@ -55,7 +58,8 @@ NEXT_PUBLIC_SITE_URL = "https://prj-a17b5611-664-citation-genera.shipsite-previe
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_a17b5611-664"
 WAFFO_STORE_ID = "STO_1DkIE6yFJrw0ZfPZfLxQ5Q"
-WAFFO_PRODUCT_PRO = "PROD_2h9cEeAK8Rl7AumYr1C61A"
+# Test-mode product in the same store (live-mode id is invisible to test keys).
+WAFFO_PRODUCT_PRO = "PROD_0LukgG41yt7c6sDkcy32Mz"
 
 [env.production]
 name = "shipsite-site-prj-a17b5611-664-citation-genera"

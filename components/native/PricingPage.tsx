@@ -4,10 +4,11 @@ import PricingStatus from "../site/PricingStatus";
 import type { NativeRouteProps } from "./registry";
 
 // The pricing page: the free promise up front, the one Pro supporter plan
-// ($4.99/month, 7-day free trial) as a plan card with its own checkout link,
-// how the trial works, free-vs-Pro, then the FAQ. Copy is the approved
-// content/pricing.json, rendered verbatim; the buy control is the site's own
-// checkout link (/api/pay/checkout, handled by backend/pay.mjs — Waffo).
+// ($4.99/month, full refund if you cancel within 7 days) as a plan card with
+// its own checkout link, the refund policy, free-vs-Pro, then the FAQ. Copy
+// is the approved content/pricing.json, rendered verbatim; the buy control is
+// the site's own checkout link (/api/pay/checkout, handled by backend/pay.mjs
+// — Waffo).
 const CHECKOUT_HREF = "/api/pay/checkout?plan=pro";
 
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
@@ -15,7 +16,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const otherSections = content.sections.filter((section) => section.id !== "plan");
   const buyCta = (
     <a className="ss-primary" data-shipsite-checkout data-product="pro" href={CHECKOUT_HREF} rel="nofollow">
-      Start your free trial
+      Get Pro — $4.99/month
     </a>
   );
   const portalLink = (
@@ -51,13 +52,13 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   <p className="section-body legal-body">{renderCopy(planSection.body)}</p>
                 </div>
                 <div className="ss-plans">
-                  <div className="ss-plan" data-featured="">
+                  <div className="ss-plan" data-featured="" data-shipsite-paywall>
                     <h3 className="ss-plan-name">Pro</h3>
                     <div className="ss-plan-price">
                       <span className="ss-plan-amount">$4.99</span>
                       <span className="ss-plan-period">USD per month</span>
                     </div>
-                    <p className="ss-plan-terms">Your first 7 days are a free trial, and the trial charges nothing.</p>
+                    <p className="ss-plan-terms">Billed $4.99/month. Full refund if you cancel within 7 days — no questions asked.</p>
                     <ul className="ss-plan-features">
                       {(planSection.items ?? []).map((item) => (
                         <li key={item.title}>
