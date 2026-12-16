@@ -1499,8 +1499,14 @@ select.field.select {
   max-height: 320px;
   object-fit: cover;
 }
+/* The styles band is the page's one tone-step seam: the painted surface
+   bleeds out over the shell's own gutter (16px, never wider than it) while
+   everything inside keeps the page's shared text edge, so the band reads as
+   inner padding, not as an off-edge block. */
 .styles-section {
   background: var(--band);
+  margin-inline: -16px;
+  padding: 44px 16px 40px;
 }
 .styles-section .section-figure img {
   border-radius: 12px;
