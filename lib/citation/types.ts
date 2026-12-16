@@ -80,6 +80,7 @@ export type NoteKey =
   | "noteLongPaste"
   | "noteLookupUnavailable"
   | "noteAlreadyListed"
+  | "lookupGuidance"
   | "errorTitleMissing";
 
 export type StageKey =
