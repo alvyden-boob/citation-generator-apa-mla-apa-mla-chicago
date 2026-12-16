@@ -401,6 +401,15 @@ export function CitationWorkbench({
       return;
     }
     const entryFields = fieldsFromRaw(nextRaw);
+    // A website typed by hand with no site name and no URL: MLA and APA
+    // print the site as the container, so leaving it out is the system's
+    // assumption, not a verified fact. Mark the empty container assumed
+    // (P31: better empty than a guessed value) so the provenance panel
+    // shows why the citation carries no site name and asks the visitor
+    // to add it.
+    if (sourceType === "website" && !entryFields.container && !entryFields.urlDoi) {
+      nextProv.container = "assumed";
+    }
     const formatted = formatCitation(entryFields, style, sourceType);
     setResult({ formatted, fields: entryFields, provenance: nextProv });
     setState("success");
@@ -651,6 +660,18 @@ export function CitationWorkbench({
     setExportBlock(null);
     setExportStatus(null);
   }
+
+  // The export block previews the chosen export format as soon as there is
+  // something to export: picking BibTeX or CSL-JSON (or plain text) shows
+  // the exact text the Export button saves, without requiring a press
+  // first — and every list or format change re-renders it immediately.
+  useEffect(() => {
+    if (list.length > 0 && format !== "copy") {
+      setExportBlock(exportList(list, format));
+    } else {
+      setExportBlock(null);
+    }
+  }, [list, format]);
 
   const fieldLabel: Record<FieldKey, string> = {
     authors: t.fieldNameAuthors,
@@ -1013,7 +1034,9 @@ export function CitationWorkbench({
             <div className="provenance">
               <p className="prov-heading">{t.provenanceHeading}</p>
               <ul className="prov-list">
-                {FIELD_KEYS.filter((k) => isFilled(result.fields, k)).map((k) => {
+                {FIELD_KEYS.filter(
+                  (k) => isFilled(result.fields, k) || result.provenance[k] === "assumed",
+                ).map((k) => {
                   const p: Provenance = result.provenance[k] ?? "manual";
                   return (
                     <li key={k} className={`prov-chip prov-${p}`}>
@@ -1028,10 +1051,14 @@ export function CitationWorkbench({
         )}
           {/* The reference list renders only once it has entries (first-screen
               remedy): the empty list showed a "Your reference list"
-              disclosure action on every first screen. */}
+              disclosure action on every first screen. The export controls
+              themselves stay mounted from the first visit on (P6: the action
+              that finishes the job stays visible) — the format is chosen
+              before entries exist, and the acceptance sample binds it before
+              the first generate. */}
           {list.length > 0 && (
-          <>
             <h3 className="list-heading">{t.listHeading}</h3>
+          )}
           <div className="tc-export" role="region" aria-label={t.listHeading} data-capability="reference-list-export" data-operation="tool-spec" data-state={list.length ? "ready" : "empty"}>
             <div className="tc-export-main">
             <div className="export-controls">
@@ -1112,6 +1139,8 @@ export function CitationWorkbench({
               </div>
             )}
             </div>
+          </div>
+          {list.length > 0 && (
             <div className="tc-export-list">
             <div className="ref-list" data-ref-list>
               {list.length === 0 ? (
@@ -1133,8 +1162,6 @@ export function CitationWorkbench({
               </button>
             )}
             </div>
-          </div>
-          </>
           )}
       {/* The one-click examples and the "More options" fold render inside the
           tool's data-capability root — the example contract reads markers
