@@ -29,11 +29,6 @@
       "id": "termination",
       "title": "Ending your access",
       "body": "You can stop using the site at any time; deleting your browser data removes everything of yours. The owner may limit or end access to the site for abuse of the terms above."
-    },
-    {
-      "id": "billing-refunds",
-      "title": "Billing & Refunds",
-      "body": "Every citation tool on this site runs free in your browser, with no account and no usage limits, and stays that way.\n\nPro is an optional supporter plan for readers who want to fund the site:\n\n- **Price.** USD $4.99 per month, beginning with a 7-day free trial.\n- **The trial.** It charges nothing; if you do not cancel during it, the plan renews automatically at $4.99 each month until you cancel.\n- **Cancelling.** At any time, from the billing portal linked on the pricing page — cancelling stops all future charges at the end of the period already paid.\n- **Refunds.** If you are charged after a trial you did not use, or a payment is taken in error, write to us through the contact form and we will refund that charge in full, returned to the original payment method."
     }
   ],
   "schema": {

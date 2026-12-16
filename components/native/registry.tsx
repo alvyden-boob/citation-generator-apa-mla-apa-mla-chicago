@@ -7,12 +7,9 @@ import type { PageContent } from "../../lib/content";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import LegalPage from "./LegalPage";
-import GuidePage from "./GuidePage";
-import CiteSourcesGuidePage from "./CiteSourcesGuidePage";
-import StyleGeneratorPage from "./StyleGeneratorPage";
-import SourceGuidePage from "./SourceGuidePage";
-import PricingPage from "./PricingPage";
-import AboutPage from "./AboutPage";
+// Routes the plan deferred to post-launch (/about/, the three style routes,
+// the how-to-cite hub and slugs) are added back one at a time in later
+// builds; their components stay in the tree until then.
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -27,21 +24,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
-  "/pricing/": PricingPage,
-  "/about/": AboutPage,
   "/privacy/": LegalPage,
   "/terms/": LegalPage,
-  "/how-to-cite/website/": GuidePage,
-  "/how-to-cite/": CiteSourcesGuidePage,
-  "/ieee-citation-generator/": StyleGeneratorPage,
-  "/harvard-citation-generator/": StyleGeneratorPage,
-  "/citation-machine-online/": StyleGeneratorPage,
-  "/book-citation-generator/": StyleGeneratorPage,
-  "/how-to-cite/youtube-video/": SourceGuidePage,
-  "/how-to-cite/movie/": SourceGuidePage,
-  "/how-to-cite/news-article-citation/": SourceGuidePage,
-  "/how-to-cite/thesis/": SourceGuidePage,
-  "/how-to-cite/mla-citation-structure/": GuidePage,
-  "/how-to-cite/apa-access-date/": GuidePage,
 };
 
