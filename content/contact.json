@@ -1,39 +1,49 @@
 {
-  "title": "Contact | Free Citation Generator (APA, MLA & Chicago)",
-  "description": "Found a citation that looks wrong, or missing a feature? Write to us through the form. Tell us what you pasted and what you expected so we can act on it.",
-  "h1": "Contact",
-  "heroText": "This generator is built and run by its owner as an independent free site. If something looks wrong or a source type you need is missing, write through the form below and we will read it.",
-  "ctas": [],
+  "title": "Contact Citation Generator",
+  "description": "Report a wrong citation, a missing source type or a billing question about Pro. The contact form reaches the site's owner directly.",
+  "h1": "Contact Citation Generator",
+  "heroText": "Something in a citation look wrong, a source type missing, a Pro billing question? The message form below reaches the site's owner.",
+  "ctas": [
+    {
+      "label": "Back to the generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-to-write",
-      "title": "What to write about",
-      "body": "The form reaches the site's owner directly. Include what we need to act on your message.",
+      "id": "write",
+      "title": "Write through the form",
+      "body": "Use the message form on this page. To act on a report, a message needs a few specifics from you.",
       "items": [
         {
-          "title": "A citation that looks wrong",
-          "body": "Describe the source you used (URL, DOI or ISBN) and the citation you expected, and tell us what went wrong. The generator runs in your browser and never uploads your sources, so the details reach us only through your message."
+          "title": "A result that looks wrong",
+          "body": "Include the exact input you pasted and the result you expected, so the lookup can be reproduced."
         },
         {
-          "title": "A source type or style you need",
-          "body": "Tell us the source type and the style, and what fields it should carry."
+          "title": "A missing feature or source type",
+          "body": "Say what you tried to cite and in which style."
         },
         {
-          "title": "A privacy question or deletion request",
-          "body": "Say what you want removed. Your reference list is on your device, so most requests are answered by clearing your browser data."
+          "title": "Pro and billing",
+          "body": "Include the email address on your purchase so the plan record can be found."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what you want removed and any identifiers that help find it."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help",
+      "id": "limits",
       "title": "What we cannot help with",
-      "body": "This site formats citations only. We cannot check your paper for copied text, give writing or grammar feedback, or tell you which style your course requires — ask your instructor for that. We are also not connected to the APA, MLA or Chicago style authorities and cannot speak for them."
+      "body": "We cannot write or check your paper, confirm that a citation satisfies a particular instructor's rules, or retrieve paywalled sources. For style questions, the how-to-cite guides and the styles' own manuals are the authorities."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact",
-    "url": "https://site.example/contact/"
+    "name": "Contact Citation Generator",
+    "url": "https://citationgeneratoronline.com/contact/"
   }
 }

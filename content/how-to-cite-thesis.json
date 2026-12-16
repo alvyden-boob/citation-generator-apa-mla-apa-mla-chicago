@@ -1,87 +1,125 @@
 {
-  "title": "How to Cite a Thesis or Dissertation in APA, MLA & Chicago (Examples)",
-  "description": "How to cite a thesis or dissertation in APA 7, MLA 9 and Chicago, with real worked examples: degree type, university, ProQuest, published vs unpublished.",
-  "h1": "How to cite a thesis or dissertation",
-  "heroText": "A thesis citation names the author, the title, the degree, the university and the year. What varies between styles is where the degree and institution sit, and whether a database such as ProQuest or a DOI joins the entry. The worked examples below cite one real thesis in all three shapes.",
+  "title": "How to Cite a Thesis — APA, MLA & Chicago | Citation Generator",
+  "description": "How to cite a thesis or dissertation in APA 7, MLA 9 and Chicago: published versus unpublished, database entries, DOIs and worked examples.",
+  "h1": "How to Cite a Thesis (APA, MLA & Chicago)",
+  "heroText": "A thesis citation names the author, the title, the degree-granting university, the year and the thesis type — and the answer to \"where did you read it\" changes the rest: a published thesis carries a DOI or database name, an unpublished one carries the archive or department. Paste the title into the [free citation generator](/) and check the result against this guide.",
   "ctas": [
     {
-      "label": "Cite a thesis with the generator",
-      "href": "/#tool",
+      "label": "Cite a thesis",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "examples",
-      "title": "One real thesis in three styles",
-      "body": "Each example cites a real thesis: Claude E. Shannon's 1937 MIT master's thesis, the work that founded digital circuit design. Titles of theses are set in italics in a formatted document in all three styles.",
+      "id": "apa-thesis",
+      "title": "APA 7 thesis citation",
+      "body": "APA 7 italicizes the title, then names the university, and closes with the thesis type in square brackets plus the database or archive name where you retrieved it.",
       "items": [
         {
-          "title": "APA 7",
-          "body": "Shannon, C. E. (1937). A symbolic analysis of relay and switching circuits [Master's thesis, Massachusetts Institute of Technology]. MIT DSpace. https://dspace.mit.edu/handle/1721.1/11173\n\nIn text: (Shannon, 1937)"
+          "title": "Published, from a database",
+          "body": "Nakamura, R. (2021). Sound and sovereignty: Music in postwar Okinawa [Master's thesis, University of Hawai'i]. ScholarSphere. https://scholarsphere.psu.edu/items/12345"
         },
         {
-          "title": "MLA 9",
-          "body": "MLA spells the author's name out — Shannon, Claude E. — then quotes the title, places the degree between title and university (MA thesis), and ends on the year: 1937.\n\nIn text: (Shannon 23)"
+          "title": "With a DOI",
+          "body": "When the repository issued a DOI, it takes the URL slot and the database name drops out: the DOI is the more permanent identifier."
         },
         {
-          "title": "Chicago",
-          "body": "Chicago separates the note from the bibliography, and it is the only one of the three styles that does: the note carries the author's full name, the quoted title, and the degree and university inside parentheses before the year — the same facts the APA entry shows, repunctuated — while the bibliography entry restates them without the parentheses."
+          "title": "Unpublished",
+          "body": "Unpublished master's thesis, University Name, Year — the bracket label changes and no database or DOI appears."
+        },
+        {
+          "title": "In-text",
+          "body": "(Nakamura, 2021) as with any APA 7 source; the thesis type never appears in the in-text citation."
         }
       ]
     },
     {
-      "id": "what-changes",
-      "title": "The fields that change between styles",
-      "body": "The facts never change, only their order and punctuation. Gather these five and any style is one rearrangement away.",
+      "id": "mla-thesis",
+      "title": "MLA 9 thesis citation",
+      "body": "MLA 9 titles the work in italics, names the university, adds the year, and describes the type with the dissertation or thesis label, plus the database as container when that is where you found it.",
       "items": [
         {
-          "title": "Degree type, written out",
-          "body": "Name the degree exactly: MA thesis, PhD dissertation, Master's thesis. APA writes it in brackets after the title; MLA and Chicago place it between the title and the university. A dissertation is doctoral; a thesis usually is not."
+          "title": "Worked example",
+          "body": "Nakamura, Rei. Sound and Sovereignty: Music in Postwar Okinawa. 2021. University of Hawai'i, MA thesis. ScholarSphere, scholarsphere.psu.edu/items/12345."
         },
         {
-          "title": "The awarding university",
-          "body": "The institution grants the degree, so its full name appears in every style. Use the university's name as written on the title page, not an abbreviation."
+          "title": "Unpublished",
+          "body": "Swap the database part for Unpublished MA thesis after the university and year."
         },
         {
-          "title": "Database or archive, when there is one",
-          "body": "A thesis retrieved from ProQuest, an institutional repository or a university archive names that source after the university, and APA closes with the database URL or the DOI. The example above names MIT DSpace because that is where the thesis is hosted."
+          "title": "In-text",
+          "body": "(Nakamura 24) — page numbers apply when the database copy carries them."
         }
       ]
     },
     {
-      "id": "published-or-not",
-      "title": "Unpublished, published, and everything between",
-      "body": "Most theses you cite sit in a database or a departmental archive and are cited as the examples above show. When a thesis was later published as a book or as articles, cite the published form instead, because that is the version your reader can find; the thesis stays in the entry only if your argument is about the manuscript itself. For a genuinely unpublished thesis, MLA asks for the words Unpublished MA thesis in place of the degree line, and APA says so in the bracketed description. The beginner's guide [how to cite sources](/how-to-cite/) explains this principle in general: cite the version you used.",
+      "id": "chicago-thesis",
+      "title": "Chicago style thesis citation",
+      "body": "Chicago style lists author, title, thesis type, university and year in the bibliography, with the database name and URL when the copy came from one. Notes shorten to the author, a short title and the page.",
       "items": [
         {
-          "title": "Theses from outside your country",
-          "body": "Add the country when the university alone would not locate it for your reader, as APA asks for institutions outside the United States: [Master's thesis, University of X, Japan]."
+          "title": "Bibliography entry",
+          "body": "Nakamura, Rei. \"Sound and Sovereignty: Music in Postwar Okinawa.\" MA thesis, University of Hawai'i, 2021. ScholarSphere. https://scholarsphere.psu.edu/items/12345."
         },
         {
-          "title": "Quoting page numbers",
-          "body": "A direct quotation from a thesis takes a page number like any book: MLA in text (Shannon 23), APA in text (Shannon, 1937, p. 23). Numbered chapters count as pages when the pages are numbered."
+          "title": "Note form",
+          "body": "1. Rei Nakamura, \"Sound and Sovereignty: Music in Postwar Okinawa\" (MA thesis, University of Hawai'i, 2021), 44."
+        },
+        {
+          "title": "Unpublished",
+          "body": "Drop the database and URL; the label reads unpublished MA thesis and the note records where the copy is held if it matters to your argument."
         }
       ]
     },
     {
-      "id": "related",
-      "title": "Related",
-      "body": "This guide is one of the source-type guides under the beginner's guide [how to cite sources](/how-to-cite/). For journal-shaped sources, see [how to cite a news article](/how-to-cite/news-article-citation/); for the web-page pattern, see [how to cite a website](/how-to-cite/website/); for films, see [how to cite a movie in MLA](/how-to-cite/movie/)."
+      "id": "where-you-read-it",
+      "title": "Published or unpublished: why it matters",
+      "body": "The distinction is not pedantry — it decides what identifiers the citation carries, and identifiers are what let a reader find the same copy you did.",
+      "items": [
+        {
+          "title": "In an institutional repository",
+          "body": "Repositories mint DOIs. Use the DOI, and the citation survives link rot better than any URL."
+        },
+        {
+          "title": "In a commercial database",
+          "body": "Name the database after the bracket label in APA 7, or as MLA 9's container. No DOI, no URL to the public web."
+        },
+        {
+          "title": "On paper in a library",
+          "body": "No identifier exists: university, year and, in Chicago style, the archive. That is complete for a print thesis."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Is a dissertation cited differently from a thesis?",
-      "answer": "The shape is identical; only the degree line changes. A dissertation is written for a doctorate (PhD dissertation) and a thesis usually for a master's (MA thesis), and that word is what carries the difference in every style."
+      "question": "Is a dissertation cited like a book?",
+      "answer": "No. A book citation names the publisher; a thesis citation names the degree-granting university and the thesis type. Only a thesis published as a book switches to the book form."
     },
     {
-      "question": "Do I cite the ProQuest page or the thesis itself?",
-      "answer": "Cite the thesis, with ProQuest named as where you retrieved it: the author, title, degree and university are the citation, and the database or its URL follows in APA. MLA and Chicago need no database mention unless it is the only place the thesis can be found."
+      "question": "Do I write the author's full name?",
+      "answer": "APA 7 uses initials, MLA 9 the full name, Chicago style the full name inverted in the bibliography. The generator formats each style for you from the same metadata."
     },
     {
-      "question": "What if the thesis was later published as a book?",
-      "answer": "Cite the book. Your reader can find and check a published book far more easily than a manuscript, so the published form takes over unless your argument is specifically about the thesis as a document."
+      "question": "What if the thesis is in another language?",
+      "answer": "Cite it in the original language and, in APA 7, add the English translation of the title in square brackets after the original title."
+    },
+    {
+      "question": "How do I cite a thesis I only read as an abstract?",
+      "answer": "Cite the database entry you actually consulted and, in APA 7, say Abstract in the brackets. Do not cite the full text you did not read."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Cite a Thesis (APA, MLA & Chicago)",
+    "url": "https://citationgeneratoronline.com/how-to-cite/thesis/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator",
+      "url": "https://citationgeneratoronline.com/"
+    },
+    "mainEntityOfPage": "https://citationgeneratoronline.com/how-to-cite/thesis/"
+  }
 }

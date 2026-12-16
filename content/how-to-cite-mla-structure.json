@@ -1,0 +1,222 @@
+{
+  "title": "MLA Citation Structure — MLA 9 Works Cited | Citation Generator",
+  "description": "MLA 9 citation structure explained: the nine core elements, containers, the works cited page order, hanging indent — with worked examples for every source type.",
+  "h1": "MLA Citation Structure: The MLA 9 Works Cited Page",
+  "heroText": "MLA 9 builds every citation from the same nine core elements, joined by fixed punctuation, whether the source is a book, a page, a film or a song. Learn the order once and you can build any entry — or paste a source into the [free citation generator](/) and check your own list against it.",
+  "ctas": [
+    {
+      "label": "Generate MLA citations",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "nine-core-elements",
+      "title": "The nine core elements",
+      "body": "The MLA Style Center orders the elements and the punctuation between them; an entry stops after the last element it has, with a period.",
+      "steps": [
+        {
+          "title": "1. Author",
+          "body": "Last name, First name. Reverse the order after the first author only."
+        },
+        {
+          "title": "2. Title of source",
+          "body": "Italics for a self-standing work; quotation marks for a part of one."
+        },
+        {
+          "title": "3. Title of container",
+          "body": "Italics: the site, journal, series or platform that holds the source."
+        },
+        {
+          "title": "4. Other contributors",
+          "body": "Translators, editors, directors — preceded by a comma and their role."
+        },
+        {
+          "title": "5. Version",
+          "body": "When the work names an edition or cut."
+        },
+        {
+          "title": "6. Number",
+          "body": "Volume, issue or episode number."
+        },
+        {
+          "title": "7. Publisher",
+          "body": "The organization that produced or issued the source."
+        },
+        {
+          "title": "8. Publication date",
+          "body": "Day Month Year, as full or partial as the source gives."
+        },
+        {
+          "title": "9. Location",
+          "body": "Page range, DOI or URL — page numbers without p. or pp."
+        }
+      ]
+    },
+    {
+      "id": "containers",
+      "title": "Containers: the idea that makes MLA work",
+      "body": "A container is whatever holds the source. An article sits in a journal; a page sits in a website; a chapter sits in a book. Repeat the container pattern for a source inside a second container — a journal on a database — and the second container follows the first with its own publication date and location.",
+      "items": [
+        {
+          "title": "One container",
+          "body": "Author. \"Article Title.\" Journal Name, vol. 12, no. 3, 2020, pp. 45-62."
+        },
+        {
+          "title": "Two containers",
+          "body": "Author. \"Article Title.\" Journal Name, vol. 12, no. 3, 2020, p. 50. JSTOR, www.jstor.org/stable/123456."
+        },
+        {
+          "title": "The dataset behind the examples",
+          "body": "The MLA Style Center publishes its worked citations by format — books by one or several authors, edited books, website pages, database articles, songs, films and images — and the structure holds across all of them."
+        }
+      ]
+    },
+    {
+      "id": "worked-examples",
+      "title": "Worked examples, by source type",
+      "body": "Six real examples from the MLA Style Center's citations-by-format collection, each built from the same nine elements in the same order.",
+      "table": {
+        "caption": "MLA 9 examples from the MLA Style Center",
+        "columns": [
+          "Source type",
+          "Author",
+          "Title",
+          "Publisher / container",
+          "Year"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Book by one author",
+              "Mantel, Hilary",
+              "Wolf Hall",
+              "Picador",
+              "2010"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "mla-book-one-author",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Book by an unknown author, with editor and translators",
+              "—",
+              "Beowulf",
+              "Pearson",
+              "2004"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "mla-book-unknown-author",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Edited book",
+              "Sánchez Prado, Ignacio M., editor",
+              "Mexican Literature in Theory",
+              "Bloomsbury",
+              "2018"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "mla-edited-book",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Article on a website",
+              "Deresiewicz, William",
+              "The Death of the Artist—and the Birth of the Creative Entrepreneur",
+              "The Atlantic",
+              "2015"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "mla-website-article",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Book on a website",
+              "Poe, Edgar Allan",
+              "The Masque of the Red Death",
+              "Thomas Y. Crowell",
+              "1902"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "mla-book-on-website",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Journal article in a database",
+              "Goldman, Anne",
+              "Questions of Transport: Reading Primo Levi Reading Dante",
+              "—",
+              "—"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "mla-database-article",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "works-cited-page",
+      "title": "The works cited page itself",
+      "body": "The list inherits the structure: one page titled Works Cited, entries alphabetized by the first element — the author's last name, or the title when no author exists. Every entry runs with a hanging indent, the second and later lines indented half an inch, double-spaced throughout. Titles that would sort before M, like A or The, are ignored for the alphabet; unknown authors file under the title's first word.",
+      "items": [
+        {
+          "title": "Ordering rule",
+          "body": "Letter by letter: Mantel before Poe before Sánchez. Numbers sort as if spelled out."
+        },
+        {
+          "title": "Hanging indent",
+          "body": "Set it once in your word processor's paragraph settings, not with tabs — the generator's rich-text export already carries the hanging indent."
+        },
+        {
+          "title": "Cross-references",
+          "body": "Several chapters from one edited book: MLA 9 allows one entry for the book plus short entries per chapter, but keeps it optional."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many core elements does a citation actually need?",
+      "answer": "Only the ones the source has. An entry ends after the last element present, so a website article with no translator and no edition uses four or five. Nine is the maximum, never a quota."
+    },
+    {
+      "question": "What is the difference between a works cited page and a bibliography?",
+      "answer": "A works cited page lists only the sources you cited in the paper. A bibliography lists everything you consulted. MLA 9 asks for works cited; Chicago style is the style that uses a bibliography."
+    },
+    {
+      "question": "Where does the DOI go in MLA 9?",
+      "answer": "In the location slot, in place of a URL, preferably as a stable doi.org link. Prefer it to a URL whenever the journal issued one."
+    },
+    {
+      "question": "Do URLs need https:// in MLA 9?",
+      "answer": "No — MLA 9 drops https:// from displayed URLs unless the link fails without it. The generator formats the URL correctly for the style you picked."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "MLA Citation Structure: The MLA 9 Works Cited Page",
+    "url": "https://citationgeneratoronline.com/how-to-cite/mla-citation-structure/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator",
+      "url": "https://citationgeneratoronline.com/"
+    },
+    "mainEntityOfPage": "https://citationgeneratoronline.com/how-to-cite/mla-citation-structure/"
+  }
+}

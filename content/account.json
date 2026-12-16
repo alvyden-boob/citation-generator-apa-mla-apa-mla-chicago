@@ -1,0 +1,70 @@
+{
+  "title": "Sign In — Citation Generator",
+  "description": "Sign in to Citation Generator to use your Pro plan: bulk DOI and ISBN citations. No passwords; Google sign-in or an emailed code.",
+  "h1": "Sign in to Citation Generator",
+  "heroText": "You only need an account to use a Pro plan on Citation Generator. Everything on the home page — one source in, one APA 7, MLA 9 or Chicago citation out, with autocite lookup from a pasted URL, DOI, ISBN or title — stays free and needs no sign-in at all. Signing in lets the site recognize a Pro plan and open the bulk tab.",
+  "ctas": [
+    {
+      "label": "Continue with Google",
+      "href": "/account/",
+      "primary": true,
+      "action": "google_login"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-sign-in-works",
+      "title": "How sign-in works",
+      "body": "There are no passwords on this site, so there is nothing to reset or leak. Choose the fastest option on the screen:",
+      "items": [
+        {
+          "title": "Google sign-in",
+          "body": "One tap with your existing Google account. This is the fastest route and works on any device with a browser."
+        },
+        {
+          "title": "Email code",
+          "body": "If Google sign-in is not convenient, enter your email and we send a one-time code. Type it back in and you are in. The code expires after a short time."
+        }
+      ]
+    },
+    {
+      "id": "how-pro-is-recognized",
+      "title": "How the site knows you bought Pro",
+      "body": "After you buy [Pro](/pricing/), the site matches the email you sign in with against the purchase record. When they match, the Pro features — bulk DOI and ISBN processing in your chosen style — open immediately, and your citations keep the same found and assumed labels the single-source tool shows. If the emails do not match, the page says so plainly and asks you to sign in with the email you used at purchase.",
+      "steps": [
+        {
+          "title": "Sign in",
+          "body": "Use Google or an emailed code with the email you bought Pro with."
+        },
+        {
+          "title": "Open the bulk tab",
+          "body": "The bulk entry sits as a second tab next to the single-source form, below the first screen."
+        },
+        {
+          "title": "Paste your list",
+          "body": "One DOI or ISBN per line, then generate every citation in the style you picked and export the whole list."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "I see the bulk tab but I am on the free tier — what happens?",
+      "answer": "The bulk tab is the Pro plan's feature. A free visitor who opens it sees a short card explaining what it does and a link to the pricing page. Nothing pops up and the single-source tool keeps working exactly as before, with no sign-in or quota."
+    },
+    {
+      "question": "I paid for Pro but the bulk tab says I don't have it",
+      "answer": "That almost always means you signed in with a different email than the one on the purchase record. Sign out, sign in again with the email you used at purchase, and the plan is recognized on the spot. If it still is not, write through the form on the contact page with the purchase email."
+    },
+    {
+      "question": "Does signing in change what the free tool can do?",
+      "answer": "No. Sign-in adds bulk processing for Pro buyers and nothing else. The free citation generator on the home page runs without an account before and after you sign in."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Sign In — Citation Generator",
+    "url": "https://citationgeneratoronline.com/account/"
+  }
+}

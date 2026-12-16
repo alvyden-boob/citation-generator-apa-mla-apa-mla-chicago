@@ -1,0 +1,46 @@
+{
+  "title": "Refund Policy | Citation Generator",
+  "description": "Citation Generator's refund policy for the Pro plan: cancel anytime, keep access to the end of the paid month, and how to request a refund.",
+  "h1": "Refund Policy",
+  "heroText": "The Pro plan costs $4.99 a month and you can cancel whenever you like from your account. This page explains what cancelling does and how to ask for a refund.",
+  "ctas": [
+    {
+      "label": "Ask about a charge",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See Pro pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling stops the next charge",
+      "body": "Cancelling your Pro subscription ends the billing: no further charge is made. Your Pro benefits, including bulk DOI and ISBN processing, stay active until the end of the period you have already paid for, and the generator's free features are never affected by cancelling."
+    },
+    {
+      "id": "requesting-a-refund",
+      "title": "Requesting a refund",
+      "body": "If a charge went through twice, you did not intend it, or Pro is not working as described, write to us through the [contact form](/contact/) with the email address you used at purchase and the date and amount of the charge. We review every request against what was actually delivered, and a duplicate or mistaken charge is refunded. Refunds, where granted, are returned to the original payment method."
+    },
+    {
+      "id": "what-refunds-do-not-cover",
+      "title": "What this page does not cover",
+      "body": "Pro is a subscription, not a per-run purchase, so results already generated are yours to keep whether or not you stay subscribed; a refund is not needed to keep them. Questions about plans and what each tier includes belong on the [pricing page](/pricing/), and the general terms of service on our [terms page](/terms/) govern use of the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator",
+      "url": "https://citationgeneratoronline.com/"
+    },
+    "url": "https://citationgeneratoronline.com/refund/"
+  }
+}

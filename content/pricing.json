@@ -1,66 +1,215 @@
 {
-  "title": "Pricing — Free Citation Tools + Pro Supporter Plan ($4.99/month)",
-  "description": "Every citation tool on this site is free. Pro is an optional supporter plan at USD $4.99 per month with a 7-day free trial and a full refund guarantee that funds development and brings early previews and priority help.",
-  "h1": "Pricing",
-  "lastModified": "2026-12-14",
-  "heroText": "The citation generator, the reference list and every export are free and stay free: they run in your browser, and nothing that works there is behind a paywall. Pro is a supporter plan for readers who want to fund what gets built next.",
+  "title": "Pricing — Free Generator, Pro Bulk Citations",
+  "description": "Citation Generator is free with no signup and no quota. Pro at $4.99 a month adds bulk processing of up to 50 DOI or ISBN sources per run with hanging indent exports.",
+  "h1": "Pricing — Free Generator, Pro Bulk Citations",
+  "heroText": "Cite a handful of sources and Citation Generator stays free forever. Writing a thesis or a literature review with dozens of references is what Pro is for.",
+  "ctas": [
+    {
+      "label": "Cite free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Get Pro bulk citations",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    }
+  ],
   "sections": [
     {
-      "id": "plan",
-      "title": "Pro — the supporter plan",
-      "body": "Pro does not unlock the tools; it keeps them independent. Subscriptions pay for new source types and citation styles, the library records behind every Found field, and keeping the site free of quotas and accounts. Your purchase is covered by our refund guarantee: a 7-day free trial — full refund if you cancel within 7 days and haven't used Pro.",
+      "id": "plans",
+      "title": "Two plans",
+      "body": "Free for everyday citing; Pro when the source list runs long.",
       "items": [
         {
-          "title": "USD $4.99 per month",
-          "body": "One price, billed monthly, with the free trial stated on the button above."
+          "title": "Free — $0",
+          "body": "For anyone citing one source at a time. Paste a URL, DOI, ISBN or title and get an editable APA 7, MLA 9 or Chicago citation. No account, no quota, all single-citation features included."
         },
         {
-          "title": "Early previews",
-          "body": "New source types and formats land for Pro supporters first, with a say in what gets built next."
+          "title": "Pro — $4.99 / month",
+          "body": "For long reference lists. Everything in Free, plus Bulk DOI/ISBN processing — up to 50 sources per run. Each line is fetched, labelled found or assumed, and rendered in your chosen style. Failed entries are listed with reasons. Exports to plain text and rich text with hanging indents. Requires signing in; runs are not metered each month."
+        }
+      ],
+      "table": {
+        "caption": "What differs between Free and Pro",
+        "columns": [
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "price-row",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://citationgeneratoronline.com/pricing/"
+          },
+          {
+            "cells": [
+              "Bulk DOI/ISBN processing — up to 50 sources per run",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "bulk-row",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://citationgeneratoronline.com/pricing/"
+          },
+          {
+            "cells": [
+              "Bulk runs per month",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "bulkruns-row",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://citationgeneratoronline.com/pricing/"
+          },
+          {
+            "cells": [
+              "Bulk export",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "export-row",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://citationgeneratoronline.com/pricing/"
+          },
+          {
+            "cells": [
+              "Sign-in required",
+              "No"
+            ],
+            "status": "working",
+            "recordKey": "signin-row",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://citationgeneratoronline.com/pricing/"
+          },
+          {
+            "cells": [
+              "Single citations, all three styles",
+              "No stated cap, free"
+            ],
+            "status": "working",
+            "recordKey": "single-row",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://citationgeneratoronline.com/pricing/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "buy",
+      "title": "Get Pro",
+      "body": "Buy Pro and sign in with the same email address you used at checkout; that is how the plan recognises you.",
+      "steps": [
+        {
+          "title": "Buy",
+          "body": "Checkout opens for Pro at $4.99 a month. The email on the receipt becomes your plan identity."
         },
         {
-          "title": "Priority help",
-          "body": "A citation that looks wrong, or a source type we do not handle yet: Pro questions are answered first through the contact form."
+          "title": "Sign in",
+          "body": "Passwordless sign-in: continue with Google, or request a one-time email code. There is no password to remember."
         },
         {
-          "title": "Cancel anytime",
-          "body": "Manage or cancel your plan from the billing portal linked on this page."
+          "title": "Run bulk",
+          "body": "The bulk tab takes up to 50 DOI or ISBN lines per run, in any style, as often as you need."
         }
       ]
-    },
-    {
-      "id": "trial",
-      "title": "How the free trial works",
-      "body": "Start the trial from the button above and finish checkout on our payment provider's hosted page — no account on this site is needed. Unless you cancel during the trial, the plan renews automatically at USD $4.99 per month; cancel before day 7 and you are never charged.",
-      "items": []
-    },
-    {
-      "id": "free-vs-pro",
-      "title": "Free vs Pro",
-      "body": "The free site already includes every citation style, every source type, the reference list with JSON backup and export, and rich-text copying. Pro adds no limits to any of that — it is the same tool with the same freedoms, backed by supporters instead of quotas or ads. If a page anywhere implies a feature needs Pro to work, that page is wrong: write and tell us.",
-      "items": []
     }
   ],
   "faq": [
     {
-      "question": "Do I need Pro to use the citation generator?",
-      "answer": "No. The generator, all five citation styles, every source type, the reference list, JSON backup and every export are free, with no quotas, no usage counters and no account. Pro is a supporter plan, not a key to features."
+      "question": "How do I cancel Pro?",
+      "answer": "Cancel from your account settings. Your Pro features, including bulk runs, stay active until the end of the month you have already paid for, then billing stops."
     },
     {
-      "question": "What does the free trial cost?",
-      "answer": "Nothing. The trial runs at zero charge for its full length. If you cancel during the trial you are never billed; if you stay, the plan renews at USD $4.99 per month when it ends."
+      "question": "What happens to my citations when I cancel?",
+      "answer": "Nothing is lost. The free generator works exactly as before, with no signup and no quota, and any citations you generated remain yours to copy."
     },
     {
-      "question": "What if I cancel or was charged in error?",
-      "answer": "You are covered by our refund guarantee: a 7-day free trial — full refund if you cancel within 7 days and haven't used Pro. A charge taken in error is refunded in full through the contact form, returned to the original payment method."
+      "question": "Why does Pro ask me to sign in?",
+      "answer": "Bulk processing is tied to your purchase. Signing in with the email you bought Pro with lets the site match the plan to you; if the emails differ, it asks you to use the purchase email."
     },
     {
-      "question": "How do I cancel?",
-      "answer": "From the billing portal linked on this page. Cancelling stops all future charges at the end of the period you have already paid, and your plan stays active until then."
+      "question": "Is there a refund if a bulk run fails?",
+      "answer": "Bulk runs that cannot resolve a line list that entry with the reason, so partial results stay usable. If a purchase went wrong, write to us through the contact page and we will make it right."
     },
     {
-      "question": "Do I need an account?",
-      "answer": "No. Checkout runs on our payment provider's hosted page and your plan is recognised on this device without an account on this site."
+      "question": "Do unused bulk runs roll over?",
+      "answer": "There is nothing to roll over: runs are not metered each month, so you can process up to 50 sources per run whenever you need to."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Pricing — Free Generator, Pro Bulk Citations",
+        "url": "https://citationgeneratoronline.com/pricing/"
+      },
+      {
+        "@type": "Product",
+        "name": "Citation Generator Pro",
+        "offers": {
+          "@type": "Offer",
+          "price": "4.99",
+          "priceCurrency": "USD",
+          "url": "https://citationgeneratoronline.com/pricing/",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cancel Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from your account settings. Your Pro features, including bulk runs, stay active until the end of the month you have already paid for, then billing stops."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my citations when I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nothing is lost. The free generator works exactly as before, with no signup and no quota, and any citations you generated remain yours to copy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does Pro ask me to sign in?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bulk processing is tied to your purchase. Signing in with the email you bought Pro with lets the site match the plan to you; if the emails differ, it asks you to use the purchase email."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a refund if a bulk run fails?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bulk runs that cannot resolve a line list that entry with the reason, so partial results stay usable. If a purchase went wrong, write to us through the contact page and we will make it right."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do unused bulk runs roll over?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is nothing to roll over: runs are not metered each month, so you can process up to 50 sources per run whenever you need to."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

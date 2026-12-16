@@ -1,144 +1,85 @@
 {
-  "title": "APA Access Date: When to Add a Retrieval Date (APA 7)",
-  "description": "When does an APA citation need an access date? The APA 7 rule, the one exception, the exact format, and MLA vs Chicago — with a filled-in example.",
-  "h1": "Does an APA Citation Need an Access Date? Rules and Exceptions",
-  "heroText": "In APA 7, the date you visited a page almost never belongs in your citation. A normal web page — a news article, a blog post, a journal article online — needs only its publication date and URL, because that content is stable and archived. The access date, which APA calls a retrieval date, appears in exactly one situation: when the page is designed to change over time and has no archived version. This guide walks through that rule, its exceptions, the exact wording, the three ways students most often get it wrong, and how MLA and Chicago treat the same question differently.",
-  "ctas": [
-    {
-      "label": "Generate an APA citation",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "APA Access Date: When to Include It (APA 7) | Citation Generator",
+  "description": "APA 7 dropped the access date for most sources. See when to keep 'Retrieved Month Date, Year', how to format it, and worked citation examples.",
+  "h1": "APA Access Date: When to Include It",
+  "heroText": "An APA access date — written as a retrieval date — tells your reader when you last viewed an online source. In APA 7 it appears only for sources designed to change and with no archive, which is far fewer sources than APA 6 required it for. This guide shows the cases where it stays, the exact wording, and citation examples you can copy, and our [free citation generator](/) formats all of it for you.",
+  "ctas": [],
   "sections": [
     {
-      "id": "default-rule",
-      "title": "The default rule: no retrieval date",
-      "body": "For most web sources, APA 7 asks for no retrieval date at all. The reference ends with the URL, and that is the whole entry:",
-      "items": [
-        {
-          "title": "A stable page needs only a publication date and URL",
-          "body": "Rivera, D. (2023, June 14). City tree canopy grows 12% in a decade. GreenCity Report. https://greencityreport.org/tree-canopy-decade\n\nThat is correct as written. No 'Retrieved', no date of your visit, nothing between the site name and the URL."
-        }
-      ]
-    },
-    {
-      "id": "why-omitted",
-      "title": "Why APA dropped it",
-      "body": "The reasoning is about what a reference is for. A citation should point a reader to the same version of a source you saw. Two developments made the access date unnecessary for most pages:",
-      "items": [
-        {
-          "title": "Content is stable",
-          "body": "News articles, blog posts and journal pages are published once and left alone. The page you read in June is the page your reader finds in September, so the date you visited tells the reader nothing they need."
-        },
-        {
-          "title": "Content is archived",
-          "body": "Even when a page does change, archived versions preserve what you saw. If the source has an archive link — or exists in a database your reader can reach — the original content is recoverable without knowing when you looked."
-        }
-      ]
-    },
-    {
       "id": "when-required",
-      "title": "The exception: pages built to change",
-      "body": "APA 7 requires a retrieval date when both conditions hold: the page content is designed to change over time, and it is not archived. Typical cases:",
+      "title": "When APA 7 requires it",
+      "body": "APA 7 asks for a retrieval date in one narrow case: an online source that is designed to change over time and is not archived in a fixed, citable version. [Purdue OWL](https://owl.purdue.edu/owl/research_and_citation/apa_style/apa_formatting_and_style_guide/reference_list_electronic_sources.html), which follows the APA Publication Manual, gives changing-content pages such as dictionary entries as the example.",
       "items": [
         {
-          "title": "Live statistics dashboards",
-          "body": "A dashboard showing real-time air quality or case counts updates by the hour. The figures you cite exist only at the moment you read them, so the retrieval date pins down which version of the data you are reporting."
+          "title": "Sources that keep it",
+          "body": "Unarchived, regularly updated pages: a Merriam-Webster or Wikipedia-style entry, a continuously updated dataset page, a live price or weather page. If the content on the page could differ next week, date your retrieval."
         },
         {
-          "title": "Constantly updated pages",
-          "body": "Price trackers, weather records and similarly refreshed pages fall under the same rule. A wiki-style page that anyone can edit at any time and that has no stable archived version belongs here too — its content may differ by the time your reader clicks through."
+          "title": "Sources that drop it",
+          "body": "Journal articles, books, news stories, reports and most webpages do not need an access date in APA 7. Their content is fixed once published, and the publication date is the date your citation carries."
         }
       ]
     },
     {
-      "id": "format",
-      "title": "How to write and place it",
-      "body": "When a retrieval date is required, it goes at the end of the reference, immediately before the URL, in exactly this form: Retrieved Month Day, Year, from. So:",
+      "id": "how-to-format",
+      "title": "How to format the retrieval date",
+      "body": "The retrieval date goes after the author, date and title, before the URL, spelled out in full. Two citation examples show the pattern:",
       "items": [
         {
-          "title": "The correct pattern",
-          "body": "City Health Department. (n.d.). Air quality index: Live readings. Retrieved June 14, 2023, from https://cityhealth.gov/aqi-live\n\nNote the capital R, the comma after the year, and 'from' directly leading into the URL. The URL remains the final element of the entry."
+          "title": "Dictionary entry",
+          "body": "Merriam-Webster. (n.d.). Merit. Retrieved December 2, 2026, from https://www.merriam-webster.com/dictionary/merit"
         },
         {
-          "title": "Never in the in-text citation",
-          "body": "The in-text citation stays exactly as it would for any web source: (City Health Department, n.d.). The retrieval date appears only in the reference list — never in the parenthetical citation, never in a signal phrase."
+          "title": "Wikipedia-style entry",
+          "body": "List author or organization, the entry title in sentence case, the retrieval date, then the URL. Use (n.d.) when the entry itself shows no publication date — the access date then carries the dating."
         }
       ]
     },
     {
-      "id": "apa-6",
-      "title": "The APA 6 rule your older materials remember",
-      "body": "If your course handout or a senior colleague insists every online source needs a retrieval date, they are quoting APA 6. Under that edition, all online sources without a DOI carried 'Retrieved from URL', and the guidance leaned toward dating the retrieval. APA 7 reversed this: the retrieval date now appears only for the changeable, unarchived pages described above, and 'Retrieved from' alone — with no date — disappeared entirely. If you are working from pre-2020 materials, trust the newer rule; the date is optional in far fewer cases than they suggest. The [How to Cite Sources](/how-to-cite/) guide covers the other ways APA 7 changed its references."
+      "id": "in-text",
+      "title": "In-text citations stay untouched",
+      "body": "A retrieval date never appears in an in-text citation in APA 7. In-text you still give author and year only, for example (Merriam-Webster, n.d.), exactly as you would for any undated source. The access date lives in the reference list entry alone, so adding one changes nothing about how you cite the source mid-sentence."
     },
     {
-      "id": "other-styles",
-      "title": "How MLA and Chicago treat the access date",
-      "body": "Both styles kept the access date alive in narrower niches than APA 6 did. Each has its own trigger and its own placement:",
-      "items": [
-        {
-          "title": "MLA: optional, for undated or unstable pages",
-          "body": "MLA leaves the access date to your judgement: it is recommended when a page is undated or its content may change at any time. It sits at the end of the entry, before the URL: Accessed 14 June 2023."
-        },
-        {
-          "title": "Chicago: only when no date is given",
-          "body": "Chicago asks for an access date only when the source has no publication or revision date and the page itself keeps changing. It takes a shorter form in the note: access date in parentheses after the URL (accessed June 14, 2023)."
-        }
-      ]
+      "id": "apa6-vs-apa7",
+      "title": "What changed from APA 6",
+      "body": "APA 6 required a retrieval date for every online source without a DOI. APA 7 removed that rule and kept the date only for unarchived, changing content, so a reference list updated to APA 7 usually loses its retrieval dates. If your instructor's guidelines predate APA 7 or ask for dates explicitly, follow them: assignment guidelines sit above the manual."
     },
     {
-      "id": "mistakes",
-      "title": "Three ways students get it wrong",
-      "body": "Most retrieval-date errors come from transplanting the APA 6 habit or guessing at the placement. Each of these three starts wrong and is corrected below:",
-      "items": [
-        {
-          "title": "Adding one to an ordinary news page",
-          "body": "Wrong: Chen, D. (2023, June 14). Harbor dredging ends early. The Harbor Times. Retrieved June 14, 2023, from https://harbortimes.com/dredging\n\nRight: the article is stable and archived, so the entry ends with the URL: ...The Harbor Times. https://harbortimes.com/dredging"
-        },
-        {
-          "title": "Putting it in the in-text citation",
-          "body": "Wrong: (Chen, 2023, retrieved June 14, 2023)\n\nRight: (Chen, 2023). The retrieval date lives only in the reference list, and for this source, nowhere at all."
-        },
-        {
-          "title": "Formatting it inside the URL",
-          "body": "Wrong: ...Retrieved from https://countywater.gov/reservoir-levels Retrieved June 14, 2023\n\nRight: the retrieval phrase precedes the URL as its own element, and the URL ends the entry untouched: County Water Authority. (n.d.). Reservoir levels: Live readings. Retrieved June 14, 2023, from https://countywater.gov/reservoir-levels"
-        }
-      ]
-    },
-    {
-      "id": "generator",
-      "title": "How this generator handles it",
-      "body": "The [citation generator on the homepage](/) makes this decision for you, and shows you the decision so you can check it:",
-      "items": [
-        {
-          "title": "Source types that get a retrieval date automatically",
-          "body": "When you paste a URL that looks like live or continually refreshed content — dashboards, trackers and similar pages with no publication date — the generator adds a retrieval date set to today and formats it in the correct position before the URL."
-        },
-        {
-          "title": "Source types that do not",
-          "body": "Static pages — news articles, blog posts, journal articles and books — receive no retrieval date, matching the APA 7 default rule above."
-        },
-        {
-          "title": "The assumption is visible and editable",
-          "body": "Whichever way the generator decides, the retrieval-date field appears in the result alongside the other fields, with the found and assumed fields marked. If it added a retrieval date you do not want — or left one out and your source really is changeable — clear or fill the field before you copy."
-        }
-      ]
-    },
-    {
-      "id": "next-step",
-      "title": "Get the date right in seconds",
-      "body": "The fastest way to settle the question for a specific source is to let the generator make the call and then look at the field. Paste the URL on the homepage, check the publication and retrieval dates it shows, edit either one if your source disagrees, and copy the finished citation — free, with no signup, straight to your clipboard or exported with the rest of your reference list. For the full picture on citing web pages, including no-author and no-date cases, see [How to Cite a Website](/how-to-cite/website/)."
+      "id": "using-the-generator",
+      "title": "Let the generator do the typing",
+      "body": "Paste a URL, DOI or ISBN into Citation Generator, choose APA 7, and it resolves the source's metadata and returns an editable, paste-ready citation with found and missing fields labelled. Where a source genuinely needs a retrieval date, the date field is yours to fill in — the generator never invents a day it cannot confirm."
     }
   ],
   "faq": [
     {
-      "question": "What date do I use if I visited a changing page on several different days?",
-      "answer": "Use the date you last consulted the content your citation actually covers — the day you took the figures or quoted the wording you are citing. If you gather data from a live dashboard across a week, each citation carries the retrieval date of the day that particular set of numbers was read."
+      "question": "Does MLA or Chicago use an access date?",
+      "answer": "MLA lets you end a website entry with an optional access date written as a day-month-year, such as 'Accessed 2 Dec. 2026', and our MLA structure guide shows where it sits. Chicago asks for an access date on sources with no publication or revision date. So the rule differs: APA limits the access date to unarchived changing sources, MLA and Chicago treat it as a gap-filler."
     },
     {
-      "question": "Do I ever need both a publication date and a retrieval date?",
-      "answer": "Yes — that is the normal shape of the exception. A continually updated page usually shows its latest revision date in the reference position, and the retrieval date then records which version you saw: (2023, June 14) in the date slot, and 'Retrieved June 14, 2023, from' before the URL, each saying something the other does not."
+      "question": "Should I add access dates to every APA source to be safe?",
+      "answer": "No. Adding a retrieval date to a source that does not need one is not an error APA flags, but it is extra work on every entry and readers expect the APA 7 format. Follow the manual unless your instructor or publisher states otherwise, and state dates only where the source genuinely changes."
+    },
+    {
+      "question": "What if the page lists no publication date?",
+      "answer": "Use (n.d.) — no date — in place of the year, and for a changing unarchived page add the retrieval date so the entry is dated somehow. The generator labels missing date fields as missing rather than guessing, so you can see when (n.d.) applies."
+    },
+    {
+      "question": "Why does APA even keep access dates for a few sources?",
+      "answer": "For a page designed to change, the version you quoted may be gone by the time your reader looks. The retrieval date lets them find the version closest to yours, which is why APA pairs it with a warning that the content may have changed since."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "APA Access Date: When to Include It",
+    "description": "When APA 7 requires a retrieval date (access date), how to format it, and why most sources no longer need one.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator",
+      "url": "https://citationgeneratoronline.com/"
+    },
+    "mainEntityOfPage": "https://citationgeneratoronline.com/how-to-cite/apa-access-date/",
+    "url": "https://citationgeneratoronline.com/how-to-cite/apa-access-date/"
+  }
 }

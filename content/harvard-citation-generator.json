@@ -1,91 +1,96 @@
 {
-  "title": "Harvard Citation Generator — Free Harvard Style References",
-  "description": "Free Harvard citation generator: paste a URL, DOI, ISBN or title and get a paste-ready Harvard reference in the author-date format, with real examples.",
-  "h1": "Harvard citation generator",
-  "heroText": "Paste a URL, DOI, ISBN or a few details and get a paste-ready Harvard reference: family name and initials, the year in brackets, single-quoted article titles and an Available at: link for web sources. The generator is the same workbench that powers APA, MLA and Chicago on this site, pre-set to Harvard. Switching style re-formats the whole list instantly.",
+  "title": "Harvard Citation Generator — Free Harvard References",
+  "description": "Free Harvard citation generator. Paste a URL, DOI, ISBN or title and get a Harvard-style author-date reference — no signup, no quota.",
+  "h1": "Harvard Citation Generator",
+  "heroText": "Paste a URL, DOI, ISBN or title and get a Harvard-style citation you can paste straight into your assignment. Harvard is the author-date style widely used in UK, Australian and European universities: sources appear as (Author, year) in the text and in an alphabetical reference list at the end. Free, no signup, no quota.",
   "ctas": [
     {
-      "label": "Add your Harvard source",
-      "href": "#generator",
+      "label": "Generate my Harvard reference",
+      "href": "/harvard-citation-generator/",
       "primary": true
+    },
+    {
+      "label": "Compare APA and MLA",
+      "href": "/how-to-cite/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "examples",
-      "title": "Real Harvard examples: a website, a journal article and a book",
-      "body": "Each example cites a real publication, in the exact shape the generator prints. For web pages the pattern is the same as any website citation, and the [how to cite a website](/how-to-cite/website/) guide walks through it step by step. In a formatted document the journal and book titles below are set in italics; the generator marks them the same way.",
+      "id": "harvard-format",
+      "title": "How Harvard style works",
+      "body": "Harvard has no single official rulebook — universities publish their own variants — but the core is stable across them, and the pieces of a citation are the same ones every style uses.",
       "items": [
         {
-          "title": "Website",
-          "body": "Branch, J. (2012) 'Snow Fall: The avalanche at Tunnel Creek', The New York Times. Available at: https://www.nytimes.com/projects/2012/snow-fall/ (Accessed: 8 December 2026)."
+          "title": "Author-date in text",
+          "body": "A borrowed idea is cited as (Surname, year), with a page number after a direct quotation: (Surname, year, p. 12)."
         },
         {
-          "title": "Journal article",
-          "body": "Turing, A.M. (1950) 'Computing machinery and intelligence', Mind, 59(236), pp. 433-460."
+          "title": "Alphabetical reference list",
+          "body": "The full list at the end is ordered by author surname, each entry with a hanging indent, unlike IEEE's numbered order of appearance."
         },
         {
-          "title": "Book",
-          "body": "Gould, S.J. (1980) The panda's thumb: more reflections in natural history. New York: W.W. Norton & Company."
+          "title": "Editions and access dates",
+          "body": "Book entries carry the edition after the title; online sources often carry a viewed date, the same habit the [APA access date guide](/how-to-cite/apa-access-date/) explains."
+        },
+        {
+          "title": "Variants exist",
+          "body": "Departments tweak punctuation and capitalisation. Check your department's style sheet, and use the generator's output as the base to adjust."
         }
       ]
     },
     {
-      "id": "harvard-basics",
-      "title": "How a Harvard reference is built",
-      "body": "Harvard is the author-date style most common in UK and Australian universities. There is no single official manual, but departmental guides agree on the elements below, and the generator follows them.",
-      "items": [
-        {
-          "title": "Family name first, year in brackets",
-          "body": "An entry opens with the family name and initials, then the year in brackets: Turing, A.M. (1950). That author-date pair is also the in-text form, so reference list and text always agree."
-        },
-        {
-          "title": "Article titles in single quotes, containers in italics",
-          "body": "A chapter or article title is wrapped in single quotation marks; the book or journal that contains it is set in italics. A book's own title is italic and not quoted."
-        },
-        {
-          "title": "Web sources carry an access date",
-          "body": "A Harvard web citation closes with Available at: the URL, then (Accessed: date) in brackets, because pages change. The generator adds the URL from the page you paste and leaves the access date for you to confirm."
-        },
-        {
-          "title": "The list is alphabetical",
-          "body": "Unlike IEEE, a Harvard reference list is ordered alphabetically by family name, and nothing is numbered. The generator's list panel keeps your entries in that order as you add them."
-        }
-      ]
-    },
-    {
-      "id": "in-text",
-      "title": "Harvard in-text citations are author and year",
-      "body": "In the text, Harvard cites the family name and year in brackets, usually before the full stop: the model held in later replications (Turing, 1950). When the author is named in your sentence the year alone sits in brackets: Gould (1980) reads the panda's thumb as a jury-rigged tool. Two works from the same author and year take a letter after the year, (Turing, 1950a), and the generator marks a source as assumed when it could not verify the year, so you never paste a guessed date into a marked assignment.",
-      "items": [
-        {
-          "title": "Page numbers for quotes",
-          "body": "A direct quotation adds the page: (Turing, 1950, p. 435). Add it by hand after pasting the citation, or type the page into the generator's fields so the entry carries it."
-        },
-        {
-          "title": "No author means the title leads",
-          "body": "When a web page names no author, the entry starts with the title and the in-text citation quotes the title's first words instead of a name."
-        }
-      ]
-    },
-    {
-      "id": "related",
-      "title": "Related",
-      "body": "New to citing altogether? The beginner's guide [how to cite sources](/how-to-cite/) explains what every citation needs, whichever style your department uses. For the web-page pattern in detail, see [how to cite a website](/how-to-cite/website/), and for the numbered style used in engineering, try the [IEEE citation generator](/ieee-citation-generator/). For the machine that handles APA 7, MLA 9 and Chicago from one page, try the [free online citation machine](/citation-machine-online/). Citing a print or electronic book? The [book citation generator](/book-citation-generator/) presets the same in-browser engine to one source type and looks titles up by ISBN. Curious who runs this tool, how its Found/Assumed/Typed provenance works and why it stays free with no signup? Read [About Citation Generator](/about/)."
+      "id": "harvard-vs-apa",
+      "title": "Harvard and APA side by side",
+      "body": "If your brief offers a choice, the two styles are close cousins: both author-date, both alphabetical reference lists. The visible differences are small — APA 7 styles the in-text citation and headings differently and is governed by one published manual, while Harvard is a family of local variants. Pick the one your department names; if you already write in APA, a Harvard paper needs little re-learning, and the tool re-formats the same source into either."
     }
   ],
   "faq": [
     {
-      "question": "Is the Harvard citation generator free?",
-      "answer": "Yes. The generator runs in your browser, and the Harvard style is one of the five styles it supports with no account, quota or paywall. Your reference list is stored on your own device."
-    },
-    {
       "question": "Is Harvard the same as APA?",
-      "answer": "They look alike because both are author-date styles, but the punctuation differs: Harvard writes the year straight after the author without a comma, quotes article titles with single quotation marks, and adds an access date to web sources. The generator applies each style's own rules, so switching between them re-formats every entry."
+      "answer": "No, though both are author-date systems with an alphabetical reference list. APA 7 follows one official manual; Harvard is a set of university-specific variants. The differences are mostly punctuation and layout, and your department's style sheet settles them."
     },
     {
-      "question": "Which Harvard variant does the generator follow?",
-      "answer": "The core pattern most departmental guides share: family name and initials, year in brackets, single-quoted article titles, italic book and journal titles, and Available at: links with access dates for web sources. Always check your department's own guide for local rules such as capitalisation of titles."
+      "question": "Is the Harvard generator free to use?",
+      "answer": "Yes — no signup, no quota. The Pro plan only adds bulk DOI/ISBN processing; details are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Which sources work best here?",
+      "answer": "Any of the generator's inputs: a website URL, a book's ISBN, a journal article's DOI, or a partial title. The tool detects the type and fills what it can, labelling assumed fields."
+    },
+    {
+      "question": "Do Harvard references need an access date?",
+      "answer": "Most university variants ask for one on online sources you viewed — written as viewed day month year. Include it when your department's guide says so; the tool's output carries it where the style expects it."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Harvard Citation Generator",
+        "url": "https://citationgeneratoronline.com/harvard-citation-generator/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Harvard the same as APA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, though both are author-date systems. APA follows one manual; Harvard is a set of university variants."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

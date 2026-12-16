@@ -1,45 +1,51 @@
 {
-  "title": "Terms of Use | Free Citation Generator (APA, MLA & Chicago)",
-  "description": "Terms for using this free citation generator: acceptable use, the accuracy boundary you should know before submitting, and the limits of our responsibility.",
-  "h1": "Terms of Use",
-  "heroText": "These terms cover your use of this free citation generator. The short version: use it honestly, check its output before you rely on it, and remember it is a formatting aid, not a guarantee.",
-  "ctas": [],
+  "title": "Terms of Service — Citation Generator",
+  "description": "The terms for using Citation Generator: the free tool as offered, Pro at $4.99 a month billed monthly, acceptable use, and the limits of the service's responsibility.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern use of Citation Generator and the Pro plan.",
+  "ctas": [
+    {
+      "label": "Back to the generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
+      "id": "service",
+      "title": "The service",
+      "body": "Citation Generator turns a pasted URL, DOI, ISBN or title into a citation in APA 7, MLA 9 or Chicago. The free tier needs no account and carries no quota. Pro, at $4.99 a month billed monthly, adds bulk processing of up to 50 DOI or ISBN lines per run with plain text and rich text exports, and requires signing in with the purchase email."
+    },
+    {
+      "id": "billing",
+      "title": "Billing and cancellation",
+      "body": "Pro renews monthly at $4.99 until cancelled. Cancelling from account settings stops the next charge and keeps Pro active to the end of the paid month. Purchase records are held by the payment provider."
+    },
+    {
       "id": "acceptable-use",
-      "title": "Using this site",
-      "body": "You may use the generator for your own coursework and research. Do not attempt to disrupt the site, abuse the public metadata services it relies on, or misrepresent the tool as your own product."
+      "title": "Acceptable use",
+      "body": "Use the tool on sources you are legitimately citing. Do not use it to misattribute authorship, resell its output as a service, or send automated traffic the site has not authorised."
     },
     {
-      "id": "accuracy-boundary",
-      "title": "Accuracy of the output",
-      "body": "The citations this tool produces are a formatting aid. Fields filled by lookup are labelled as found or assumed, and you remain responsible for verifying every field against your actual source before submitting work. This site offers no warranty that a citation is correct or complete."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "What this site is not",
-      "body": "This site is an independent free tool run by its owner. It is not affiliated with, endorsed by or connected to the APA, MLA or Chicago style authorities, or any citation-service company."
+      "id": "accuracy",
+      "title": "Accuracy and your responsibility",
+      "body": "The generator labels which fields it found and which it assumed. You remain responsible for checking your citations against your course's requirements and the style manuals before submitting work."
     },
     {
       "id": "liability",
-      "title": "Limits of responsibility",
-      "body": "The site is provided as is. To the fullest extent the law allows, its owner is not liable for lost marks, academic penalties or other losses arising from citations you did not verify."
+      "title": "No warranty",
+      "body": "The service is provided as is, without warranty that every lookup succeeds or every field is complete. To the extent the law allows, the owner is not liable for losses arising from citations used in submitted work."
     },
     {
-      "id": "termination",
-      "title": "Ending your access",
-      "body": "You can stop using the site at any time; deleting your browser data removes everything of yours. The owner may limit or end access to the site for abuse of the terms above."
-    },
-    {
-      "id": "billing-refunds",
-      "title": "Billing & Refunds",
-      "body": "Every citation tool on this site runs free in your browser, with no account and no usage limits, and stays that way.\n\nPro is an optional supporter plan for readers who want to fund the site:\n\n- **Price.** USD $4.99 per month, beginning with a 7-day free trial.\n- **The trial.** It charges nothing; if you do not cancel during it, the plan renews automatically at $4.99 each month until you cancel.\n- **Cancelling.** At any time, from the billing portal linked on the pricing page — cancelling stops all future charges at the end of the period already paid.\n- **Refunds.** If you are charged after a trial you did not use, or a payment is taken in error, write to us through the contact form and we will refund that charge in full, returned to the original payment method."
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "Updated terms are posted on this page; continued use after a change accepts it. The privacy policy on this site forms part of these terms."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use",
-    "url": "https://site.example/terms/"
+    "name": "Terms of Service",
+    "url": "https://citationgeneratoronline.com/terms/"
   }
 }

@@ -1,0 +1,45 @@
+{
+  "title": "Cookie Policy | Citation Generator",
+  "description": "How Citation Generator uses cookies: session and preference cookies only, no advertising cookies, and how to control them in your browser.",
+  "h1": "Cookie Policy",
+  "heroText": "Citation Generator keeps cookies to a minimum: what it needs to keep the tool working and remember your choices. This page says which ones run, who sets them, and how to turn them off.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What this site sets",
+      "body": "The generator runs its lookups and formatting without building a profile of your inputs, and the cookies it sets are functional only.",
+      "items": [
+        {
+          "title": "Session and preference",
+          "body": "A short-lived session cookie keeps the tool working while you use it, and a preference cookie remembers settings such as your last chosen citation style so the page opens the way you left it."
+        },
+        {
+          "title": "No advertising cookies",
+          "body": "The site runs no advertising network and sets no tracking or profiling cookies of its own, and your citation inputs are not shared with advertisers or data brokers."
+        }
+      ]
+    },
+    {
+      "id": "third-party",
+      "title": "Third parties",
+      "body": "If you sign in to a paid plan or check out, the sign-in and payment providers may set cookies during those steps to run the session and process payment securely. Those cookies belong to the providers and follow their own policies."
+    },
+    {
+      "id": "control",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you block or delete cookies in its settings; the site stays usable with functional cookies blocked, though your preferences may not persist between visits. Questions about this policy go through the [contact form](/contact/), and our [privacy policy](/privacy/) explains how the site handles personal data more broadly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator",
+      "url": "https://citationgeneratoronline.com/"
+    },
+    "url": "https://citationgeneratoronline.com/cookies/"
+  }
+}

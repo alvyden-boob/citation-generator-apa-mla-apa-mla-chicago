@@ -1,0 +1,125 @@
+{
+  "title": "News Article Citation — APA, MLA & Chicago | Citation Generator",
+  "description": "How to write a news article citation in APA 7, MLA 9 and Chicago: print page numbers, online URLs, DOIs, and what changes for editorials and wire stories.",
+  "h1": "How to Cite a News Article (APA, MLA & Chicago)",
+  "heroText": "A news article citation carries the author, the headline, the paper, the date and — in print — the page. Online articles swap the page number for a URL or DOI, and the three styles differ mainly in punctuation and what gets italics. Paste the article's link into the [free citation generator](/) for a filled, editable result.",
+  "ctas": [
+    {
+      "label": "Cite a news article",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "apa-news",
+      "title": "APA 7 newspaper article",
+      "body": "APA 7 formats a newspaper like a periodical: author, year and date, headline in sentence case without italics, the newspaper's name in italics, and the URL for an online piece. Print articles end with the page numbers instead.",
+      "items": [
+        {
+          "title": "Online example",
+          "body": "Baker, S. (2026, November 28). City council approves riverfront housing plan. The Herald. https://www.theherald.com/riverfront-housing"
+        },
+        {
+          "title": "Print example",
+          "body": "Baker, S. (2026, November 28). City council approves riverfront housing plan. The Herald, pp. A1, A6."
+        },
+        {
+          "title": "In-text",
+          "body": "(Baker, 2026) in parentheses, or Baker (2026) mid-sentence. Two authors join with \"and\" in the narrative form and an ampersand in the parenthetical."
+        }
+      ]
+    },
+    {
+      "id": "mla-news",
+      "title": "MLA 9 newspaper article",
+      "body": "MLA 9 wraps the headline in quotation marks, italicizes the paper's name as the container, and closes with the date and page or URL. A print article names the edition when the paper runs several.",
+      "items": [
+        {
+          "title": "Print example",
+          "body": "Baker, Sofia. \"City Council Approves Riverfront Housing Plan.\" The Herald, 28 Nov. 2026, pp. A1+."
+        },
+        {
+          "title": "Online example",
+          "body": "Baker, Sofia. \"City Council Approves Riverfront Housing Plan.\" The Herald, 28 Nov. 2026, www.theherald.com/riverfront-housing."
+        },
+        {
+          "title": "In-text",
+          "body": "(Baker A1) — MLA 9 cites the page when you quote from the print copy, and only the author's name for an online piece."
+        }
+      ]
+    },
+    {
+      "id": "chicago-news",
+      "title": "Chicago style newspaper article",
+      "body": "Chicago style in notes-and-bibliography usually cites newspaper articles in notes only and leaves them out of the bibliography, because the paper is the authority and the note is enough. The note carries the author, headline, paper, and full date.",
+      "items": [
+        {
+          "title": "Note form",
+          "body": "1. Sofia Baker, \"City Council Approves Riverfront Housing Plan,\" The Herald, November 28, 2026, A1."
+        },
+        {
+          "title": "Bibliography entry, when required",
+          "body": "Baker, Sofia. \"City Council Approves Riverfront Housing Plan.\" The Herald, November 28, 2026."
+        },
+        {
+          "title": "Online papers",
+          "body": "When your instructor asks for the bibliography entry or the article is online, add the URL and, if the piece carries one, the DOI."
+        }
+      ]
+    },
+    {
+      "id": "news-edge-cases",
+      "title": "Articles that need extra care",
+      "body": "News pages break the clean pattern often. These four cases account for most of the corrections students make after their first draft.",
+      "items": [
+        {
+          "title": "No named author",
+          "body": "Start with the headline in APA 7 and MLA 9, and cite in text by the headline's first words. Chicago style allows the paper's name to lead instead."
+        },
+        {
+          "title": "Wire stories",
+          "body": "A piece credited to a news agency (Associated Press, Reuters) cites the agency as author when no reporter is named."
+        },
+        {
+          "title": "Editorials and letters",
+          "body": "Label the piece: \"Editorial,\" or \"Letter to the editor,\" goes in square brackets right after the headline in APA 7."
+        },
+        {
+          "title": "Paywalled articles",
+          "body": "Cite it the same as any online article; the URL stays, and readers without access see that themselves. Do not swap in an archive link you used."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do news articles need a DOI?",
+      "answer": "A journal article citation uses a DOI when one exists; newspapers mostly do not carry them. Where an online paper does publish a DOI, put it in the URL slot — it is the more durable link."
+    },
+    {
+      "question": "How do I cite an article with no author?",
+      "answer": "Begin with the headline, alphabetize by its first words, and cite in text by the same short phrase: (\"City Council Approves,\" 2026) in APA 7."
+    },
+    {
+      "question": "Do I cite the print or online version?",
+      "answer": "Whichever you read. Print closes with page numbers; online closes with the URL. Never mix the two — an online article has no page numbers to cite."
+    },
+    {
+      "question": "What if the newspaper republished the piece from another paper?",
+      "answer": "Cite the version you read, with the paper that published it. The syndication note belongs to your prose, not the citation."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Cite a News Article (APA, MLA & Chicago)",
+    "url": "https://citationgeneratoronline.com/how-to-cite/news-article-citation/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator",
+      "url": "https://citationgeneratoronline.com/"
+    },
+    "mainEntityOfPage": "https://citationgeneratoronline.com/how-to-cite/news-article-citation/"
+  }
+}

@@ -1,45 +1,56 @@
 {
-  "title": "Privacy Policy | Free Citation Generator (APA, MLA & Chicago)",
-  "description": "This free citation generator stores your reference list only in your own browser and keeps nothing on its servers. Read what leaves your browser and what never does.",
+  "title": "Privacy Policy — Citation Generator",
+  "description": "How Citation Generator handles what you paste: single citations resolve in your browser, bulk runs query public databases, and purchase records stay with the payment provider.",
   "h1": "Privacy Policy",
-  "heroText": "This site is built to collect as close to nothing as a working tool can. Your reference list never leaves your device, no account exists to store details about you, and no advertising or tracking scripts run on these pages.",
-  "ctas": [],
+  "heroText": "This policy covers what the site receives when you cite a source, buy Pro, or send a message.",
+  "ctas": [
+    {
+      "label": "Back to the generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-is-stored",
-      "title": "What is stored, and where",
-      "body": "The only thing this site keeps of yours is the reference list you build, and it is kept in your own browser's storage on your own device. It stays there until you clear it, or until your browser evicts it. No copy exists on this site's servers."
-    },
-    {
-      "id": "what-leaves-your-browser",
-      "title": "What leaves your browser",
-      "body": "When you paste a URL, DOI or ISBN, that identifier is sent to public metadata lookup services so the citation fields can fill in: Crossref (api.crossref.org) for journal articles and equivalent public ISBN lookup services for books. What those services do with a request is governed by their own policies; this site retains nothing. Manual entry always remains available if a lookup is unavailable."
-    },
-    {
-      "id": "cookies-and-tracking",
-      "title": "Cookies, advertising and tracking",
-      "body": "This site sets no cookies and runs no advertising or tracking scripts. Page counts are measured in aggregate, without cookies or device identifiers."
-    },
-    {
-      "id": "children",
-      "title": "Children",
-      "body": "This site collects no personal information from any visitor, including children under 13. There are no accounts to create and no forms that ask for a name, an email address or a school — except the contact form, which you fill in only if you choose to write to us."
-    },
-    {
-      "id": "your-choices",
-      "title": "Your choices and questions",
-      "body": "Delete your reference list at any time by clearing your browser's site data. Questions about anything on this page go through the [contact page](/contact/)."
+      "id": "citations",
+      "title": "Citations you generate",
+      "body": "Single citations resolve with keyless lookups in your browser. The source you paste and the citation returned are not kept as a personal library, and no account exists to attach them to."
     },
     {
       "id": "your-files",
-      "title": "Your files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as the citation style chosen and whether the record came from a database) so usage can be counted without storing your sources or your text."
+    },
+    {
+      "id": "bulk",
+      "title": "Pro bulk runs",
+      "body": "Bulk runs send each DOI or ISBN line to public bibliographic databases, Crossref and Open Library, to fetch its record. Failed lines are reported to you with the reason and are not repurposed."
+    },
+    {
+      "id": "purchases",
+      "title": "Pro purchases",
+      "body": "Checkout is handled by our payment provider. The provider holds the purchase record, including the buyer's email address, which is used only to recognise your Pro plan when you sign in with the same address."
+    },
+    {
+      "id": "sign-in",
+      "title": "Sign-in",
+      "body": "Sign-in is passwordless: continue with Google, or a one-time code sent to your email address. We keep the account identity needed to match your Pro purchase, and nothing else about your citing activity."
+    },
+    {
+      "id": "messages",
+      "title": "Messages you send",
+      "body": "Messages sent through the contact form are kept so they can be answered. Say plainly in your message if you want it and its details deleted once answered."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "Material changes to this policy are posted on this page. Questions go through the contact page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Privacy Policy",
-    "url": "https://site.example/privacy/"
+    "url": "https://citationgeneratoronline.com/privacy/"
   }
 }

@@ -1,96 +1,210 @@
 {
-  "title": "Book Citation Generator — APA, MLA & Chicago | Free",
-  "description": "Generate book citations in APA 7, MLA 9 and Chicago by ISBN, author or title. Free, no signup, and see which fields the tool found or assumed.",
+  "title": "Book Citation Generator — APA, MLA & Chicago",
+  "description": "Generate book citations free from an ISBN, title or author. Paste-ready APA 7, MLA 9 and Chicago entries with found and missing fields shown before you copy.",
   "h1": "Book Citation Generator — APA, MLA & Chicago",
-  "heroText": "The book generator is right here on this page, preset to the book source type. Type an ISBN to pull the book's details straight from the Open Library database, or enter the author and title if there is no ISBN to hand, pick APA 7, MLA 9 or Chicago, and a paste-ready citation appears instantly — free, with no signup and no ad before the result. Beside every result you see which fields the lookup found and which it had to assume, so you can fix a guess before it reaches your paper.",
+  "heroText": "Paste an ISBN and this book citation generator fills in the author, title, publisher and year for you, then formats it as APA 7, MLA 9 or Chicago. Every field it found from the book record is labelled, and every field it had to assume is flagged before you copy.",
   "ctas": [
     {
-      "label": "Generate a book citation now",
-      "href": "/book-citation-generator/",
+      "label": "Generate my book citation",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "Learn the rules behind a book citation",
-      "href": "/how-to-cite/"
+      "label": "See MLA works cited structure",
+      "href": "/how-to-cite/mla-citation-structure/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How the book generator works",
-      "body": "Everything happens on this page, in your browser. Three moves:\n\n- **1. Find your book.** Type the ISBN — the lookup fetches the title, author, year and publisher from Open Library — or fill in the author and title fields yourself if you are working from a copy without an ISBN in reach.\n- **2. Review the fields.** The form fills with what the lookup found. Every field stays editable, and each one is labelled so you know what came from the database and what was assumed.\n- **3. Pick a style and copy.** APA 7, MLA 9 or Chicago — switch at any point and the citation re-formats on the spot, then one click sends it to your clipboard.\n\nNothing to install, no trial, no account between you and the result."
+      "id": "isbn-first",
+      "title": "Start from the ISBN",
+      "body": "An ISBN is printed on the book's copyright page and identifies the exact edition you held. Paste it and the generator looks up that edition's record, so you never retype the publisher or the year.",
+      "items": [
+        {
+          "title": "No ISBN to hand?",
+          "body": "A title, an author name or a DOI for an e-book work too. The tool detects what you pasted and finds the matching record."
+        },
+        {
+          "title": "Editions matter",
+          "body": "Two printings of one title can carry different publishers and years. Citing the ISBN's own edition keeps your entry true to the copy you read."
+        }
+      ]
     },
     {
-      "id": "field-confidence",
-      "title": "Found, assumed or typed: the field panel beside every result",
-      "body": "A citation is only as good as the metadata behind it, and a lookup can get things wrong — an edition folded into the wrong field, a publisher from an outdated print run. So every generated book citation comes with its fields marked:\n\n- **Found** — the value came back from the ISBN or title lookup and can be trusted to match the record.\n- **Assumed** — the field was missing from the record, so it has been left empty or filled from context. This is your cue: check it against your copy of the book before you submit.\n- **Typed** — you entered it yourself.\n\nThe panel is editable, not just a report: click any Assumed field, type the right value, and the citation updates immediately."
+      "id": "mla-examples",
+      "title": "MLA 9 book examples",
+      "body": "The Modern Language Association's own style center publishes worked entries for each book shape. Here are its patterns, which the generator follows.",
+      "table": {
+        "caption": "MLA 9 works cited entries for books, from the MLA Style Center",
+        "columns": [
+          "Source type",
+          "MLA 9 works cited entry"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Book by one author",
+              "Mantel, Hilary. Wolf Hall. Picador, 2010."
+            ],
+            "status": "working",
+            "recordKey": "mla-book-one-author",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Edited book",
+              "Sánchez Prado, Ignacio M., editor. Mexican Literature in Theory. Bloomsbury, 2018."
+            ],
+            "status": "working",
+            "recordKey": "mla-book-edited",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Book by an unknown author",
+              "Beowulf. Translated by Alan Sullivan and Timothy Murphy, edited by Sarah Anderson, Pearson, 2004."
+            ],
+            "status": "working",
+            "recordKey": "mla-book-unknown-author",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          },
+          {
+            "cells": [
+              "Book on a website",
+              "Poe, Edgar Allan. The Masque of the Red Death. Edited by James A. Harrison, Thomas Y. Crowell, 1902."
+            ],
+            "status": "working",
+            "recordKey": "mla-book-on-website",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://style.mla.org/works-cited/citations-by-format/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
     },
     {
-      "id": "examples",
-      "title": "One book, three styles — the expected output",
-      "body": "One canonical book, with the exact output the generator is expected to produce in each style, so you can verify the accuracy yourself instead of taking it on faith:\n\n- **APA 7 (reference list):** Jacobs, J. (1961). *The death and life of great American cities*. Random House.\n- **MLA 9 (works cited):** Jacobs, Jane. *The Death and Life of Great American Cities*. Random House, 1961.\n- **Chicago (bibliography):** Jacobs, Jane. *The Death and Life of Great American Cities*. New York: Random House, 1961.\n\nIn text: APA gives (Jacobs, 1961); MLA gives (Jacobs 42), with a page number for any quotation; Chicago uses a numbered footnote — full on first mention, shortened afterwards, with the page number included.\n\nType the ISBN 9780679741950 into the generator above and compare what it produces against these entries."
-    },
-    {
-      "id": "what-each-style-needs",
-      "title": "What each style needs from a book",
-      "body": "All three styles want the same raw ingredients — author, title, year, publisher — but they arrange them differently, and the generator handles that rearranging for you:",
+      "id": "styles",
+      "title": "The same book in three styles",
+      "body": "One paste returns the entry in whichever style your course uses.",
       "items": [
         {
           "title": "APA 7",
-          "body": "The reference list entry runs: Author, A. A. (Year). *Title in sentence case* (in italics). Publisher. No place of publication. In-text citations use the author–date form: (Jacobs, 1961), with a page number after a quotation."
+          "body": "Mantel, H. (2010). Wolf Hall. Picador. Surnames first, initials, year in brackets, title in sentence case."
         },
         {
           "title": "MLA 9",
-          "body": "The works-cited entry runs: Author Last, First. *Title in headline case* (in italics). Publisher, Year. In-text citations use the author and page: (Jacobs 42)."
+          "body": "Mantel, Hilary. Wolf Hall. Picador, 2010. Full names, title in title case, medium-neutral."
         },
         {
           "title": "Chicago",
-          "body": "Chicago offers two systems. Notes–bibliography puts a numbered footnote in the text and a bibliography entry — which adds the city before the publisher — at the end. The author–date system resembles APA's: (Jacobs 1961), with a reference-list entry. Choose the one your course asks for."
+          "body": "Mantel, Hilary. Wolf Hall. London: Picador, 2010. Publication city added for notes-bibliography style."
         }
       ]
     },
     {
-      "id": "variations",
-      "title": "Editions, editors, chapters and e-books",
-      "body": "A plain single-author print book is what the lookup handles best. Real bibliographies are messier, so here is honestly where the generator helps and where your own hands are needed:",
+      "id": "hanging-indent",
+      "title": "Hanging indent, handled",
+      "body": "MLA and APA reference lists use a hanging indent: the first line of each entry sits at the margin and every following line is indented. The generator's rich text export applies that indent for you, so pasting into a document needs no manual formatting.",
       "items": [
         {
-          "title": "Editions",
-          "body": "If the edition matters — \"2nd ed.\", \"Abridged edition\" — the ISBN lookup usually returns the record for the exact ISBN you entered, which helps. Still, check the edition field's label: if the database record did not carry it, the field shows as Assumed and you type the edition from your copy."
-        },
-        {
-          "title": "Multiple authors and editors",
-          "body": "The generator accepts multiple authors and applies each style's own rules — \"and\" in MLA, ampersand in APA, the comma-before-and conventions of Chicago. An editor as the credited name is a manual entry: the lookup rarely distinguishes editors from authors, so type the editor's name and add the role yourself."
-        },
-        {
-          "title": "Chapters in edited books",
-          "body": "A chapter needs both its own author and the book's editor — two name sets in one entry. The generator formats a single-author book, so for an edited-book chapter, generate the book entry and add the chapter author and title in the editable fields, or cite the chapter by hand using the guide pages."
-        },
-        {
-          "title": "E-books",
-          "body": "An e-book citation looks like a print citation unless the styles require a stable identifier or URL when no print equivalent exists. If the lookup finds the print record through an e-book's ISBN, the fields come back Found; add the URL or DOI in the editable fields if your edition has no print counterpart."
+          "title": "Plain text too",
+          "body": "If your editor strips formatting, copy the plain text version and set the indent with your document's paragraph controls. Bulk exporting a whole list in one file is part of [Pro](/pricing/)."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "The limits, stated plainly",
-      "body": "There are no accounts, no quotas and nothing saved on a server — the citation is formatted entirely in your browser and copied straight to your clipboard. What you paste never leaves your device, which is why the tool can stay free: there is no database of your sources to maintain and nothing to pay for. The trade-off is that your list lives in this browser only, so copy out what you need before you switch machines."
-    },
-    {
-      "id": "get-started",
-      "title": "Generate your book citation",
-      "body": "Scroll to the generator at the top of this page, type your ISBN or the author and title, and the citation is ready in seconds. When you need the rule behind a formatting decision — why APA drops the city, why MLA flips to headline case — the [how-to-cite guides](/how-to-cite/) have it. And when your reading list reaches beyond books, the same engine handles other sources: the [Harvard citation generator](/harvard-citation-generator/) and the [IEEE citation generator](/ieee-citation-generator/) cover those styles, or start from the general citation machine on the home page."
+      "id": "bibliography",
+      "title": "Building a whole bibliography",
+      "body": "Cite your books one at a time for free, then arrange the finished entries alphabetically by the first author's surname. In MLA that list is headed Works Cited; in APA it is the reference list; in Chicago notes-bibliography style it is simply the bibliography.",
+      "items": [
+        {
+          "title": "Citing more than books",
+          "body": "The same generator handles journals, websites and videos. The how-to-cite guides walk through each shape with examples."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "What if my book has no ISBN or the lookup can't find it?",
-      "answer": "Skip the ISBN field and enter the author, title, year and publisher by hand — the generator formats whatever fields you type exactly as it formats a lookup result, and your typed fields are simply labelled Typed."
+      "question": "Can I generate a book citation from just the ISBN?",
+      "answer": "Yes. Paste the ISBN and the generator looks up that edition's record, filling in the author, title, publisher and year, and flags any field it had to assume."
     },
     {
-      "question": "Why does the Chicago entry include the city while APA and MLA don't?",
-      "answer": "That is the styles' own doing, not the generator's guess: APA 7 and MLA 9 dropped the place of publication from book citations, while Chicago's bibliography keeps it before the publisher. Pick a style in the dropdown and the fields rearrange to that style's rule automatically."
+      "question": "How do I cite a book with no listed author?",
+      "answer": "Start the entry with the title, then add the translator or editor if there is one. In MLA 9: Beowulf. Translated by Alan Sullivan and Timothy Murphy, edited by Sarah Anderson, Pearson, 2004."
+    },
+    {
+      "question": "Where does the hanging indent go?",
+      "answer": "In your reference list or works cited page, not on a single citation. The first line of each entry sits at the margin and later lines indent. The Pro rich text export applies it automatically."
+    },
+    {
+      "question": "Does the generator work for e-books and translated editions?",
+      "answer": "Yes. An e-book's DOI or ISBN resolves the same way as a print edition, and translator and editor fields appear in the entry when the book record lists them."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Citation Generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "4.99",
+          "priceCurrency": "USD",
+          "description": "Pro bulk citations"
+        },
+        "url": "https://citationgeneratoronline.com/book-citation-generator/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I generate a book citation from just the ISBN?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste the ISBN and the generator looks up that edition's record, filling in the author, title, publisher and year, and flags any field it had to assume."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cite a book with no listed author?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start the entry with the title, then add the translator or editor if there is one. In MLA 9: Beowulf. Translated by Alan Sullivan and Timothy Murphy, edited by Sarah Anderson, Pearson, 2004."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does the hanging indent go?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In your reference list or works cited page, not on a single citation. The first line of each entry sits at the margin and later lines indent. The Pro rich text export applies it automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the generator work for e-books and translated editions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. An e-book's DOI or ISBN resolves the same way as a print edition, and translator and editor fields appear in the entry when the book record lists them."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/styles-shelf.png",
+    "alt": "Library shelves with rows of books",
+    "credit": "Ssümçiğ via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/modern-library-interior-with-bookshelves-38323235/"
+  }
 }
