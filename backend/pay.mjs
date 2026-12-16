@@ -92,7 +92,9 @@ export function payConfig(env) {
 function clientFor(env) {
   const config = payConfig(env);
   if (!config.keysBound) return null;
-  return new WaffoPancake({ merchantId: config.merchantId, privateKey: config.privateKey });
+  // storeId pins every call this client makes to this site's own store, so
+  // test and live alike can never target another merchant store.
+  return new WaffoPancake({ merchantId: config.merchantId, privateKey: config.privateKey, storeId: config.storeId });
 }
 
 // productId comes from the Waffo product this environment's store carries;
@@ -283,6 +285,7 @@ export async function handlePayApi(request, env, url) {
     try {
       const result = await client.checkout.authenticated.create({
         productId,
+        storeId: config.storeId,
         currency: tier.currency,
         withTrial: true,
         buyerIdentity,
@@ -299,9 +302,19 @@ export async function handlePayApi(request, env, url) {
       await recordSiteEvent(env, "checkout_started", kept, { tier: tierId, amount_usd: tier.amountUsd }, buyerIdentity);
       return payRedirect(result.checkoutUrl, cookies);
     } catch (error) {
-      await recordSiteEvent(env, "checkout_failed", kept, { tier: tierId, reason: String(error?.message || error).slice(0, 200) }, buyerIdentity);
-      if (browserWants(request)) return payRedirect(new URL("/pricing/?billing=error", url.origin).toString(), cookies);
-      return payJson({ ok: false, error: "checkout_failed" }, 502);
+      // Temporary diagnostics: surface the provider's real failure reason to
+      // the browser redirect, the JSON body and the checkout_failed event, so
+      // the live cause can be read from shipsite_events.
+      const reason = String(error?.message || error);
+      const status = Number.isFinite(error?.status) ? error.status : null;
+      await recordSiteEvent(env, "checkout_failed", kept, { tier: tierId, reason, status }, buyerIdentity);
+      if (browserWants(request)) {
+        const back = new URL("/pricing/", url.origin);
+        back.searchParams.set("billing", "error");
+        back.searchParams.set("reason", reason);
+        return payRedirect(back.toString(), cookies);
+      }
+      return payJson({ ok: false, error: "checkout_failed", reason, status }, 502);
     }
   }
 
