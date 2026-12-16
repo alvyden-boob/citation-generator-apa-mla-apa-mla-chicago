@@ -1,6 +1,6 @@
 {
   "title": "Pricing — Free Citation Tools + Pro Supporter Plan ($4.99/month)",
-  "description": "Every citation tool on this site is free. Pro is an optional supporter plan at USD $4.99 per month with a 7-day free trial and a full refund guarantee that funds development and brings early previews and priority help.",
+  "description": "Every citation tool on this site is free. Pro is an optional supporter plan at USD $4.99 per month — full refund if you cancel within 7 days — no questions asked — that funds development and brings early previews and priority help.",
   "h1": "Pricing",
   "lastModified": "2026-12-14",
   "heroText": "The citation generator, the reference list and every export are free and stay free: they run in your browser, and nothing that works there is behind a paywall. Pro is a supporter plan for readers who want to fund what gets built next.",
@@ -8,11 +8,15 @@
     {
       "id": "plan",
       "title": "Pro — the supporter plan",
-      "body": "Pro does not unlock the tools; it keeps them independent. Subscriptions pay for new source types and citation styles, the library records behind every Found field, and keeping the site free of quotas and accounts. Your purchase is covered by our refund guarantee: a 7-day free trial — full refund if you cancel within 7 days and haven't used Pro.",
+      "body": "Pro adds the one capability free users cannot do today: Bulk DOI/ISBN processing — up to 50 sources per run. Paste the list on the tool page and every citation is generated in one run, with the same found-vs-assumed field labels as the single generator. Your purchase is covered by our refund guarantee: full refund if you cancel within 7 days — no questions asked.",
       "items": [
         {
+          "title": "Bulk DOI/ISBN processing — up to 50 sources per run",
+          "body": "Paste a list of DOIs or ISBNs, one per line, and generate every citation in a single run, then export as plain text or rich text with a hanging indent. Sign in with Google to use it."
+        },
+        {
           "title": "USD $4.99 per month",
-          "body": "One price, billed monthly, with the free trial stated on the button above."
+          "body": "One price, billed monthly, with the refund guarantee stated above."
         },
         {
           "title": "Early previews",
@@ -29,30 +33,30 @@
       ]
     },
     {
-      "id": "trial",
-      "title": "How the free trial works",
-      "body": "Start the trial from the button above and finish checkout on our payment provider's hosted page — no account on this site is needed. Unless you cancel during the trial, the plan renews automatically at USD $4.99 per month; cancel before day 7 and you are never charged.",
+      "id": "refund-policy",
+      "title": "Refund policy",
+      "body": "Buy Pro from the button above and finish checkout on our payment provider's hosted page — no account on this site is needed, USD $4.99 is charged at purchase and the plan renews monthly until you cancel. Your purchase is covered by our refund guarantee: full refund if you cancel within 7 days — no questions asked. Write to us through the contact form and the refund goes back to your original payment method.",
       "items": []
     },
     {
       "id": "free-vs-pro",
       "title": "Free vs Pro",
-      "body": "The free site already includes every citation style, every source type, the reference list with JSON backup and export, and rich-text copying. Pro adds no limits to any of that — it is the same tool with the same freedoms, backed by supporters instead of quotas or ads. If a page anywhere implies a feature needs Pro to work, that page is wrong: write and tell us.",
+      "body": "The free site already includes every citation style, every source type, the reference list with JSON backup and export, and rich-text copying. Pro adds no limits to any of that. The one exception is bulk processing: pasting a list of DOIs or ISBNs and citing them all in one run is Pro, and signing in with your purchase email unlocks it.",
       "items": []
     }
   ],
   "faq": [
     {
       "question": "Do I need Pro to use the citation generator?",
-      "answer": "No. The generator, all five citation styles, every source type, the reference list, JSON backup and every export are free, with no quotas, no usage counters and no account. Pro is a supporter plan, not a key to features."
+      "answer": "No. The generator, all five citation styles, every source type, the reference list, JSON backup and every export are free, with no quotas, no usage counters and no account. Pro's one extra is Bulk DOI/ISBN processing — up to 50 sources per run, which needs a signed-in Pro purchase."
     },
     {
-      "question": "What does the free trial cost?",
-      "answer": "Nothing. The trial runs at zero charge for its full length. If you cancel during the trial you are never billed; if you stay, the plan renews at USD $4.99 per month when it ends."
+      "question": "Can I get a refund?",
+      "answer": "Yes. Full refund if you cancel within 7 days — no questions asked; refunded to the original payment method via the contact form."
     },
     {
       "question": "What if I cancel or was charged in error?",
-      "answer": "You are covered by our refund guarantee: a 7-day free trial — full refund if you cancel within 7 days and haven't used Pro. A charge taken in error is refunded in full through the contact form, returned to the original payment method."
+      "answer": "Yes. A charge taken in error is refunded in full through the contact form, returned to the original payment method — and every purchase carries the refund guarantee above."
     },
     {
       "question": "How do I cancel?",
@@ -60,7 +64,7 @@
     },
     {
       "question": "Do I need an account?",
-      "answer": "No. Checkout runs on our payment provider's hosted page and your plan is recognised on this device without an account on this site."
+      "answer": "Buying needs no account on this site: checkout runs on our payment provider's hosted page and your plan is recognised on this device. Using Pro bulk processing needs a passwordless Google sign-in matched to the email you purchased with."
     }
   ]
 }

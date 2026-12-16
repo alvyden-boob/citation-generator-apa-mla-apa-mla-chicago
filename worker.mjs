@@ -111,6 +111,7 @@ export function cacheControlFor(pathname, status) {
 }
 
 import { handlePayApi } from "./backend/pay.mjs";
+import { handleAuthApi } from "./backend/auth.mjs";
 
 export default {
   async fetch(request, env) {
@@ -196,6 +197,8 @@ function cleanText(value, max) {
 
 async function handleSiteApi(request, env, url) {
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
+  const authApi = await handleAuthApi(request, env, url);
+  if (authApi) return authApi;
   if (pathname === "/api/export-list") return handleExportListPost(request);
   if (pathname !== "/api/_site/contact" && pathname !== "/api/_site/events") return null;
   if (request.method === "GET" || request.method === "HEAD") {

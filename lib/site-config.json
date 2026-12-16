@@ -76,7 +76,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing — Free Citation Tools + Pro Supporter Plan ($4.99/month)",
-      "description": "Every citation tool on this site is free. Pro is an optional supporter plan at USD $4.99 per month with a 7-day free trial and a full refund guarantee that funds development and brings early previews and priority help.",
+      "description": "Every citation tool on this site is free. Pro is an optional supporter plan at USD $4.99 per month — full refund if you cancel within 7 days — no questions asked — that funds development and brings early previews and priority help.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -255,7 +255,7 @@
       "contentKey": "how-to-cite-apa-access-date",
       "role": "guide",
       "title": "APA Access Date: When to Add a Retrieval Date (APA 7)",
-    "description": "When does an APA citation need an access date? The APA 7 rule, the one exception, the exact format, and MLA vs Chicago — with a filled-in example.",
+      "description": "When does an APA citation need an access date? The APA 7 rule, the one exception, the exact format, and MLA vs Chicago — with a filled-in example.",
       "index": true,
       "navLabel": "APA access date",
       "lastModified": "2026-12-15",
@@ -1139,9 +1139,9 @@
       "Keep a reference list in the visitor's browser storage and export it without an account as plain text, BibTeX, CSL JSON or a clipboard copy."
     ],
     "requiresAuth": false,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
