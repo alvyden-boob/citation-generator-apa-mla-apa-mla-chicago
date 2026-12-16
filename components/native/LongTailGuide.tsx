@@ -1,7 +1,8 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy } from "../site/Prose";
+import { SectionTable } from "../site/SectionTable";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { CitationWorkbench } from "./CitationWorkbench";
+import { ToolWithLanes } from "./ToolWithLanes";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import type { StyleKey, SourceTypeKey } from "../../lib/citation/types";
@@ -41,6 +42,7 @@ function itemSection(section: GuideSection) {
           ))}
         </div>
       ) : null}
+      {section.table ? <SectionTable table={section.table} /> : null}
     </section>
   );
 }
@@ -116,19 +118,21 @@ export default function LongTailGuide({
 
           {workbenchStyle ? (
             <section className="tool-section" id="generator">
-              <CitationWorkbench
+              <ToolWithLanes
                 strings={t}
                 initialStyle={workbenchStyle}
                 initialSourceType={workbenchSourceType}
-              />
-              <p className="hero-lede tool-lede">{renderCopy(content.heroText)}</p>
-              {primaryCta ? (
-                <div className="hero-ctas tool-ctas">
-                  <a className="btn-primary" href={primaryCta.href || "#generator"}>
-                    {primaryCta.label}
-                  </a>
-                </div>
-              ) : null}
+                scrollTargetId="generator"
+              >
+                <p className="hero-lede tool-lede">{renderCopy(content.heroText)}</p>
+                {primaryCta ? (
+                  <div className="hero-ctas tool-ctas">
+                    <a className="btn-primary" href={primaryCta.href || "#generator"}>
+                      {primaryCta.label}
+                    </a>
+                  </div>
+                ) : null}
+              </ToolWithLanes>
               {toolNote ? (
                 <>
                   <h2 className="section-h2">{toolNote.title}</h2>

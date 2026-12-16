@@ -14,8 +14,10 @@ export default function LegalPage({ route, content, config }: NativeRouteProps) 
       <main id="main">
         <header className="legal-hero">
           <div className="shell">
-            <h1 className="legal-title">{content.h1}</h1>
-            <p className="hero-lede legal-lede">{renderCopy(content.heroText)}</p>
+            <div className="legal-col">
+              <h1 className="legal-title">{content.h1}</h1>
+              <p className="hero-lede legal-lede">{renderCopy(content.heroText)}</p>
+            </div>
           </div>
         </header>
         <article className="legal-article">

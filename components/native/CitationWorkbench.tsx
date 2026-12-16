@@ -15,6 +15,8 @@ import { lookupSource, stageKeyFor, type LookupResult } from "../../lib/citation
 import { recognizeQuery } from "../../lib/citation/recognize";
 import { exportList } from "../../lib/citation/export";
 import { loadList, newListEntry, saveList, sameSource } from "../../lib/citation/store";
+import { BulkLane } from "./BulkLane";
+import { LaneTabs } from "./LaneTabs";
 import { newAttemptId, recordEvent } from "../../lib/analytics";
 import type {
   FieldKey,
@@ -157,11 +159,18 @@ export function CitationWorkbench({
   strings: t,
   initialStyle,
   initialSourceType,
+  lane: laneProp,
+  onLaneChange,
 }: {
   strings: UiStrings;
   initialStyle?: StyleKey;
   /** Preset the source-type select for a source-specific page (unset keeps "journal"). */
   initialSourceType?: SourceTypeKey;
+  /** Controlled lane: the host page renders the lane switcher off the first
+      screen (owner rule orq_r50pjfh1pl: bulk is a secondary tab, never on
+      the first screen). Unset keeps the workbench's single-lane default. */
+  lane?: "single" | "bulk";
+  onLaneChange?: (lane: "single" | "bulk") => void;
 }) {
   const [query, setQuery] = useState("");
   const [style, setStyle] = useState<StyleKey>(initialStyle ?? "apa");
@@ -189,6 +198,15 @@ export function CitationWorkbench({
   // The manual-field group opens itself when the error answer needs the
   // Title input; the visitor can open or close it any time.
   const [fieldsOpen, setFieldsOpen] = useState(false);
+  // The workbench's two lanes (owner decision orq_r1gu86881a): the single
+  // generator is the default and the whole first screen; the Pro bulk lane
+  // opens from a secondary switcher that never sits above or beside the
+  // tool on the first screen (orq_r50pjfh1pl) — the host page renders the
+  // switcher below the tool section and controls the lane through
+  // lane/onLaneChange; unset keeps the internal state.
+  const [laneState, setLaneState] = useState<"single" | "bulk">("single");
+  const lane = laneProp ?? laneState;
+  const setLane = onLaneChange ?? setLaneState;
   const listRef = useRef<ListEntry[]>([]);
   const busyRef = useRef(false);
   // Funnel events (lib/analytics.ts): task_start on every Generate press
@@ -671,7 +689,18 @@ export function CitationWorkbench({
 
   return (
     <div className="tool-grid">
+      {/* The switcher sits inside the frame only while the bulk lane is open:
+          at the top, in view, so the visitor can go back to the single
+          generator. On the single lane the host page renders the switcher at
+          the end of the tool section, so the first screen keeps its one path
+          (owner rules orq_r1gu86881a + orq_r50pjfh1pl). */}
+      {lane === "bulk" && (
+        <LaneTabs strings={t} lane={lane} onLaneChange={setLane} variant="inframe" />
+      )}
+      {lane === "single" && (
+      <>
       <section
+        id="single-panel"
         className="card tool-card"
         data-instrument
         data-capability="citation-lookup"
@@ -1140,6 +1169,11 @@ export function CitationWorkbench({
           {t.exampleCredit}
         </p>
       </div>
+      </>
+      )}
+      {lane === "bulk" && (
+        <BulkLane strings={t} style={style} onStyleChange={setStyle} />
+      )}
     </div>
   );
 }

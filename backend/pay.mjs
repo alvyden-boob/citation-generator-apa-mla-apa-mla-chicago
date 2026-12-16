@@ -11,6 +11,7 @@
 // /api/pay/plan therefore reports the entitlements Pro actually adds, so
 // no paid entitlement is ever hidden from the plan table.
 import { WaffoPancake } from "@waffo/pancake-ts";
+import { sessionFromRequest } from "./auth.mjs";
 
 const TIERS = {
   pro: { tier: "pro", amountUsd: 4.99, currency: "USD", trialDays: 7 },
@@ -198,6 +199,10 @@ async function handleWebhook(request, env) {
   const data = event.data || event.payload || event;
   const metadata = data.metadata || {};
   const tier = TIERS[metadata.tier || metadata.shipsite_tier_id] ? (metadata.tier || "pro") : "pro";
+  // A visitor who signed in before checkout carries their Google account in
+  // the checkout metadata; the webhook stamps their Pro grant below, so
+  // sign-in alone recognizes them on any device.
+  const googleSub = typeof metadata.google_sub === "string" ? metadata.google_sub : null;
   const buyerIdentity = metadata.buyer_identity || data.orderMerchantExternalId || data.order_merchant_external_id || null;
   const amountRaw = data.amountUsd ?? data.amount_usd ?? data.amount;
   const amountUsd = typeof amountRaw === "string" ? Number.parseFloat(amountRaw) : Number(amountRaw);
@@ -217,6 +222,28 @@ async function handleWebhook(request, env) {
     });
   } else if (buyerIdentity && /refund|cancel|expire|fail/.test(type)) {
     await upsertPurchase(env, { buyerIdentity, orderId, tier, status: "canceled", amountUsd: Number.isFinite(amountUsd) ? amountUsd : undefined, buyerEmail, lastEvent: type });
+  }
+  // Keep the signed-in account's own grant in step with the purchase state:
+  // Pro on a purchase or renewal, back to free on a refund or cancellation.
+  if (googleSub && env.DB) {
+    const granted = /purchase|paid|renew/.test(type)
+      ? tier
+      : /refund|cancel|expire|fail/.test(type)
+        ? "free"
+        : null;
+    if (granted) {
+      try {
+        await env.DB
+          .prepare(
+            `INSERT INTO shipsite_plans (google_sub, tier, updated_at) VALUES (?1, ?2, ?3)
+             ON CONFLICT(google_sub) DO UPDATE SET tier = excluded.tier, updated_at = excluded.updated_at`
+          )
+          .bind(String(googleSub).slice(0, 128), granted, new Date().toISOString())
+          .run();
+      } catch {
+        // entitlements never fail the webhook
+      }
+    }
   }
   if (/purchase|paid|renew/.test(type)) {
     await recordSiteEvent(env, "purchase", path, { tier, amount_usd: Number.isFinite(amountUsd) ? amountUsd : TIERS[tier].amountUsd, order_id: orderId }, buyerIdentity);
@@ -272,6 +299,9 @@ export async function handlePayApi(request, env, url) {
     // A guest identity cookie: the same device reaches checkout, the return
     // page and the billing portal with the same plan, and the webhook keys
     // the purchase to it (orderMerchantExternalId carries it).
+    // A signed-in visitor's account rides in the checkout metadata, so the
+    // webhook can grant Pro to the sign-in itself (not just this device).
+    const session = env.DB ? await sessionFromRequest(env, request) : null;
     let buyerIdentity = buyerIdentityOf(request, url);
     const cookies = [];
     if (!buyerIdentity) {
@@ -296,6 +326,7 @@ export async function handlePayApi(request, env, url) {
           trialDays: String(tier.trialDays),
           buyer_identity: buyerIdentity,
           tier: tierId,
+          ...(session ? { google_sub: session.user_sub, user_email: session.user_email } : {}),
         },
       });
       if (!result?.checkoutUrl) throw new Error("no_checkout_url");
@@ -348,14 +379,42 @@ export async function handlePayApi(request, env, url) {
         }
       }
     }
-    const paid = Boolean(row && row.status === "active");
-    const freeLimits = { styles: 5, priority_support: false, early_previews: false };
-    const proLimits = { styles: 5, priority_support: true, early_previews: true };
+    // Pro is recognized two ways: this device's purchase row (the guest flow
+    // the owner tested), or the signed-in account — its own grant (stamped by
+    // the webhook from the checkout metadata) or its email matching the
+    // purchase record's buyer_email. Owner: 登录邮箱与购买记录 buyer_email
+    // 匹配即自动识别 Pro.
+    let session = null;
+    let signedInTier = null;
+    if (env.DB) {
+      session = await sessionFromRequest(env, request);
+      if (session) {
+        const grant = await env.DB.prepare("SELECT tier FROM shipsite_plans WHERE google_sub = ?1").bind(session.user_sub).first();
+        if (grant && grant.tier && grant.tier !== "free") {
+          signedInTier = grant.tier;
+        } else {
+          const matched = await env.DB
+            .prepare("SELECT tier FROM shipsite_purchases WHERE lower(buyer_email) = lower(?1) AND status = 'active' ORDER BY updated_at DESC LIMIT 1")
+            .bind(session.user_email)
+            .first();
+          if (matched && matched.tier) signedInTier = matched.tier;
+        }
+      }
+    }
+    const paid = Boolean((row && row.status === "active") || signedInTier);
+    const tier = paid ? (row && row.status === "active" ? row.tier : signedInTier) || "pro" : "free";
+    // Pro's headline entitlement is bulk processing: up to 50 sources per
+    // run. Free stays unlimited single-source generation with no quotas.
+    const freeLimits = { styles: 5, priority_support: false, early_previews: false, bulk_max_items: 0 };
+    const proLimits = { styles: 5, priority_support: true, early_previews: true, bulk_max_items: 50 };
     return payJson({
       paid,
-      plan: paid ? row.tier : null,
+      plan: paid ? tier : null,
+      tier,
+      signed_in: Boolean(session),
       plans: { free: { limits: freeLimits }, pro: { limits: proLimits } },
       limits: paid ? proLimits : freeLimits,
+      bulk_max_items: paid ? 50 : 0,
       used: { generations: null, exports: null },
       session_id: sessionId || (row ? row.order_id : null),
     });

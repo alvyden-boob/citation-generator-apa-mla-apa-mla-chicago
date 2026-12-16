@@ -111,6 +111,7 @@ export function cacheControlFor(pathname, status) {
 }
 
 import { handlePayApi } from "./backend/pay.mjs";
+import { handleAuthApi } from "./backend/auth.mjs";
 
 export default {
   async fetch(request, env) {
@@ -121,6 +122,8 @@ export default {
     if (siteApi) return siteApi;
     const payApi = await handlePayApi(request, env, siteUrl);
     if (payApi) return payApi;
+    const authApi = await handleAuthApi(request, env, siteUrl.origin, siteUrl.pathname.replace(/\/+$/, ""), siteUrl.searchParams);
+    if (authApi) return authApi;
 
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

@@ -112,7 +112,7 @@
 }
 
 .form-status[data-kind="error"] {
-  color: var(--annotation, #8a6a00);
+  color: var(--assumed-ink, #a83232);
   font-weight: 600;
 }
 

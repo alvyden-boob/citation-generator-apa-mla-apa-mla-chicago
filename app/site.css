@@ -9,11 +9,11 @@
   --edge-strong: #6e7d73;
   --ink-soft: #3d4a42;
   --ink-mute: #4a5a50;
-  --band: #e3e8df;
-  --chip: #eff2ec;
-  --paper: #fffdf9;
-  --amber-wash: #f7efd8;
-  --amber-deep: #5e4700;
+  --band: #e9e8df;
+  --chip: #e9e8df;
+  --paper: #ffffff;
+  --assumed-wash: #f4e3e3;
+  --assumed-ink: #a83232;
   /* One reading measure for every flow of body text on the site. */
   --measure: 660px;
 }
@@ -260,7 +260,7 @@ a.btn-outline {
 }
 
 .btn-quiet:hover {
-  color: #155540;
+  color: var(--accent-deep);
 }
 
 /* ---------- fields (recipe owns shape; this fixes edge contrast) ---------- */
@@ -421,8 +421,8 @@ select.field.select {
   margin-top: 16px;
   padding: 12px 16px;
   border-radius: var(--radius-control, 6px);
-  background: var(--amber-wash);
-  color: var(--amber-deep);
+  background: var(--assumed-wash);
+  color: var(--assumed-ink);
   font-size: 15px;
   font-weight: 500;
 }
@@ -494,8 +494,8 @@ select.field.select {
 .tool-note {
   font-size: 14.5px;
   font-weight: 500;
-  color: var(--amber-deep);
-  background: var(--amber-wash);
+  color: var(--assumed-ink);
+  background: var(--assumed-wash);
   border-radius: var(--radius-control, 6px);
   padding: 8px 12px;
   margin: 0 0 12px;
@@ -541,11 +541,11 @@ select.field.select {
 }
 
 .prov-assumed {
-  background: var(--amber-wash);
+  background: var(--assumed-wash);
 }
 
 .prov-assumed .prov-label {
-  color: var(--annotation);
+  color: var(--assumed-ink);
 }
 
 .prov-manual .prov-label {
@@ -562,7 +562,7 @@ select.field.select {
 }
 
 .list-card::before {
-  background: var(--annotation);
+  background: var(--accent);
 }
 
 .list-heading {
@@ -575,7 +575,7 @@ select.field.select {
    reference list and the resting first screen carries no extra decision.
    The credit names the public metadata sources the example reads. */
 .tc-example {
-  margin-top: 4px;
+  margin-top: 10px;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -587,8 +587,8 @@ select.field.select {
 .example-btn {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
-  padding: 3px 2px;
+  min-height: 32px;
+  padding: 5px 4px;
   border: none;
   background: transparent;
   color: var(--accent);
@@ -1017,7 +1017,7 @@ select.field.select {
 }
 
 .btn-quiet:hover {
-  color: #155540;
+  color: var(--accent-deep);
 }
 
 .btn-quiet:focus-visible,
@@ -1074,20 +1074,35 @@ select.field.select {
 }
 .tool-card {
   display: grid; gap: 12px 24px; padding: 20px clamp(16px, 2.4vw, 26px) 18px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "input" "actions" "fields" "result" "export";
+}
+/* The manual-fields panel is the card's second usable surface: the card
+   splits into the input column plus a fields column only while that panel
+   is open, so no idle or done state reserves an empty track. */
+.tool-card:has(.tc-fields:not([hidden])) {
   grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
   grid-template-areas: "head head" "input fields" "actions fields" "result fields" "export export";
 }
 .tool-form { display: contents; }
-.tc-input { grid-area: input; display: grid; gap: 10px; align-content: start; min-width: 0; }
-.tc-selects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-/* On a phone the two-up selects clip their own option text ("Journal
-   article"); give the source type the wider share instead of stacking. */
+/* The single-press row: the style select sits beside the paste field on
+   one row, the source type takes the line under them, Generate follows. */
+.tc-input {
+  grid-area: input; display: grid; min-width: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 220px);
+  gap: 10px 12px; align-items: end;
+}
+.tc-selects { display: contents; }
+.tc-selects > :first-child { grid-column: 2; grid-row: 1; }
+.tc-selects > :last-child { grid-column: 1 / -1; grid-row: 2; }
 @media (max-width: 640px) {
-  .tc-selects { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+  .tc-input { grid-template-columns: minmax(0, 1fr); }
+  .tc-selects > :first-child,
+  .tc-selects > :last-child { grid-column: 1; grid-row: auto; }
 }
 .tc-actions { grid-area: actions; min-width: 0; }
 .capability-actions { grid-area: actions; margin: 0; min-width: 0; }
-.generate-btn { width: 100%; min-height: 48px; }
+.generate-btn { width: 100%; min-height: 52px; }
 .tc-fields { grid-area: fields; align-self: start; display: grid; gap: 8px; min-width: 0; }
 .tc-fields[hidden] { display: none; }
 .fields-heading {
@@ -1117,6 +1132,7 @@ select.field.select {
 
 /* turn-6b: post-run fit — the result and export areas read compact so the
    loop with a result on screen still ends inside one 1440x900 screen. */
+.tc-selects .field.select { min-height: 48px; }
 .result-heading { margin: 0 0 4px; }
 .citation-full { font-size: 14.5px; line-height: 1.45; margin: 0 0 6px; }
 .citation-in-text { font-size: 13.5px; margin: 2px 0; }
@@ -1126,9 +1142,9 @@ select.field.select {
 .export-controls .field-label { font-size: 13px; }
 .export-status { font-size: 13px; }
 .ref-entry { padding: 8px 10px; font-size: 14px; }
-.tool-section { padding: 6px 0 26px; }
-.hero-lede { margin: 8px 0 0; }
-.hero-ctas { margin-top: 10px; }
+.tool-section { padding: 10px 0 30px; }
+.hero-lede { margin: 14px 0 0; }
+.hero-ctas { margin-top: 14px; }
 
 /* turn-6c: one card across the page (the old two-column wrapper collapses),
    selects keep their label readable, phone header drops to brand + menu. */
@@ -1137,13 +1153,14 @@ select.field.select {
 @media (max-width: 880px) {
   .site-header .site-nav,
   .site-header .header-action { display: none; }
+  /* The account control lives in the phone menu (AccountArea layout="list");
+     inlined it would crowd the brand row. */
+  .site-header .header-account { display: none; }
 }
 
 /* turn-6d: balanced bottom row; the start button hugs the selects;
    URL/DOI takes its own full row; phone brand fits beside Menu. */
-.tool-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.tool-card .capability-actions { align-self: start; }
-.tc-input { align-content: center; }
+.tool-card .capability-actions { align-self: start; max-width: 460px; }
 .row-two > div:nth-child(3) { grid-column: 1 / -1; }
 @media (max-width: 480px) {
   .site-header .brand-name { font-size: 15.5px; }
@@ -1207,7 +1224,7 @@ select.field.select {
    label must still read at AA contrast). Hover and active hold the quiet
    fill instead of deepening into the ready state. */
 .generate-btn[data-ready="false"] {
-  background: #1c624a;
+  background: color-mix(in srgb, var(--accent-deep) 42%, var(--accent));
   color: #f4faf7;
   cursor: pointer;
 }
@@ -1215,10 +1232,10 @@ select.field.select {
    not-ready state deepens clearly on hover and darker still on press, and an
    inset ring marks hover in the ready state too. */
 .generate-btn[data-ready="false"]:hover {
-  background: #0e4433;
+  background: color-mix(in srgb, var(--accent-deep) 78%, #000);
 }
 .generate-btn[data-ready="false"]:active {
-  background: #093222;
+  background: color-mix(in srgb, var(--accent-deep) 45%, #000);
 }
 .generate-btn:hover {
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22);
@@ -1235,10 +1252,20 @@ select.field.select {
 .tc-fields textarea.field { min-height: 0; }
 .fields-heading { margin: 0 0 8px; }
 
+.query-input {
+  min-height: 150px;
+  padding: 12px 14px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+@media (max-width: 640px) {
+  .query-input { min-height: 96px; padding: 10px 12px; }
+}
+
 /* Tool card: fields right of input+start, export beside the result.  */
 .tool-card {
-  padding: 18px 20px;
-  gap: 10px 18px;
+  padding: 26px clamp(20px, 2.2vw, 30px) 24px;
+  gap: 16px 20px;
   grid-template-areas:
     "head head"
     "input fields"
@@ -1634,7 +1661,7 @@ li {
   margin: 2px 0 0;
 }
 .tc-fields .field[aria-invalid="true"] {
-  border-color: var(--annotation);
+  border-color: var(--assumed-ink);
 }
 
 /* Reference list & export render only once the list has entries
@@ -1671,7 +1698,7 @@ li {
 /* Owner request orq_rltrtfc1ps: the hero carries the site's provenance
    promise — where every field comes from — as one line and three small
    badges reusing the tool's provenance chip styles. */
-.hero-transparency { margin: -8px 0 0; }
+.hero-transparency { margin: 8px 0 0; }
 .hero-transparency-line { margin: 0 0 8px; max-width: var(--measure); font-size: 15px; color: var(--ink-soft); }
 .hero-prov-badges { display: flex; flex-wrap: wrap; gap: 8px; }
 .hero-prov-badges .prov-note { color: var(--ink-soft); font-size: 12.5px; }
@@ -1742,3 +1769,525 @@ li {
   font-size: 13.5px;
   color: var(--ink-mute);
 }
+
+/* Home: the WHO fields entry keeps the desktop width — the table sits in
+   the left column, its provenance caption and the source-type chips in
+   the right one. */
+.generator-body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 36px;
+  align-items: start;
+  margin-top: 18px;
+}
+.generator-body .fields-figure {
+  margin: 0;
+  max-width: none;
+}
+.generator-aside .source-icon-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin: 0;
+}
+.generator-aside .source-chip {
+  border-radius: 10px;
+  padding: 10px 14px 10px 10px;
+  font-size: 15px;
+}
+@media (max-width: 960px) {
+  .generator-body { grid-template-columns: 1fr; }
+  .generator-aside .source-icon-row {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* ================================================================ */
+/* Workbench lanes + the Pro bulk panel. The single generator stays  */
+/* the default tab; the bulk entry is the secondary tab below the    */
+/* tool card, so the first screen keeps its one path (owner rule:    */
+/* the bulk entry is a secondary tab, never on the first screen).    */
+/* ================================================================ */
+
+.lane-row {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  align-items: center;
+}
+
+/* The in-frame variant: shown only while the bulk lane is open, at the top
+   of the tool grid, so the visitor can switch back to the single generator.
+   The full-width placement keeps the bulk card on the tool's own column. */
+.lane-row-inframe {
+  margin-top: 0;
+  margin-bottom: 2px;
+  grid-column: 1 / -1;
+}
+
+.lane-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: 600 15px var(--font-body, sans-serif);
+  cursor: pointer;
+}
+
+.lane-tab:hover {
+  color: var(--accent);
+  border-bottom-color: var(--edge-strong);
+  background: transparent;
+}
+
+.lane-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lane-tab.is-active {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  background: transparent;
+}
+
+.lane-tab.is-active:hover {
+  color: var(--accent-deep);
+  border-bottom-color: var(--accent-deep);
+}
+
+.lane-tab.is-active:active {
+  color: color-mix(in srgb, var(--accent-deep) 72%, #000);
+  border-bottom-color: color-mix(in srgb, var(--accent-deep) 72%, #000);
+}
+
+.lane-pro-mark {
+  display: inline-block;
+  padding: 1px 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+/* The Pro bulk panel: one card on the tool's own surface, used for
+   both the entry gates (guest / free / wrong email) and the list. */
+.bulk-card {
+  margin-top: 14px;
+  padding: 22px;
+  border: 1px solid var(--edge-strong);
+  border-radius: var(--radius-control, 6px);
+  background: var(--surface);
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  justify-items: start;
+}
+
+.bulk-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.bulk-body {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.bulk-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.bulk-entry-link {
+  min-height: 44px;
+}
+
+.bulk-form {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+}
+
+.bulk-field {
+  min-width: 0;
+}
+
+.bulk-field .select {
+  max-width: 260px;
+}
+
+.bulk-textarea {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 14.5px;
+  min-height: 150px;
+}
+
+.bulk-actions {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+}
+
+.bulk-generate {
+  width: 100%;
+  min-height: 48px;
+  font-size: 16.5px;
+}
+
+.bulk-progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--chip);
+  overflow: hidden;
+}
+
+.bulk-progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulk-progress-bar { transition: none; }
+}
+
+.bulk-result {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.bulk-result-heading {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.bulk-list {
+  margin: 0;
+  padding-left: 28px;
+  display: grid;
+  gap: 10px;
+}
+
+.bulk-row {
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.bulk-cite {
+  overflow-wrap: anywhere;
+}
+
+.bulk-failed {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+}
+
+.bulk-failed-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.bulk-failed-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+}
+
+.bulk-failed-line {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 13.5px;
+  background: var(--chip);
+  padding: 2px 8px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+.bulk-failed-reason {
+  color: var(--ink-mute);
+  font-size: 14.5px;
+}
+
+.bulk-export {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.bulk-export-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 14.5px;
+}
+
+@media (max-width: 640px) {
+  .bulk-card { padding: 16px; }
+}
+
+/* ---------- pricing page ---------- */
+
+/* The CTA rows and the plan cards: Pro's checkout is the page's one primary
+   action; the Free tier sits beside it as a card without one. */
+.ss-action {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 12px 14px; margin: 18px 0 0;
+}
+.ss-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px; margin: 20px 0 30px;
+}
+.ss-plan {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-card, 10px);
+  padding: 22px 22px 20px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.ss-plan[data-featured] { border: 2px solid var(--accent); }
+.ss-plan-name { margin: 0; font-size: 18px; font-weight: 700; color: var(--text); }
+.ss-plan-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.ss-plan-amount {
+  font-size: 42px; font-weight: 700; line-height: 1;
+  letter-spacing: -0.5px; color: var(--text);
+}
+.ss-plan-period { font-size: 14.5px; color: var(--ink-mute); }
+.ss-plan-terms {
+  margin: 0; font-size: 14.5px; font-weight: 600;
+  color: var(--accent-deep, var(--accent));
+}
+.ss-plan-body { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+.ss-plan-action {
+  margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap;
+  align-items: center; gap: 10px 14px;
+}
+.ss-hint { margin: 14px 0 0; font-size: 14px; color: var(--ink-mute); }
+
+/* ============================================================
+   Fact tables and the planned figure rows. The home page draws
+   how-it-works as a plainly numbered steps column beside the
+   index-card photograph (7/5), and styles as the comparison
+   table beside the shelf photograph (8/4). The guide pages place
+   their fact tables under their item cards; tables scroll in
+   their own box and become labelled row cards on a phone.
+   ============================================================ */
+
+.section-table-wrap {
+  margin: 22px 0 0;
+  min-width: 0;
+}
+
+.section-table-caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  padding: 0 0 8px;
+}
+
+.table-checked {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+
+/* The buy steps on the pricing page read as a plain numbered
+   sequence inside the reading column. */
+.buy-steps {
+  margin: 14px 0 0;
+  padding-left: 22px;
+  max-width: var(--measure);
+}
+
+.buy-steps li {
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+
+.buy-steps li:last-child {
+  margin-bottom: 0;
+}
+
+.buy-steps li::marker {
+  color: var(--accent, #1e6e4e);
+  font-weight: 600;
+}
+
+/* Pricing keeps one left edge: the hero and the reading columns sit on the
+   shell's left edge like the plan cards and the table, not centred. */
+.pricing-hero .legal-col,
+.pricing-article .legal-col {
+  margin-inline: 0;
+}
+.pricing-article #faq .legal-col {
+  max-width: 980px;
+}
+
+/* Home: the how-it-works row (numbered steps + the index-card
+   photograph) and the styles row (comparison table + the shelf
+   photograph beside it). */
+.hiw-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 36px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.hiw-steps {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.hiw-steps li {
+  margin: 0 0 16px;
+}
+
+.hiw-steps li:last-child {
+  margin-bottom: 0;
+}
+
+.hiw-steps li::marker {
+  color: var(--accent, #1e6e4e);
+  font-weight: 600;
+}
+
+.hiw-steps h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.hiw-steps p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink-soft);
+  max-width: var(--measure);
+}
+
+.hiw-figure {
+  margin: 0;
+}
+
+.hiw-figure img,
+.styles-shelf img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--edge, #c9cec4);
+  border-radius: 10px;
+}
+
+.hiw-figure figcaption,
+.styles-shelf figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-mute);
+}
+
+.styles-row {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 36px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.styles-shelf {
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .hiw-row,
+  .styles-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hiw-figure {
+    max-width: 560px;
+  }
+
+  .styles-shelf {
+    max-width: 440px;
+  }
+}
+
+/* A phone reads the fact tables as labelled row cards: one card per
+   row with the column name before each value, not a squeezed
+   three-column grid. */
+@media (max-width: 640px) {
+  .section-table thead {
+    display: none;
+  }
+
+  .section-table,
+  .section-table tbody,
+  .section-table tr {
+    display: block;
+  }
+
+  .section-table tr {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--edge, #c9cec4);
+  }
+
+  .section-table tr:last-child {
+    border-bottom: 0;
+  }
+
+  .section-table caption {
+    display: block;
+    width: auto;
+  }
+
+  .section-table td {
+    display: block;
+    padding: 4px 0;
+    border-bottom: 0;
+  }
+
+  .section-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+}
+
+/* The bulk switcher is the section foot: a clear gap of its own before it,
+   so it reads as the next way in, not part of the generator. It must sit
+   below the 1440x900 fold (owner: bulk entry is a secondary tab, never on
+   the first screen). */
+.tool-section .lane-row { margin-top: 42px; }

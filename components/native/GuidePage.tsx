@@ -1,5 +1,6 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy, renderCopyBlocks } from "../site/Prose";
+import { SectionTable } from "../site/SectionTable";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
@@ -41,6 +42,7 @@ function itemSection(section: GuideSection) {
           <img src={section.image.src} alt={section.image.alt} loading="lazy" />
         </figure>
       ) : null}
+      {section.table ? <SectionTable table={section.table} /> : null}
     </section>
   );
 }

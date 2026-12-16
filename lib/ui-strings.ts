@@ -72,7 +72,7 @@ const primary = {
 
   // Citation lookup — the one button, its states
   generateReady: "Generate & add to list",
-  generateNotReady: "Add a title",
+  generateNotReady: "Add a source",
 
   // Citation lookup — the one-click examples (real public records)
   exampleButtonDoi: "Try a Nature paper (DOI)",
@@ -168,6 +168,53 @@ const primary = {
   backupInvalid: "That file is not a valid JSON backup — export one from this page first, then import it.",
   backupPrompt: "Download your backup before closing the page",
 
+  // The workbench's two lanes: the single generator (above) and the Pro bulk
+  // lane, entered by a secondary tab below the tool so the first screen stays
+  // the single generator (owner decision: free visitors' first screen and
+  // single-source function never change).
+  bulkLaneLabel: "Workbench lanes",
+  bulkTabSingle: "Single source",
+  bulkTabBulk: "Bulk citations",
+  bulkTabProMark: "Pro",
+  bulkHeading: "Bulk citations (Pro)",
+  bulkIntro:
+    "Paste up to 50 DOIs or ISBNs, one per line. The workbench looks each one up in Crossref or the Open Library, renders the whole list in your style, and still marks every field it had to assume.",
+  bulkListLabel: "Up to 50 DOIs or ISBNs, one per line",
+  bulkListPlaceholder: "10.1038/nature12373\n9780330418306",
+  bulkGenerate: "Generate bulk citations",
+  bulkNotReady: "Paste at least one DOI or ISBN",
+  bulkTooMany: "Maximum 50 entries per batch — you pasted {count}. Trim the list and run it in two batches.",
+  bulkProcessing: "Processing {count} entries…",
+  bulkProgressOf: "{done} of {count} looked up…",
+  bulkDone: "{count} citations generated — {assumed} with assumed fields.",
+  bulkEmptyResult: "None of these identifiers returned a record.",
+  bulkFailedHeading: "Failed entries",
+  bulkNotFoundReason: "Identifier not found in Crossref or the Open Library — check it, or fill the details by hand in the generator above.",
+  bulkNotIdentifier: "Not a DOI or ISBN — paste one identifier per line, or fill the details by hand in the generator above.",
+  bulkNetworkReason: "The lookup did not go through — check the connection and run the list again.",
+  bulkResultHeading: "Your bibliography",
+  bulkCopyAll: "Copy all (plain text)",
+  bulkCopyRich: "Copy rich text",
+  bulkCopied: "Copied",
+  bulkExportTxt: "Export plain text (.txt)",
+  bulkExportRtf: "Export rich text (.rtf)",
+  bulkSavedTxt: "Saved bulk-citations.txt to your downloads.",
+  bulkSavedRtf: "Saved bulk-citations.rtf to your downloads.",
+  bulkSavedHtml: "Bulk citations copied as rich text.",
+  bulkListSaved: "List saved on this device.",
+
+  // The bulk lane's entry states (no popup, no nagging: the card renders in
+  // the tab's own panel, once the visitor opened the tab).
+  bulkEntryProTitle: "Bulk citations are part of Pro",
+  bulkEntryProBody:
+    "Pro turns a pasted list of up to 50 DOIs or ISBNs into a finished bibliography — $4.99/month, first 7 days free.",
+  bulkEntrySeePro: "See Pro",
+  bulkEntrySignIn: "Sign in to use it",
+  bulkEntryNoPro: "You are signed in, but this account has no Pro yet. Bulk citations unlock with Pro ($4.99/month, first 7 days free).",
+  bulkEntryWrongEmail: "A purchase is on this device, but not for this address — please sign in with the email you bought Pro with.",
+  bulkClearList: "Clear the bulk list",
+  bulkRemoveRow: "Remove row",
+
   // Contact form
   contactMessageLabel: "Your message",
   contactMessagePlaceholder: "What you pasted, what you expected, what happened…",
@@ -191,7 +238,9 @@ const primary = {
   moreOptionsLabel: "More options",
   closingLine: "The next source on your list is one paste away.",
   stepsImageAlt: "Step-by-step cards: paste a source, check the details, generate, add to your list",
+  stepsPhotoCaption: "One source, one card, every field written out — the record the generator fills from a single paste.",
   stylesImageAlt: "A shelf of style manuals: APA, MLA, Chicago, IEEE and Harvard side by side",
+  stylesShelfCaption: "The handbooks behind the three styles; the table beside it maps which assignment asks for which.",
   heroBandAlt: "A study desk with books and notes open beside a laptop, ready for citing",
   closingCta: "Generate & add to list",
 } satisfies Record<string, string>;

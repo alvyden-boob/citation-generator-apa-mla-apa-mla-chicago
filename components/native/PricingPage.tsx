@@ -1,5 +1,6 @@
 import { SkipLink, SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderCopy, renderCopyBlocks } from "../site/Prose";
+import { SectionTable } from "../site/SectionTable";
 import PricingStatus from "../site/PricingStatus";
 import type { NativeRouteProps } from "./registry";
 
@@ -11,10 +12,19 @@ import type { NativeRouteProps } from "./registry";
 const CHECKOUT_HREF = "/api/pay/checkout?plan=pro";
 
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
-  const planSection = content.sections.find((section) => section.id === "plan");
-  const otherSections = content.sections.filter((section) => section.id !== "plan");
+  const planSection = content.sections.find((section) => section.id === "plans");
+  const otherSections = content.sections.filter((section) => section.id !== "plans");
   const buyCta = (
-    <a className="ss-primary" data-shipsite-checkout data-product="pro" href={CHECKOUT_HREF} rel="nofollow">
+    <a
+      className="ss-primary"
+      data-shipsite-checkout
+      data-product="pro"
+      data-shipsite-cta
+      data-shipsite-moment="page"
+      data-shipsite-offer="pro"
+      href={CHECKOUT_HREF}
+      rel="nofollow"
+    >
       Start your free trial
     </a>
   );
@@ -28,19 +38,21 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       <SkipLink config={config} />
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <header className="legal-hero">
+        <header className="legal-hero pricing-hero">
           <div className="shell">
-            <h1 className="legal-title">{content.h1}</h1>
-            <p className="hero-lede legal-lede">{renderCopy(content.heroText)}</p>
-            <div className="ss-action">
-              {buyCta}
-              {" "}
-              {portalLink}
+            <div className="legal-col">
+              <h1 className="legal-title">{content.h1}</h1>
+              <p className="hero-lede legal-lede">{renderCopy(content.heroText)}</p>
+              <div className="ss-action">
+                {buyCta}
+                {" "}
+                {portalLink}
+              </div>
+              <PricingStatus />
             </div>
-            <PricingStatus />
           </div>
         </header>
-        <article className="legal-article">
+        <article className="legal-article pricing-article">
           {planSection ? (
             <section id={planSection.id} className="legal-section" aria-labelledby={`legal-h-${planSection.id}`}>
               <div className="shell">
@@ -51,29 +63,31 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   <p className="section-body legal-body">{renderCopy(planSection.body)}</p>
                 </div>
                 <div className="ss-plans">
-                  <div className="ss-plan" data-featured="">
-                    <h3 className="ss-plan-name">Pro</h3>
-                    <div className="ss-plan-price">
-                      <span className="ss-plan-amount">$4.99</span>
-                      <span className="ss-plan-period">USD per month</span>
-                    </div>
-                    <p className="ss-plan-terms">Your first 7 days are a free trial, and the trial charges nothing.</p>
-                    <ul className="ss-plan-features">
-                      {(planSection.items ?? []).map((item) => (
-                        <li key={item.title}>
-                          <span>
-                            <strong>{item.title}.</strong> {renderCopy(item.body)}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="ss-plan-action">
-                      {buyCta}
-                      {" "}
-                      {portalLink}
-                    </div>
-                  </div>
+                  {(planSection.items ?? []).map((item) => {
+                    const isPro = item.title.startsWith("Pro");
+                    return (
+                      <div className="ss-plan" key={item.title} data-featured={isPro ? "" : undefined}>
+                        <h3 className="ss-plan-name">{item.title.split(" — ")[0]}</h3>
+                        <div className="ss-plan-price">
+                          <span className="ss-plan-amount">{isPro ? "$4.99" : "$0"}</span>
+                          <span className="ss-plan-period">{isPro ? "USD per month" : "forever, no account"}</span>
+                        </div>
+                        {isPro ? (
+                          <p className="ss-plan-terms">Your first 7 days are a free trial, and the trial charges nothing.</p>
+                        ) : null}
+                        <p className="ss-plan-body">{renderCopy(item.body)}</p>
+                        {isPro ? (
+                          <div className="ss-plan-action">
+                            {buyCta}
+                            {" "}
+                            {portalLink}
+                          </div>
+                        ) : null}
+                      </div>
+                    );
+                  })}
                 </div>
+                <SectionTable table={planSection.table} />
               </div>
             </section>
           ) : null}
@@ -85,6 +99,15 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     {section.title}
                   </h2>
                   {renderCopyBlocks(section.body)}
+                  {section.steps?.length ? (
+                    <ol className="buy-steps">
+                      {section.steps.map((step) => (
+                        <li key={step.title}>
+                          <strong>{step.title}.</strong> {renderCopy(step.body)}
+                        </li>
+                      ))}
+                    </ol>
+                  ) : null}
                 </div>
               </div>
             </section>
@@ -96,12 +119,12 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   <h2 id="legal-h-faq" className="section-h2">
                     Frequently asked questions
                   </h2>
-                  <div className="ss-faq">
+                  <div className="faq-list">
                     {content.faq.map((item) => (
-                      <details key={item.question} className="ss-faq-item">
-                        <summary>{item.question}</summary>
-                        <div className="ss-faq-answer">{renderCopyBlocks(item.answer)}</div>
-                      </details>
+                      <div className="faq-item" key={item.question}>
+                        <h3>{item.question}</h3>
+                        {renderCopyBlocks(item.answer)}
+                      </div>
                     ))}
                   </div>
                 </div>

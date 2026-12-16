@@ -36,6 +36,7 @@
       "table": {
         "caption": "What differs between Free and Pro",
         "columns": [
+          "What you get",
           "Free",
           "Pro"
         ],
@@ -43,7 +44,8 @@
           {
             "cells": [
               "Price",
-              "$0"
+              "$0",
+              "$4.99 a month"
             ],
             "status": "working",
             "recordKey": "price-row",
@@ -53,7 +55,8 @@
           {
             "cells": [
               "Bulk DOI/ISBN processing — up to 50 sources per run",
-              "—"
+              "—",
+              "Included"
             ],
             "status": "working",
             "recordKey": "bulk-row",
@@ -63,7 +66,8 @@
           {
             "cells": [
               "Bulk runs per month",
-              "—"
+              "—",
+              "Not metered"
             ],
             "status": "working",
             "recordKey": "bulkruns-row",
@@ -72,8 +76,9 @@
           },
           {
             "cells": [
-              "Bulk export",
-              "—"
+              "Bulk export (plain text and rich text with hanging indents)",
+              "—",
+              "Included"
             ],
             "status": "working",
             "recordKey": "export-row",
@@ -83,7 +88,8 @@
           {
             "cells": [
               "Sign-in required",
-              "No"
+              "No",
+              "Only for bulk runs"
             ],
             "status": "working",
             "recordKey": "signin-row",
@@ -93,7 +99,8 @@
           {
             "cells": [
               "Single citations, all three styles",
-              "No stated cap, free"
+              "Included, no stated cap",
+              "Included"
             ],
             "status": "working",
             "recordKey": "single-row",

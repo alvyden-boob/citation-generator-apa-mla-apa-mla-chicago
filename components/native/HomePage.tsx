@@ -1,6 +1,8 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy } from "../site/Prose";
 import { CitationWorkbench } from "./CitationWorkbench";
+import { ToolWithLanes } from "./ToolWithLanes";
+import { SectionTable } from "../site/SectionTable";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
@@ -36,9 +38,10 @@ export default function HomePage({
             <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
           </section>
           <section className="tool-section" id="tool" aria-label={t.instrumentLabel}>
-            <CitationWorkbench strings={t} />
-            {/* The limits-and-privacy lede reads after the tool, not before
-                it (owner request): the first screen stays the tool. */}
+            {/* The single generator is the whole first screen; the Pro bulk
+                lane is the secondary tab this wrapper renders at the end of
+                the tool section (owner rules orq_r1gu86881a, orq_r50pjfh1pl). */}
+            <ToolWithLanes strings={t} scrollTargetId="tool">
             <p className="hero-lede tool-lede">{renderCopy(content.heroText)}</p>
             {/* The hero's two calls to action render below the tool rather
                 than above it (owner request orq_rirl5rc1sv): the first screen
@@ -67,9 +70,7 @@ export default function HomePage({
                 <span className="prov-chip prov-manual"><span className="prov-label">{t.heroProvBadgeTyped}</span><span className="prov-note">{t.heroProvTypedNote}</span></span>
               </div>
             </div>
-            <figure className="hero-photo">
-              <img src="/images/derived/hero-desk-photo.w960.webp" alt={t.heroPhotoAlt} />
-            </figure>
+            </ToolWithLanes>
           </section>
           {content.sections.map((section) => {
             switch (section.id) {
@@ -80,14 +81,20 @@ export default function HomePage({
                     {section.body ? (
                       <p className="section-body">{renderCopy(section.body)}</p>
                     ) : null}
-                    <ol className="steps-grid">
-                      {(section.steps ?? []).map((step) => (
-                        <li className="step-card" key={step.title}>
-                          <h3>{step.title}</h3>
-                          <p>{renderCopy(step.body)}</p>
-                        </li>
-                      ))}
-                    </ol>
+                    <div className="hiw-row">
+                      <ol className="hiw-steps">
+                        {(section.steps ?? []).map((step) => (
+                          <li key={step.title}>
+                            <h3>{step.title}</h3>
+                            <p>{renderCopy(step.body)}</p>
+                          </li>
+                        ))}
+                      </ol>
+                      <figure className="hiw-figure">
+                        <img src="/images/derived/how-it-works-cards.w960.webp" alt={t.stepsImageAlt} loading="lazy" />
+                        <figcaption>{t.stepsPhotoCaption}</figcaption>
+                      </figure>
+                    </div>
                   </section>
                 );
               case "styles":
@@ -95,13 +102,12 @@ export default function HomePage({
                   <section className="styles-section" id={section.id} key={section.id}>
                     <h2 className="section-h2">{section.title}</h2>
                     <p className="section-body">{renderCopy(section.body)}</p>
-                    <div className="style-cards">
-                      {(section.items ?? []).map((item) => (
-                        <div className="style-card" key={item.title}>
-                          <h3>{item.title}</h3>
-                          <p>{renderCopy(item.body)}</p>
-                        </div>
-                      ))}
+                    <div className="styles-row">
+                      <SectionTable table={section.table} />
+                      <figure className="styles-shelf">
+                        <img src="/images/derived/styles-shelf.w960.webp" alt={t.stylesImageAlt} loading="lazy" />
+                        <figcaption>{t.stylesShelfCaption}</figcaption>
+                      </figure>
                     </div>
                   </section>
                 );
@@ -165,6 +171,7 @@ export default function HomePage({
                         so every screen of the section has something the eye
                         can rest on. The example values are the guide's real
                         WHO fact-sheet entry, not a made-up record. */}
+                    <div className="generator-body">
                     <figure className="fields-figure">
                       <table className="fields-table">
                         <caption>The five fields, one entry: a web page in APA 7</caption>
@@ -187,10 +194,13 @@ export default function HomePage({
                     </figure>
                     {/* The three source-type marks (original icons) sit under
                         the tool's copy: a quiet label of what the tool takes. */}
+                    <aside className="generator-aside">
                     <div className="source-icon-row">
                       <span className="source-chip"><img src="/images/icons/source-website.svg" alt="Website icon" />{t.sourceWebsite}</span>
                       <span className="source-chip"><img src="/images/icons/source-book.svg" alt="Book icon" />{t.sourceBook}</span>
                       <span className="source-chip"><img src="/images/icons/source-journal.svg" alt="Journal article icon" />{t.sourceJournal}</span>
+                    </div>
+                    </aside>
                     </div>
                   </section>
                 );
