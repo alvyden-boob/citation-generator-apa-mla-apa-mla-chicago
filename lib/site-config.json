@@ -133,6 +133,10 @@
   {
     "label": "Citation Generator",
     "href": "/"
+  },
+  {
+    "label": "Contact",
+    "href": "/contact/"
   }
 ],
   "navGroups": [],

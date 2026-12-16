@@ -6,14 +6,19 @@
    spacing scale, one button family. */
 
 :root {
-  --edge-strong: #6e7d73;
+  --edge: #d8d6c9;
+  --edge-strong: #5f6e64;
   --ink-soft: #3d4a42;
   --ink-mute: #4a5a50;
-  --band: #e3e8df;
-  --chip: #eff2ec;
-  --paper: #fffdf9;
-  --amber-wash: #f7efd8;
-  --amber-deep: #5e4700;
+  --band: #e9e8df;
+  --chip: #eceae0;
+  --paper: #ffffff;
+  --amber-wash: #f7ece8;
+  --amber-deep: #a83232;
+  --annotation: #a83232;
+  --radius-card: 10px;
+  --radius-control: 6px;
+  --font-heading: var(--font-display);
   /* One reading measure for every flow of body text on the site. */
   --measure: 660px;
 }
@@ -1671,7 +1676,7 @@ li {
 /* Owner request orq_rltrtfc1ps: the hero carries the site's provenance
    promise — where every field comes from — as one line and three small
    badges reusing the tool's provenance chip styles. */
-.hero-transparency { margin: -8px 0 0; }
+.hero-transparency { margin: 20px 0 0; }
 .hero-transparency-line { margin: 0 0 8px; max-width: var(--measure); font-size: 15px; color: var(--ink-soft); }
 .hero-prov-badges { display: flex; flex-wrap: wrap; gap: 8px; }
 .hero-prov-badges .prov-note { color: var(--ink-soft); font-size: 12.5px; }
@@ -1741,4 +1746,302 @@ li {
   margin-top: 8px;
   font-size: 13.5px;
   color: var(--ink-mute);
+}
+
+/* ================================================================ */
+/* reference-card press restyle: split rows under the tool, the      */
+/* accent band as the page's one colour field, the result arriving.  */
+/* ================================================================ */
+
+/* Section rows: prose on one side, the picture it proves on the other. */
+.split-row {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 24px 40px;
+  align-items: start;
+}
+
+.accuracy-split {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+/* The four steps as plain numbered rows; each number set at text size. */
+.steps-list {
+  list-style: decimal;
+  margin: 0;
+  padding-left: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.steps-list li::marker {
+  color: var(--accent);
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+.steps-list h3 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+
+.steps-list p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink-soft);
+  max-width: var(--measure);
+}
+
+/* Section media: the photograph set to its column, captioned with what
+   it shows. Every picture on the page is evidence; its caption says so. */
+.media-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.media-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.media-caption {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-mute);
+  max-width: 46ch;
+}
+
+/* The result arrives: the card fades in and rises the 8px the direction
+   draws. Reduced motion shows it at once (the recipe zeroes durations). */
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.citation-result {
+  animation: result-in 240ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .citation-result {
+    animation: none;
+  }
+}
+
+/* The citation itself set as a reference-card entry: display face, italics
+   kept by the engine's runs, the hanging indent a reference list carries. */
+.citation-full {
+  padding-left: 2em;
+  text-indent: -2em;
+}
+
+/* The closing band is the one field the brand colour carries: the page's
+   last action sits on spruce, its button inverted to white. */
+.closing-section {
+  background: var(--accent);
+}
+
+.closing-section .closing-line {
+  color: #ffffff;
+}
+
+.closing-section .btn-primary {
+  background: #ffffff;
+  color: var(--accent);
+}
+
+.closing-section .btn-primary:hover {
+  background: #e4efe9;
+}
+
+.closing-section .btn-primary:focus-visible {
+  outline-color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .split-row,
+  .accuracy-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .media-figure {
+    max-width: 520px;
+  }
+}
+
+/* ---------- turn-4 restyle pass: drawn controls + inner pages ---------- */
+
+/* The primary control. The palette comes from the token sheet; the fill
+   lives here so no button ever falls back to browser chrome. Hover and
+   pressed deepen the accent; not-ready quiets it without changing hue. */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--paper);
+  font: 600 16px/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: #17593f;
+  border-color: #17593f;
+}
+.btn-primary:active:not(:disabled):not([aria-disabled="true"]) {
+  background: #114631;
+  border-color: #114631;
+}
+.btn-primary:focus-visible {
+  outline: 2px solid var(--edge-strong);
+  outline-offset: 2px;
+}
+.btn-primary:disabled,
+.btn-primary[aria-disabled="true"] {
+  background: color-mix(in srgb, var(--accent) 42%, var(--paper));
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--paper));
+  color: #52685d;
+  cursor: not-allowed;
+}
+
+/* The white reference-card surface drawn blocks sit on (the recipe names
+   the class; this sheet paints it on this site's tokens). */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-card);
+}
+
+/* The h1's style-list highlight: one soft marker swipe, ink kept. */
+.tint {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 0 5px;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Section heading level: one size everywhere (Fraunces display). */
+.section-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+/* Until a lookup returns editable fields the second column would sit
+   empty: one column until there is something to edit on the right. */
+.tool-card:not(.fields-open) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "input" "actions" "result" "export";
+}
+
+/* Legal pages: title block and every policy section share one centred
+   reading column (the site's --measure). */
+.legal-hero { padding: 36px 0 8px; }
+.legal-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.5vw, 40px);
+  line-height: 1.15;
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+.legal-lede { margin: 0; font-size: 16.5px; color: var(--ink-soft); }
+.legal-col { max-width: var(--measure); margin-inline: auto; }
+.legal-article { padding: 8px 0 28px; }
+.legal-section { padding: 12px 0; }
+.legal-section .section-h2 { margin: 0 0 10px; }
+.legal-emphasis .legal-col {
+  background: var(--band);
+  border-radius: var(--radius-card);
+  padding: 16px 20px 13px;
+}
+
+/* Contact page: the form is the page's action; the guidance sits beside
+   it, what the site cannot help with closes the page below. */
+.contact-hero { padding: 36px 0 10px; }
+.contact-lede { max-width: var(--measure); margin: 0; color: var(--ink-soft); }
+.contact-main { padding: 6px 0 20px; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 26px;
+  align-items: start;
+}
+.contact-form-card {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-card);
+  padding: 22px 22px 18px;
+}
+.form-heading {
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 0 0 14px;
+}
+.contact-form { display: grid; gap: 12px; }
+.form-row { display: grid; gap: 5px; }
+.form-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; }
+.field-label { font: 600 13.5px var(--font-body); color: var(--ink-mute); }
+.form-input {
+  appearance: none;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--edge-strong);
+  border-radius: var(--radius-control);
+  background: var(--paper);
+  color: var(--text);
+  font: 16px var(--font-body);
+}
+.form-input:hover { border-color: var(--accent); }
+.form-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.form-textarea { min-height: 132px; resize: vertical; }
+.contact-actions { display: flex; align-items: center; gap: 14px; margin-top: 2px; }
+.contact-actions .btn-primary { min-width: 168px; }
+.form-status { margin: 0; font-size: 14px; color: var(--ink-mute); min-height: 1.2em; }
+.form-status[data-kind="ok"] { color: var(--accent); font-weight: 600; }
+.form-status[data-kind="error"] { color: var(--annotation); font-weight: 600; }
+.form-note { margin: 0; font-size: 13px; color: var(--ink-mute); }
+.contact-guides .section-h2 { margin: 0 0 8px; }
+.contact-guides .section-body { margin: 0 0 12px; }
+.guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.contact-cannot { padding: 4px 0 8px; }
+
+@media (max-width: 880px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Sections added when the plan trimmed to four routes ---------- */
+
+/* The home page's frozen #generator prose section: the same row rhythm as
+   the steps and styles sections above it, so no seam invents its own gap. */
+.section { display: block; }
+.generator-section { padding: 44px 0 10px; }
+
+/* The lede under the tool stage: one measure-limited line pair on the page's
+   left edge (the page is left-aligned; this block reads with it, not apart). */
+.tool-lede {
+  margin: 14px 0 0;
+  max-width: 74ch;
+  text-align: left;
 }

@@ -55,13 +55,14 @@ export function ContactForm({ strings: s }: { strings: UiStrings }) {
 
   return (
     <form className="contact-form" data-shipsite-contact onSubmit={handleSubmit} noValidate>
-      <div className="form-row">
-        <label className="field-label" htmlFor="contact-name">
-          {s.contactNameLabel}
-        </label>
-        <input className="form-input" id="contact-name" name="name" type="text" autoComplete="name" />
-      </div>
-      <div className="form-row">
+      <div className="form-grid">
+        <div className="form-row">
+          <label className="field-label" htmlFor="contact-name">
+            {s.contactNameLabel}
+          </label>
+          <input className="form-input" id="contact-name" name="name" type="text" autoComplete="name" />
+        </div>
+        <div className="form-row">
         <label className="field-label" htmlFor="contact-email">
           {s.contactEmailLabel}
         </label>
@@ -74,6 +75,7 @@ export function ContactForm({ strings: s }: { strings: UiStrings }) {
           required
           placeholder={s.contactEmailPlaceholder}
         />
+        </div>
       </div>
       <div className="form-row">
         <label className="field-label" htmlFor="contact-message">
@@ -88,7 +90,7 @@ export function ContactForm({ strings: s }: { strings: UiStrings }) {
           placeholder={s.contactMessagePlaceholder}
         />
       </div>
-      <div className="capability-actions">
+      <div className="contact-actions">
         <button className="btn-primary" type="submit" disabled={sendState === "sending"}>
           {sendState === "sending" ? s.contactStatusSending : s.contactSubmit}
         </button>

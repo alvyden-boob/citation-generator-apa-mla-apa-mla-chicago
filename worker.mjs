@@ -110,8 +110,6 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
-import { handlePayApi } from "./backend/pay.mjs";
-
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -119,8 +117,6 @@ export default {
     const siteUrl = new URL(request.url);
     const siteApi = await handleSiteApi(request, env, siteUrl);
     if (siteApi) return siteApi;
-    const payApi = await handlePayApi(request, env, siteUrl);
-    if (payApi) return payApi;
 
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
@@ -237,6 +233,15 @@ const EXPORT_MIME_RE = /^(text\/plain|application\/x-bibtex|application\/json)$/
 const EXPORT_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$/;
 
 async function handleExportListPost(request) {
+  if (request.method === "GET" || request.method === "HEAD") {
+    // A visitor who opens the endpoint directly gets a redirect to the tool,
+    // not a raw JSON error (QA: a backend address answers with a page, file
+    // or redirect). The export itself is the POST below.
+    return new Response(null, {
+      status: 303,
+      headers: { location: new URL("/", request.url).toString(), "x-robots-tag": "noindex, nofollow" },
+    });
+  }
   if (request.method !== "POST") return siteJson({ ok: false, error: "method_not_allowed" }, 405);
   let form;
   try {

@@ -14,13 +14,20 @@ export default function LegalPage({ route, content, config }: NativeRouteProps) 
       <main id="main">
         <header className="legal-hero">
           <div className="shell">
-            <h1 className="legal-title">{content.h1}</h1>
-            <p className="hero-lede legal-lede">{renderCopy(content.heroText)}</p>
+            <div className="legal-col">
+              <h1 className="legal-title">{content.h1}</h1>
+              <p className="hero-lede legal-lede">{renderCopy(content.heroText)}</p>
+            </div>
           </div>
         </header>
         <article className="legal-article">
         {content.sections.map((section) => (
-          <section key={section.id} id={section.id} className="legal-section" aria-labelledby={`legal-h-${section.id}`}>
+          <section
+            key={section.id}
+            id={section.id}
+            className={"legal-section" + (section.id === "accuracy-boundary" ? " legal-emphasis" : "")}
+            aria-labelledby={`legal-h-${section.id}`}
+          >
             <div className="shell">
               <div className="legal-col">
                 <h2 id={`legal-h-${section.id}`} className="section-h2">

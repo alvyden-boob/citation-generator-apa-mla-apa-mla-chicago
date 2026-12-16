@@ -67,9 +67,6 @@ export default function HomePage({
                 <span className="prov-chip prov-manual"><span className="prov-label">{t.heroProvBadgeTyped}</span><span className="prov-note">{t.heroProvTypedNote}</span></span>
               </div>
             </div>
-            <figure className="hero-photo">
-              <img src="/images/derived/hero-desk-photo.w960.webp" alt={t.heroPhotoAlt} />
-            </figure>
           </section>
           {content.sections.map((section) => {
             switch (section.id) {
@@ -80,14 +77,24 @@ export default function HomePage({
                     {section.body ? (
                       <p className="section-body">{renderCopy(section.body)}</p>
                     ) : null}
-                    <ol className="steps-grid">
-                      {(section.steps ?? []).map((step) => (
-                        <li className="step-card" key={step.title}>
-                          <h3>{step.title}</h3>
-                          <p>{renderCopy(step.body)}</p>
-                        </li>
-                      ))}
-                    </ol>
+                    <div className="split-row steps-split">
+                      <ol className="steps-list">
+                        {(section.steps ?? []).map((step) => (
+                          <li key={step.title}>
+                            <h3>{step.title}</h3>
+                            <p>{renderCopy(step.body)}</p>
+                          </li>
+                        ))}
+                      </ol>
+                      <figure className="media-figure">
+                        <img
+                          src="/images/derived/how-it-works-cards.w960.webp"
+                          alt={t.stepsMediaAlt}
+                          loading="lazy"
+                        />
+                        <figcaption className="media-caption">{t.stepsMediaCaption}</figcaption>
+                      </figure>
+                    </div>
                   </section>
                 );
               case "styles":
@@ -121,12 +128,13 @@ export default function HomePage({
                           ))}
                         </ul>
                       </div>
-                      <figure className="why-media">
+                      <figure className="why-media media-figure">
                         <img
-                          src="/images/derived/why-this-reading-room.w960.webp"
-                          alt={t.whyImageAlt}
+                          src="/images/derived/hero-study-desk.w960.webp"
+                          alt={t.whyMediaAlt}
                           loading="lazy"
                         />
+                        <figcaption className="media-caption">{t.whyMediaCaption}</figcaption>
                       </figure>
                     </div>
                   </section>
@@ -134,15 +142,18 @@ export default function HomePage({
               case "accuracy":
                 return (
                   <section className="accuracy-section" id={section.id} key={section.id}>
-                    <div className="accuracy-prose">
-                      <h2 className="section-h2">{section.title}</h2>
-                      <p>{renderCopy(section.body)}</p>
-                      <figure className="section-figure accuracy-figure">
+                    <div className="split-row accuracy-split">
+                      <div className="accuracy-prose">
+                        <h2 className="section-h2">{section.title}</h2>
+                        <p>{renderCopy(section.body)}</p>
+                      </div>
+                      <figure className="accuracy-figure media-figure">
                         <img
-                          src="/images/derived/accuracy-checked-entries.w960.webp"
-                          alt={t.accuracyImageAlt}
+                          src="/images/derived/why-this-reading-room.w960.webp"
+                          alt={t.accuracyMediaAlt}
                           loading="lazy"
                         />
+                        <figcaption className="media-caption">{t.accuracyMediaCaption}</figcaption>
                       </figure>
                     </div>
                   </section>
@@ -158,40 +169,6 @@ export default function HomePage({
                   >
                     <h2 className="section-h2">{section.title}</h2>
                     <p className="section-body">{renderCopy(section.body)}</p>
-                    {/* Post-launch finding: the reading run that follows the
-                        tool held over a screen of plain text with nothing to
-                        land on. This table draws the product's own result —
-                        the same entry the generator builds — field by field,
-                        so every screen of the section has something the eye
-                        can rest on. The example values are the guide's real
-                        WHO fact-sheet entry, not a made-up record. */}
-                    <figure className="fields-figure">
-                      <table className="fields-table">
-                        <caption>The five fields, one entry: a web page in APA 7</caption>
-                        <thead>
-                          <tr><th scope="col">Field</th><th scope="col">Example</th></tr>
-                        </thead>
-                        <tbody>
-                          <tr><th scope="row">Author</th><td>World Health Organization</td></tr>
-                          <tr><th scope="row">Date</th><td>(2026, July 31)</td></tr>
-                          <tr><th scope="row">Title</th><td>Heat and health</td></tr>
-                          <tr><th scope="row">Site name</th><td>World Health Organization</td></tr>
-                          <tr><th scope="row">URL</th><td>https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health</td></tr>
-                        </tbody>
-                      </table>
-                      <figcaption>
-                        The same fields the generator fills — and labels Found,
-                        Assumed or Typed — assembled into the APA 7 entry the
-                        WHO heat-and-health fact sheet produces.
-                      </figcaption>
-                    </figure>
-                    {/* The three source-type marks (original icons) sit under
-                        the tool's copy: a quiet label of what the tool takes. */}
-                    <div className="source-icon-row">
-                      <span className="source-chip"><img src="/images/icons/source-website.svg" alt="Website icon" />{t.sourceWebsite}</span>
-                      <span className="source-chip"><img src="/images/icons/source-book.svg" alt="Book icon" />{t.sourceBook}</span>
-                      <span className="source-chip"><img src="/images/icons/source-journal.svg" alt="Journal article icon" />{t.sourceJournal}</span>
-                    </div>
                   </section>
                 );
             }
@@ -206,11 +183,6 @@ export default function HomePage({
                 </div>
               ))}
             </div>
-            {/* Related reading: the site's website-citation guide. */}
-            <p className="guide-related">
-              Citing web sources? Read the guide:{" "}
-              <a href="/how-to-cite/website/">How to Cite a Website in APA, MLA &amp; Chicago</a>.
-            </p>
           </section>
         </div>
         <section className="closing-section" aria-label={t.closingLine}>

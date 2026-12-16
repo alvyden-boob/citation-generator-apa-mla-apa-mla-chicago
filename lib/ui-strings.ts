@@ -125,6 +125,17 @@ const primary = {
   errorLabel: "Error",
   heroPhotoAlt: "A student working through notes at a library desk, books within reach",
   accuracyImageAlt: "Open books and checked notes on a desk — the entry-by-entry review this section describes",
+  errorNoSource:
+    "Paste a link, DOI, ISBN or a few title words — or fill in the fields below and generate again.",
+  stepsMediaAlt: "Hands filing a white reference card between rows of printed index cards",
+  stepsMediaCaption:
+    "The workbench's job, done by hand: one card per source, filed where the paper can find it.",
+  whyMediaAlt: "A student writing at a library desk at night, laptop open beside a stack of books",
+  whyMediaCaption:
+    "Where the citation lands: copied from the card and pasted into the document before the deadline.",
+  accuracyMediaAlt: "A quiet library reading room, green shaded lamps over long wooden tables",
+  accuracyMediaCaption:
+    "Every style is checked against the official manuals' worked examples, and the card says which fields were assumed.",
   errorTitleMissing: "Add a title — it is the one field every citation needs. Type it in the highlighted field and generate again.",
   noteNoDoiRecord: "Crossref has no record for this DOI, so the citation uses the DOI as you pasted it, marked assumed below.",
   noteNoIsbnRecord: "No Open Library record for this ISBN — check the number, or fill the details by hand.",

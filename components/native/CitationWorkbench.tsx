@@ -256,9 +256,9 @@ export function CitationWorkbench({
     const q = params.get("q");
     if (q) setQuery(q);
     const st = params.get("style");
-    if (st === "apa" || st === "mla" || st === "chicago" || st === "ieee" || st === "harvard") setStyle(st);
+    if (st === "apa" || st === "mla" || st === "chicago") setStyle(st);
     const ty = params.get("type");
-    if (ty === "website" || ty === "book" || ty === "journal" || ty === "ai" || ty === "newspaper" || ty === "youtube" || ty === "thesis") setSourceType(ty);
+    if (ty === "website" || ty === "book" || ty === "journal") setSourceType(ty);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -299,15 +299,24 @@ export function CitationWorkbench({
   function onExample(kind: "doi" | "isbn" | "url") {
     if (busyRef.current) return;
     const value = EXAMPLE_QUERIES[kind];
+    // Each example IS its source kind (the button says so: "Try a Penguin
+    // book (ISBN)"), so the type select follows it and the citation takes
+    // that kind's branch of the formatters, not the one the select happened
+    // to sit on (P39: every supported combination is checked).
+    const exampleType: SourceTypeKey = kind === "doi" ? "journal" : kind === "isbn" ? "book" : "website";
     setQuery(value);
-    void onGenerate(value);
+    setSourceType(exampleType);
+    void onGenerate(value, exampleType);
   }
 
-  async function onGenerate(overrideQuery?: string) {
+  async function onGenerate(overrideQuery?: string, overrideType?: SourceTypeKey) {
     if (busyRef.current) return;
     reportAttemptStart();
     setNote(null);
     const queryText = overrideQuery ?? query;
+    // The type this run formats under: an example press passes its own kind,
+    // because the state update above has not landed in this closure yet.
+    const activeType = overrideType ?? sourceType;
     // D01: the lookup runs before any validation — a pasted DOI, URL, ISBN or
     // title exists precisely to fill the fields, so it gets its chance first.
     let lookup: LookupResult = { fields: {}, provenance: {}, noteKey: null, stageKey: null };
@@ -389,12 +398,12 @@ export function CitationWorkbench({
       return;
     }
     const entryFields = fieldsFromRaw(nextRaw);
-    const formatted = formatCitation(entryFields, style, sourceType);
+    const formatted = formatCitation(entryFields, style, activeType);
     setResult({ formatted, fields: entryFields, provenance: nextProv });
     setState("success");
     reportComplete();
     setNote(lookup.noteKey);
-    const candidate = newListEntry({ style, sourceType, fields: entryFields, provenance: nextProv });
+    const candidate = newListEntry({ style, sourceType: activeType, fields: entryFields, provenance: nextProv });
     if (listRef.current.some((e) => sameSource(e, candidate))) {
       setNote("noteAlreadyListed");
     } else {
@@ -672,7 +681,7 @@ export function CitationWorkbench({
   return (
     <div className="tool-grid">
       <section
-        className="card tool-card"
+        className={`card tool-card${fieldsOpen ? " fields-open" : ""}`}
         data-instrument
         data-capability="citation-lookup"
         data-operation="tool-spec"
@@ -710,8 +719,6 @@ export function CitationWorkbench({
                           <option value="apa">{t.styleApa}</option>
                           <option value="mla">{t.styleMla}</option>
                           <option value="chicago">{t.styleChicago}</option>
-                          <option value="ieee">{t.styleIeee}</option>
-                          <option value="harvard">{t.styleHarvard}</option>
                         </select>
                       </div>
                       <div>
@@ -719,22 +726,29 @@ export function CitationWorkbench({
                         <select
                           id="input-source-type"
                           className="field select"
-                          data-tool-input="source-type"
-                          data-field="source-type"
+                          data-tool-input="sourcetype"
+                          data-field="sourcetype"
                           value={sourceType}
                           onChange={(e) => onSettingChange(e.target.value, "type")}
                         >
                           <option value="website">{t.sourceWebsite}</option>
                           <option value="book">{t.sourceBook}</option>
                           <option value="journal">{t.sourceJournal}</option>
-                          <option value="ai">{t.sourceAi}</option>
-                          <option value="newspaper">{t.sourceNewspaper}</option>
-                          <option value="youtube">{t.sourceYoutube}</option>
-                          <option value="thesis">{t.sourceThesis}</option>
                         </select>
                       </div>
                     </div>
           </div>
+          {/* The empty-start answer (tool spec, empty-error): nothing pasted
+              and no field filled — the press answers at the paste bar itself,
+              naming what the generator can take. The missing-title answer
+              keeps its place beside the Title input it names, inside the
+              fields grid below. */}
+          {state === "error" && note !== "errorTitleMissing" && (
+            <div className="tool-error form-error" data-tool-output="error" data-state="error" role="alert">
+              <strong>{t.errorLabel}: </strong>
+              {note ? t[note as keyof UiStrings] : t.errorNoSource}
+            </div>
+          )}
           {/* "More options" folds into the quiet-links row under the card
               (first-screen remedy): the label is an example-btn link there;
               when it opens, the manual fields keep the card's bordered
@@ -781,7 +795,7 @@ export function CitationWorkbench({
               />
             </div>
             </div>
-            {state === "error" && (
+            {state === "error" && note === "errorTitleMissing" && (
               <div className="tool-error field-error" data-tool-output="error" data-state="error" role="alert">
                 <strong>{t.errorLabel}: </strong>
                 {note ? t[note] : t.errorTitleMissing}
@@ -794,7 +808,7 @@ export function CitationWorkbench({
                   id="input-container"
                   className="field input"
                   type="text"
-                  data-tool-input="container"
+                  data-tool-input="publisher"
                   data-field="container"
                   value={raw.container}
                   onChange={(e) => onFieldChange("container", e.target.value)}
@@ -821,7 +835,7 @@ export function CitationWorkbench({
                   id="input-url-doi"
                   className="field input"
                   type="text"
-                  data-tool-input="url-doi"
+                  data-tool-input="url"
                   data-field="url-doi"
                   value={raw["url-doi"]}
                   onChange={(e) => onFieldChange("url-doi", e.target.value)}
@@ -872,61 +886,7 @@ export function CitationWorkbench({
                 />
               </div>
             </div>
-            <div className="row-two">
-              <div>
-                <label className="field-label" htmlFor="input-date">{dateFieldLabel}</label>
-                <input
-                  id="input-date"
-                  className="field input"
-                  type="text"
-                  data-tool-input="date"
-                  data-field="date"
-                  value={raw.date}
-                  onChange={(e) => onFieldChange("date", e.target.value)}
-                  placeholder={t.datePlaceholder}
-                />
-              </div>
-              <div>
-                <label className="field-label" htmlFor="input-channel">{t.channelLabel}</label>
-                <input
-                  id="input-channel"
-                  className="field input"
-                  type="text"
-                  data-tool-input="channel"
-                  data-field="channel"
-                  value={raw.channel}
-                  onChange={(e) => onFieldChange("channel", e.target.value)}
-                  placeholder={t.channelPlaceholder}
-                />
-              </div>
-              <div>
-                <label className="field-label" htmlFor="input-degree">{t.degreeLabel}</label>
-                <input
-                  id="input-degree"
-                  className="field input"
-                  type="text"
-                  data-tool-input="degree"
-                  data-field="degree"
-                  value={raw.degree}
-                  onChange={(e) => onFieldChange("degree", e.target.value)}
-                  placeholder={t.degreePlaceholder}
-                />
-              </div>
-              <div>
-                <label className="field-label" htmlFor="input-database">{t.databaseLabel}</label>
-                <input
-                  id="input-database"
-                  className="field input"
-                  type="text"
-                  data-tool-input="database"
-                  data-field="database"
-                  value={raw.database}
-                  onChange={(e) => onFieldChange("database", e.target.value)}
-                  placeholder={t.databasePlaceholder}
-                />
-              </div>
             </div>
-          </div>
           </div>
             <div className="capability-actions">
               {/* The run button is the tool's one primary action and keeps the
@@ -1012,9 +972,9 @@ export function CitationWorkbench({
               <select
                 id="input-export-format"
                 className="field select"
-                data-tool-input="export-format"
-                data-field="export-format"
-                data-export-format="export-format"
+                data-tool-input="format"
+                data-field="format"
+                data-export-format="format"
                 value={format}
                 onChange={(e) => setFormat(e.target.value as ExportFormat)}
               >
