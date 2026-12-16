@@ -68,7 +68,7 @@
     {
       "id": "examples",
       "title": "The same sources, three formats",
-      "body": "These worked examples use sample sources so you can compare the formats directly. Each source is written out in full in one style, and the notes beside it spell out exactly what the other two styles change, so the same five fields can be rebuilt into any of the three. Because websites are the source students trip over most, the guide to [how to cite a website](/how-to-cite/website/) takes that example apart case by case.",
+      "body": "These worked examples use sample sources so you can compare the formats directly. Each source is written out in full in one style, and the notes beside it spell out exactly what the other two styles change, so the same five fields can be rebuilt into any of the three. Because websites are the source students trip over most, the dedicated website guide near the end of this page takes that example apart case by case.",
       "items": [
         {
           "title": "A website",
@@ -91,7 +91,7 @@
       "items": [
         {
           "title": "Step 1: Identify the source type",
-          "body": "Decide what the thing actually is: a web page, a book, a journal article, or something else such as a video or a report. The type decides which fields exist (a journal has a volume and page numbers, a website usually does not) and which of the style's format rules apply. When the source is a web page, the [Cite a Website guide](/how-to-cite/website/) walks through the awkward cases type by type."
+          "body": "Decide what the thing actually is: a web page, a book, a journal article, or something else such as a video or a report. The type decides which fields exist (a journal has a volume and page numbers, a website usually does not) and which of the style's format rules apply. When the source is a web page, the dedicated website guide in the section below walks through the awkward cases type by type."
         },
         {
           "title": "Step 2: Gather the five fields",
@@ -171,7 +171,7 @@
       "items": [
         {
           "title": "Going deeper on websites",
-          "body": "Websites are the most common source — and the most common source of trouble. When your reference list fills up with web pages, the dedicated website guide at [/how-to-cite/website/](/how-to-cite/website/) covers the awkward cases this page leaves out: no author, no date, and when a retrieval date is actually required — a question the [APA access date guide](/how-to-cite/apa-access-date/) answers rule by rule."
+          "body": "Websites are the most common source — and the most common source of trouble. When your reference list fills up with web pages, the [dedicated website guide](/how-to-cite/website/) covers the awkward cases this page leaves out: no author, no date, and when a retrieval date is actually required — a question the [APA access date guide](/how-to-cite/apa-access-date/) answers rule by rule."
         },
         {
           "title": "By style",
@@ -187,7 +187,7 @@
   "faq": [
     {
       "question": "What are the 5 parts of a citation?",
-      "answer": "Author, title, container (the website, journal or publisher that holds the work), year, and a URL or DOI. Every style arranges those same five fields, so the styles differ in order and punctuation rather than in content. The first section of this guide explains what each part does. For the [basic structure of an MLA citation](/how-to-cite/mla-citation-structure/) in particular, the MLA guide walks the elements through in order."
+      "answer": "Author, title, container (the website, journal or publisher that holds the work), year, and a URL or DOI. Every style arranges those same five fields, so the styles differ in order and punctuation rather than in content. The first section of this guide explains what each part does. For the basic structure of an MLA citation in particular, the MLA Citation Structure guide linked in the first section walks the elements through in order."
     },
     {
       "question": "Do I have to cite paraphrasing?",
@@ -199,7 +199,7 @@
     },
     {
       "question": "Is a URL enough for a citation?",
-      "answer": "No. A URL is only the locator; a citation still needs an author, a title, the site or publication that holds the page, and a date. When a page hides one of those fields, our [citation generator](/) shows what it found and what is missing instead of inventing an entry. And when the style is APA, the [access date APA citation](/how-to-cite/apa-access-date/) guide sets out when the date you accessed the page belongs in the entry."
+      "answer": "No. A URL is only the locator; a citation still needs an author, a title, the site or publication that holds the page, and a date. When a page hides one of those fields, our [citation generator](/) shows what it found and what is missing instead of inventing an entry. And when the style is APA, the APA access date guide in the same directory below sets out when the date you accessed the page belongs in the entry."
     }
   ]
 }

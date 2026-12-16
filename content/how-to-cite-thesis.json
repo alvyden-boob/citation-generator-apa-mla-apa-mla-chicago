@@ -22,11 +22,30 @@
         },
         {
           "title": "MLA 9",
-          "body": "MLA spells the author's name out — Shannon, Claude E. — then quotes the title, places the degree between title and university (MA thesis), and ends on the year: 1937.\n\nIn text: (Shannon 23)"
+          "body": "MLA spells the author's name out — Shannon, Claude E. — then quotes the title, places the degree between title and university (MA thesis), and ends on the year: 1937.\n\nShannon, Claude E. \"A Symbolic Analysis of Relay and Switching Circuits.\" 1937. MA thesis, Massachusetts Institute of Technology.\n\nIn text: (Shannon 23)"
         },
         {
           "title": "Chicago",
-          "body": "Chicago separates the note from the bibliography, and it is the only one of the three styles that does: the note carries the author's full name, the quoted title, and the degree and university inside parentheses before the year — the same facts the APA entry shows, repunctuated — while the bibliography entry restates them without the parentheses."
+          "body": "Chicago separates the note from the bibliography, and it is the only one of the three styles that does. The note:\n\nClaude E. Shannon, \"A Symbolic Analysis of Relay and Switching Circuits\" (MA thesis, Massachusetts Institute of Technology, 1937), https://dspace.mit.edu/handle/1721.1/11173.\n\nThe bibliography entry:\n\nShannon, Claude E. \"A Symbolic Analysis of Relay and Switching Circuits.\" MA thesis, Massachusetts Institute of Technology, 1937.\n\nBoth carry the author's full name, the quoted title, and the degree and university before the year — the same facts the APA entry shows, repunctuated."
+        }
+      ]
+    },
+    {
+      "id": "retrieval-paths",
+      "title": "Where you found the thesis decides how the entry ends",
+      "body": "Three retrieval paths cover nearly every thesis a student meets. The facts above — author, title, degree, university, year — are identical in all three; only the tail of the entry changes.",
+      "items": [
+        {
+          "title": "On the open web: a university repository",
+          "body": "When the university itself hosts the thesis, as MIT DSpace hosts Shannon's, APA closes with the repository URL, MLA ends the entry with the same URL after the degree line, and Chicago adds it at the end of the note. No database name is needed: the URL is the address your reader can open."
+        },
+        {
+          "title": "Inside a commercial database: ProQuest",
+          "body": "A thesis pulled from ProQuest is named as coming from that database. APA:\n\nAngeli, E. L. (2012). Networks of communication in emergency medical services (Publication No. 3544643) [Doctoral dissertation, Purdue University]. ProQuest Dissertations Publishing.\n\nThe publication number in parentheses is the database's own identifier — keep it, because it is often the only handle a librarian can search for. MLA and Chicago name the database only when ProQuest is the only place the thesis can be found."
+        },
+        {
+          "title": "Behind a DOI",
+          "body": "A DOI is the most stable ending of the three, and APA 7 prefers it over both a database name and a plain URL when the thesis carries one. Chicago prints the DOI in the note with the https://doi.org/ prefix; MLA adds it after the degree line the same way. If you have a DOI, you never also need the repository's long address."
         }
       ]
     },
@@ -81,7 +100,19 @@
     },
     {
       "question": "What if the thesis was later published as a book?",
-      "answer": "Cite the book. Your reader can find and check a published book far more easily than a manuscript, so the published form takes over unless your argument is specifically about the thesis as a document."
+      "answer": "Cite the book. Your reader can find and check a published book far more easily than a manuscript, so the published form takes over unless your argument is specifically about the thesis as a document. When the thesis itself is the version you consulted and it was never deposited anywhere, APA writes it as an unpublished work: Samson, J. M. (2016). Human trafficking and globalization [Unpublished doctoral dissertation]. Virginia Polytechnic Institute and State University."
+    },
+    {
+      "question": "Do I italicize the title of a thesis?",
+      "answer": "Yes. In all three styles the thesis title is set in italics in a formatted document, exactly like a book title. Note the capitalization difference: APA writes the title in sentence case — only the first word and any proper nouns take capitals — while MLA and Chicago keep the title's own capitalization."
+    },
+    {
+      "question": "I found the thesis on Google Scholar — which ending applies?",
+      "answer": "Google Scholar is a search engine, not the archive, so it never appears in the citation. Open the record and cite the thesis itself: the repository URL if the university hosts it, ProQuest if that is where it is deposited, or the DOI if it carries one — the three endings in the section above."
+    },
+    {
+      "question": "How do I cite a thesis written in another language?",
+      "answer": "Keep the title in the original language, and in APA follow it with an English translation in square brackets, then translate the bracketed degree description into English as well — for example, a Chinese-language thesis cited as: Title in Chinese [English translation] [Master's thesis, University, Country]. MLA and Chicago take the original title alone and add the translation only if it helps your reader."
     }
   ]
 }
