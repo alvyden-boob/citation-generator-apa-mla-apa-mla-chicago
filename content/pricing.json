@@ -13,9 +13,6 @@
       "label": "Get Pro bulk citations",
       "href": "/pricing/",
       "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
     }
   ],
   "sections": [

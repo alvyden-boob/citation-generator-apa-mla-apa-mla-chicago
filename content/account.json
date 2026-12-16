@@ -3,14 +3,7 @@
   "description": "Sign in to Citation Generator to use your Pro plan: bulk DOI and ISBN citations. No passwords; Google sign-in or an emailed code.",
   "h1": "Sign in to Citation Generator",
   "heroText": "You only need an account to use a Pro plan on Citation Generator. Everything on the home page — one source in, one APA 7, MLA 9 or Chicago citation out, with autocite lookup from a pasted URL, DOI, ISBN or title — stays free and needs no sign-in at all. Signing in lets the site recognize a Pro plan and open the bulk tab.",
-  "ctas": [
-    {
-      "label": "Continue with Google",
-      "href": "/account/",
-      "primary": true,
-      "action": "google_login"
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "how-sign-in-works",

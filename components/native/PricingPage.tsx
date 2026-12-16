@@ -7,31 +7,17 @@ import type { NativeRouteProps } from "./registry";
 // The pricing page: the free promise up front, the one Pro supporter plan
 // ($4.99/month, 7-day free trial) as a plan card with its own checkout link,
 // how the trial works, free-vs-Pro, then the FAQ. Copy is the approved
-// content/pricing.json, rendered verbatim; the buy control is the site's own
-// checkout link (/api/pay/checkout, handled by backend/pay.mjs — Waffo).
-const CHECKOUT_HREF = "/api/pay/checkout?plan=pro";
+// content/pricing.json, rendered verbatim. The site launches free first, so
+// today there is nothing to buy: the Pro card says "coming soon" and carries
+// no checkout or sign-in control.
 
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const planSection = content.sections.find((section) => section.id === "plans");
   const otherSections = content.sections.filter((section) => section.id !== "plans");
   const buyCta = (
-    <a
-      className="ss-primary"
-      data-shipsite-checkout
-      data-product="pro"
-      data-shipsite-cta
-      data-shipsite-moment="page"
-      data-shipsite-offer="pro"
-      href={CHECKOUT_HREF}
-      rel="nofollow"
-    >
-      Start your free trial
-    </a>
-  );
-  const portalLink = (
-    <a className="ss-secondary" href="/api/pay/portal">
-      Manage or cancel your plan
-    </a>
+    <p className="ss-plan-terms" data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro">
+      Pro sign-up is coming soon — the free generator needs no account and stays unlimited.
+    </p>
   );
   return (
     <>
@@ -45,8 +31,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               <p className="hero-lede legal-lede">{renderCopy(content.heroText)}</p>
               <div className="ss-action">
                 {buyCta}
-                {" "}
-                {portalLink}
               </div>
               <PricingStatus />
             </div>
@@ -79,8 +63,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                         {isPro ? (
                           <div className="ss-plan-action">
                             {buyCta}
-                            {" "}
-                            {portalLink}
                           </div>
                         ) : null}
                       </div>

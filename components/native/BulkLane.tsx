@@ -318,8 +318,6 @@ export function BulkLane({
     setCopyNote("bulkSavedRtf");
   }
 
-  const signInHref = returnTo ? `/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}` : "/api/auth/google/start";
-
   // ---- The entry cards: what a visitor without Pro sees. No popup, no
   // nagging — the card replaces the panel, with one price link and, for a
   // signed-out visitor, the sign-in action.
@@ -341,11 +339,6 @@ export function BulkLane({
           <a className="btn-outline bulk-entry-link" href="/pricing/" data-shipsite-cta data-shipsite-moment="page">
             {t.bulkEntrySeePro}
           </a>
-          {entry === "guest" ? (
-            <a className="btn-primary bulk-entry-link" href={signInHref} data-shipsite-google-login>
-              {t.bulkEntrySignIn}
-            </a>
-          ) : null}
         </div>
       </section>
     );
