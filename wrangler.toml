@@ -22,15 +22,17 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://citationgeneratoronline.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_a17b5611-664"
-# The site's own Waffo store, found by the store command in
-# owner-accounts.md. Both environments sell from this one store; the
-# environment's keys (PAYMENT_TEST_* on preview, PAYMENT_* on production)
-# pick test vs live.
-WAFFO_STORE_ID = "STO_6jimD2FMCjeWD6zb9JUYfb"
+# The owner's production-approved Waffo store STO_1DkIE6yFJrw0ZfPZfLxQ5Q
+# (created by the owner in their already approved Waffo account; this
+# site's own store, found by the store command in owner-accounts.md).
+# Both environments sell from this one store; the environment's keys
+# (PAYMENT_TEST_* on preview, PAYMENT_* on production) pick test vs live.
+WAFFO_STORE_ID = "STO_1DkIE6yFJrw0ZfPZfLxQ5Q"
 # The Pro subscription product in that store (USD 4.99/month, 7-day free
-# trial, tagged shipsite_project_id + shipsite_tier_id=pro). One product id
+# trial, tagged shipsite_project_id + shipsite_tier_id=pro), created by
+# the owner in the production-approved store above. One product id
 # serves both modes; the environment's keys decide test vs live charging.
-WAFFO_PRODUCT_PRO = "PROD_4PrIwOVQoaJpe6z3rZEXxy"
+WAFFO_PRODUCT_PRO = "PROD_2h9cEeAK8Rl7AumYr1C61A"
 
 [env.preview]
 name = "shipsite-site-prj-a17b5611-664-citation-genera-preview"
@@ -52,8 +54,8 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-a17b5611-664-citation-genera.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_a17b5611-664"
-WAFFO_STORE_ID = "STO_6jimD2FMCjeWD6zb9JUYfb"
-WAFFO_PRODUCT_PRO = "PROD_4PrIwOVQoaJpe6z3rZEXxy"
+WAFFO_STORE_ID = "STO_1DkIE6yFJrw0ZfPZfLxQ5Q"
+WAFFO_PRODUCT_PRO = "PROD_2h9cEeAK8Rl7AumYr1C61A"
 
 [env.production]
 name = "shipsite-site-prj-a17b5611-664-citation-genera"
@@ -75,8 +77,8 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://citationgeneratoronline.com"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_a17b5611-664"
-WAFFO_STORE_ID = "STO_6jimD2FMCjeWD6zb9JUYfb"
-WAFFO_PRODUCT_PRO = "PROD_4PrIwOVQoaJpe6z3rZEXxy"
+WAFFO_STORE_ID = "STO_1DkIE6yFJrw0ZfPZfLxQ5Q"
+WAFFO_PRODUCT_PRO = "PROD_2h9cEeAK8Rl7AumYr1C61A"
 
 # The site's own D1: contact messages and first-party events (migrations/).
 # A separate database per environment, so QA's test rows never reach
