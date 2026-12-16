@@ -683,7 +683,7 @@ export function CitationWorkbench({
       <section
         className={`card tool-card${fieldsOpen ? " fields-open" : ""}`}
         data-instrument
-        data-capability="citation-lookup"
+        data-capability="citation-generator"
         data-operation="tool-spec"
         data-state={state}
         aria-label={t.instrumentLabel}
@@ -1069,14 +1069,13 @@ export function CitationWorkbench({
           </div>
           </>
           )}
-      </section>
-      {/* The one-click examples and the "More options" fold sit below the
-          tool card as one quiet row of underline links (owner request
+      {/* The one-click examples and the "More options" toggle sit inside the
+          tool surface as one quiet row of underline links (owner request
           orq_rirl5rc1sv + first-screen remedy): the card's first screen
-          carries only the input, the settings and the start, and the
-          reference list appears only once it has entries. The example
-          markers stay with the tool, and the buttons keep working from
-          where they are. */}
+          still carries only the input, the settings and the start, and the
+          reference list appears only once it has entries. QA's real-use
+          check reads the tool's examples by their data-shipsite-example
+          markers inside this surface, so the row lives in the section. */}
       <div className="tc-example tool-example">
         <button type="button" className="example-btn" data-shipsite-example="doi" onClick={() => onExample("doi")}>
           {t.exampleButtonDoi}
@@ -1100,6 +1099,7 @@ export function CitationWorkbench({
           {t.exampleCredit}
         </p>
       </div>
+      </section>
     </div>
   );
 }
