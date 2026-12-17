@@ -56,7 +56,7 @@
     {
       "id": "in-text",
       "title": "IEEE in-text citations are numbers",
-      "body": "Instead of an author-date note, IEEE cites a source by its list number in square brackets — the easiest style to maintain while you draft, because the text never changes when you reorder references.\n\n- Usually before the closing punctuation: the result matched the model in [1].\n- After an author you have named in the sentence: Zhang et al. [2] measured the channel directly.\n- Every entry the generator produces carries its number, so what you paste into the text matches the list you paste at the end.",
+      "body": "Instead of an author-date note, IEEE cites a source by its list number in square brackets — the easiest style to maintain while you draft, because the text never changes when you reorder references.\n\n- **Usually before the closing punctuation:** the result matched the model in [1].\n- **After an author you have named in the sentence:** Zhang et al. [2] measured the channel directly.\n- **Every entry the generator produces carries its number**, so what you paste into the text matches the list you paste at the end.",
       "items": [
         {
           "title": "One source, one number",

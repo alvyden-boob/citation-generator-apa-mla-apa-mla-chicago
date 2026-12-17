@@ -1441,7 +1441,7 @@ select.field.select {
   padding-left: 22px;
 }
 .guide-section .section-body > ul li + li {
-  margin-top: 6px;
+  margin-top: 10px;
 }
 .guide-section .style-cards {
   grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
