@@ -1764,3 +1764,32 @@ li {
   font-size: 13.5px;
   color: var(--ink-mute);
 }
+
+/* ---------- checkout retry alert (chg_ux_6afd201f788bdbf7) ---------- */
+
+/* A buyer sent back to /pricing by a failed checkout start
+   (?billing=error / ?billing=unavailable) must not land on an
+   ordinary-looking page: the state is a prominent alert with a retry
+   control, drawn with the site's own alert language (amber wash, ink
+   left edge) rather than a page-local look. */
+.billing-alert {
+  margin: 14px 0 0;
+  max-width: var(--measure);
+  padding: 14px 16px;
+  border: 1px solid var(--edge-strong);
+  border-left: 4px solid var(--amber-deep);
+  border-radius: var(--radius-control, 6px);
+  background: var(--amber-wash);
+  color: var(--amber-deep);
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.billing-alert-text {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
