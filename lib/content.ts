@@ -169,12 +169,18 @@ function sanitizeProse(value: string): string {
   return normalized
     .split(/\n{2,}/)
     .map((paragraph) =>
-      (paragraph.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-        .map((sentence) => sentence.trim())
+      paragraph
+        .split("\n")
+        .map((line) =>
+          (line.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+            .map((sentence) => sentence.trim())
+            .filter(Boolean)
+            .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+            .join(" ")
+            .trim(),
+        )
         .filter(Boolean)
-        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-        .join(" ")
-        .trim(),
+        .join("\n"),
     )
     .filter(Boolean)
     .join("\n\n");
