@@ -16,7 +16,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const otherSections = content.sections.filter((section) => section.id !== "plan");
   const buyCta = (
     <a className="ss-primary" data-shipsite-checkout data-product="pro" href={CHECKOUT_HREF} rel="nofollow">
-      Get Pro — $4.99/month
+      Get Pro
     </a>
   );
   const portalLink = (
@@ -58,7 +58,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                       <span className="ss-plan-amount">$4.99</span>
                       <span className="ss-plan-period">USD per month</span>
                     </div>
-                    <p className="ss-plan-terms">Billed $4.99/month. Full refund if you cancel within 7 days — no questions asked.</p>
+                    <p className="ss-plan-terms">Billed monthly. Full refund if you cancel within 7 days — no questions asked.</p>
                     <ul className="ss-plan-features">
                       {(planSection.items ?? []).map((item) => (
                         <li key={item.title}>
