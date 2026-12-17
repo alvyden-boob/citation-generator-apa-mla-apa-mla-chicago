@@ -8,7 +8,7 @@
     {
       "id": "plan",
       "title": "Pro — the supporter plan",
-      "body": "Pro adds the one capability free users cannot do today: Bulk DOI/ISBN processing — up to 50 sources per run. Paste the list on the tool page and every citation is generated in one run, with the same found-vs-assumed field labels as the single generator. Your purchase is covered by our refund guarantee: full refund if you cancel within 7 days — no questions asked.",
+      "body": "Pro adds the one capability free users cannot do today: Bulk DOI/ISBN processing — up to 50 sources per run. Paste the list on the tool page and every citation is generated in one run, with the same found-vs-assumed field labels as the single generator. If Pro is not for you, the refund policy section below spells out how to get your money back.",
       "items": [
         {
           "title": "Bulk DOI/ISBN processing — up to 50 sources per run",
@@ -35,7 +35,7 @@
     {
       "id": "refund-policy",
       "title": "Refund policy",
-      "body": "Full refund within 7 days — no questions asked: if Pro is not for you, write to us through the contact form within 7 days of buying Pro and the refund goes back to your original payment method. Buying Pro: use the button above and finish checkout on our payment provider's hosted page — no account on this site is needed; USD $4.99 is charged at purchase and the plan renews monthly until you cancel.",
+      "body": "If Pro is not for you, write to us through the contact form within 7 days of buying Pro and the refund goes back to your original payment method. Buying Pro: use the button above and finish checkout on our payment provider's hosted page — no account on this site is needed; USD $4.99 is charged at purchase and the plan renews monthly until you cancel.",
       "items": []
     },
     {
@@ -52,7 +52,7 @@
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Yes. Full refund if you cancel within 7 days — no questions asked; refunded to the original payment method via the contact form."
+      "answer": "Yes. Write through the contact form with the email you bought Pro with, and the refund goes back to your original payment method — the refund policy section above gives the details."
     },
     {
       "question": "What if I cancel or was charged in error?",
