@@ -1,8 +1,8 @@
 {
-  "title": "How to Cite a Movie in MLA — Film Citations with Real Examples",
-  "description": "How to cite a movie in MLA 9, with real MLA examples for Citizen Kane, The Wizard of Oz and Parasite: core elements, timestamps, streaming vs theatrical.",
-  "h1": "How to cite a movie in MLA",
-  "heroText": "MLA 9 cites a film by its title, then the people who made it, the distributor and the year. The film's title takes the author position and is set in italics, because the work itself, not a person, is what you cite. The three examples below are real films in the exact shape an MLA Works Cited entry takes.",
+  "title": "How to Cite a Movie in APA, MLA & Chicago (Examples)",
+  "description": "How to cite a movie in APA 7, MLA 9 and Chicago, with real examples: Citizen Kane, The Wizard of Oz and Parasite, streaming versions and timestamps.",
+  "h1": "How to cite a movie in APA, MLA & Chicago",
+  "heroText": "How you cite a movie depends on the style your paper uses: MLA opens the entry with the film's title in italics, APA opens with the director and the year, and Chicago gives you a bibliography entry plus a numbered note. The examples below cover the same three films — Citizen Kane, The Wizard of Oz and Parasite — in all three styles. To skip the rules, enter the film's director, distributor and year into the site's [movie citation generator](/#tool): it returns all three styles' entries and in-text citations in one run.",
   "ctas": [
     {
       "label": "Cite a film with the generator",
@@ -33,7 +33,7 @@
     {
       "id": "mla-shape",
       "title": "The MLA shape, element by element",
-      "body": "MLA 9 builds every entry from core elements, and a film uses five of them. Each element ends with a comma, and the last one ends with a full stop.",
+      "body": "MLA 9 builds every entry from core elements, and a film uses five of them. Each element ends with a comma, and the last one ends with a full stop. How to cite a movie in MLA, built element by element for the first example above:\n\n| Element | In Citizen Kane |\n| Title, in italics | *Citizen Kane* |\n| Contributor | Directed by Orson Welles |\n| Distributor | RKO Radio Pictures |\n| Year | 1941 |",
       "items": [
         {
           "title": "Title first, in italics",
@@ -52,7 +52,7 @@
     {
       "id": "streaming-and-in-text",
       "title": "Streaming versions and in-text citations",
-      "body": "Where you watched the film can change the entry. If you stream it, MLA asks you to close with the service and, if useful, a URL: the theatrical entry from the first example above stays exactly as it is, and the service's name — Netflix, for this film — follows the year. The in-text citation is the title alone, because films have no page numbers; to cite a moment, give a timestamp range in hours, minutes and seconds, as the first example shows. For the different shapes other styles use, the beginner's guide [how to cite sources](/how-to-cite/) compares the same source across APA, MLA and Chicago, and the [website guide](/how-to-cite/website/) covers the pattern when what you watched is a web page rather than a film.",
+      "body": "Where you watched the film can change the entry. If you stream it, MLA asks you to close with the service and, if useful, a URL: the theatrical entry from the first example above stays exactly as it is, and the service's name — Netflix, for this film — follows the year.\n\nThe in-text citation is the title alone, because films have no page numbers; to cite a moment, give a timestamp range in hours, minutes and seconds, as the first example shows.\n\nFor the different shapes other styles use, the beginner's guide [how to cite sources](/how-to-cite/) compares the same source across APA, MLA and Chicago, and the [website guide](/how-to-cite/website/) covers the pattern when what you watched is a web page rather than a film.",
       "items": [
         {
           "title": "A film watched in the cinema",
@@ -63,6 +63,84 @@
           "body": "Name the production company that issued the disc and, if the edition matters, the year of that edition: Citizen Kane. Directed by Orson Welles, Criterion Collection, 2011."
         }
       ]
+    },
+    {
+      "id": "apa-7",
+      "title": "The same films in APA 7",
+      "body": "How to cite a movie in APA 7: the director takes the author position, followed by the year in brackets, the film's title in italics, the label [Film], and the production company that released it. In the text you cite the director's surname and the year — (Welles, 1941) — and for a scene you append the timestamp in hours, minutes and seconds: (Welles, 1941, 01:12:30). APA asks for neither the streaming platform nor a URL in a film reference. Enter the director, distributor and year into the site's [movie citation generator](/#tool) and the APA 7 entry comes back alongside the MLA and Chicago forms in one run.\n\nHere are the three films above in APA 7:",
+      "items": [
+        {
+          "title": "Citizen Kane (1941), APA 7",
+          "body": "Welles, O. (Director). (1941). *Citizen Kane* [Film]. RKO Radio Pictures.\n\nIn text: (Welles, 1941); for a scene: (Welles, 1941, 01:12:30)."
+        },
+        {
+          "title": "The Wizard of Oz (1939), APA 7",
+          "body": "Fleming, V. (Director). (1939). *The Wizard of Oz* [Film]. Metro-Goldwyn-Mayer.\n\nIn text: (Fleming, 1939)."
+        },
+        {
+          "title": "Parasite (2019), APA 7",
+          "body": "Bong, J. H. (Director). (2019). *Parasite* [Film]. CJ Entertainment.\n\nIn text: (Bong, 2019). APA initials the director's name in the reference; the full name Bong Joon Ho belongs in your running prose, not in the entry."
+        }
+      ]
+    },
+    {
+      "id": "chicago",
+      "title": "The same films in Chicago (bibliography + note)",
+      "body": "How to cite a film in Chicago, notes-bibliography style: the bibliography entry lists the director's name first with dir. after it, then the film title in italics, the distributor and the year. The note — what your footnote actually prints — keeps the same facts in sentence order, with the distributor and year in brackets. To cite a scene, add the timecode at the end of the note. The [movie citation generator](/#tool) builds both forms from the same director, distributor and year, so you never retype the entry in note punctuation.\n\nThe three films in Chicago, each as its bibliography entry and its note:",
+      "items": [
+        {
+          "title": "Citizen Kane, bibliography and note",
+          "body": "Bibliography: Welles, Orson, dir. *Citizen Kane*. RKO Radio Pictures, 1941.\n\nNote: 1. Orson Welles, dir., *Citizen Kane* (RKO Radio Pictures, 1941)."
+        },
+        {
+          "title": "The Wizard of Oz, bibliography and note",
+          "body": "Bibliography: Fleming, Victor, dir. *The Wizard of Oz*. Metro-Goldwyn-Mayer, 1939.\n\nNote: 2. Victor Fleming, dir., *The Wizard of Oz* (Metro-Goldwyn-Mayer, 1939)."
+        },
+        {
+          "title": "Parasite, bibliography and note",
+          "body": "Bibliography: Bong, Joon Ho, dir. *Parasite*. CJ Entertainment, 2019.\n\nNote: 3. Bong Joon Ho, dir., *Parasite* (CJ Entertainment, 2019), 01:12:30 — the timecode at the end of the note is how a Chicago note points at a scene."
+        }
+      ]
+    },
+    {
+      "id": "streaming-version",
+      "title": "Citing the streaming version you watched",
+      "body": "Whichever style you use, the spine of the entry stays the film's original release details — director, distributor, year. The streaming platform enters only where your style asks for it: MLA closes a streamed film with the service and, when your reader needs it, the URL; APA asks for neither in a film reference; Chicago names the platform only when the streamed version itself is what your argument discusses. The [movie citation generator](/#tool) keeps the original release facts as the spine in all three styles, so a switch of platform never rewrites the citation.\n\nThe same film, the same night in front of the same screen, three different endings:",
+      "items": [
+        {
+          "title": "MLA, a film streamed on Netflix",
+          "body": "Citizen Kane. Directed by Orson Welles, RKO Radio Pictures, 1941. Netflix.\n\nAdd the URL after the service if your reader needs to reach the exact version you watched."
+        },
+        {
+          "title": "APA 7, the same film",
+          "body": "Welles, O. (Director). (1941). *Citizen Kane* [Film]. RKO Radio Pictures.\n\nNo service or URL is added: the streaming platform does not enter an APA 7 film reference."
+        },
+        {
+          "title": "Chicago, a note that names the platform",
+          "body": "Orson Welles, dir., *Citizen Kane* (RKO Radio Pictures, 1941), streamed on Netflix.\n\nName the platform only when the streamed version, not the 1941 theatrical release, is what your argument discusses."
+        }
+      ]
+    },
+    {
+      "id": "timestamps",
+      "title": "Timestamps and scenes outside MLA",
+      "body": "MLA writes a timestamp range into the in-text citation because films have no page numbers. The other two styles reach the same scene differently: APA appends the timestamp to the author-date citation, and Chicago puts the timecode inside the note. All three count in hours, minutes and seconds from the start of the film as you watched it.\n\n| Style | Citing the scene at 01:12:30 in Citizen Kane |\n| MLA 9 | (Citizen Kane 01:12:30-01:14:00) |\n| APA 7 | (Welles, 1941, 01:12:30) |\n| Chicago 17 | note: Orson Welles, dir., *Citizen Kane* (RKO Radio Pictures, 1941), 01:12:30. |\n\nWhether you quote a line of dialogue or analyse one shot, the generator needs no timestamp: cite the film with the [movie citation generator](/#tool), then add the timecode to whichever in-text form it gives you.",
+      "items": [
+        {
+          "title": "Why the three forms differ",
+          "body": "MLA's in-text citation is built from the Works Cited order — title first — so the timestamp follows the title. APA's is author-date, so the timestamp follows the year. Chicago cites through footnotes rather than parentheses, so the timecode lands inside the note itself."
+        }
+      ]
+    },
+    {
+      "id": "which-style",
+      "title": "Which style your paper needs",
+      "body": "Ask whoever set the assignment first; when the brief does not say, the discipline usually does. MLA is the default in literature, languages and the wider humanities; APA in psychology, education and the social sciences; Chicago in history, the fine arts and much book publishing. One style handles every source on your list — books, films, web pages alike — and the [movie citation generator](/#tool) returns all three styles' entries for the same film in a single run, so you can match whichever your paper uses without re-entering the details.\n\n| Style | Usual field | A film entry opens with |\n| MLA 9 | Humanities | the film title, in italics |\n| APA 7 | Social sciences | the director's surname and initials |\n| Chicago 17 | History, fine arts | the director's full name, dir. |"
+    },
+    {
+      "id": "more-guides",
+      "title": "More source guides",
+      "body": "Films are rarely the only thing on a Works Cited page. The same generator handles every common source type, and each guide below shows a full entry with real examples in all three styles:\n\n- [How to cite a website](/how-to-cite/website/) — articles, pages and blogs, with the missing-date cases handled\n- [How to cite a YouTube video](/how-to-cite/youtube-video/) — the video, the channel and the timestamp\n- [How to cite a thesis or dissertation](/how-to-cite/thesis/) — theses found in databases and repositories\n\nAll three feed the same [movie citation generator](/#tool): enter any source's details once, and collect the MLA, APA and Chicago entries together."
     },
     {
       "id": "related",
@@ -82,6 +160,14 @@
     {
       "question": "Does the citation change if I watched the film on a streaming service?",
       "answer": "Only at the end: MLA asks you to add the service, and the URL if your reader needs it, after the year. The title, director, distributor and release year of the film itself stay the same as in the theatrical example."
+    },
+    {
+      "question": "How do I cite a movie in APA 7?",
+      "answer": "Open with the director as the author: Welles, O. (Director). (1941). *Citizen Kane* [Film]. RKO Radio Pictures. In the text, (Welles, 1941), adding a timestamp in hours, minutes and seconds when you cite a scene. The APA section above shows all three films in this shape."
+    },
+    {
+      "question": "Does the generator produce all three styles for a film?",
+      "answer": "Yes. Enter the film's director, distributor and release year once and the movie citation generator returns the MLA, APA 7 and Chicago entries with their in-text forms in one run; the timestamp shape for each style is shown in the sections above."
     }
   ]
 }
