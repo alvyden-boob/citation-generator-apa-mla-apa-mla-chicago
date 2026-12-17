@@ -4,8 +4,10 @@
 // and product by the environment it runs in ([env.preview] test keys,
 // [env.production] live keys), never by which keys it finds.
 //
-// This site sells one supporter tier: Pro, USD $4.99/month with a 7-day
-// free trial. The tools themselves are free with no quotas and no usage
+// This site sells one supporter tier: Pro, USD $4.99/month, charged at
+// purchase and covered by a refund guarantee — full refund if the buyer
+// cancels within 7 days, no questions asked. The tools themselves are free
+// with no quotas and no usage
 // counters (no paywall on anything that runs in the visitor's browser);
 // Pro funds development and brings early previews and priority help.
 // /api/pay/plan therefore reports the entitlements Pro actually adds, so
@@ -13,7 +15,7 @@
 import { WaffoPancake } from "@waffo/pancake-ts";
 
 const TIERS = {
-  pro: { tier: "pro", amountUsd: 4.99, currency: "USD", trialDays: 7 },
+  pro: { tier: "pro", amountUsd: 4.99, currency: "USD" },
 };
 
 const PAY_HEADERS = {
@@ -248,7 +250,7 @@ export async function handlePayApi(request, env, url) {
       mode: config.mode,
       project: env.SHIPSITE_PROJECT_ID,
       products: env.WAFFO_PRODUCT_PRO ? { pro: env.WAFFO_PRODUCT_PRO } : {},
-      tier: { id: "pro", amountUsd: TIERS.pro.amountUsd, trialDays: TIERS.pro.trialDays, currency: TIERS.pro.currency },
+      tier: { id: "pro", amountUsd: TIERS.pro.amountUsd, currency: TIERS.pro.currency },
     });
   }
 
@@ -287,13 +289,11 @@ export async function handlePayApi(request, env, url) {
         productId,
         storeId: config.storeId,
         currency: tier.currency,
-        withTrial: true,
         buyerIdentity,
         orderMerchantExternalId: buyerIdentity,
         metadata: {
           shipsite_project_id: env.SHIPSITE_PROJECT_ID,
           shipsite_tier_id: tierId,
-          trialDays: String(tier.trialDays),
           buyer_identity: buyerIdentity,
           tier: tierId,
         },

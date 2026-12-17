@@ -162,10 +162,9 @@ export default function CiteSourcesGuidePage({
               </section>
             );
           })}
-          <p className="guide-related">
-            Citing a web page right now? The focused guide <a href="/how-to-cite/website/">How to Cite a Website</a>{" "}
-            works through the same three styles for one URL, including the no-author and no-date cases.
-          </p>
+          {/* One entry per source type: the website guide is linked from the
+              "Going deeper on websites" card in the page's own content, so no
+              second link block is rendered here. */}
           <section className="guide-section faq-section" id="faq" aria-label={t.faqHeading}>
             <h2 className="section-h2">{t.faqHeading}</h2>
             <div className="faq-list">

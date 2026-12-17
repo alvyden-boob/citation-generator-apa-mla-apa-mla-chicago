@@ -8,6 +8,7 @@
 // data-export-block, and each capability's .capability-actions button.primary.
 
 import { useEffect, useRef, useState } from "react";
+import { BulkPanel } from "./BulkPanel";
 import type { UiStrings } from "../../lib/ui-strings";
 import { formatCitation, parseAuthorLines } from "../../lib/citation/format";
 import { authorsToRaw } from "../../lib/citation/parse";
@@ -189,6 +190,7 @@ export function CitationWorkbench({
   // The manual-field group opens itself when the error answer needs the
   // Title input; the visitor can open or close it any time.
   const [fieldsOpen, setFieldsOpen] = useState(false);
+  const [bulkOpen, setBulkOpen] = useState(false);
   const listRef = useRef<ListEntry[]>([]);
   const busyRef = useRef(false);
   // Funnel events (lib/analytics.ts): task_start on every Generate press
@@ -997,6 +999,9 @@ export function CitationWorkbench({
                 })}
               </ul>
             </div>
+            <p className="tool-hint" data-shipsite-review-prompt>
+              Did this citation help? <a href="/contact/">Tell us what worked or what to fix</a> — we read every message.
+            </p>
           </div>
         )}
           {/* The reference list renders only once it has entries (first-screen
@@ -1118,6 +1123,15 @@ export function CitationWorkbench({
           markers stay with the tool, and the buttons keep working from
           where they are. */}
       <div className="tc-example tool-example">
+        <button
+          type="button"
+          className="example-btn"
+          data-tool-action="open-bulk"
+          aria-expanded={bulkOpen}
+          onClick={() => setBulkOpen((open) => !open)}
+        >
+          {bulkOpen ? "Close bulk processing" : "Bulk — Pro"}
+        </button>
         <button type="button" className="example-btn" data-shipsite-example="doi" onClick={() => onExample("doi")}>
           {t.exampleButtonDoi}
         </button>
@@ -1136,10 +1150,11 @@ export function CitationWorkbench({
         >
           {t.moreOptionsLabel}
         </button>
-        <p className="example-credit" data-shipsite-example-credit>
+        <p className="example-credit" data-shipsite-example-credit data-shipsite-proof>
           {t.exampleCredit}
         </p>
       </div>
+      {bulkOpen && <BulkPanel style={style} />}
     </div>
   );
 }
