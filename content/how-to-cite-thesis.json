@@ -22,11 +22,26 @@
         },
         {
           "title": "MLA 9",
-          "body": "MLA spells the author's name out — Shannon, Claude E. — then quotes the title, places the degree between title and university (MA thesis), and ends on the year: 1937.\n\nShannon, Claude E. \"A Symbolic Analysis of Relay and Switching Circuits.\" 1937. MA thesis, Massachusetts Institute of Technology.\n\nIn text: (Shannon 23)"
+          "body": "MLA spells the author's name out — Shannon, Claude E. — then gives the title in its own capitalisation (italics in your document), and closes with the year and the university-plus-degree line, in that order.\n\nShannon, Claude E. A Symbolic Analysis of Relay and Switching Circuits. 1937. Massachusetts Institute of Technology, MA thesis.\n\nIn text: (Shannon 23)"
         },
         {
           "title": "Chicago",
-          "body": "Chicago separates the note from the bibliography, and it is the only one of the three styles that does. The note:\n\nClaude E. Shannon, \"A Symbolic Analysis of Relay and Switching Circuits\" (MA thesis, Massachusetts Institute of Technology, 1937), https://dspace.mit.edu/handle/1721.1/11173.\n\nThe bibliography entry:\n\nShannon, Claude E. \"A Symbolic Analysis of Relay and Switching Circuits.\" MA thesis, Massachusetts Institute of Technology, 1937.\n\nBoth carry the author's full name, the quoted title, and the degree and university before the year — the same facts the APA entry shows, repunctuated."
+          "body": "Chicago separates the note from the bibliography, and it is the only one of the three styles that does. The bibliography entry, alphabetised under the surname:\n\nShannon, Claude E. \"A Symbolic Analysis of Relay and Switching Circuits.\" MA thesis, Massachusetts Institute of Technology, 1937.\n\nA note keeps the same facts but runs them in sentence order — the author's full name first, then the quoted title, then the degree and university before the year, and the repository URL at the end when you read the thesis online. Every note after the first shortens to the surname, a shortened title and the page, and drops the degree line."
+        }
+      ]
+    },
+    {
+      "id": "apa-mla-recipes",
+      "title": "APA 7 and MLA 9, entry by entry",
+      "body": "Once the slots are named, both styles are templates. Here each is laid out as a recipe, with worked examples for the cases the Shannon thesis does not show: a manuscript with no date, and a copy read inside a database.",
+      "items": [
+        {
+          "title": "APA 7: the template and the no-date case",
+          "body": "The entry runs: Author, A. A. (Year). Title in sentence case, set in italics [Degree type, Name of University]. Source. The source slot takes three shapes: a DOI when the thesis carries one; the database's name, with its publication number in parentheses before the brackets, when you read it on ProQuest; the repository's URL when the university hosts the copy. When none of those exist — a thesis you read in a departmental archive — the entry ends right after the bracketed description. A manuscript with no year on its title page is the same shape with (n.d.) in the year slot, as in this sample entry: Okafor, C. N. (n.d.). Rainwater harvesting for peri-urban farms [Master's thesis, University of Nairobi, Kenya]. In text the citation reads (Okafor, n.d.)."
+        },
+        {
+          "title": "MLA 9: the template and the database copy",
+          "body": "The entry runs: Surname, First Name. Title of the thesis, set in italics. Year. University, Degree. The year sits between the title and the university — the slot writers most often shuffle. When the copy you read came from a database such as ProQuest, the database is the container and closes the entry, as in this sample entry: Reyes, Marisol. Border Infrastructure and Rural Health. 2018. University of Arizona, PhD dissertation. ProQuest Dissertations & Theses Global, [the ProQuest page's URL]. From a university repository instead, the repository's URL ends the entry and no database name is needed. In text, MLA cites the surname and the page: (Reyes 112)."
         }
       ]
     },
@@ -56,7 +71,7 @@
       "items": [
         {
           "title": "Degree type, written out",
-          "body": "Name the degree exactly: MA thesis, PhD dissertation, Master's thesis. APA writes it in brackets after the title; MLA and Chicago place it between the title and the university. A dissertation is doctoral; a thesis usually is not."
+          "body": "Name the degree exactly: MA thesis, PhD dissertation, Master's thesis. APA writes it in brackets after the title; Chicago places it before the university, MLA after it at the end of the entry. A dissertation is doctoral; a thesis usually is not."
         },
         {
           "title": "The awarding university",
