@@ -128,7 +128,7 @@
       "items": [
         {
           "title": "A journal",
-          "body": "Volume, issue, year, pages — always in that order, each with its own introducing word.\n\n*GreenCity Review*, vol. 12, no. 3, 2023, pp. 44–58."
+          "body": "Volume, issue, year, pages — always in that order, each with its own introducing word.\n\n*Journal Name*, vol. #, no. #, Year, pp. ##–##."
         },
         {
           "title": "A website",
@@ -143,7 +143,7 @@
     {
       "id": "date-and-location",
       "title": "Where the date, the pages and the DOI or URL go",
-      "body": "The last details of an entry each have one settled position, and the table holds for every source type: the date fills slot 8, and the pages and the DOI or URL close the entry as its location — a DOI whenever the source carries one, otherwise a URL written without its *https://*.\n\n| Detail | Where it sits | How it looks |\n| --- | --- | --- |\n| Date | Slot 8 — after the publisher, before the location | 14 June 2023, |\n| Page range | The location of a paginated source, after the date | pp. 44–58, |\n| DOI | The location of an online source — preferred over a URL | https://doi.org/10.1038/171737a0. |\n| URL | The location when no DOI exists — *https://* is dropped | www.jstor.org/stable/246091. |\n| Access date | After the location, only for an undated, changeable page | Accessed 12 Dec. 2026. |"
+      "body": "The last details of an entry each have one settled position, and the table holds for every source type: the date fills slot 8, and the pages and the DOI or URL close the entry as its location — a DOI whenever the source carries one, otherwise a URL written without its *https://*.\n\n| Detail | Where it sits | How it looks |\n| --- | --- | --- |\n| Date | Slot 8 — after the publisher, before the location | 14 June 2023, |\n| Page range | The location of a paginated source, after the date | pp. 44–58, |\n| DOI | The location of an online source — preferred over a URL | https://doi.org/10.xxxx/xxxxx. |\n| URL | The location when no DOI exists — *https://* is dropped | www.example.com/article-44. |\n| Access date | After the location, only for an undated, changeable page | Accessed 12 Dec. 2026. |"
     },
     {
       "id": "punctuation-templates",
