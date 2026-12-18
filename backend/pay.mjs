@@ -254,6 +254,28 @@ export async function handlePayApi(request, env, url) {
     });
   }
 
+  // GET /api/pay/health — a lightweight reachability probe for the payment
+  // provider, read by the pricing page's retry alert. One read-only GraphQL
+  // call, coarse reasons only, never throws; payJson answers no-store.
+  if (pathname === "/api/pay/health") {
+    const checkedAt = new Date().toISOString();
+    if (!config.keysBound) {
+      return payJson({ ok: false, mode: config.mode, checkedAt, reason: "keys_unbound" });
+    }
+    try {
+      const client = clientFor(env);
+      const result = await client.graphql.query({ query: "query { stores { id status } }" });
+      const ok = Boolean(result) && !result.errors;
+      return payJson(
+        ok
+          ? { ok: true, mode: config.mode, checkedAt }
+          : { ok: false, mode: config.mode, checkedAt, reason: "provider_error" },
+      );
+    } catch {
+      return payJson({ ok: false, mode: config.mode, checkedAt, reason: "provider_unreachable" });
+    }
+  }
+
   if (pathname === "/api/pay/checkout") {
     const tierId = url.searchParams.get("plan") || "pro";
     const tier = TIERS[tierId];
@@ -302,16 +324,15 @@ export async function handlePayApi(request, env, url) {
       await recordSiteEvent(env, "checkout_started", kept, { tier: tierId, amount_usd: tier.amountUsd }, buyerIdentity);
       return payRedirect(result.checkoutUrl, cookies);
     } catch (error) {
-      // Temporary diagnostics: surface the provider's real failure reason to
-      // the browser redirect, the JSON body and the checkout_failed event, so
-      // the live cause can be read from shipsite_events.
+      // The provider's real failure reason goes to the checkout_failed event
+      // (readable from shipsite_events) and the JSON body — never to the
+      // user-visible redirect URL.
       const reason = String(error?.message || error);
       const status = Number.isFinite(error?.status) ? error.status : null;
       await recordSiteEvent(env, "checkout_failed", kept, { tier: tierId, reason, status }, buyerIdentity);
       if (browserWants(request)) {
         const back = new URL("/pricing/", url.origin);
         back.searchParams.set("billing", "error");
-        back.searchParams.set("reason", reason);
         return payRedirect(back.toString(), cookies);
       }
       return payJson({ ok: false, error: "checkout_failed", reason, status }, 502);

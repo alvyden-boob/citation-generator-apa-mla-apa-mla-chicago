@@ -24,20 +24,40 @@ const NOTICES: Record<string, string> = {
 // not left on an ordinary-looking pricing page.
 const RETRY_KEYS = new Set(["billing=error", "billing=unavailable"]);
 
+// When a retry alert is shown, the island asks the backend whether the payment
+// provider is reachable and adds one plain line to the alert, so a buyer sent
+// back mid-purchase can tell an outage from a transient blip. The fetch fails
+// silently and the alert shows without the extra line by default.
+const HEALTH_UNREACHABLE = "Our payment provider is currently unreachable — please try again in a minute";
+const HEALTH_ONLINE = "Payment provider is back online — retrying should work now";
+
 export default function PricingStatus() {
   const [notice, setNotice] = useState<string | null>(null);
   const [paid, setPaid] = useState(false);
   const [retry, setRetry] = useState(false);
+  const [health, setHealth] = useState<string | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
     const params = new URLSearchParams(window.location.search);
     const key = ["checkout", "billing", "portal"]
       .map((name) => `${name}=${params.get(name)}`)
       .find((entry) => !entry.endsWith("=null"));
     if (RETRY_KEYS.has(key ?? "")) {
       setRetry(true);
+      // One probe while the retry alert is up: add a plain line telling the
+      // buyer whether the provider is reachable. Silent on failure — the
+      // alert shows without the extra line.
+      fetch("/api/pay/health", { headers: { accept: "application/json" } })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data: { ok?: boolean } | null) => {
+          if (cancelled || !data) return;
+          setHealth(
+            typeof data.ok === "boolean" ? (data.ok ? HEALTH_ONLINE : HEALTH_UNREACHABLE) : null,
+          );
+        })
+        .catch(() => {});
     } else if (key && NOTICES[key]) setNotice(NOTICES[key]);
-    let cancelled = false;
     fetch("/api/pay/plan", { headers: { accept: "application/json" } })
       .then((response) => (response.ok ? response.json() : null))
       .then((data: { paid?: boolean } | null) => {
@@ -69,6 +89,7 @@ export default function PricingStatus() {
         <a className="ss-primary" href="/api/pay/checkout?plan=pro">
           Retry checkout
         </a>
+        {health && <p className="billing-alert-text">{health}</p>}
       </div>
     );
   }
