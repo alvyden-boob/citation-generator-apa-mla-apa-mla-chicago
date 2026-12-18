@@ -110,11 +110,59 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Static public pages served from the wrong host alias (www vs apex) answer
+// 301 to the canonical NEXT_PUBLIC_SITE_URL host, so search engines keep one
+// host. Production only; the preview and every non-production host are never
+// redirected, and API, payment, auth, account and callback addresses (and any
+// URL carrying a session credential) stay exactly where they were asked for.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// A hashed stylesheet whose propagation window was missed (a 404 from the
+// assets layer) is restored from the edge cache in production, and every
+// fresh hashed CSS answer is staged into that cache for such a recovery.
+// Cache availability never blocks asset delivery: any failure here returns
+// the response the assets layer gave, untouched.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 import { handlePayApi } from "./backend/pay.mjs";
 import { handleAuthApi } from "./backend/auth.mjs";
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const siteUrl = new URL(request.url);
@@ -123,7 +171,21 @@ export default {
     const payApi = await handlePayApi(request, env, siteUrl);
     if (payApi) return payApi;
 
-    const response = await env.ASSETS.fetch(request);
+    const publicHost = publicHostRedirect(request, env);
+    if (publicHost) return new Response(null, {
+      status: 301,
+      headers: {
+        Location: publicHost,
+        "Cache-Control": "public, max-age=3600",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+
+    let response = await env.ASSETS.fetch(request);
+    // The cached-style recovery runs before the header pass, so a restored
+    // answer is rebuilt with this worker's full security header set.
+    response = await retainedStyle(request, response, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
