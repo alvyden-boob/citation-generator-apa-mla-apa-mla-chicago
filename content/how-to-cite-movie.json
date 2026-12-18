@@ -105,7 +105,7 @@
     {
       "id": "streaming-version",
       "title": "Citing the streaming version you watched",
-      "body": "Whichever style you use, the spine of the entry stays the film's original release details — director, distributor, year. The streaming platform enters only where your style asks for it: MLA closes a streamed film with the service and, when your reader needs it, the URL; APA asks for neither in a film reference; Chicago names the platform only when the streamed version itself is what your argument discusses. The [movie citation generator](/#tool) keeps the original release facts as the spine in all three styles, so a switch of platform never rewrites the citation.\n\nThe same film, the same night in front of the same screen, three different endings:",
+      "body": "Whichever style you use, the spine of the entry stays the film's original release details — director, distributor, year. The streaming platform enters only where your style asks for it: MLA closes a streamed film with the service and, when your reader needs it, the URL; APA asks for neither in a film reference; Chicago has one condition of its own, shown in the last example below. The [movie citation generator](/#tool) keeps the original release facts as the spine in all three styles, so a switch of platform never rewrites the citation.\n\nThe same film, the same night in front of the same screen, three different endings:",
       "items": [
         {
           "title": "MLA, a film streamed on Netflix",
@@ -117,7 +117,7 @@
         },
         {
           "title": "Chicago, a note that names the platform",
-          "body": "Orson Welles, dir., *Citizen Kane* (RKO Radio Pictures, 1941), streamed on Netflix.\n\nName the platform only when the streamed version, not the 1941 theatrical release, is what your argument discusses."
+          "body": "Take the note from the Chicago section above and close it with the service: one clause after the closing bracket — streamed on Netflix.\n\nName the platform only when the streamed version, not the 1941 theatrical release, is what your argument discusses."
         }
       ]
     },
