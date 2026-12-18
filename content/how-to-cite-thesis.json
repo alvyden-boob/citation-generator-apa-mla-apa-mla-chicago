@@ -22,7 +22,7 @@
         },
         {
           "title": "MLA 9",
-          "body": "MLA spells the author's name out — Shannon, Claude E. — then gives the title in its own capitalisation (italics in your document), and closes with the year and the university-plus-degree line, in that order.\n\nShannon, Claude E. A Symbolic Analysis of Relay and Switching Circuits. 1937. Massachusetts Institute of Technology, MA thesis.\n\nIn text: (Shannon 23)"
+          "body": "Shannon, Claude E. A Symbolic Analysis of Relay and Switching Circuits. 1937. Massachusetts Institute of Technology, MA thesis.\n\nIn text: (Shannon 23)"
         },
         {
           "title": "Chicago",
@@ -41,14 +41,14 @@
         },
         {
           "title": "MLA 9: the template and the database copy",
-          "body": "The entry runs: Surname, First Name. Title of the thesis, set in italics. Year. University, Degree. The year sits between the title and the university — the slot writers most often shuffle. When the copy you read came from a database such as ProQuest, the database is the container and closes the entry, as in this sample entry: Reyes, Marisol. Border Infrastructure and Rural Health. 2018. University of Arizona, PhD dissertation. ProQuest Dissertations & Theses Global, [the ProQuest page's URL]. From a university repository instead, the repository's URL ends the entry and no database name is needed. In text, MLA cites the surname and the page: (Reyes 112)."
+          "body": "The entry runs: Surname, First Name. Title of the thesis, set in italics. Year. University, Degree. The year sits between the title and the university — the slot writers most often shuffle. When the copy you read came from a database such as ProQuest, the database is the container and closes the entry, as in this sample entry: Reyes, Marisol. Border Infrastructure and Rural Health. 2018. University of Arizona, PhD dissertation. ProQuest Dissertations & Theses Global, [the ProQuest page's URL]. In text, MLA cites the surname and the page: (Reyes 112)."
         }
       ]
     },
     {
       "id": "retrieval-paths",
       "title": "Where you found the thesis decides how the entry ends",
-      "body": "Three retrieval paths cover nearly every thesis a student meets. The facts above — author, title, degree, university, year — are identical in all three; only the tail of the entry changes.",
+      "body": "Three retrieval paths cover nearly every thesis a student meets. The facts never change between them; only the tail of the entry does.",
       "items": [
         {
           "title": "On the open web: a university repository",

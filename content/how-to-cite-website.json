@@ -32,7 +32,7 @@
       "items": [
         {
           "title": "Reference list entry",
-          "body": "Author, A. A. (Year, Month Day). *Title of the page in sentence case, in italics*. Site Name. https://…\n\nThe author goes in surname-initial form, the date sits in parentheses right after it, and the site name follows the title in plain text. When the author and the site are the same organisation, write the name once, as the author — the site name slot stays empty."
+          "body": "Author, A. A. (Year, Month Day). *Title of the page in sentence case, in italics*. Site Name. https://…\n\nWhen the author and the site are the same organisation, write the name once, as the author — the site name slot stays empty."
         },
         {
           "title": "In-text citation",
@@ -47,7 +47,7 @@
       "items": [
         {
           "title": "Works Cited entry",
-          "body": "Author Surname, First Name. \"Title of the Page.\" *Site Name*, Day Month Year, URL without the https://.\n\nMLA spells out first names, closes the date last among the descriptive elements, and drops https:// from the address. When the page credits no author, the entry starts with the title in quotation marks — do not credit the site owner as the author unless the site itself names them as the writer."
+          "body": "Author Surname, First Name. \"Title of the Page.\" *Site Name*, Day Month Year, URL without the https://."
         },
         {
           "title": "In-text citation",
@@ -81,7 +81,7 @@
       "items": [
         {
           "title": "No author: start with the title",
-          "body": "Move the page title into the author slot.\n\nIn APA that means the entry begins: *Urban heat island*. (n.d.). In *Wikipedia*… — the real page cited in full below.\n\nIn MLA the entry begins with the title in quotation marks. Do not credit the site owner as the author unless the site itself names them as the writer.\n\nCite it by that shortened title in text too: APA writes (\"Urban heat island,\" n.d.), MLA (\"Urban Heat Island\")."
+          "body": "Move the page title into the author slot.\n\nIn APA that means the entry begins: *Urban heat island*. (n.d.). In *Wikipedia*… — the real page cited in full below; MLA leads with the quoted title instead. Do not credit the site owner as the author unless the site itself names them as the writer. The shortened title carries the in-text citation in both styles, in the shape each style section above shows."
         },
         {
           "title": "No date: use n.d.",
@@ -108,7 +108,7 @@
         },
         {
           "title": "A magazine article — named author and date",
-          "body": "**APA 7:** Deresiewicz, W. (2014, December 28). The death of the artist—and the birth of the creative entrepreneur. *The Atlantic*. https://www.theatlantic.com/magazine/archive/2015/01/the-death-of-the-artist-and-the-birth-of-the-creative-entrepreneur/383497/\n\nIn text: (Deresiewicz, 2014)\n\n**MLA 9:** Deresiewicz, William. \"The Death of the Artist—and the Birth of the Creative Entrepreneur.\" *The Atlantic*, 28 Dec. 2014, www.theatlantic.com/magazine/archive/2015/01/the-death-of-the-artist-and-the-birth-of-the-creative-entrepreneur/383497/. In text: (Deresiewicz)\n\n**Chicago:** Deresiewicz, William. \"The Death of the Artist—and the Birth of the Creative Entrepreneur.\" *The Atlantic*, December 28, 2014. https://www.theatlantic.com/magazine/archive/2015/01/the-death-of-the-artist-and-the-birth-of-the-creative-entrepreneur/383497/.\n\nA named author changes only the first field; the rest of every entry is the same shape as the pages above. The first Chicago footnote reverses the name — William Deresiewicz, \"The Death of the Artist…\" — and every later note shortens it."
+          "body": "**APA 7:** Deresiewicz, W. (2014, December 28). The death of the artist—and the birth of the creative entrepreneur. *The Atlantic*. https://www.theatlantic.com/magazine/archive/2015/01/the-death-of-the-artist-and-the-birth-of-the-creative-entrepreneur/383497/\n\nIn text: (Deresiewicz, 2014)\n\n**MLA 9:** Deresiewicz, William. \"The Death of the Artist—and the Birth of the Creative Entrepreneur.\" *The Atlantic*, 28 Dec. 2014, www.theatlantic.com/magazine/archive/2015/01/the-death-of-the-artist-and-the-birth-of-the-creative-entrepreneur/383497/. In text: (Deresiewicz)\n\n**Chicago:** Deresiewicz, William. \"The Death of the Artist—and the Birth of the Creative Entrepreneur.\" *The Atlantic*, December 28, 2014. https://www.theatlantic.com/magazine/archive/2015/01/the-death-of-the-artist-and-the-birth-of-the-creative-entrepreneur/383497/.\n\nA named author changes only the first field; the rest of every entry is the same shape as the pages above — and the first Chicago footnote reverses the name."
         }
       ]
     },
@@ -129,7 +129,7 @@
     },
     {
       "question": "Do I need to add the date I accessed the page?",
-      "answer": "Usually not — the three styles ask for it only in narrow cases:\n\n| Style | When an access or retrieval date is needed |\n| --- | --- |\n| APA 7 | Only when the page is designed to change over time and has no archived version |\n| MLA 9 | Only for unstable pages, such as unedited wikis |\n| Chicago | When no publication date is given and the page keeps changing |\n\nThe [APA access date guide](/how-to-cite/apa-access-date/) walks through every case."
+      "answer": "Usually not — the three styles ask for it only in narrow cases:\n\n| Style | When an access or retrieval date is needed |\n| --- | --- |\n| APA 7 | Only when the page is designed to change over time and has no archived version |\n| MLA 9 | Only for unstable pages, such as unedited wikis |\n| Chicago | When no publication date is given and the page keeps changing |"
     },
     {
       "question": "Can the generator fill in an author or date the page does not show?",
