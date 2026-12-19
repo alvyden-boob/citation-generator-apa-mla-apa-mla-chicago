@@ -41,7 +41,7 @@
         },
         {
           "title": "MLA 9: the template and the database copy",
-          "body": "The entry runs: Surname, First Name. Title of the thesis, set in italics. Year. University, Degree. The year sits between the title and the university — the slot writers most often shuffle. When the copy you read came from a database such as ProQuest, the database is the container and closes the entry, as in this sample entry: Reyes, Marisol. Border Infrastructure and Rural Health. 2018. University of Arizona, PhD dissertation. ProQuest Dissertations & Theses Global, [the ProQuest page's URL]. In text, MLA cites the surname and the page: (Reyes 112)."
+          "body": "The entry runs: **Surname, First Name. *Title of the thesis*, set in italics. Year. University, Degree.**\n\n**The year** sits between the title and the university — the slot writers most often shuffle.\n\n**A database copy** — when the copy you read came from a database such as ProQuest, the database is the container and closes the entry, as in this sample entry:\n\nReyes, Marisol. *Border Infrastructure and Rural Health*. 2018. University of Arizona, PhD dissertation. *ProQuest Dissertations & Theses Global*, [the ProQuest page's URL].\n\nIn text, MLA cites the surname and the page: (Reyes 112)."
         }
       ]
     },

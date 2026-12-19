@@ -61,7 +61,7 @@
     {
       "id": "style-examples",
       "title": "One DOI, three styles",
-      "body": "The same worked paper, shown as the finished reference-list entries each style produces. In your final list every entry uses a hanging indent — first line at the margin, every following line indented — and the rich-text copy carries that indent straight into Word or Google Docs.",
+      "body": "The same worked paper, shown as the finished reference-list entries each style produces — APA and MLA in full, Chicago as the moves that reshape the MLA entry into its bibliography form. In your final list every entry uses a hanging indent — first line at the margin, every following line indented — and the rich-text copy carries that indent straight into Word or Google Docs.",
       "items": [
         {
           "title": "APA 7",
@@ -73,7 +73,7 @@
         },
         {
           "title": "Chicago",
-          "body": "Oke, T. R. \"The Energetic Basis of the Urban Heat Island.\" *Quarterly Journal of the Royal Meteorological Society* 108, no. 455 (1982): 1–24.\n\nThe volume drops \"vol.\", the year moves into parentheses after the issue, and the pages close the entry after a colon."
+          "body": "Three moves turn the MLA entry above into Chicago's bibliography form — the author and the article title stay exactly as MLA prints them. The volume drops \"vol.\" and sits straight after the journal's italicised name. The issue follows as no. 455, and the year moves into parentheses after the issue. The pages then close the entry after a colon, leaving the tail *Quarterly Journal of the Royal Meteorological Society* 108, no. 455 (1982): 1–24 — paste the same DOI and switch the style menu to Chicago for the full finished entry."
         }
       ]
     },
@@ -103,7 +103,7 @@
     },
     {
       "question": "How do I cite the source in the body of my paper?",
-      "answer": "The entry on this page is the reference-list half of the citation. The in-text half — the parenthetical or footnote that points at the entry — follows its own rules per style, and the how-to-cite guides walk through those rules with examples for APA, MLA and Chicago."
+      "answer": "The entry on this page is the reference-list half of the citation. The in-text half — the parenthetical or footnote that points at the entry — follows its own rules per style, and the [how-to-cite guides](/how-to-cite/) walk through those rules with examples for APA, MLA and Chicago."
     }
   ]
 }
