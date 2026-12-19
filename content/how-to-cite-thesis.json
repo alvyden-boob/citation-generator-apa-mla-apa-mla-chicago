@@ -2,7 +2,7 @@
   "title": "How to Cite a Thesis or Dissertation in APA, MLA & Chicago (Examples)",
   "description": "How to cite a thesis or dissertation in APA 7, MLA 9 and Chicago, with real worked examples: degree type, university, ProQuest, published vs unpublished.",
   "h1": "How to cite a thesis or dissertation",
-  "heroText": "A thesis citation names the author, the title, the degree, the university and the year. What varies between styles is where the degree and institution sit, and whether a database such as ProQuest or a DOI joins the entry. The worked examples below cite one real thesis in all three shapes.",
+  "heroText": "A thesis citation names the author, the title, the degree, the university and the year. What varies between styles is where the degree and institution sit, and whether a database such as ProQuest or a DOI joins the entry. The worked examples below cite one real thesis in all three shapes, then three more real cases — ProQuest, unpublished, and a DOI.",
   "ctas": [
     {
       "label": "Cite a thesis with the generator",
@@ -52,15 +52,34 @@
       "items": [
         {
           "title": "On the open web: a university repository",
-          "body": "When the university itself hosts the thesis, as MIT DSpace hosts Shannon's, APA closes with the repository URL, MLA ends the entry with the same URL after the degree line, and Chicago adds it at the end of the note. No database name is needed: the URL is the address your reader can open."
+          "body": "When the university itself hosts the copy, as in the repository example in the first section, APA closes with the repository URL, MLA ends the entry with the same URL after the degree line, and Chicago adds it at the end of the note. No database name is needed: the URL is the address your reader can open."
         },
         {
           "title": "Inside a commercial database: ProQuest",
-          "body": "A thesis pulled from ProQuest is named as coming from that database. APA:\n\nAngeli, E. L. (2012). Networks of communication in emergency medical services (Publication No. 3544643) [Doctoral dissertation, Purdue University]. ProQuest Dissertations Publishing.\n\nThe publication number in parentheses is the database's own identifier — keep it, because it is often the only handle a librarian can search for. MLA and Chicago name the database only when ProQuest is the only place the thesis can be found."
+          "body": "A thesis pulled from ProQuest is named as coming from that database, with the database's publication number kept — it is often the only handle a librarian can search for. The worked entry in all three styles sits in the ProQuest case of the next section. MLA and Chicago name the database only when ProQuest is the only place the thesis can be found."
         },
         {
           "title": "Behind a DOI",
-          "body": "A DOI is the most stable ending of the three, and APA 7 prefers it over both a database name and a plain URL when the thesis carries one. Chicago prints the DOI in the note with the https://doi.org/ prefix; MLA adds it after the degree line the same way. If you have a DOI, you never also need the repository's long address."
+          "body": "A DOI is the most stable ending of the three, and APA 7 prefers it over both a database name and a plain URL when the thesis carries one. Chicago prints the DOI in the note with the https://doi.org/ prefix; MLA adds it after the degree line the same way. If you have a DOI, you never also need the repository's long address. The worked entry in all three styles sits in the DOI case of the next section."
+        }
+      ]
+    },
+    {
+      "id": "more-examples",
+      "title": "Three more real cases: ProQuest, unpublished, and DOI",
+      "body": "The Shannon thesis shows the repository case. These three cover the retrievals it cannot show: a copy read on ProQuest, a thesis that was never deposited anywhere, and one that carries a DOI of its own.",
+      "items": [
+        {
+          "title": "A ProQuest copy: Angeli (2012)",
+          "body": "This dissertation was read on ProQuest, so the database joins the entry. The APA example follows Purdue OWL's official worked example for a dissertation retrieved from ProQuest Dissertations Publishing.\n\n**APA 7**\n\nAngeli, E. L. (2012). Networks of communication in emergency medical services (Publication No. 3544643) [Doctoral dissertation, Purdue University]. ProQuest Dissertations Publishing.\n\nIn text: (Angeli, 2012)\n\n**MLA 9** — the database is the container and closes the entry:\n\nAngeli, Elizabeth L. \"Networks of Communication in Emergency Medical Services.\" 2012. Purdue University, PhD dissertation. *ProQuest Dissertations & Theses Global*, [the ProQuest page's URL].\n\nIn text: (Angeli 15)\n\n**Chicago** — the note:\n\n1. Elizabeth L. Angeli, \"Networks of Communication in Emergency Medical Services,\" PhD diss., Purdue University, 2012, ProQuest (3544643).\n\nand the bibliography entry:\n\nAngeli, Elizabeth L. \"Networks of Communication in Emergency Medical Services.\" PhD diss., Purdue University, 2012."
+        },
+        {
+          "title": "An unpublished thesis: Samson (2016)",
+          "body": "This doctoral dissertation was never deposited in a database or repository, so there is no retrieval ending at all. The APA example follows Purdue OWL's official worked example for an unpublished dissertation.\n\n**APA 7**\n\nSamson, J. M. (2016). Human trafficking and globalization [Unpublished doctoral dissertation]. Virginia Polytechnic Institute and State University.\n\nIn text: (Samson, 2016)\n\n**MLA 9** — the entry keeps its usual shape and simply ends after the degree line; there is no database and no URL, and MLA adds no \"Unpublished\" label:\n\nSamson, J. M. \"Human Trafficking and Globalization.\" 2016. Virginia Polytechnic Institute and State University, PhD dissertation.\n\nIn text: (Samson 22)\n\n**Chicago** — the note:\n\n1. J. M. Samson, \"Human Trafficking and Globalization,\" PhD diss., Virginia Polytechnic Institute and State University, 2016.\n\nand the bibliography entry:\n\nSamson, J. M. \"Human Trafficking and Globalization.\" PhD diss., Virginia Polytechnic Institute and State University, 2016.\n\nThe names here keep the initials the record gives; where a style wants a full first name, take it from the thesis's title page."
+        },
+        {
+          "title": "A thesis with a DOI: the same entry, the most stable ending",
+          "body": "A DOI replaces every other ending: APA drops both the database name and the plain URL, and MLA and Chicago print the DOI as https://doi.org/ followed by the DOI itself. This sample entry shows the shape — the brackets stand where the thesis record's own DOI goes:\n\n**APA 7**\n\nAdjei, K. O. (2021). Cocoa farmer adaptation to seasonal rainfall shifts [Doctoral dissertation, University of Ghana]. https://doi.org/[the thesis's DOI]\n\nIn text: (Adjei, 2021)\n\n**MLA 9**\n\nAdjei, Kwame O. *Cocoa Farmer Adaptation to Seasonal Rainfall Shifts*. 2021. University of Ghana, PhD dissertation. https://doi.org/[the thesis's DOI]\n\nIn text: (Adjei 30)\n\n**Chicago** — the note ends:\n\n1. Kwame O. Adjei, \"Cocoa Farmer Adaptation to Seasonal Rainfall Shifts,\" PhD diss., University of Ghana, 2021, https://doi.org/[the thesis's DOI]."
         }
       ]
     },
@@ -79,15 +98,23 @@
         },
         {
           "title": "Database or archive, when there is one",
-          "body": "A thesis retrieved from ProQuest, an institutional repository or a university archive names that source after the university, and APA closes with the database URL or the DOI. The example above names MIT DSpace because that is where the thesis is hosted."
+          "body": "A thesis retrieved from ProQuest, an institutional repository or a university archive names that source after the university, and APA closes with the database URL or the DOI. The repository, ProQuest and DOI endings are each worked out in the sections above."
         }
       ]
     },
     {
       "id": "published-or-not",
       "title": "Unpublished, published, and everything between",
-      "body": "Most theses you cite sit in a database or a departmental archive and are cited as the examples above show. When a thesis was later published as a book or as articles, cite the published form instead, because that is the version your reader can find; the thesis stays in the entry only if your argument is about the manuscript itself. For a genuinely unpublished thesis, MLA asks for the words Unpublished MA thesis in place of the degree line, and APA says so in the bracketed description. The beginner's guide [how to cite sources](/how-to-cite/) explains this principle in general: cite the version you used.",
+      "body": "Most theses you cite sit in a database or a departmental archive and are cited as the examples above show. The two cases below cover the rest. The beginner's guide [how to cite sources](/how-to-cite/) explains the principle behind both: cite the version you used.",
       "items": [
+        {
+          "title": "Later published as a book or as articles",
+          "body": "Cite the published form instead, because that is the version your reader can find; the thesis stays in the entry only if your argument is about the manuscript itself."
+        },
+        {
+          "title": "Genuinely unpublished",
+          "body": "APA says so in the bracketed description — [Unpublished doctoral dissertation], as in the Samson example above — while MLA 9 keeps its usual shape and simply ends after the degree line."
+        },
         {
           "title": "Theses from outside your country",
           "body": "Add the country when the university alone would not locate it for your reader, as APA asks for institutions outside the United States: [Master's thesis, University of X, Japan]."
@@ -115,7 +142,15 @@
     },
     {
       "question": "What if the thesis was later published as a book?",
-      "answer": "Cite the book. Your reader can find and check a published book far more easily than a manuscript, so the published form takes over unless your argument is specifically about the thesis as a document. When the thesis itself is the version you consulted and it was never deposited anywhere, APA writes it as an unpublished work: Samson, J. M. (2016). Human trafficking and globalization [Unpublished doctoral dissertation]. Virginia Polytechnic Institute and State University."
+      "answer": "Cite the book. Your reader can find and check a published book far more easily than a manuscript, so the published form takes over unless your argument is specifically about the thesis as a document. When the thesis itself is the version you consulted and it was never deposited anywhere, APA marks it unpublished in the bracketed description — the Samson example in the unpublished case above."
+    },
+    {
+      "question": "How do I cite an unpublished thesis in MLA?",
+      "answer": "MLA 9 has no separate unpublished format. The works cited entry keeps its usual elements — surname and first name, the quoted title, the year, the university, the degree — and simply ends after the degree line, because there is no database or URL to add. Unlike APA, MLA does not add an \"Unpublished\" label. The Samson example in the unpublished case above shows the entry in all three styles. If the thesis is later published as a book, cite the book instead."
+    },
+    {
+      "question": "In Chicago, what is the difference between the note and the bibliography entry?",
+      "answer": "Same facts, different order and job. The bibliography entry is alphabetised under the surname, written with the name inverted, and read as a reference list. The note runs in sentence order — the author's full name first, then the quoted title, then the degree and university before the year — and can take a pinpoint page reference where you found the claim. Every note after the first shortens to the surname, a shortened title and the page, and drops the degree line. Chicago is the only one of the three styles that uses both forms; APA and MLA have a single entry plus an in-text citation."
     },
     {
       "question": "Do I italicize the title of a thesis?",
@@ -123,7 +158,7 @@
     },
     {
       "question": "I found the thesis on Google Scholar — which ending applies?",
-      "answer": "Google Scholar is a search engine, not the archive, so it never appears in the citation. Open the record and cite the thesis itself: the repository URL if the university hosts it, ProQuest if that is where it is deposited, or the DOI if it carries one — the three endings in the section above."
+      "answer": "Google Scholar is a search engine, not the archive, so it never appears in the citation. Open the record and cite the thesis itself: the repository URL if the university hosts it, ProQuest if that is where it is deposited, or the DOI if it carries one — the three endings in the sections above."
     },
     {
       "question": "How do I cite a thesis written in another language?",
