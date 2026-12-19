@@ -158,13 +158,16 @@ export function CitationWorkbench({
   strings: t,
   initialStyle,
   initialSourceType,
+  initialQuery,
 }: {
   strings: UiStrings;
   initialStyle?: StyleKey;
   /** Preset the source-type select for a source-specific page (unset keeps "journal"). */
   initialSourceType?: SourceTypeKey;
+  /** Preset the query input for an identifier-specific page (a ?q= URL param still overrides it). */
+  initialQuery?: string;
 }) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery ?? "");
   const [style, setStyle] = useState<StyleKey>(initialStyle ?? "apa");
   const [sourceType, setSourceType] = useState<SourceTypeKey>(initialSourceType ?? "journal");
   const [raw, setRaw] = useState<Record<FieldKey, string>>(EMPTY_RAW);

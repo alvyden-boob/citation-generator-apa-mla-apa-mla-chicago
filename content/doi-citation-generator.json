@@ -1,0 +1,109 @@
+{
+  "title": "DOI Citation Generator – APA, MLA & Chicago | Free",
+  "description": "Paste a DOI and get a ready APA 7, MLA 9 or Chicago citation in one step. Free, no signup, with every field labeled Found, Assumed or Typed.",
+  "h1": "DOI Citation Generator — Citation from DOI in APA, MLA & Chicago",
+  "heroText": "The generator below is preset for DOI input: paste a DOI, and an APA 7, MLA 9 or Chicago citation comes back in one step — free, with no signup and no ad before the result.",
+  "ctas": [
+    {
+      "label": "Generate a citation from your DOI",
+      "href": "/doi-citation-generator/",
+      "primary": true
+    },
+    {
+      "label": "Learn the rules behind the format",
+      "href": "/how-to-cite/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "paste-a-doi",
+      "title": "Paste a DOI, get the citation",
+      "body": "This doi citation generator sits at the top of the page, already set to DOI mode — no dropdown to hunt for, nothing to install, no account. It works in one step: the moment you paste a DOI, the generator queries Crossref, the registry that holds the metadata for scholarly works, and returns the article's title, authors, journal, volume, issue, pages and year already arranged into the style you picked. There is no ad between your paste and the result, and the input works the same on a phone screen as on a laptop."
+    },
+    {
+      "id": "worked-example",
+      "title": "Try it with a real paper",
+      "body": "You can watch the paste-to-citation flow before typing anything of your own. The tool on this page ships with a real journal article preset — a 1982 paper from the *Quarterly Journal of the Royal Meteorological Society* — so the whole doi citation maker's path is laid out for you:",
+      "items": [
+        {
+          "title": "The paste",
+          "body": "The DOI `10.1002/qj.49710845502` is already in the input box. A DOI is a short string starting with 10. — copy it straight from the paper or the database record, leading zeros and punctuation included."
+        },
+        {
+          "title": "The lookup",
+          "body": "The generator sends the DOI to Crossref, which answers with the publisher's own registered metadata: authors, the full journal name, volume 108, issue 455, pages 1–24, the year 1982. Nothing is guessed at this stage — every one of those fields comes back Found."
+        },
+        {
+          "title": "The result",
+          "body": "A formatted reference-list entry appears on the same screen, arranged per the style in the dropdown. Change the style and the same DOI re-formats on the spot — no second lookup, no re-paste."
+        }
+      ]
+    },
+    {
+      "id": "field-provenance",
+      "title": "Every field says where it came from",
+      "body": "A citation is only as good as the metadata behind it, so beside every result each field carries one of three labels. This is what makes the output checkable instead of a silent autofill you have to take on faith:",
+      "items": [
+        {
+          "title": "Found",
+          "body": "The field was returned by Crossref from the publisher's own registered record. With a DOI lookup, most fields earn this label — it means the value matches what the publisher registered, not what the generator inferred."
+        },
+        {
+          "title": "Assumed",
+          "body": "The generator filled the field itself and is telling you so. Even a clean Crossref record can leave a gap — a page range the publisher never registered, a field your style wants that the registry does not carry. Rather than invent a value, the generator marks it Assumed so you know exactly which part to check against the paper itself."
+        },
+        {
+          "title": "Typed",
+          "body": "You entered it yourself — a corrected author name, a missing page, an edition. The label never overrides what you typed."
+        }
+      ]
+    },
+    {
+      "id": "style-examples",
+      "title": "One DOI, three styles",
+      "body": "The same worked paper, shown as the finished reference-list entries each style produces. In your final list every entry uses a hanging indent — first line at the margin, every following line indented — and the rich-text copy carries that indent straight into Word or Google Docs.",
+      "items": [
+        {
+          "title": "APA 7",
+          "body": "Oke, T. R. (1982). The energetic basis of the urban heat island. *Quarterly Journal of the Royal Meteorological Society, 108*(455), 1–24. https://doi.org/10.1002/qj.49710845502\n\nInitials for first names, the year in parentheses after the authors, the DOI as a plain https:// link at the end."
+        },
+        {
+          "title": "MLA 9",
+          "body": "Oke, T. R. \"The Energetic Basis of the Urban Heat Island.\" *Quarterly Journal of the Royal Meteorological Society*, vol. 108, no. 455, 1982, pp. 1–24.\n\nFull first names, the article title in quotation marks, and the volume, issue and pages spelled out with their words."
+        },
+        {
+          "title": "Chicago",
+          "body": "Oke, T. R. \"The Energetic Basis of the Urban Heat Island.\" *Quarterly Journal of the Royal Meteorological Society* 108, no. 455 (1982): 1–24.\n\nThe volume drops \"vol.\", the year moves into parentheses after the issue, and the pages close the entry after a colon."
+        }
+      ]
+    },
+    {
+      "id": "doi-vs-url-vs-isbn",
+      "title": "DOI, URL or ISBN: which identifier fits your source?",
+      "body": "Three identifiers, three kinds of source — picking the right one is most of the battle. A DOI is a permanent handle assigned to a scholarly work: it never changes, even if the publisher moves the paper, which is why a citation from doi is the most reliable route for journal articles. A URL points at a web page and can break or change at any time, so for websites the site's general [citation machine](/citation-machine-online/) takes the address and fetches what the page itself carries. An ISBN identifies a book edition, and the [book citation generator](/book-citation-generator/) looks it up through Open Library to pull the title, author and publisher. If your source is a journal article, paste its DOI here; if it is a book, use the ISBN route; if it is a web page, use the URL."
+    },
+    {
+      "id": "reference-list",
+      "title": "Build your reference list where you are",
+      "body": "One citation is rarely the whole job, so every result can be added to a doi reference generator list that lives in your own browser storage — not on a server. Nothing you paste is uploaded anywhere, no account is involved, and the list survives a page refresh or a closed tab until you clear it yourself. When the paper is due, copy the finished list to your clipboard or export it as plain text and drop it under References, Works Cited or Bibliography. The tool is ready at the top of this page — paste your next DOI and keep going."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does a DOI look like, and where do I find it?",
+      "answer": "It is a short string starting with 10. followed by a period and the publisher's prefix — like the 10.1002/qj.49710845502 in the example above. Most journal articles print it on the first page or beside the abstract, and databases such as Google Scholar and publisher sites list it with the citation details. If the article's landing page address ends in the same string, that URL contains the DOI too."
+    },
+    {
+      "question": "What if the generator can't find my DOI?",
+      "answer": "First check the paste: a missing character or a stray space will stop the Crossref lookup. If the DOI is correct and still comes back empty, the article may simply have no registered DOI — papers published before DOIs became standard often don't. In that case paste the article's title or its URL into the same generator and it will run the lookup a different way."
+    },
+    {
+      "question": "Why would a field still be marked Assumed when I gave a DOI?",
+      "answer": "Crossref returns whatever the publisher registered, and registration is not always complete — a page range or an issue number can be missing from the record even for a well-known paper. When your chosen style needs a field the registry does not carry, the generator marks it Assumed instead of guessing, and you fill it in from the paper itself."
+    },
+    {
+      "question": "How do I cite the source in the body of my paper?",
+      "answer": "The entry on this page is the reference-list half of the citation. The in-text half — the parenthetical or footnote that points at the entry — follows its own rules per style, and the how-to-cite guides walk through those rules with examples for APA, MLA and Chicago."
+    }
+  ]
+}

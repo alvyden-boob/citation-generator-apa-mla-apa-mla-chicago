@@ -37,6 +37,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/harvard-citation-generator/": StyleGeneratorPage,
   "/citation-machine-online/": StyleGeneratorPage,
   "/book-citation-generator/": StyleGeneratorPage,
+  "/doi-citation-generator/": StyleGeneratorPage,
   "/how-to-cite/youtube-video/": SourceGuidePage,
   "/how-to-cite/movie/": SourceGuidePage,
   "/how-to-cite/news-article-citation/": SourceGuidePage,

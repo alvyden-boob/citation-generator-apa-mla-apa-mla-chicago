@@ -22,6 +22,13 @@ const sourceTypeByRoute: Record<string, SourceTypeKey> = {
   "/book-citation-generator/": "book",
 };
 
+// The DOI page ships a real journal article preset in the input box (the
+// worked example in its approved copy walks the visitor through it); the
+// other pages keep the empty input.
+const queryByRoute: Record<string, string> = {
+  "/doi-citation-generator/": "10.1002/qj.49710845502",
+};
+
 export default function StyleGeneratorPage({
   content,
   route,
@@ -33,6 +40,7 @@ export default function StyleGeneratorPage({
 }) {
   const workbenchStyle: StyleKey = styleByRoute[route.path] ?? "apa";
   const workbenchSourceType = sourceTypeByRoute[route.path];
+  const workbenchQuery = queryByRoute[route.path];
   // The citation machine page's approved copy names its questions section
   // "FAQ"; the other tool pages keep the shared heading.
   const faqHeading = route.path === "/citation-machine-online/" ? "FAQ" : undefined;
@@ -45,6 +53,7 @@ export default function StyleGeneratorPage({
       config={config}
       workbenchStyle={workbenchStyle}
       workbenchSourceType={workbenchSourceType}
+      workbenchQuery={workbenchQuery}
       faqHeading={faqHeading}
     />
   );
