@@ -37,7 +37,7 @@
       "items": [
         {
           "title": "APA 7: the template and the no-date case",
-          "body": "The entry runs: Author, A. A. (Year). Title in sentence case, set in italics [Degree type, Name of University]. Source. The source slot takes three shapes: a DOI when the thesis carries one; the database's name, with its publication number in parentheses before the brackets, when you read it on ProQuest; the repository's URL when the university hosts the copy. When none of those exist — a thesis you read in a departmental archive — the entry ends right after the bracketed description. A manuscript with no year on its title page is the same shape with (n.d.) in the year slot, as in this sample entry: Okafor, C. N. (n.d.). Rainwater harvesting for peri-urban farms [Master's thesis, University of Nairobi, Kenya]. In text the citation reads (Okafor, n.d.)."
+          "body": "The entry runs: **Author, A. A. (Year). Title in sentence case, set in italics [Degree type, Name of University]. Source.**\n\n**A DOI**, when the thesis carries one.\n\n**The database's name** — with its publication number in parentheses before the brackets — when you read it on ProQuest.\n\n**The repository's URL**, when the university hosts the copy.\n\n**None of those?** When none of those exist — a thesis you read in a departmental archive — the entry ends right after the bracketed description. A manuscript with no year on its title page is the same shape with (n.d.) in the year slot, as in this sample entry:\n\nOkafor, C. N. (n.d.). Rainwater harvesting for peri-urban farms [Master's thesis, University of Nairobi, Kenya]. In text the citation reads (Okafor, n.d.)."
         },
         {
           "title": "MLA 9: the template and the database copy",
