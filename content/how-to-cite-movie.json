@@ -52,7 +52,7 @@
     {
       "id": "streaming-and-in-text",
       "title": "Streaming versions and in-text citations",
-      "body": "Where you watched the film can change the entry. If you stream it, MLA asks you to close with the service and, if useful, a URL: the theatrical entry from the first example above stays exactly as it is, and the service's name — Netflix, for this film — follows the year.\n\nThe in-text citation is the title alone, because films have no page numbers; to cite a moment, give a timestamp range in hours, minutes and seconds, as the first example shows.\n\nFor the different shapes other styles use, the beginner's guide [how to cite sources](/how-to-cite/) compares the same source across APA, MLA and Chicago, and the [website guide](/how-to-cite/website/) covers the pattern when what you watched is a web page rather than a film.",
+      "body": "Where you watched the film can change the entry. If you stream it, MLA asks you to close with the service and, if useful, a URL: the theatrical entry from the first example above stays exactly as it is, and the service's name — Netflix, for this film — follows the year.\n\nThe in-text citation is the title alone, because films have no page numbers; to cite a moment, give a timestamp range in hours, minutes and seconds, as the first example shows.",
       "items": [
         {
           "title": "A film watched in the cinema",
@@ -136,11 +136,6 @@
       "id": "which-style",
       "title": "Which style your paper needs",
       "body": "Ask whoever set the assignment first; when the brief does not say, the discipline usually does:\n\n- **MLA** — the default in literature, languages and the wider humanities\n- **APA** — the default in psychology, education and the social sciences\n- **Chicago** — the default in history, the fine arts and much book publishing\n\nOne style handles every source on your list — books, films, web pages alike.\n\nThe [movie citation generator](/#tool) returns all three styles' entries for the same film in a single run, so you can match whichever your paper uses without re-entering the details.\n\n| Style | Usual field | A film entry opens with |\n| MLA 9 | Humanities | the film title, in italics |\n| APA 7 | Social sciences | the director's surname and initials |\n| Chicago 17 | History, fine arts | the director's full name, dir. |"
-    },
-    {
-      "id": "more-guides",
-      "title": "More source guides",
-      "body": "Films are rarely the only thing on a Works Cited page. The same generator handles every common source type, and each guide below shows a full entry with real examples in all three styles:\n\n- [How to cite a website](/how-to-cite/website/) — articles, pages and blogs, with the missing-date cases handled\n- [How to cite a YouTube video](/how-to-cite/youtube-video/) — the video, the channel and the timestamp\n- [How to cite a thesis or dissertation](/how-to-cite/thesis/) — theses found in databases and repositories\n\nAll three feed the same [movie citation generator](/#tool): enter any source's details once, and collect the MLA, APA and Chicago entries together."
     },
     {
       "id": "related",
