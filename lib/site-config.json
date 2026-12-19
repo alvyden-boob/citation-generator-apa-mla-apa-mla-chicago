@@ -282,6 +282,17 @@
       "navLabel": "Book Citation Generator",
       "lastModified": "2026-12-15",
       "canonical": "/book-citation-generator/"
+    },
+    {
+      "path": "/doi-citation-generator/",
+      "contentKey": "doi-citation-generator",
+      "role": "tool_variant",
+      "title": "DOI Citation Generator – APA, MLA & Chicago | Free",
+      "description": "Paste a DOI and get a ready APA 7, MLA 9 or Chicago citation in one step. Free, no signup, with every field labeled Found, Assumed or Typed.",
+      "index": true,
+      "navLabel": "DOI Citation Generator",
+      "lastModified": "2026-12-19",
+      "canonical": "/doi-citation-generator/"
     }
   ],
   "nav": [
@@ -300,6 +311,10 @@
     {
       "label": "Citation Machine",
       "href": "/citation-machine-online/"
+    },
+    {
+      "label": "DOI Citation Generator",
+      "href": "/doi-citation-generator/"
     },
     {
       "label": "Pricing",
@@ -1284,6 +1299,10 @@
     {
       "title": "Citation styles",
       "links": [
+        {
+          "label": "DOI Citation Generator",
+          "href": "/doi-citation-generator/"
+        },
         {
           "label": "IEEE Citation Generator",
           "href": "/ieee-citation-generator/"

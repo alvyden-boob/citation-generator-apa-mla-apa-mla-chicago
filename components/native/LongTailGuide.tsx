@@ -51,6 +51,7 @@ export default function LongTailGuide({
   config,
   workbenchStyle,
   workbenchSourceType,
+  workbenchQuery,
   closingHref,
   faqHeading,
 }: {
@@ -60,6 +61,8 @@ export default function LongTailGuide({
   workbenchStyle?: StyleKey;
   /** Preset the workbench's source-type select for a source-specific page. */
   workbenchSourceType?: SourceTypeKey;
+  /** Preset the workbench's query input for an identifier-specific page. */
+  workbenchQuery?: string;
   /** Where the closing action points; pages with their own tool point at it. */
   closingHref?: string;
   /** The FAQ heading override; unset keeps the shared "Frequently asked questions". */
@@ -120,6 +123,7 @@ export default function LongTailGuide({
                 strings={t}
                 initialStyle={workbenchStyle}
                 initialSourceType={workbenchSourceType}
+                initialQuery={workbenchQuery}
               />
               <p className="hero-lede tool-lede">{renderCopy(content.heroText)}</p>
               {primaryCta ? (

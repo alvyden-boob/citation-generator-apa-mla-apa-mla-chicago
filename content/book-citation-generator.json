@@ -80,7 +80,7 @@
     {
       "id": "get-started",
       "title": "Generate your book citation",
-      "body": "Scroll to the generator at the top of this page, type your ISBN or the author and title, and the citation is ready in seconds. When you need the rule behind a formatting decision — why APA drops the city, why MLA flips to headline case — the [how-to-cite guides](/how-to-cite/) have it. And when your reading list reaches beyond books, the same engine handles other sources: the [Harvard citation generator](/harvard-citation-generator/) and the [IEEE citation generator](/ieee-citation-generator/) cover those styles, or start from the general citation machine on the home page."
+      "body": "Scroll to the generator at the top of this page, type your ISBN or the author and title, and the citation is ready in seconds. When you need the rule behind a formatting decision — why APA drops the city, why MLA flips to headline case — the [how-to-cite guides](/how-to-cite/) have it. And when your reading list reaches beyond books, the same engine handles other sources: the [Harvard citation generator](/harvard-citation-generator/) and the [IEEE citation generator](/ieee-citation-generator/) cover those styles, or start from the general citation machine on the home page. If what you are holding is a journal article's DOI, the [DOI citation generator](/doi-citation-generator/) turns that single string into a finished citation in all three major styles."
     }
   ],
   "faq": [
