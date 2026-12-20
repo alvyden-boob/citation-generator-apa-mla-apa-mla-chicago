@@ -34,9 +34,17 @@ function itemSection(section: GuideSection) {
           {section.items.map((item) => (
             <div className="style-card" key={item.title}>
               <h3>{item.title}</h3>
-              {item.body.split("\n\n").map((para, pi) => (
-                <p key={pi}>{renderCopy(para)}</p>
-              ))}
+              {/* A card body carrying a pipe table renders through the same
+                  block renderer as section bodies (the shared copy-table
+                  markup); plain card bodies render exactly as they always
+                  did. Gate keeps every page without tables byte-identical. */}
+              {item.body.includes("\n|") ? (
+                renderCopyBlocks(item.body)
+              ) : (
+                item.body.split("\n\n").map((para, pi) => (
+                  <p key={pi}>{renderCopy(para)}</p>
+                ))
+              )}
             </div>
           ))}
         </div>

@@ -33,7 +33,7 @@
     {
       "id": "apa-mla-recipes",
       "title": "APA 7 and MLA 9, entry by entry",
-      "body": "Once the slots are named, both styles are templates. Here each is laid out as a recipe, with worked examples for the cases the Shannon thesis does not show: a manuscript with no date, and a copy read inside a database.",
+      "body": "Once the slots are named, both styles are templates. Here each is laid out as a recipe, with worked examples for the cases the Shannon thesis does not show: a manuscript with no date, and a copy read inside a database.\n\n| Slot | APA 7 | MLA 9 |\n| --- | --- | --- |\n| Author | Author, A. A. | Surname, First Name |\n| Year | (Year). before the brackets | Year. between the title and the university |\n| Title | Title in sentence case, set in italics | *Title of the thesis*, set in italics |\n| Degree and university | [Degree type, Name of University] after the title | University, Degree. at the end of the entry |\n| The tail | A DOI, or the database's name, or the repository's URL — whichever the copy has | The database as the container, when the copy came from one |",
       "items": [
         {
           "title": "APA 7: the template and the no-date case",
@@ -48,7 +48,7 @@
     {
       "id": "retrieval-paths",
       "title": "Where you found the thesis decides how the entry ends",
-      "body": "Three retrieval paths cover nearly every thesis a student meets. The facts never change between them; only the tail of the entry does.",
+      "body": "Three retrieval paths cover nearly every thesis a student meets. The facts never change between them; only the tail of the entry does.\n\n| Retrieval path | APA 7 ends with | MLA 9 ends with | Chicago ends with |\n| --- | --- | --- | --- |\n| University repository | the repository's URL | the same URL after the degree line | the URL at the end of the note |\n| ProQuest | the database's name, with its publication number | the database as the container, when you read a database copy | the database's name, with its publication number kept |\n| A DOI | the DOI — APA 7 prefers it over both a database name and a plain URL | the DOI after the degree line | the DOI in the note, with the https://doi.org/ prefix |",
       "items": [
         {
           "title": "On the open web: a university repository",
@@ -67,7 +67,7 @@
     {
       "id": "more-examples",
       "title": "Three more real cases: ProQuest, unpublished, and DOI",
-      "body": "The Shannon thesis shows the repository case. These three cover the retrievals it cannot show: a copy read on ProQuest, a thesis that was never deposited anywhere, and one that carries a DOI of its own.",
+      "body": "The Shannon thesis shows the repository case. These three cover the retrievals it cannot show: a copy read on ProQuest, a thesis that was never deposited anywhere, and one that carries a DOI of its own.\n\n| Case | What joins the entry |\n| --- | --- |\n| A copy read on ProQuest (Angeli, 2012) | the database, with its publication number: ProQuest (3544643) |\n| Never deposited anywhere (Samson, 2016) | nothing — no retrieval ending at all |\n| A thesis with a DOI of its own | the DOI, printed as https://doi.org/ followed by the DOI itself |",
       "items": [
         {
           "title": "A ProQuest copy: Angeli (2012)",
@@ -75,18 +75,18 @@
         },
         {
           "title": "An unpublished thesis: Samson (2016)",
-          "body": "This doctoral dissertation was never deposited in a database or repository, so there is no retrieval ending at all. The APA example follows Purdue OWL's official worked example for an unpublished dissertation.\n\n**APA 7**\n\nSamson, J. M. (2016). Human trafficking and globalization [Unpublished doctoral dissertation]. Virginia Polytechnic Institute and State University.\n\nIn text: (Samson, 2016)\n\n**MLA 9** — the entry keeps its usual shape and simply ends after the degree line; there is no database and no URL, and MLA adds no \"Unpublished\" label:\n\nSamson, J. M. \"Human Trafficking and Globalization.\" 2016. Virginia Polytechnic Institute and State University, PhD dissertation.\n\nIn text: (Samson 22)\n\n**Chicago** — the note:\n\n1. J. M. Samson, \"Human Trafficking and Globalization,\" PhD diss., Virginia Polytechnic Institute and State University, 2016.\n\nand the bibliography entry:\n\nSamson, J. M. \"Human Trafficking and Globalization.\" PhD diss., Virginia Polytechnic Institute and State University, 2016.\n\nThe names here keep the initials the record gives; where a style wants a full first name, take it from the thesis's title page."
+          "body": "This doctoral dissertation was never deposited in a database or repository, so there is no retrieval ending at all. The APA example follows Purdue OWL's official worked example for an unpublished dissertation.\n\n| Style | How the unpublished thesis shows |\n| --- | --- |\n| APA 7 | the bracketed description: [Unpublished doctoral dissertation] |\n| MLA 9 | the usual shape, simply ending after the degree line, with no \"Unpublished\" label |\n| Chicago | the degree line in the note and the bibliography entry below |\n\n**APA 7**\n\nSamson, J. M. (2016). Human trafficking and globalization [Unpublished doctoral dissertation]. Virginia Polytechnic Institute and State University.\n\nIn text: (Samson, 2016)\n\n**MLA 9** — the entry keeps its usual shape and simply ends after the degree line; there is no database and no URL, and MLA adds no \"Unpublished\" label:\n\nSamson, J. M. \"Human Trafficking and Globalization.\" 2016. Virginia Polytechnic Institute and State University, PhD dissertation.\n\nIn text: (Samson 22)\n\n**Chicago** — the note:\n\n1. J. M. Samson, \"Human Trafficking and Globalization,\" PhD diss., Virginia Polytechnic Institute and State University, 2016.\n\nand the bibliography entry:\n\nSamson, J. M. \"Human Trafficking and Globalization.\" PhD diss., Virginia Polytechnic Institute and State University, 2016.\n\nThe names here keep the initials the record gives; where a style wants a full first name, take it from the thesis's title page."
         },
         {
           "title": "A thesis with a DOI: the same entry, the most stable ending",
-          "body": "A DOI replaces every other ending: APA drops both the database name and the plain URL, and MLA and Chicago print the DOI as https://doi.org/ followed by the DOI itself. This sample entry shows the shape — the brackets stand where the thesis record's own DOI goes:\n\n**APA 7**\n\nAdjei, K. O. (2021). Cocoa farmer adaptation to seasonal rainfall shifts [Doctoral dissertation, University of Ghana]. https://doi.org/[the thesis's DOI]\n\nIn text: (Adjei, 2021)\n\n**MLA 9**\n\nAdjei, Kwame O. *Cocoa Farmer Adaptation to Seasonal Rainfall Shifts*. 2021. University of Ghana, PhD dissertation. https://doi.org/[the thesis's DOI]\n\nIn text: (Adjei 30)\n\n**Chicago** — the note ends:\n\n1. Kwame O. Adjei, \"Cocoa Farmer Adaptation to Seasonal Rainfall Shifts,\" PhD diss., University of Ghana, 2021, https://doi.org/[the thesis's DOI]."
+          "body": "A DOI replaces every other ending: APA drops both the database name and the plain URL, and MLA and Chicago print the DOI as https://doi.org/ followed by the DOI itself. This sample entry shows the shape — the brackets stand where the thesis record's own DOI goes:\n\n| Style | Where the DOI ends the entry |\n| --- | --- |\n| APA 7 | after the bracketed description, replacing both the database name and the plain URL |\n| MLA 9 | after the degree line, printed as https://doi.org/ followed by the DOI itself |\n| Chicago | at the end of the note, printed as https://doi.org/ followed by the DOI itself |\n\n**APA 7**\n\nAdjei, K. O. (2021). Cocoa farmer adaptation to seasonal rainfall shifts [Doctoral dissertation, University of Ghana]. https://doi.org/[the thesis's DOI]\n\nIn text: (Adjei, 2021)\n\n**MLA 9**\n\nAdjei, Kwame O. *Cocoa Farmer Adaptation to Seasonal Rainfall Shifts*. 2021. University of Ghana, PhD dissertation. https://doi.org/[the thesis's DOI]\n\nIn text: (Adjei 30)\n\n**Chicago** — the note ends:\n\n1. Kwame O. Adjei, \"Cocoa Farmer Adaptation to Seasonal Rainfall Shifts,\" PhD diss., University of Ghana, 2021, https://doi.org/[the thesis's DOI]."
         }
       ]
     },
     {
       "id": "what-changes",
       "title": "The fields that change between styles",
-      "body": "The facts never change, only their order and punctuation. Gather these five and any style is one rearrangement away.",
+      "body": "The facts never change, only their order and punctuation. Gather these five and any style is one rearrangement away.\n\n| Field | Where each style puts it |\n| --- | --- |\n| Degree type | APA: in brackets after the title · Chicago: before the university · MLA: after it, at the end of the entry |\n| Awarding university | the full name as written on the title page, in every style |\n| Database or archive | named after the university, when there is one; APA closes with the database URL or the DOI |",
       "items": [
         {
           "title": "Degree type, written out",
@@ -105,7 +105,7 @@
     {
       "id": "published-or-not",
       "title": "Unpublished, published, and everything between",
-      "body": "Most theses you cite sit in a database or a departmental archive and are cited as the examples above show. The two cases below cover the rest. The beginner's guide [how to cite sources](/how-to-cite/) explains the principle behind both: cite the version you used.",
+      "body": "Most theses you cite sit in a database or a departmental archive and are cited as the examples above show. The two cases below cover the rest. The beginner's guide [how to cite sources](/how-to-cite/) explains the principle behind both: cite the version you used.\n\n| Case | What changes in the entry |\n| --- | --- |\n| Later published as a book or as articles | cite the published form; the thesis stays in the entry only if your argument is about the manuscript itself |\n| Genuinely unpublished | APA marks it in the bracketed description — [Unpublished doctoral dissertation]; MLA 9 keeps its usual shape and simply ends after the degree line |\n| Theses from outside your country | add the country when the university alone would not locate it for your reader |",
       "items": [
         {
           "title": "Later published as a book or as articles",
