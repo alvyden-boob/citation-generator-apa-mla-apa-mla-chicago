@@ -52,7 +52,7 @@
     {
       "id": "no-author",
       "title": "When the article has no named writer",
-      "body": "Unsigned editorials and staff reports start with the headline. In APA the entry begins with the article title, then the date and newspaper; in text you quote the headline's first few words instead of a name (\"Snow Fall\", 2012). MLA moves the headline into the author position, unquoted, and Chicago keeps the same order as the note form. Whatever the style, the newspaper and date never disappear: a reader still has to find the piece, and the headline plus masthead plus date is enough to do that.",
+      "body": "Unsigned editorials and staff reports start with the headline. What each style does with that headline:\n\n- **APA:** the entry begins with the article title, then the date and newspaper; in text you quote the headline's first few words instead of a name (\"Snow Fall\", 2012).\n- **MLA:** the headline moves into the author position, unquoted.\n- **Chicago:** keeps the same order as the note form.\n- **Whatever the style,** the newspaper and date never disappear: a reader still has to find the piece, and the headline plus masthead plus date is enough to do that.",
       "items": [
         {
           "title": "Editorials are labelled",
