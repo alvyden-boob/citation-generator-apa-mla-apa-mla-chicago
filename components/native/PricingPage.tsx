@@ -2,19 +2,21 @@ import { SkipLink, SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderCopy, renderCopyBlocks } from "../site/Prose";
 import PricingStatus from "../site/PricingStatus";
 import BillingRetryNotice from "../site/BillingRetryNotice";
+import AccountAccess from "../site/AccountAccess";
 import type { NativeRouteProps } from "./registry";
 
-// The pricing page: the free promise up front, the one Pro supporter plan
-// ($4.99/month, full refund if you cancel within 7 days) as a plan card with
-// its own checkout link, the refund policy, free-vs-Pro, then the FAQ. Copy
-// is the approved content/pricing.json, rendered verbatim; the buy control is
-// the site's own checkout link (/api/pay/checkout, handled by backend/pay.mjs
-// — Waffo).
+// The pricing page: the free promise up front, then the two plan cards side by
+// side (Free and Pro — Pro featured, $4.99/month, full refund if you cancel
+// within 7 days) with their prices on the first screen, the refund policy,
+// the Free-vs-Pro comparison, then the FAQ. Copy is the approved
+// content/pricing.json, rendered verbatim; the buy control is the site's own
+// checkout link (/api/pay/checkout, handled by backend/pay.mjs — Waffo).
 const CHECKOUT_HREF = "/api/pay/checkout?plan=pro";
 
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const planSection = content.sections.find((section) => section.id === "plan");
   const otherSections = content.sections.filter((section) => section.id !== "plan");
+  const freePlan = content.freePlan;
   const buyCta = (
     <a className="ss-primary" data-shipsite-checkout data-product="pro" href={CHECKOUT_HREF} rel="nofollow">
       Get Pro
@@ -39,6 +41,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               {" "}
               {portalLink}
             </div>
+            <AccountAccess returnPath={route.path} />
             <BillingRetryNotice />
             <PricingStatus />
           </div>
@@ -47,13 +50,36 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           {planSection ? (
             <section id={planSection.id} className="legal-section" aria-labelledby={`legal-h-${planSection.id}`}>
               <div className="shell">
-                <div className="legal-col">
-                  <h2 id={`legal-h-${planSection.id}`} className="section-h2">
-                    {planSection.title}
-                  </h2>
-                  <p className="section-body legal-body">{renderCopy(planSection.body)}</p>
-                </div>
+                <h2 id={`legal-h-${planSection.id}`} className="section-h2">
+                  {planSection.title}
+                </h2>
+                {/* The convention buyers know: the two plan cards side by side
+                    with their prices on the first screen, Pro highlighted. */}
                 <div className="ss-plans">
+                  {freePlan ? (
+                    <div className="ss-plan" data-shipsite-free-plan>
+                      <h3 className="ss-plan-name">{freePlan.name}</h3>
+                      <div className="ss-plan-price">
+                        <span className="ss-plan-amount">{freePlan.amount}</span>
+                        <span className="ss-plan-period">{freePlan.period}</span>
+                      </div>
+                      {freePlan.terms ? <p className="ss-plan-terms">{freePlan.terms}</p> : null}
+                      <ul className="ss-plan-features">
+                        {(freePlan.features ?? []).map((item) => (
+                          <li key={item.title}>
+                            <span>
+                              <strong>{item.title}.</strong> {renderCopy(item.body)}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="ss-plan-action">
+                        <a className="ss-secondary" href={freePlan.cta?.href ?? "/#tool"}>
+                          {freePlan.cta?.label ?? "Use the generator"}
+                        </a>
+                      </div>
+                    </div>
+                  ) : null}
                   <div className="ss-plan" data-featured="" data-shipsite-paywall>
                     <h3 className="ss-plan-name">Pro</h3>
                     <div className="ss-plan-price">
@@ -70,12 +96,16 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                         </li>
                       ))}
                     </ul>
+                    {planSection.spec ? <p className="ss-plan-spec">{renderCopy(planSection.spec)}</p> : null}
                     <div className="ss-plan-action">
                       {buyCta}
                       {" "}
                       {portalLink}
                     </div>
                   </div>
+                </div>
+                <div className="legal-col">
+                  <p className="section-body legal-body">{renderCopy(planSection.body)}</p>
                 </div>
               </div>
             </section>
@@ -88,6 +118,28 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     {section.title}
                   </h2>
                   {renderCopyBlocks(section.body)}
+                  {section.compare && section.compare.length > 0 ? (
+                    <div className="ss-scroll pricing-compare-wrap">
+                      <table className="pricing-compare">
+                        <thead>
+                          <tr>
+                            <th scope="col">What you get</th>
+                            <th scope="col">Free</th>
+                            <th scope="col">Pro</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {section.compare.map((row) => (
+                            <tr key={row.row}>
+                              <th scope="row">{row.row}</th>
+                              <td>{row.free}</td>
+                              <td>{row.pro}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : null}
                 </div>
               </div>
             </section>

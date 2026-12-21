@@ -32,6 +32,10 @@ function b64urlFromBytes(bytes) {
   return s.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+function b64urlFromText(text) {
+  return b64urlFromBytes(new TextEncoder().encode(text));
+}
+
 function bytesFromB64url(s) {
   s = s.replace(/-/g, "+").replace(/_/g, "/");
   while (s.length % 4) s += "=";
@@ -218,10 +222,11 @@ async function googleCallback(request, env, url) {
 }
 
 async function authSession(request, env) {
+  const configured = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
   const session = await readSession(request, env);
-  if (!session) return authJson({ signedIn: false, isPro: false });
+  if (!session) return authJson({ signedIn: false, isPro: false, googleConfigured: configured });
   const isPro = await proByEmail(env, session.email);
-  return authJson({ signedIn: true, email: session.email, isPro });
+  return authJson({ signedIn: true, email: session.email, isPro, googleConfigured: configured });
 }
 
 function signOut() {

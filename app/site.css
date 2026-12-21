@@ -1810,3 +1810,73 @@ li {
   color: inherit;
   font-weight: 600;
 }
+
+/* ---------- Account access strip (home + pricing) ----------
+   A visible, working sign-in and, for guests who bought without an
+   account, restore-purchase. One strip, one style, both pages; it never
+   gates the free tools and takes no space away from them. */
+.account-access {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.account-access-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.account-access-actions .ss-secondary {
+  min-width: 0;
+}
+.account-access-hint,
+.account-access p[role="status"] {
+  margin: 8px 0 0;
+  max-width: 72ch;
+  color: color-mix(in srgb, currentColor 75%, transparent);
+}
+.account-access-signout {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* ---------- Pro card small print ---------- */
+/* The counts and formats live under the benefit-first feature list in
+   small print, so the card leads with what Pro changes for the visitor. */
+.ss-plan-spec {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: var(--ss-radius, 6px);
+  font-size: 13px;
+  line-height: 1.5;
+  color: color-mix(in srgb, currentColor 80%, transparent);
+}
+
+/* ---------- Free vs Pro comparison table ---------- */
+.pricing-compare-wrap {
+  margin: 14px 0 0;
+}
+.pricing-compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pricing-compare th,
+.pricing-compare td {
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  text-align: left;
+  vertical-align: top;
+}
+.pricing-compare thead th {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pricing-compare tbody th {
+  font-weight: 600;
+}
+.pricing-compare td:nth-child(3) {
+  font-weight: 600;
+}
