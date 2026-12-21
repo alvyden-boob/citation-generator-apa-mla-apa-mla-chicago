@@ -103,7 +103,7 @@
     },
     {
       "question": "Which citation styles does it support?",
-      "answer": "Every style the machine covers — the full five-style list sits in the \"Five citation styles\" card above — is one dropdown change away, and everything you have already built re-formats on the spot. If you want a page dedicated to one of them, the [Harvard citation generator](/harvard-citation-generator/) and the [IEEE citation generator](/ieee-citation-generator/) walk through those styles' rules with the same machine embedded."
+      "answer": "Every style the machine covers — the full five-style list sits in the \"Five citation styles\" card above — is one dropdown change away, and everything you have already built re-formats on the spot. If you want a page dedicated to one of them, the [Harvard citation generator](/harvard-citation-generator/) and the [IEEE citation generator](/ieee-citation-generator/) walk through those styles' rules with the same machine embedded. For a source type that needs its own walkthrough, [how to cite a phd thesis](/how-to-cite/thesis/) shows the fields a thesis or dissertation entry needs, worked out in all three styles."
     },
     {
       "question": "How do I see what the machine filled in by itself?",

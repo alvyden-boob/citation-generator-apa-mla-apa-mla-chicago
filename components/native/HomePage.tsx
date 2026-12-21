@@ -1,5 +1,5 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { renderCopy } from "../site/Prose";
+import { renderCopy, renderCopyBlocks } from "../site/Prose";
 import { CitationWorkbench } from "./CitationWorkbench";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
@@ -34,6 +34,12 @@ export default function HomePage({
               the tool (not cut); the lede already read there. */}
           <section className="hero">
             <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
+            {/* One short hint after the H1 (owner request): what the visitor
+                does with this page's tool. The lede still reads below the tool,
+                so the first screen keeps the workbench as its subject. */}
+            {content.toolHint ? (
+              <p className="hero-lede">{renderCopy(content.toolHint)}</p>
+            ) : null}
           </section>
           <section className="tool-section" id="tool" aria-label={t.instrumentLabel}>
             <CitationWorkbench strings={t} />
@@ -148,6 +154,17 @@ export default function HomePage({
                   </section>
                 );
               default:
+                /* A plain content section (the post-growth answers): heading
+                   and body, with pipe tables through the shared renderer. */
+                return (
+                  <section className="section" id={section.id} key={section.id}>
+                    <h2 className="section-h2">{section.title}</h2>
+                    {section.body ? (
+                      <div className="section-body">{renderCopyBlocks(section.body)}</div>
+                    ) : null}
+                  </section>
+                );
+              case "generator":
                 return (
                   /* The copy block below the tool carries the frozen
                    `generator` anchor its internal links point at. */

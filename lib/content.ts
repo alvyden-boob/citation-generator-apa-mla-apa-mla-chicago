@@ -71,6 +71,9 @@ export type PageSection = {
 export type PageContent = {
   title?: string;
   description?: string;
+  /** One short tool hint rendered directly after the H1 on tool pages
+   *  (what the visitor does with this page's tool). */
+  toolHint?: string;
   eyebrow?: string;
   h1: string;
   heroText: string;

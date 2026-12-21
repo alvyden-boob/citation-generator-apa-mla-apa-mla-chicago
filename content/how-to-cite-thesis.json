@@ -3,6 +3,7 @@
   "description": "How to cite a thesis or dissertation in APA 7, MLA 9 and Chicago, with real worked examples: degree type, university, ProQuest, published vs unpublished.",
   "h1": "How to cite a thesis or dissertation",
   "heroText": "A thesis citation names the author, the title, the degree, the university and the year. What varies between styles is where the degree and institution sit, and whether a database such as ProQuest or a DOI joins the entry. The worked examples below cite one real thesis in all three shapes, then three more real cases — ProQuest, unpublished, and a DOI.",
+  "toolHint": "In the citation generator, choose the Thesis / dissertation source type, fill in the author, year, title, degree type and university, and the finished entry comes out in APA 7, MLA 9 or Chicago — whichever style you have picked.",
   "ctas": [
     {
       "label": "Cite a thesis with the generator",
@@ -11,6 +12,31 @@
     }
   ],
   "sections": [
+    {
+      "id": "phd-direct-answer",
+      "title": "How to cite a PhD thesis: the direct answer (APA 7)",
+      "body": "An APA 7 PhD dissertation reference follows one template:\n\n**Author, A. A. (Year). *Title of the dissertation in sentence case* [Doctoral dissertation, Name of University]. Source.**\n\nThe Source slot takes whatever joins the copy you read — a ProQuest publication number and database name, a repository's URL, or a https://doi.org/ DOI. The in-text citation is (Author, Year). You gather the same five fields for every style: author, year, title, degree type, university. The recipes section below lays the full template out style by style, including the no-date case."
+    },
+    {
+      "id": "published-unpublished",
+      "title": "Published vs unpublished: what changes in the entry",
+      "body": "The degree line and the ending are where published and unpublished copies part ways:\n\n| Copy | What changes in the entry |\n| --- | --- |\n| Genuinely unpublished (never deposited anywhere) | APA says so in the bracketed description — [Unpublished doctoral dissertation] — and the entry ends right there; MLA 9 keeps its usual shape and simply ends after the degree line; Chicago keeps the note form |\n| Later published as a book or as articles | cite the published form instead; the thesis entry comes back only if your argument is about the manuscript itself |\n\nSo to cite unpublished dissertation copies, you gather the same five fields and simply drop the database or URL slot — the Samson example below shows the entry in all three styles, and the published case is worked out further down."
+    },
+    {
+      "id": "phd-apa-example",
+      "title": "A real example: a PhD dissertation's APA 7 entry and its in-text citation",
+      "body": "Here is the APA 7 entry for a real doctoral dissertation read on ProQuest, following Purdue OWL's official worked example:\n\n**Angeli, E. L. (2012). Networks of communication in emergency medical services (Publication No. 3544643) [Doctoral dissertation, Purdue University]. ProQuest Dissertations Publishing.**\n\nIn text: (Angeli, 2012)\n\nEvery slot is checkable: the author's initials and the year come from the record, the title sits in sentence case, the publication number takes parentheses before the brackets, and ProQuest closes the entry because that is where the copy was read. The same dissertation worked out in MLA 9 and Chicago sits in the ProQuest case below."
+    },
+    {
+      "id": "phd-mla-chicago",
+      "title": "The same PhD dissertation in MLA 9 and Chicago",
+      "body": "A thesis citation in MLA and Chicago keeps the same five fields and changes only the order and punctuation:\n\n| Slot | MLA 9 | Chicago (bibliography) |\n| --- | --- | --- |\n| Author | Angeli, Elizabeth L. | Angeli, Elizabeth L. |\n| Title | \"Networks of Communication in Emergency Medical Services.\" in quotation marks | \"Networks of Communication in Emergency Medical Services.\" in quotation marks |\n| Year | 2012. between the title and the university | 2012. at the end of the entry |\n| Degree and university | Purdue University, PhD dissertation. | PhD diss., Purdue University, |\n| Database | ProQuest Dissertations & Theses Global, as the container | ProQuest (3544643), kept in the note |\n\nChicago's thesis citation comes in two forms — the note, which runs in sentence order and can carry a pinpoint page, and the bibliography entry, alphabetised under the surname. The full note and bibliography pair for the Angeli dissertation sits in the worked cases below."
+    },
+    {
+      "id": "use-generator",
+      "title": "Let the generator do it: the Thesis / dissertation source type",
+      "body": "You do not have to assemble any of this by hand. In the [citation generator](/#tool), choose the **Thesis / dissertation** source type and fill in five fields — author, year, title, degree type and university — and the finished entry comes out in APA 7, MLA 9 or Chicago, with the in-text form beside it. Whatever the metadata lookup cannot find you type into the manual fields, and every field stays labelled Found, Assumed or Typed so you can see exactly what was filled for you."
+    },
     {
       "id": "examples",
       "title": "One real thesis in three styles",

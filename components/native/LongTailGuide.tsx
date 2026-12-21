@@ -108,6 +108,12 @@ export default function LongTailGuide({
                 h
               )}
             </h1>
+            {/* One short hint after the H1 (owner request): what the visitor
+                does with this page's tool, whether the tool sits on this page
+                or the call to action leads to it. */}
+            {content.toolHint ? (
+              <p className="hero-lede">{renderCopy(content.toolHint)}</p>
+            ) : null}
             {/* On tool pages the lede and the call to action read below the
                 tool, not above it (QA first-screen-text / first-screen-load):
                 the first screen is the headline and the tool itself. */}
@@ -197,7 +203,11 @@ export default function LongTailGuide({
               {(content.faq ?? []).map((item) => (
                 <div className="faq-item" key={item.question}>
                   <h3>{item.question}</h3>
-                  <p>{renderCopy(item.answer)}</p>
+                  {/* The same block renderer as section bodies: an answer that
+                      carries a second paragraph, a bullet list or a copy table
+                      renders as those blocks; a one-paragraph answer renders
+                      exactly the one <p> it always did. */}
+                  <div className="faq-answer">{renderCopyBlocks(item.answer)}</div>
                 </div>
               ))}
             </div>
