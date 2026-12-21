@@ -17,6 +17,14 @@
   max-width: var(--measure);
 }
 
+/* The hero reads as one centred column on the page's measure — the same
+   composition as the .legal-col sections below it — never a half-width
+   column pinned to the shell's left with an empty half beside it. */
+.legal-hero .shell > * {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
 .legal-section {
   padding: 1.5rem 0;
 }
