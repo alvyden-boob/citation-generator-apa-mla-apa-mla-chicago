@@ -1,6 +1,7 @@
 import { SkipLink, SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderCopy, renderCopyBlocks } from "../site/Prose";
 import PricingStatus from "../site/PricingStatus";
+import BillingRetryNotice from "../site/BillingRetryNotice";
 import type { NativeRouteProps } from "./registry";
 
 // The pricing page: the free promise up front, the one Pro supporter plan
@@ -38,6 +39,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               {" "}
               {portalLink}
             </div>
+            <BillingRetryNotice />
             <PricingStatus />
           </div>
         </header>

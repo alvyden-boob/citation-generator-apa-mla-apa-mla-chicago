@@ -1,0 +1,127 @@
+{
+  "title": "Bluebook Citation Format: Templates, Examples & How It Differs from APA and MLA",
+  "description": "The Bluebook citation format explained for law students: case, statute, article and website templates, law-school examples, and how Bluebook differs from APA and MLA.",
+  "h1": "Bluebook Citations: Format Templates, Law-School Examples, and How They Differ from APA and MLA",
+  "heroText": "The Bluebook is the citation manual of United States law: it governs how cases, statutes and other legal sources are cited in law school and in court filings. It looks nothing like APA or MLA, because it asks a different question — not 'who wrote this and when', but 'where does a reader find this holding in the reporter'. This guide gives you the four basic templates (cases, statutes, articles, web pages), worked examples for the situations law students actually meet — a journal cite-check, a legal-writing memo, a moot court brief — and a plain list of the ways Bluebook differs from APA 7 and MLA 9.",
+  "ctas": [
+    {
+      "label": "Generate an APA, MLA or Chicago citation",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-bluebook-is",
+      "title": "What Bluebook is, and when you must use it",
+      "body": "The Bluebook: A Uniform System of Citation is published by the law reviews of Harvard, Yale, Pennsylvania and Columbia. It is the standard in American legal writing, and in law school it is not optional: a memo, brief or journal submission that cites cases in APA or MLA format will be sent back. Two things set it apart before you write a single citation:",
+      "items": [
+        {
+          "title": "It is the law of the United States, in footnotes",
+          "body": "Bluebook is built around U.S. legal sources — court decisions, statutes, regulations — and every citation lives in a footnote, not in a reference list or a parenthetical. If you are citing a statute for a sociology paper or a court opinion for a political science essay, your instructor probably wants APA or MLA instead; check which manual the assignment names."
+        },
+        {
+          "title": "It has two formats, not one",
+          "body": "Law reviews and other academic writing use one format (the Bluebook's 'B' rules); documents filed in court use another (the 'B10' rules), with full case names in the text, italics or underlining, and some abbreviations spelled out. This guide uses the academic format, which is the one law students use for memos and journal work."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "The four basic templates",
+      "body": "Each template below is the academic (law-review) form. Elements in brackets are replaced with your source's details; the punctuation — commas inside the parenthetical, the section symbol, the pin cite after the first page — stays exactly where it is.",
+      "items": [
+        {
+          "title": "Case",
+          "body": "Plaintiff v. Defendant, volume Reporter firstPage, pinCite (court year).\n\nBrown v. Board of Education, 347 U.S. 483, 495 (1954)\n\nThe case name is set in italics. The number before the comma is the volume of the reporter (here volume 347 of United States Reports), then the first page of the decision, then the pin cite — the specific page you rely on. The court is omitted when it is the U.S. Supreme Court; for any other court it is abbreviated: (2d Cir. 2019), (S.D.N.Y. 2020)."
+        },
+        {
+          "title": "Statute",
+          "body": "Title Code sectionSymbol section (year).\n\n42 U.S.C. § 1983 (2018)\n\nThe title number comes first, then the abbreviated code name, then the section symbol and section number, then the year of the code edition in parentheses. There is no author, no publisher and no URL — a codified statute is cited from the code, not the website."
+        },
+        {
+          "title": "Law review article",
+          "body": "Author, Title, volume Journal firstPage (year).\n\nErwin Chemerinsky, The Supreme Court, 2007 Term — Foreword: The Roberts Court, 121 Harv. L. Rev. 4, 12 (2007)\n\nAuthor names are not inverted, the title is not italicized, and the journal name is abbreviated per the Bluebook's abbreviation tables (Harvard Law Review becomes Harv. L. Rev.). A pin cite after the first page works here exactly as in a case."
+        },
+        {
+          "title": "Web page or blog post",
+          "body": "Author, Title, SiteName, date, url.\n\nJane Doe, How Courts Read Pleading Standards, CourtWatch Blog, Oct. 4, 2023, https://courtwatchblog.example/pleading-standards\n\nWhen a source exists in print as well as online, Bluebook prefers the print citation; the URL form is for sources that exist only on the web."
+        }
+      ]
+    },
+    {
+      "id": "law-school-scenes",
+      "title": "How this looks in the work law students actually do",
+      "body": "Three recurring law-school situations, and what Bluebook asks of each:",
+      "items": [
+        {
+          "title": "Cite-checking for a journal",
+          "body": "When a journal assigns you a submission, your job is to verify every footnote against the source and repair any that fail. The checks that catch most errors: the pin cite points at the page that actually supports the sentence; the reporter abbreviation matches the Bluebook's tables; the year is the decision year, not the reprint year; and every subsequent citation to the same source uses the short forms id. (immediately previous footnote) or the author's last name and supra (any earlier footnote)."
+        },
+        {
+          "title": "A legal-writing memorandum",
+          "body": "A memo for your legal writing course cites controlling authority first: the highest court of your jurisdiction before a federal circuit court on the same point. Each cited case gets its own footnote with a pin cite, and a string cite — several cases in one footnote — runs from the most to the least controlling, separated by semicolons."
+        },
+        {
+          "title": "A moot court brief",
+          "body": "Briefs follow the court-document format: the full case name appears in the sentence of the text itself, italicized or underlined, and the footnote-style citation records volume, reporter and page. Courts' local rules override the Bluebook where they differ — check the filing court's rules before you format anything."
+        }
+      ]
+    },
+    {
+      "id": "differences",
+      "title": "How Bluebook differs from APA 7 and MLA 9",
+      "body": "The same source, cited under each manual, comes out shaped differently in five ways:",
+      "items": [
+        {
+          "title": "Footnotes instead of a reference list",
+          "body": "APA and MLA gather citations in a reference list or works-cited page and point at them from the text with a parenthetical. Bluebook puts the whole citation in a footnote at the bottom of the page — there is no closing reference list."
+        },
+        {
+          "title": "Abbreviation is required, not discouraged",
+          "body": "APA spells out journal titles; MLA writes them out in full. Bluebook abbreviates nearly everything by table: Harvard Law Review is Harv. L. Rev., the Southern Reporter is So. 3d. Writing a journal name out in full is an error, not a courtesy."
+        },
+        {
+          "title": "Dates and courts move to the end",
+          "body": "APA leads with the year because author-date is its retrieval logic. Bluebook ends with a parenthetical holding the deciding court (except the U.S. Supreme Court) and the year, because what a legal reader needs first is where the decision is reported."
+        },
+        {
+          "title": "Signals and short forms exist in Bluebook alone",
+          "body": "Citations may open with a signal — see, cf., accord — that tells the reader how the source supports the sentence, and later references collapse to id. or supra. APA and MLA have no equivalent machinery."
+        },
+        {
+          "title": "The case name is the subject of the sentence",
+          "body": "In legal prose you write 'In Brown v. Board of Education, the Court held...' with the case name woven into the sentence. APA and MLA never cite that way — their in-text forms are (Author, year) or (Author page), named after people, not cases."
+        }
+      ]
+    },
+    {
+      "id": "generator",
+      "title": "What a generator can and cannot do here",
+      "body": "Be careful with tool promises in this niche: most free citation generators — including [the one on this site's homepage](/) — produce APA 7, MLA 9 and Chicago, not Bluebook. Bluebook's abbreviation tables and its two separate formats make reliable automatic output genuinely hard, which is why law reviews still expect students to hand-check every footnote against the templates above. The honest workflow is the one journal cite-checkers already use: draft the citation from a template, then verify the reporter volume, first page, pin cite and year against the source itself."
+    },
+    {
+      "id": "next-step",
+      "title": "Non-legal sources still have a fast path",
+      "body": "A law assignment usually mixes legal sources with ordinary ones — a journal article on sentencing statistics, a government report, a website. Bluebook or not, those still need APA or MLA formatting, and that is the fast part: paste the URL, DOI or ISBN into [the homepage generator](/), check the fields it fills (each one is marked as found or assumed), edit what disagrees, and copy the finished citation free, with no signup. For the general rules behind those formats, start with [How to Cite Sources](/how-to-cite/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I italicize case names in Bluebook citations?",
+      "answer": "Yes, in academic (law-review) writing the case name is italicized in the footnote. In text, ordinary prose usually sets the case name in plain type under the academic format, while court documents italicize or underline it in the text as well."
+    },
+    {
+      "question": "Why is there no court name in Brown v. Board of Education, 347 U.S. 483 (1954)?",
+      "answer": "Because the parenthetical names the deciding court only when it is not the U.S. Supreme Court — decisions from that court carry just the year. A Second Circuit decision needs the abbreviation: e.g., a citation ending (2d Cir. 2019)."
+    },
+    {
+      "question": "What is a pin cite and do I always need one?",
+      "answer": "A pin cite is the specific page of the decision your sentence relies on: 347 U.S. 483, 495 points the reader to page 495. In academic writing it is expected whenever you rely on a particular holding or quotation — a bare first page suggests you are citing the whole decision."
+    },
+    {
+      "question": "Can I use APA or MLA for legal sources in a law class?",
+      "answer": "Not for the legal sources themselves. Bluebook is the standard in American law schools and courts, and instructors expect cases and statutes cited in it. Non-legal sources in the same paper — reports, articles, websites — may still be cited in APA or MLA if your instructor allows it; the two formats can coexist because Bluebook keeps its citations in footnotes."
+    }
+  ]
+}

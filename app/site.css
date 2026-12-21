@@ -1793,3 +1793,20 @@ li {
   line-height: 1.5;
 }
 
+
+/* Checkout retry notice — /pricing/ only, shown when the Worker sends the
+   visitor back with ?billing=… or ?portal=error (backend/pay.mjs). */
+.billing-retry {
+  box-sizing: border-box;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: var(--ss-radius, 6px);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.billing-retry a {
+  color: inherit;
+  font-weight: 600;
+}

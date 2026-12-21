@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Free Citation Generator – APA, MLA & Chicago | No Signup",
-      "description": "Paste a URL, DOI, ISBN or title and get a ready citation in APA 7, MLA 9 or Chicago. Free, no signup, and your reference list stays in your own browser.",
+      "title": "Free Citation Generator – APA 7th Edition, MLA & Chicago | Free Online",
+      "description": "Free online citation generator for APA 7th edition, MLA 9 and Chicago. Paste a URL, DOI, ISBN or title and get a ready citation, no signup — your reference list stays in your own browser.",
       "index": true,
       "canonical": "/",
       "navLabel": "Citation Generator",
@@ -215,7 +215,7 @@
       "index": true,
       "navLabel": "Cite a Thesis",
       "lastModified": "2026-12-19",
-    "canonical": "/how-to-cite/thesis/"
+      "canonical": "/how-to-cite/thesis/"
     },
     {
       "path": "/how-to-cite/",
@@ -260,6 +260,17 @@
       "navLabel": "APA access date",
       "lastModified": "2026-12-15",
       "canonical": "/how-to-cite/apa-access-date/"
+    },
+    {
+      "path": "/how-to-cite/bluebook/",
+      "contentKey": "how-to-cite-bluebook",
+      "role": "guide",
+      "title": "Bluebook Citation Format: Templates, Examples & How It Differs from APA and MLA",
+      "description": "The Bluebook citation format explained for law students: case, statute, article and website templates, law-school examples, and how Bluebook differs from APA and MLA.",
+      "index": true,
+      "navLabel": "Bluebook format",
+      "lastModified": "2026-12-18",
+      "canonical": "/how-to-cite/bluebook/"
     },
     {
       "path": "/about/",
@@ -1154,9 +1165,9 @@
       "Keep a reference list in the visitor's browser storage and export it without an account as plain text, BibTeX, CSL JSON or a clipboard copy."
     ],
     "requiresAuth": false,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1293,6 +1304,10 @@
         {
           "label": "APA access date",
           "href": "/how-to-cite/apa-access-date/"
+        },
+        {
+          "label": "Bluebook format",
+          "href": "/how-to-cite/bluebook/"
         }
       ]
     },
