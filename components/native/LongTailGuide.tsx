@@ -203,7 +203,11 @@ export default function LongTailGuide({
               {(content.faq ?? []).map((item) => (
                 <div className="faq-item" key={item.question}>
                   <h3>{item.question}</h3>
-                  <p>{renderCopy(item.answer)}</p>
+                  {/* The same block renderer as section bodies: an answer that
+                      carries a second paragraph, a bullet list or a copy table
+                      renders as those blocks; a one-paragraph answer renders
+                      exactly the one <p> it always did. */}
+                  <div className="faq-answer">{renderCopyBlocks(item.answer)}</div>
                 </div>
               ))}
             </div>
