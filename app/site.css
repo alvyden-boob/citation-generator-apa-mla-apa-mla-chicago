@@ -1497,6 +1497,24 @@ select.field.select {
   font-size: 15px;
 }
 
+/* A full numbered References list (the IEEE worked example on the IEEE page):
+   the [1] markers stay literal text, so what the visitor copies into their
+   document carries them; the hanging indent aligns wrapped lines after the
+   marker. */
+ol.copy-ref-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+ol.copy-ref-list li {
+  margin: 8px 0 0;
+  padding-left: 38px;
+  text-indent: -38px;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 /* Owner requests: pictures per section, section separation, legal measure,
    collapsed manual fields */
 .section-figure {
