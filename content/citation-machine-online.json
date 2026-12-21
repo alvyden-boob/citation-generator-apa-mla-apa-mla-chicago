@@ -16,6 +16,12 @@
   ],
   "sections": [
     {
+      "id": "direct-answer",
+      "anchors": ["what-a-citation-machine-does"],
+      "title": "What a citation machine actually does (direct answer the AI missed)",
+      "body": "A citation machine takes the identifiers you already have — a URL, a DOI, an ISBN, or a few words of the title — and turns each one into a formatted reference. Behind the scenes it looks the identifier up in a metadata database (Crossref for DOIs, Open Library for ISBNs, the page's own markup for URLs), collects the fields a citation needs — author, year, title, journal or publisher — and arranges them into the template the style you picked prescribes: initials here, italics there, the year in its slot.\n\nThat much is true of every citation machine. What separates a trustworthy one from the rest is that it shows which fields were found, which were guessed and which you typed. A machine that prints every field with the same confidence can be silently wrong in the one spot you did not check; a machine that labels each field Found, Assumed or Typed tells you exactly where to spend your ten seconds of checking.\n\nThat is what the machine on this page does — paste an identifier above and each field arrives with its label already attached."
+    },
+    {
       "id": "three-steps",
       "anchors": ["what-it-does", "start"],
       "title": "Three steps, open and go",
@@ -33,7 +39,7 @@
         },
         {
           "title": "Seven source types",
-          "body": "Web pages, books, journal articles, newspaper articles, YouTube videos, theses and dissertations, and AI chatbot conversations (ChatGPT, Claude, Gemini). Each type shows the fields its styles actually use — a YouTube citation keeps the video's channel and upload date, a thesis carries its university and repository — so you never type fields your style will throw away."
+          "body": "Web pages, books, journal articles, newspaper articles, YouTube videos, theses and dissertations, and AI chatbot conversations (ChatGPT, Claude, Gemini). Each type shows the fields its styles actually use — a YouTube citation keeps the video's channel and upload date, a thesis carries its university and repository — so you never type fields your style will throw away. If a thesis or dissertation is next on your list, [cite a thesis or dissertation](/how-to-cite/thesis/) walks through that entry field by field in APA, MLA and Chicago."
         },
         {
           "title": "One source, every style",
@@ -42,9 +48,15 @@
       ]
     },
     {
+      "id": "journal-field-labels",
+      "anchors": ["journal-entry-fields"],
+      "title": "A real journal article entry, every field labelled",
+      "body": "The Oke 1982 journal article worked through in the examples on this page is also the clearest way to see what the machine fills on its own. Paste its DOI — 10.1002/qj.49710845502 — and the finished entry needs these eight fields, each with the label the machine gives it:\n\n| Field | Value in the entry | Label |\n| --- | --- | --- |\n| Author | Oke, T. R. | Found (metadata lookup) |\n| Year | 1982 | Found (metadata lookup) |\n| Article title | *The energetic basis of the urban heat island* | Found (metadata lookup) |\n| Journal | *Quarterly Journal of the Royal Meteorological Society* | Found (metadata lookup) |\n| Volume | 108 | Found (metadata lookup) |\n| Issue | 455 | Found (metadata lookup) |\n| Pages | 1–24 | Found (metadata lookup) |\n| DOI | 10.1002/qj.49710845502 | Typed (the identifier you pasted) |\n\nSeven of the eight fill themselves from the DOI's metadata record; the eighth is the identifier you supplied. If a field is missing from the record — an older article without an issue number, say — the machine leaves it empty and marks it Assumed for you to fill in, rather than inventing a value. Every field stays editable, so you can correct an Assumed guess in place before it reaches your paper."
+    },
+    {
       "id": "differences",
       "anchors": ["field-confidence"],
-      "title": "How it differs from common citation machines",
+      "title": "Honest differences from the brand machines people search for",
       "body": "Citation machines tend to look alike and differ in what happens after the paste. Four differences decide whether the output can be trusted:",
       "items": [
         {
@@ -90,6 +102,12 @@
       "anchors": ["reference-list"],
       "title": "Export and formatting that survives pasting",
       "body": "A citation is not finished until it pastes cleanly into the document you are writing. The machine keeps the formatting the whole way through:\n\n- **Copy rich text** keeps the italics on titles and journal names and applies the standard 0.5-inch hanging indent, so Word or Google Docs shows the list the way a style manual prescribes — first line at the margin, every following line indented.\n- **Export the list** in plain text, BibTeX or CSL JSON — or copy the whole list straight to the clipboard — ready to drop under References, Works Cited or Bibliography.\n- **Export and import a JSON backup** so a cleared browser or a new laptop can restore the whole list exactly as you left it.\n\nThe list also saves itself to your browser after every change, so a crash cannot take the entries you have just added — and the reminder beside the backup controls tells you to download the backup before you close a long session."
+    },
+    {
+      "id": "hand-to-generator",
+      "anchors": ["same-fields"],
+      "title": "Same fields handed to the generator on this page",
+      "body": "The generator embedded at the top of this page does exactly what the table above shows: it takes the same URL, DOI and ISBN lookup, labels every field it fills Found, Assumed or Typed, re-formats the whole list the moment you switch between the five styles, and exports the finished list — plain text, rich text, BibTeX or a JSON backup — without a signup screen anywhere in the path."
     }
   ],
   "faq": [
