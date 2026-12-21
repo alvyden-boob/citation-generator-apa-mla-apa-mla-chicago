@@ -66,6 +66,19 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Small-print spec line under a plan card's features (pricing Pro card). */
+  spec?: string;
+  /** Free-vs-Pro comparison rows rendered as a table (pricing page). */
+  compare?: { row: string; free: string; pro: string }[];
+};
+
+export type PageFreePlan = {
+  name: string;
+  amount: string;
+  period: string;
+  terms?: string;
+  features?: { title: string; body: string }[];
+  cta?: { label: string; href: string };
 };
 
 export type PageContent = {
@@ -78,6 +91,8 @@ export type PageContent = {
   h1: string;
   heroText: string;
   ctas: PageCta[];
+  /** The free plan card on the pricing page (content/pricing.json). */
+  freePlan?: PageFreePlan;
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
   schema?: Record<string, unknown>;

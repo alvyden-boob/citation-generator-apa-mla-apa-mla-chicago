@@ -4,15 +4,44 @@
   "h1": "Pricing",
   "lastModified": "2026-12-16",
   "heroText": "The citation generator, the reference list and every export are free and stay free: they run in your browser, and nothing that works there is behind a paywall. Pro is a supporter plan for readers who want to fund what gets built next.",
+  "freePlan": {
+    "name": "Free",
+    "amount": "$0",
+    "period": "free forever",
+    "terms": "No account, no quota, no usage counters — everything runs in your browser.",
+    "features": [
+      {
+        "title": "Every style and source type",
+        "body": "APA 7, MLA 9, Chicago and the rest, from a link, DOI, ISBN or a few title words."
+      },
+      {
+        "title": "The reference list, saved as you work",
+        "body": "JSON backup and re-import, and every export format, free."
+      },
+      {
+        "title": "Plain-text and rich-text copying",
+        "body": "Italics and the hanging indent survive the trip into your document."
+      }
+    ],
+    "cta": {
+      "label": "Use the generator",
+      "href": "/#tool"
+    }
+  },
   "sections": [
     {
       "id": "plan",
       "title": "Pro — the supporter plan",
-      "body": "Pro adds the one capability free users cannot do today: Bulk DOI/ISBN processing — up to 50 sources per run. Paste the list on the tool page and every citation is generated in one run, with the same found-vs-assumed field labels as the single generator. If Pro is not for you, the refund policy section below spells out how to get your money back.",
+      "body": "Pro adds the one capability free users cannot do today: bulk processing. Paste a whole list of DOIs or ISBNs on the tool page and every citation comes back in one run, with the same found-vs-assumed field labels as the single generator — no pasting sources one at a time while you wait on your own device. If Pro is not for you, the refund policy section below spells out how to get your money back.",
+      "spec": "Bulk DOI/ISBN processing — up to 50 sources per run. One DOI or ISBN per line; export as plain text or rich text with a hanging indent.",
       "items": [
         {
-          "title": "Bulk DOI/ISBN processing — up to 50 sources per run",
-          "body": "Paste a list of DOIs or ISBNs, one per line, and generate every citation in a single run, then export as plain text or rich text with a hanging indent. Sign in with Google to use it."
+          "title": "Cite a whole reading list in one run",
+          "body": "Stop pasting sources one at a time: hand over your DOIs and ISBNs and every citation is generated for you, so you are not left waiting on your own device."
+        },
+        {
+          "title": "The same clean result as the generator",
+          "body": "Every bulk entry carries the same found-vs-assumed field labels, so you can see which fields came from the real source record."
         },
         {
           "title": "One price, billed monthly",
@@ -35,14 +64,41 @@
     {
       "id": "refund-policy",
       "title": "Refund policy",
-      "body": "If Pro is not for you, write to us through the contact form within 7 days of buying Pro and the refund goes back to your original payment method. Buying Pro: use the button above and finish checkout on our payment provider's hosted page — no account on this site is needed; Your first month is charged at purchase and the plan renews monthly until you cancel.",
+      "body": "If Pro is not for you, write to us through the contact form within 7 days of buying Pro and the refund goes back to your original payment method. Buying Pro: use the button above and finish checkout on our payment provider's hosted page. No account on this site is needed. Your first month is charged at purchase and the plan renews monthly until you cancel.",
       "items": []
     },
     {
       "id": "free-vs-pro",
       "title": "Free vs Pro",
       "body": "The free site already includes every citation style, every source type, the reference list with JSON backup and export, and rich-text copying. Pro adds no limits to any of that. The one exception is bulk processing: pasting a list of DOIs or ISBNs and citing them all in one run is Pro, and signing in with your purchase email unlocks it.",
-      "items": []
+      "items": [],
+      "compare": [
+        {
+          "row": "All five citation styles and every source type",
+          "free": "Included",
+          "pro": "Included"
+        },
+        {
+          "row": "Reference list with JSON backup and export",
+          "free": "Included",
+          "pro": "Included"
+        },
+        {
+          "row": "Rich-text copying (italics, hanging indent)",
+          "free": "Included",
+          "pro": "Included"
+        },
+        {
+          "row": "Bulk DOI/ISBN processing — up to 50 sources per run",
+          "free": "—",
+          "pro": "Included"
+        },
+        {
+          "row": "Price",
+          "free": "$0",
+          "pro": "$4.99 per month"
+        }
+      ]
     }
   ],
   "faq": [
@@ -56,7 +112,7 @@
     },
     {
       "question": "What if I cancel or was charged in error?",
-      "answer": "Yes. A charge taken in error is refunded in full through the contact form, returned to the original payment method — and every purchase carries the refund guarantee above."
+      "answer": "A charge taken in error is refunded in full through the contact form, returned to the original payment method — and every purchase carries the refund guarantee above."
     },
     {
       "question": "How do I cancel?",

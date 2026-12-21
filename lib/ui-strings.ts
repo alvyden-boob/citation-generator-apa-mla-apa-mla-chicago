@@ -25,7 +25,7 @@ const primary = {
   // Citation lookup — inputs
   instrumentLabel: "Citation generator",
   queryLabel: "The source to cite",
-  queryPlaceholder: "https://…, 10.1000/xyz, 9780140328721, or a few title words",
+  queryPlaceholder: "Paste a link, DOI, ISBN or title words",
   styleLabel: "Style",
   styleApa: "APA 7",
   styleMla: "MLA 9",

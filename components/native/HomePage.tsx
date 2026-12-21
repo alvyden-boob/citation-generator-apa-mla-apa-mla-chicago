@@ -1,6 +1,7 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy, renderCopyBlocks } from "../site/Prose";
 import { CitationWorkbench } from "./CitationWorkbench";
+import AccountAccess from "../site/AccountAccess";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
@@ -61,6 +62,11 @@ export default function HomePage({
                 </a>
               ) : null}
             </div>
+            {/* Post-launch finding: a visible, working sign-in (and, for
+                guests who bought without an account, restore-purchase) lives
+                here on the tool page. It never gates the free tools — it is
+                one strip below the free calls to action. */}
+            <AccountAccess returnPath={route.path} />
             {/* Owner request orq_rltrtfc1ps: the hero states the site's
                 source-transparency promise in one line and three small
                 provenance badges (Found / Assumed / Typed) — read below the
