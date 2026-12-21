@@ -81,6 +81,17 @@ export function renderCopyBlocks(text: string): ReactNode {
           </table>
         </div>,
       );
+    } else if (lines.every((line) => /^\[\d+\]\s/.test(line.trim()))) {
+      // A full numbered References list (the IEEE worked example). The [1]
+      // markers stay literal text, so what the visitor copies carries them;
+      // ol.copy-ref-list in site.css gives the entries a hanging indent.
+      out.push(
+        <ol key={`reflist-${bi}`} className="copy-ref-list">
+          {lines.map((line, li) => (
+            <li key={li}>{renderCopy(line.trim())}</li>
+          ))}
+        </ol>
+      );
     } else if (lines.every((line) => line.startsWith("- "))) {
       out.push(
         <ul key={`ul-${bi}`}>
