@@ -22,7 +22,7 @@
         },
         {
           "title": "It has two formats, not one",
-          "body": "Law reviews and other academic writing use one format (the Bluebook's 'B' rules); documents filed in court use another (the 'B10' rules), with full case names in the text, italics or underlining, and some abbreviations spelled out. This guide uses the academic format, which is the one law students use for memos and journal work."
+          "body": "Law reviews and other academic writing follow the Bluebook's white pages — the full numbered rules of the main body. Documents filed in court follow the Bluepages (the 'B' rules at the front of the book), the condensed practitioner format, with full case names in the text, italics or underlining, and some abbreviations spelled out. This guide uses the academic format, which is the one law reviews, seminars and most course assignments follow."
         }
       ]
     },
@@ -60,11 +60,11 @@
         },
         {
           "title": "A legal-writing memorandum",
-          "body": "A memo for your legal writing course cites controlling authority first: the highest court of your jurisdiction before a federal circuit court on the same point. Each cited case gets its own footnote with a pin cite, and a string cite — several cases in one footnote — runs from the most to the least controlling, separated by semicolons."
+          "body": "A memo for your legal writing course cites controlling authority first: the highest court of your jurisdiction before a federal circuit court on the same point. Each cited case gets its own footnote with a pin cite, and a string cite — several cases in one footnote — runs from the most to the least controlling, separated by semicolons.\n\nA footnote on qualified immunity in a federal memo, for example, opens with the Supreme Court and works down: Harlow v. Fitzgerald, 457 U.S. 800, 818 (1982); Hope v. Pelzer, 536 U.S. 730, 739 (2002); then the circuit and district decisions of your jurisdiction, the nearest match first."
         },
         {
           "title": "A moot court brief",
-          "body": "Briefs follow the court-document format: the full case name appears in the sentence of the text itself, italicized or underlined, and the footnote-style citation records volume, reporter and page. Courts' local rules override the Bluebook where they differ — check the filing court's rules before you format anything."
+          "body": "Briefs follow the court-document format: the full case name appears in the sentence of the text itself, italicized or underlined, and the footnote-style citation records volume, reporter and page. Courts' local rules override the Bluebook where they differ — check the filing court's rules before you format anything.\n\nIn the brief's text you write 'In Hope v. Pelzer, the Court held that officers are on notice when existing precedent gives them fair warning that their conduct is unlawful' — the full case name set in italics or underlined inside the sentence, with the citation to 536 U.S. 730 in the accompanying footnote."
         }
       ]
     },
