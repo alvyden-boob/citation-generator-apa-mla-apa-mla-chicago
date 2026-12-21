@@ -283,6 +283,14 @@ export async function handlePayApi(request, env, url) {
       if (browserWants(request)) return payRedirect(new URL("/pricing/?billing=unknown-plan", url.origin).toString());
       return payJson({ ok: false, error: "unknown_plan" }, 404);
     }
+    // This site sells exactly one term: USD 4.99 per month. An explicit
+    // interval that is not monthly is refused, never silently charged as
+    // monthly (offline-checkout.json: wrong_interval).
+    const interval = (url.searchParams.get("period") || url.searchParams.get("interval") || "monthly").toLowerCase();
+    if (!["monthly", "month", "m", "1m"].includes(interval)) {
+      if (browserWants(request)) return payRedirect(new URL("/pricing/?billing=unknown-plan", url.origin).toString());
+      return payJson({ ok: false, error: "wrong_interval" }, 400);
+    }
     if (!config.keysBound) {
       if (browserWants(request)) return payRedirect(new URL("/pricing/?billing=unavailable", url.origin).toString());
       return payJson({ ok: false, error: "keys_unbound" }, 503);
