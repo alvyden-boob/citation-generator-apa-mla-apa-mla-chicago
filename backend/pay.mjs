@@ -365,16 +365,19 @@ export async function handlePayApi(request, env, url) {
   }
 
   if (pathname === "/api/pay/plan") {
-    const sessionId = url.searchParams.get("session_id");
+    // A cookie-free visitor gets only the free plan and the public limits:
+    // buyer identity and any private grant (a paid row, an order id) are read
+    // solely from this device's buyer cookie. A session_id in the query alone
+    // proves nothing and is honoured only when the cookie matches that order.
+    const identity = buyerIdentityOf(request, url);
+    const sessionId = identity ? url.searchParams.get("session_id") : null;
     let row = null;
-    if (env.DB) {
+    if (env.DB && identity) {
       if (sessionId) {
         row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE order_id = ?1").bind(String(sessionId).slice(0, 128)).first();
+        if (row && row.buyer_identity !== identity) row = null;
       } else {
-        const identity = buyerIdentityOf(request, url);
-        if (identity) {
-          row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE buyer_identity = ?1 AND status = 'active'").bind(identity).first();
-        }
+        row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE buyer_identity = ?1 AND status = 'active'").bind(identity).first();
       }
     }
     const paid = Boolean(row && row.status === "active");
@@ -386,7 +389,7 @@ export async function handlePayApi(request, env, url) {
       plans: { free: { limits: freeLimits }, pro: { limits: proLimits } },
       limits: paid ? proLimits : freeLimits,
       used: { generations: null, exports: null },
-      session_id: sessionId || (row ? row.order_id : null),
+      session_id: row ? row.order_id : null,
     });
   }
 
