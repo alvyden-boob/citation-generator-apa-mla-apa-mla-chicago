@@ -190,6 +190,68 @@ summary:focus-visible {
   margin-left: auto;
 }
 
+/* ---------- header account slot (Google sign-in / account) ---------- */
+
+.header-account {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.header-login {
+  min-height: 40px;
+  padding: 8px 16px;
+}
+
+.account-email {
+  color: var(--ink-mute);
+  font-size: 14px;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pro-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.account-signout {
+  color: var(--ink-mute);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.account-signout:hover {
+  color: var(--accent);
+}
+
+.menu-account {
+  margin-top: 12px;
+}
+
+.menu-account .header-account {
+  padding: 4px 0;
+}
+
+.restore-block {
+  margin: 14px 0 0;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.restore-note {
+  margin: 0;
+}
+
 /* ---------- buttons (recipe owns .btn-primary fill and states) ---------- */
 
 a.btn-primary,
@@ -1071,6 +1133,7 @@ select.field.select {
 }
 @media (max-width: 880px) {
   .site-nav, .header-action { display: none; }
+  .header-row .header-account { display: none; }
   .menu-btn {
     display: inline-flex; align-items: center; gap: 8px; margin-left: auto;
     min-height: 44px; padding: 8px 14px; border: 1px solid var(--edge-strong);
@@ -1158,7 +1221,8 @@ select.field.select {
 .field.select { padding-right: 30px; text-overflow: ellipsis; }
 @media (max-width: 880px) {
   .site-header .site-nav,
-  .site-header .header-action { display: none; }
+  .site-header .header-action,
+  .site-header .header-row .header-account { display: none; }
 }
 
 /* turn-6d: balanced bottom row; the start button hugs the selects;

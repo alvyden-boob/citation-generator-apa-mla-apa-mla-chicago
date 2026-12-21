@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 import { PageViewTracker } from "./PageViewTracker";
+import AccountArea from "./AccountArea";
 
 type NavLink = { label: string; href: string };
 
@@ -87,6 +88,7 @@ export function SiteHeader({
         <a className="btn-outline header-action" href="/#tool">
           {t.headerAction}
         </a>
+        <AccountArea />
         <button
           type="button"
           className="menu-btn"
@@ -136,6 +138,9 @@ export function SiteHeader({
               </li>
             ))}
           </ul>
+          <div className="menu-account">
+            <AccountArea />
+          </div>
           <a className="btn-primary menu-action" href="/#tool" onClick={() => setMenuOpen(false)}>
             {t.headerAction}
           </a>

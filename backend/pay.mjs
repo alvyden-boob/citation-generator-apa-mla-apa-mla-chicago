@@ -13,8 +13,9 @@
 // /api/pay/plan therefore reports the entitlements Pro actually adds, so
 // no paid entitlement is ever hidden from the plan table.
 import { WaffoPancake } from "@waffo/pancake-ts";
+import { readSession } from "./auth.mjs";
 
-const TIERS = {
+export const TIERS = {
   pro: { tier: "pro", amountUsd: 4.99, currency: "USD" },
 };
 
@@ -30,6 +31,12 @@ const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 function payJson(data, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: PAY_HEADERS });
+}
+
+function payJsonWithCookies(data, cookies, status = 200) {
+  const headers = new Headers(PAY_HEADERS);
+  for (const cookie of cookies) headers.append("set-cookie", cookie);
+  return new Response(JSON.stringify(data), { status, headers });
 }
 
 function payRedirect(location, cookies = []) {
@@ -102,9 +109,23 @@ function clientFor(env) {
 // productId comes from the Waffo product this environment's store carries;
 // the setup script records the ids in wrangler.toml vars (WAFFO_PRODUCT_PRO),
 // so the Worker never guesses one.
-function productIdFor(env, tier) {
+export function productIdFor(env, tier) {
   if (tier === "pro") return env.WAFFO_PRODUCT_PRO || null;
   return null;
+}
+
+// The plan→product mapping the checkout route runs, kept pure so the offline
+// harness (tests/offline-checkout.mjs) can assert it with no network and no
+// provider client. This contract is monthly only: an unknown plan, a period
+// other than monthly, and a tier without a price are all rejected here.
+export function resolveCheckoutTier(params) {
+  const tierId = (params.get("plan") || "pro").toLowerCase();
+  const tier = TIERS[tierId];
+  if (!tier) return { error: "unknown_plan", status: 404, tierId };
+  const period = (params.get("period") || params.get("interval") || "monthly").toLowerCase();
+  if (period !== "monthly") return { error: "wrong_interval", status: 404, tierId };
+  if (!(Number.isFinite(tier.amountUsd) && tier.amountUsd > 0)) return { error: "missing_price", status: 503, tierId };
+  return { tier, tierId };
 }
 
 async function recordSiteEvent(env, name, path, props, sid) {
@@ -277,12 +298,13 @@ export async function handlePayApi(request, env, url) {
   }
 
   if (pathname === "/api/pay/checkout") {
-    const tierId = url.searchParams.get("plan") || "pro";
-    const tier = TIERS[tierId];
-    if (!tier) {
+    const resolved = resolveCheckoutTier(url.searchParams);
+    if (resolved.error) {
       if (browserWants(request)) return payRedirect(new URL("/pricing/?billing=unknown-plan", url.origin).toString());
-      return payJson({ ok: false, error: "unknown_plan" }, 404);
+      return payJson({ ok: false, error: resolved.error }, resolved.status);
     }
+    const tier = resolved.tier;
+    const tierId = resolved.tierId;
     if (!config.keysBound) {
       if (browserWants(request)) return payRedirect(new URL("/pricing/?billing=unavailable", url.origin).toString());
       return payJson({ ok: false, error: "keys_unbound" }, 503);
@@ -359,6 +381,7 @@ export async function handlePayApi(request, env, url) {
   if (pathname === "/api/pay/plan") {
     const sessionId = url.searchParams.get("session_id");
     let row = null;
+    let matchedByEmail = false;
     if (env.DB) {
       if (sessionId) {
         row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE order_id = ?1").bind(String(sessionId).slice(0, 128)).first();
@@ -367,23 +390,57 @@ export async function handlePayApi(request, env, url) {
         if (identity) {
           row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE buyer_identity = ?1 AND status = 'active'").bind(identity).first();
         }
+        if (!row) {
+          // Restore a guest purchase on another device: a verified Google
+          // session email is matched server-side against the purchase
+          // record's buyer_email. Nothing is granted from a return URL or a
+          // query parameter — the entitlement comes only from this database
+          // match. When it matches, the buyer identity cookie is bound to the
+          // purchase's own identity so the portal works on this device too.
+          const session = await readSession(request, env);
+          if (session?.email) {
+            row = await env.DB
+              .prepare("SELECT * FROM shipsite_purchases WHERE lower(buyer_email) = ?1 AND status = 'active' LIMIT 1")
+              .bind(session.email.toLowerCase())
+              .first();
+            matchedByEmail = Boolean(row);
+          }
+        }
       }
     }
     const paid = Boolean(row && row.status === "active");
     const freeLimits = { styles: 5, priority_support: false, early_previews: false };
     const proLimits = { styles: 5, priority_support: true, early_previews: true };
-    return payJson({
-      paid,
-      plan: paid ? row.tier : null,
-      plans: { free: { limits: freeLimits }, pro: { limits: proLimits } },
-      limits: paid ? proLimits : freeLimits,
-      used: { generations: null, exports: null },
-      session_id: sessionId || (row ? row.order_id : null),
-    });
+    const extraCookies =
+      matchedByEmail && row?.buyer_identity ? [buyerCookie(url, row.buyer_identity)] : [];
+    return payJsonWithCookies(
+      {
+        paid,
+        plan: paid ? row.tier : null,
+        plans: { free: { limits: freeLimits }, pro: { limits: proLimits } },
+        limits: paid ? proLimits : freeLimits,
+        used: { generations: null, exports: null },
+        session_id: sessionId || (row ? row.order_id : null),
+      },
+      extraCookies
+    );
   }
 
   if (pathname === "/api/pay/portal") {
-    const identity = buyerIdentityOf(request, url);
+    let identity = buyerIdentityOf(request, url);
+    if (!identity && env.DB) {
+      // A signed-in visitor whose purchase is matched by email (the restore
+      // path) can still reach the billing portal: use the email-matched
+      // purchase's own buyer identity.
+      const session = await readSession(request, env);
+      if (session?.email) {
+        const row = await env.DB
+          .prepare("SELECT buyer_identity FROM shipsite_purchases WHERE lower(buyer_email) = ?1 AND status = 'active' LIMIT 1")
+          .bind(session.email.toLowerCase())
+          .first();
+        identity = row?.buyer_identity || null;
+      }
+    }
     if (!config.keysBound) {
       if (browserWants(request)) return payRedirect(new URL("/pricing/?billing=unavailable", url.origin).toString());
       return payJson({ ok: false, error: "keys_unbound" }, 503);

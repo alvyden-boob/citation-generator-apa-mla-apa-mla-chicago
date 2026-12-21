@@ -81,7 +81,7 @@ function safeReturn(value) {
   return path.slice(0, 300);
 }
 
-async function readSession(request, env) {
+export async function readSession(request, env) {
   const token = cookieValue(request, SESSION_COOKIE);
   if (!token) return null;
   const dot = token.lastIndexOf(".");
@@ -119,7 +119,7 @@ async function createSessionCookie(env, email) {
 
 // Pro recognition: the signed-in email must match the buyer_email the payment
 // webhook recorded on an active purchase.
-async function proByEmail(env, email) {
+export async function proByEmail(env, email) {
   if (!env.DB || !email) return false;
   try {
     const row = await env.DB
@@ -218,10 +218,13 @@ async function googleCallback(request, env, url) {
 }
 
 async function authSession(request, env) {
+  // The pages ask this before showing any sign-in control: the Google login
+  // and restore actions render only when the Worker has the OAuth keys.
+  const googleConfigured = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
   const session = await readSession(request, env);
-  if (!session) return authJson({ signedIn: false, isPro: false });
+  if (!session) return authJson({ signedIn: false, isPro: false, googleConfigured });
   const isPro = await proByEmail(env, session.email);
-  return authJson({ signedIn: true, email: session.email, isPro });
+  return authJson({ signedIn: true, email: session.email, isPro, googleConfigured });
 }
 
 function signOut() {
