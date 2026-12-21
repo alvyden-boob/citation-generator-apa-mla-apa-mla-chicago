@@ -3,6 +3,7 @@
   "description": "Free online citation generator for APA 7th edition, MLA 9 and Chicago. Paste a URL, DOI, ISBN or title and get a ready citation, no signup — your reference list stays in your own browser.",
   "h1": "Free Citation Generator for APA, MLA & Chicago",
   "heroText": "A free online APA 7th edition citation generator — and it does MLA 9 and Chicago too. Paste a link, DOI, ISBN or a few title words and get a finished citation; no account, and every field it fills is labelled.",
+  "toolHint": "Paste a URL, DOI or ISBN, choose APA 7, MLA 9 or Chicago, and check the Found, Assumed or Typed label on every field the lookup fills — then export your citation list.",
   "ctas": [
     {
       "label": "Generate a citation now",
@@ -16,6 +17,26 @@
     }
   ],
   "sections": [
+    {
+      "id": "free-answer",
+      "title": "Can you use an online citation generator for free? The direct answer",
+      "body": "Yes. This is a free online citation generator: every citation, every supported source type and all five styles cost nothing, with no signup and no usage cap. Paste a URL, DOI, ISBN or a few title words and the finished entry is built in your browser, source after source — nothing is metered and nothing is behind a paywall. It works as an online citation maker too, when you would rather fill the fields by hand: type what you have, pick the style, and the same labelled entry comes out."
+    },
+    {
+      "id": "no-signup",
+      "title": "No signup, no account, no list of your sources",
+      "body": "Looking for a citation generator online with no signup? There is no account to create and no email to hand over — paste your source and the citation appears. The tool keeps no list of your sources on any server, either: the identifier you paste is used only for public metadata lookups, and the reference list lives in your own browser's storage. That is why there is nothing to log into here, and nothing of yours to delete from our side."
+    },
+    {
+      "id": "who-example",
+      "title": "A real example: one WHO web page, field by field",
+      "body": "Paste the WHO's heat-and-health fact sheet into the generator and five fields fill in, each labelled with where its value came from:\n\n| Field | What fills in | Label |\n| --- | --- | --- |\n| Author | World Health Organization | Found — the page's publisher record |\n| Date | (2026, July 31) | Found — the date on the page |\n| Title | Heat and health | Found — the page's own title |\n| Site name | World Health Organization | Assumed — read from the address when the record omits it |\n| URL | https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health | Typed — it is what you pasted |\n\nCheck each label against the page itself, correct anything in the manual fields, and generate again. A wrong guess cannot slip through unnoticed, because every field says whether it was found, assumed or typed by you."
+    },
+    {
+      "id": "saved-export",
+      "title": "Where your results are saved and how to export them",
+      "body": "The citation list is saved in your own browser as you build it — nothing is stored on a server, and a closed tab does not lose the entries you have already made. When the list is ready, press 'Export the list' and take it away as plain text, BibTeX or CSL JSON: plain text pastes straight into your document, BibTeX drops into LaTeX editors such as Overleaf, and CSL JSON imports into reference managers such as Zotero. The export runs on your device too — the list never leaves it except when you copy it out."
+    },
     {
       "id": "generator",
       "title": "Cite a source",
@@ -89,6 +110,10 @@
     }
   ],
   "faq": [
+    {
+      "question": "Do I need an account to use this online citation generator?",
+      "answer": "No. The generator runs with no signup: no registration, no email address, no usage cap. Paste a source, get the citation, export the list — every step happens in your browser."
+    },
     {
       "question": "Is this citation generator really free?",
       "answer": "Yes. Every citation, every supported source type and all five styles are free, with no signup and no export cap. The generator runs in your browser; the only requests it makes are the public metadata lookups themselves."
