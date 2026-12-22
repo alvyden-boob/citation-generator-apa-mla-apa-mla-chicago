@@ -199,7 +199,7 @@
     },
     {
       "question": "Is a URL enough for a citation?",
-      "answer": "No. A URL is only the locator; a citation still needs an author, a title, the site or publication that holds the page, and a date. When a page hides one of those fields, our [citation generator](/) shows what it found and what is missing instead of inventing an entry."
+      "answer": "No. A URL is only the locator; a citation still needs an author, a title, the site or publication that holds the page, and a date. When a page hides one of those fields, our citation generator shows what it found and what is missing instead of inventing an entry."
     }
   ]
 }
