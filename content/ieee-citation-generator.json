@@ -56,7 +56,7 @@
     {
       "id": "in-text",
       "title": "IEEE in-text citations are numbers",
-      "body": "Instead of an author-date note, IEEE cites a source by its list number in square brackets — the easiest style to maintain while you draft, because the text never changes when you reorder references.\n\n- **Usually before the closing punctuation:** the result matched the model in [1].\n- **After an author you have named in the sentence:** Zhang et al. [2] measured the channel directly.\n- **Every entry the generator produces carries its number**, so what you paste into the text matches the list you paste at the end.",
+      "body": "Instead of an author-date note, IEEE cites a source by its list number in square brackets — the easiest style to maintain while you draft, because the text never changes when you reorder references.\n\n- **Usually before the closing punctuation:** the result matched the model in [1].\n- **After an author you have named in the sentence:** Kalman [2] derived the filter directly.\n- **Every entry the generator produces carries its number**, so what you paste into the text matches the list you paste at the end.",
       "items": [
         {
           "title": "One source, one number",
@@ -71,7 +71,7 @@
     {
       "id": "references-list",
       "title": "A complete IEEE References list: worked example",
-      "body": "A single citation is not the whole deliverable. A course paper, a lab report or a thesis hands in a full **References** section: every source the text cites, numbered [1], [2], [3] in the order each is first cited, each entry in the IEEE shape shown above. The list below is one complete example — a book, a journal article, a conference paper and a website — in the exact shape the generator prints and numbers; in a formatted document the container titles are set in italics.\n\n[1] W. K. Chen, *Linear Networks and Systems*, Belmont, CA, USA: Wadsworth, 1993.\n[2] S. Zhang, C. Zhu, J. K. O. Sin, and P. K. T. Mok, 'A novel ultrathin elevated channel low-temperature poly-Si TFT,' IEEE Electron Device Letters, vol. 20, no. 11, pp. 569-571, Nov. 1999.\n[3] K. He, X. Zhang, S. Ren, and J. Sun, 'Deep residual learning for image recognition,' in Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR), Las Vegas, NV, USA, 2016, pp. 770-778.\n[4] J. Branch, 'Snow Fall: The avalanche at Tunnel Creek,' The New York Times, 2012. [Online]. Available: https://www.nytimes.com/projects/2012/snow-fall/"
+      "body": "A single citation is not the whole deliverable. A course paper, a lab report or a thesis hands in a full **References** section: every source the text cites, numbered [1], [2], [3] in the order each is first cited, each entry in the IEEE shape shown above. The list below is one complete example — a book, a journal article, a conference paper and a website — in the exact shape the generator prints and numbers; in a formatted document the container titles are set in italics.\n\n[1] W. K. Chen, *Linear Networks and Systems*, Belmont, CA, USA: Wadsworth, 1993.\n[2] R. E. Kalman, 'New results in linear filtering and prediction theory,' Journal of Basic Engineering, vol. 83, no. 1, pp. 95-108, Mar. 1961.\n[3] K. He, X. Zhang, S. Ren, and J. Sun, 'Deep residual learning for image recognition,' in Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR), Las Vegas, NV, USA, 2016, pp. 770-778.\n[4] National Weather Service, 'Heat safety tips and resources,' National Weather Service. [Online]. Available: https://www.weather.gov/safety/heat"
     },
     {
       "id": "related",
