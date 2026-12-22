@@ -175,7 +175,7 @@
         },
         {
           "title": "By style",
-          "body": "If your course has fixed on one style, jump straight to the generator preset for it: the [APA citation generator](/?style=apa), the [MLA citation generator](/?style=mla), or the [Chicago citation generator](/?style=chicago). If you are writing in IEEE or Harvard style, the [IEEE citation generator](/ieee-citation-generator/) and the [Harvard citation generator](/harvard-citation-generator/) cover those formats. If your list is mostly books, the [book citation generator](/book-citation-generator/) is preset for ISBN and title lookups."
+          "body": "If your course has fixed on one style, the homepage generator linked above opens pre-set for it: its style picker carries an APA citation generator, an MLA citation generator and a Chicago citation generator preset, each loading that style's rules before you paste. If you are writing in IEEE or Harvard style, the [IEEE citation generator](/ieee-citation-generator/) and the [Harvard citation generator](/harvard-citation-generator/) cover those formats. If your list is mostly books, the [book citation generator](/book-citation-generator/) is preset for ISBN and title lookups."
         },
         {
           "title": "More source types",

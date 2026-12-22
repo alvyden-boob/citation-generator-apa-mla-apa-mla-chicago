@@ -68,6 +68,14 @@
         {
           "title": "MLA 9: the template and the database copy",
           "body": "The entry runs: **Surname, First Name. *Title of the thesis*, set in italics. Year. University, Degree.**\n\n**The year** sits between the title and the university — the slot writers most often shuffle.\n\n**A database copy** — when the copy you read came from a database such as ProQuest, the database is the container and closes the entry, as in this sample entry:\n\nReyes, Marisol. *Border Infrastructure and Rural Health*. 2018. University of Arizona, PhD dissertation. *ProQuest Dissertations & Theses Global*, [the ProQuest page's URL].\n\nIn text, MLA cites the surname and the page: (Reyes 112)."
+        },
+        {
+          "title": "MLA 9: the container variants a thesis can take",
+          "body": "MLA 9 reads a thesis differently depending on where the copy lives. **A published copy** — deposited in ProQuest or another database — takes its title in italics and names the database as the container that closes the entry, the shape the Reyes sample above shows. **An unpublished manuscript** has no container at all, so the title drops back into quotation marks, like an article's, and the entry simply ends after the university and degree — the shape the Samson example below shows. **No year on the title page?** MLA has no n.d. placeholder, so the year slot is left out and the entry runs straight from the title to the university and degree: the Okafor manuscript's facts rearranged into MLA's order."
+        },
+        {
+          "title": "An institution as the author: the group-name variant",
+          "body": "Occasionally the name on the title page is an institution or research body rather than one person — a group-authored dissertation or a thesis issued under a centre's name. Every style then puts that name in the author slot exactly as written and alphabetises the entry under its first significant word. The sample entry, in APA 7:\n\n**International Food Policy Research Institute. (2020). Irrigation reform and rural incomes in the Gangetic plain [Doctoral dissertation, Wageningen University].**\n\nIn text, APA 7 lets you shorten a long group name after introducing it: the first citation reads (International Food Policy Research Institute [IFPRI], 2020), and every citation after that runs (IFPRI, 2020). MLA 9 keeps the full name in the works cited entry — International Food Policy Research Institute. *Irrigation Reform and Rural Incomes in the Gangetic Plain*. 2020. Wageningen University, PhD dissertation. — and shortens only the in-text citation, to (IFPRI 47) once the abbreviation has been introduced. Chicago gives the institute the surname's position in the bibliography, rearranged in sentence order in the note, exactly as the Angeli bibliography and note above show."
         }
       ]
     },
@@ -108,6 +116,11 @@
           "body": "A DOI replaces every other ending: APA drops both the database name and the plain URL, and MLA and Chicago print the DOI as https://doi.org/ followed by the DOI itself. This sample entry shows the shape — the brackets stand where the thesis record's own DOI goes:\n\n| Style | Where the DOI ends the entry |\n| --- | --- |\n| APA 7 | after the bracketed description, replacing both the database name and the plain URL |\n| MLA 9 | after the degree line, printed as https://doi.org/ followed by the DOI itself |\n| Chicago | at the end of the note, printed as https://doi.org/ followed by the DOI itself |\n\n**APA 7**\n\nAdjei, K. O. (2021). Cocoa farmer adaptation to seasonal rainfall shifts [Doctoral dissertation, University of Ghana]. https://doi.org/[the thesis's DOI]\n\nIn text: (Adjei, 2021)\n\n**MLA 9**\n\nAdjei, Kwame O. *Cocoa Farmer Adaptation to Seasonal Rainfall Shifts*. 2021. University of Ghana, PhD dissertation. https://doi.org/[the thesis's DOI]\n\nIn text: (Adjei 30)\n\n**Chicago** — the note ends:\n\n1. Kwame O. Adjei, \"Cocoa Farmer Adaptation to Seasonal Rainfall Shifts,\" PhD diss., University of Ghana, 2021, https://doi.org/[the thesis's DOI]."
         }
       ]
+    },
+    {
+      "id": "in-text-citations",
+      "title": "In-text citations: how the thesis is named in the body of your paper",
+      "body": "The entry in the reference list is only half of it; the other half is the short form that names the thesis in the body of your paper. Each style shortens the same five fields differently.\n\n| Style | The in-text form | As worked above |\n| --- | --- | --- |\n| APA 7 | (Author, Year), with the page added after a direct quotation | (Shannon, 1937); quoted: (Shannon, 1937, p. 23) |\n| MLA 9 | (Author Page), with no comma between them | (Shannon 23) |\n| Chicago | a numbered note, shortened after its first appearance | the Shannon note's shortened form: surname, short title, page |\n\nThe variants worked above change the short form the same way they changed the entry. A thesis with no year keeps its placeholder in APA — (Okafor, n.d.) — while MLA never carries a date in text at all, so only the page number follows the surname. A thesis whose author is an institution carries that name into the parenthetical in APA, running (International Food Policy Research Institute [IFPRI], 2020) once and (IFPRI, 2020) after that, and MLA shortens it the same way beside the page number: (IFPRI 47). Chicago keeps both names in the note's first appearance and shortens the note to the surname and page thereafter, as the Shannon note above shows."
     },
     {
       "id": "what-changes",
@@ -189,6 +202,18 @@
     {
       "question": "How do I cite a thesis written in another language?",
       "answer": "Keep the title in the original language, and in APA follow it with an English translation in square brackets, then translate the bracketed degree description into English as well — for example, a Chinese-language thesis cited as: Title in Chinese [English translation] [Master's thesis, University, Country]. MLA and Chicago take the original title alone and add the translation only if it helps your reader."
+    },
+    {
+      "question": "Do I keep the ProQuest publication number in the citation?",
+      "answer": "Keep it where the style has a slot for it. APA 7 puts it in parentheses between the title and the degree brackets — the Angeli entry's (Publication No. 3544643) — because it is the handle the database indexes the thesis under, and Chicago keeps it in the note the same way. MLA 9 has no slot for it: the entry names the database as the container and stops there, so the number is left out unless your reader needs the exact record."
+    },
+    {
+      "question": "How do I cite a quotation I found inside someone else's thesis?",
+      "answer": "Cite only the source you actually read, and name the original inside the citation. APA 7's form is \"as cited in\": the sentence names the original author, the parenthetical reads (Smith, 1999, as cited in Samson, 2016), and the reference list carries only the Samson thesis. MLA 9 uses \"qtd. in\": (Smith 45, qtd. in Samson 22), again with only Samson in the works cited. Chicago does the same inside the note — the original author, then \"quoted in\", then the thesis. Tracking the original down yourself is always better when you can, because the quoting author's paraphrase may not preserve the original's wording or page."
+    },
+    {
+      "question": "Can I cite an undergraduate or honors thesis the same way?",
+      "answer": "Yes — the template is unchanged, and only the degree line names the lower degree. APA 7 writes it in the bracketed description, [Bachelor's thesis, Name of University] or [Undergraduate honors thesis]; MLA puts \"undergraduate thesis\" or \"honors thesis\" where \"MA thesis\" sits at the end of the entry; Chicago reads \"undergrad. thesis\" or \"honors thesis\" in the degree's place before the university. Author, year, title, university and the retrieval ending stay the same five fields this guide works through."
     }
   ]
 }
