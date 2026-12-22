@@ -1,5 +1,5 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { renderCopy } from "../site/Prose";
+import { renderCopy, renderCopyBlocks } from "../site/Prose";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
@@ -133,7 +133,11 @@ export default function CiteSourcesGuidePage({
               <section className="guide-section" id={section.id} key={section.id}>
                 <h2 className="section-h2">{section.title}</h2>
                 {section.body ? (
-                  <p className="section-body">{renderCopy(section.body)}</p>
+                  /* Bodies render through the shared block renderer, as the
+                     website guide's do: a body carrying a paragraph and a
+                     pipe table renders as those blocks, not as one run-on
+                     paragraph. */
+                  <div className="section-body">{renderCopyBlocks(section.body)}</div>
                 ) : null}
                 {section.items?.length ? (
                   <div className="style-cards">

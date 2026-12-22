@@ -127,6 +127,52 @@
       ]
     },
     {
+      "id": "citing-in-the-paper",
+      "title": "Citing sources in the body of your paper",
+      "body": "Every borrowed idea gets its marker at the exact spot the borrowing happens — at the end of the sentence that carries it, before the full stop that closes that sentence. The marker is short because the full entry sits in the list at the end; what it must carry depends on how you used the source:\n\n| You used | The marker carries |\n| --- | --- |\n| A direct quote | The author and the page, with the year beside them in APA 7: (Paretsky, 2021, p. 47) — in MLA 9, (Paretsky and Duval 47) |\n| A paraphrase | The author and year in APA 7 — (Paretsky, 2021); the author and page in MLA 9 |\n| A statistic or figure | The same marker as a paraphrase: the numbers belong to their source exactly as its words do |\n| A work you name in your sentence | The author moves into your prose and only the year or page stays in the parentheses — writing Paretsky (2021) argues means the name is not repeated in the marker |\n\nA marker never stands as a sentence of its own: attach it to the sentence doing the borrowing, and when one sentence draws on two different sources, each gets its own marker.",
+      "items": [
+        {
+          "title": "Two authors",
+          "body": "APA 7 joins them with an ampersand inside the parentheses and with and in your prose: (Brandt & Okafor, 2022). MLA 9 names both surnames: (Brandt and Okafor 88). A Chicago note writes both names out in full."
+        },
+        {
+          "title": "Three or more authors",
+          "body": "APA 7 and MLA 9 both shorten from the first citation to the first surname plus et al.: (Okafor et al., 2022) in APA 7, (Okafor et al. 88) in MLA 9. Chicago keeps every name in the first note and shortens the later ones to the first surname and et al."
+        },
+        {
+          "title": "No author",
+          "body": "Move the title into the author's place, shortened to a few words: an article title in quotation marks and a book title in italics — that is MLA 9's pattern — or the title standing where the surname would, APA 7's. Whatever the style, the borrowed sentence never goes without its marker."
+        },
+        {
+          "title": "Two works by one author, same year",
+          "body": "APA 7 letters them in the order the reference list sorts them: (Okafor, 2022a), then (Okafor, 2022b). MLA 9 tells them apart by title; Chicago by a short title in the note."
+        },
+        {
+          "title": "The same source again",
+          "body": "APA 7 and MLA 9 repeat the full marker every time the source is used — nothing shortens from one sentence to the next. Chicago is the exception: the second and later notes shrink to the authors, a short title and the page."
+        }
+      ]
+    },
+    {
+      "id": "bibliography-vs-works-cited",
+      "title": "Bibliography, Works Cited or References: what each style calls the list",
+      "body": "The list at the end of a term paper carries three different headings, and the heading is not decoration: it tells the reader which sources the paper vouches for. APA 7 heads its list 'References' and MLA 9 heads it 'Works Cited', and both hold exactly the sources the in-text citations point to — nothing more. Chicago's notes–bibliography style heads it 'Bibliography', the one heading that widens the list, because it may also include background works you read but never cited. Chicago's author–date variant, the sciences' version of the style, goes back to 'References'.\n\n| Style | The list is headed | What it may hold | Sorted by |\n| --- | --- | --- | --- |\n| APA 7 | References | Only sources cited in the text | Surname, then year |\n| MLA 9 | Works Cited | Only sources cited in the text | Surname; title when there is no author |\n| Chicago, notes–bibliography | Bibliography | Cited sources — and, optionally, works consulted | Surname |\n| Chicago, author–date | References | Only sources cited in the text | Surname, then year |",
+      "items": [
+        {
+          "title": "The entry shape follows the heading",
+          "body": "In a Chicago bibliography the surname leads and periods separate the elements; the same source in a footnote runs in sentence order with commas. An APA 7 reference puts the year in parentheses straight after the author and shortens given names to initials; an MLA 9 works-cited entry spells the name out and ends with the date. Copy the shape that matches the heading — never a mixture."
+        },
+        {
+          "title": "A mislabelled list is a marked mistake",
+          "body": "An APA paper whose list is headed 'Bibliography', or a Works Cited that quietly adds books the paper never cited, tells the marker the list was assembled from a template rather than grown from the paper. Settle the heading last, after the entries are in."
+        },
+        {
+          "title": "The names describe the job",
+          "body": "References lists what the paper referenced; Works Cited, what its citations named; a Bibliography, the works behind the paper, cited or not. When an instructor names one heading, they are also setting the list's scope — so give the list exactly that heading."
+        }
+      ]
+    },
+    {
       "id": "citing-ai-tools",
       "title": "Citing AI tools (ChatGPT, Claude and friends)",
       "body": "A chatbot answer is now a source your marker may ask about. Each style has settled how to cite one, and the examples below follow each style body's own published guidance.",
@@ -200,6 +246,10 @@
     {
       "question": "Is a URL enough for a citation?",
       "answer": "No. A URL is only the locator; a citation still needs an author, a title, the site or publication that holds the page, and a date. When a page hides one of those fields, our citation generator shows what it found and what is missing instead of inventing an entry."
+    },
+    {
+      "question": "Is a bibliography the same as a Works Cited page?",
+      "answer": "No — the heading changes what the list may hold. A Works Cited (MLA 9) and a References list (APA 7) contain only the sources your in-text citations actually point to, while a bibliography, Chicago's heading, may also list background works you consulted without citing them. The entry punctuation differs too: a Chicago bibliography entry separates its elements with periods, while APA and MLA keep the entry shapes their own styles prescribe."
     }
   ]
 }
