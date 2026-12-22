@@ -2,7 +2,7 @@
   "title": "How to Cite a Thesis or Dissertation in APA, MLA & Chicago (Examples)",
   "description": "How to cite a thesis or dissertation in APA 7, MLA 9 and Chicago, with real worked examples: degree type, university, ProQuest, published vs unpublished.",
   "h1": "How to cite a thesis or dissertation",
-  "heroText": "A thesis citation names the author, the title, the degree, the university and the year. What varies between styles is where the degree and institution sit, and whether a database such as ProQuest or a DOI joins the entry. The worked examples below cite one real thesis in all three shapes, then three more real cases — ProQuest, unpublished, and a DOI.",
+  "heroText": "A thesis citation names the author, the title, the degree, the university and the year. What varies between styles is where the degree and institution sit, and whether a database such as ProQuest or a DOI joins the entry. The worked examples below cite one real thesis in all three shapes, then five more cases — ProQuest, unpublished, a DOI, a master's thesis from a database, and a thesis written in another language.",
   "toolHint": "In the citation generator, choose the Thesis / dissertation source type, fill in the author, year, title, degree type and university, and the finished entry comes out in APA 7, MLA 9 or Chicago — whichever style you have picked.",
   "ctas": [
     {
@@ -92,8 +92,8 @@
     },
     {
       "id": "more-examples",
-      "title": "Three more real cases: ProQuest, unpublished, and DOI",
-      "body": "The Shannon thesis shows the repository case. These three cover the retrievals it cannot show: a copy read on ProQuest, a thesis that was never deposited anywhere, and one that carries a DOI of its own.\n\n| Case | What joins the entry |\n| --- | --- |\n| A copy read on ProQuest (Angeli, 2012) | the database, with its publication number: ProQuest (3544643) |\n| Never deposited anywhere (Samson, 2016) | nothing — no retrieval ending at all |\n| A thesis with a DOI of its own | the DOI, printed as https://doi.org/ followed by the DOI itself |",
+      "title": "Five more cases: ProQuest, unpublished, DOI, a master's thesis, and a translated title",
+      "body": "The Shannon thesis shows the repository case. The five below cover the retrievals it cannot show: a copy read on ProQuest, a thesis that was never deposited anywhere, one that carries a DOI of its own, a master's thesis pulled from a dissertation database, and a thesis written in another language. If you are not sure a thesis-shaped guide is what you need, the [beginner's guide to citing sources](/how-to-cite/) sorts every source into a type first — and the [citation generator](/#tool) has a Thesis / dissertation source type that assembles all of these endings for you.\n\n| Case | What joins the entry |\n| --- | --- |\n| A copy read on ProQuest (Angeli, 2012) | the database, with its publication number: ProQuest (3544643) |\n| Never deposited anywhere (Samson, 2016) | nothing — no retrieval ending at all |\n| A thesis with a DOI of its own | the DOI, printed as https://doi.org/ followed by the DOI itself |\n| A master's thesis from a database (sample) | the master's degree line, and the database name after the university |\n| A thesis in another language (sample) | the original-language title, with an English translation in brackets |",
       "items": [
         {
           "title": "A ProQuest copy: Angeli (2012)",
@@ -106,13 +106,21 @@
         {
           "title": "A thesis with a DOI: the same entry, the most stable ending",
           "body": "A DOI replaces every other ending: APA drops both the database name and the plain URL, and MLA and Chicago print the DOI as https://doi.org/ followed by the DOI itself. This sample entry shows the shape — the brackets stand where the thesis record's own DOI goes:\n\n| Style | Where the DOI ends the entry |\n| --- | --- |\n| APA 7 | after the bracketed description, replacing both the database name and the plain URL |\n| MLA 9 | after the degree line, printed as https://doi.org/ followed by the DOI itself |\n| Chicago | at the end of the note, printed as https://doi.org/ followed by the DOI itself |\n\n**APA 7**\n\nAdjei, K. O. (2021). Cocoa farmer adaptation to seasonal rainfall shifts [Doctoral dissertation, University of Ghana]. https://doi.org/[the thesis's DOI]\n\nIn text: (Adjei, 2021)\n\n**MLA 9**\n\nAdjei, Kwame O. *Cocoa Farmer Adaptation to Seasonal Rainfall Shifts*. 2021. University of Ghana, PhD dissertation. https://doi.org/[the thesis's DOI]\n\nIn text: (Adjei 30)\n\n**Chicago** — the note ends:\n\n1. Kwame O. Adjei, \"Cocoa Farmer Adaptation to Seasonal Rainfall Shifts,\" PhD diss., University of Ghana, 2021, https://doi.org/[the thesis's DOI]."
+        },
+        {
+          "title": "A master's thesis from a database (sample)",
+          "body": "A database copy keeps the degree line front and centre: the entry says master's thesis or MA thesis, never dissertation, and APA adds the country when the university alone would not locate it for your reader. This sample thesis was read on ProQuest, so the database closes the APA entry:\n\n**APA 7**\n\nNdiaye, A. S. (2020). Mobile money and market traders in Dakar [Master's thesis, Université Cheikh Anta Diop, Senegal]. ProQuest.\n\nIn text: (Ndiaye, 2020)\n\n**MLA 9** — the database is the container, as in the Angeli case above:\n\nNdiaye, Awa S. *Mobile Money and Market Traders in Dakar*. 2020. Université Cheikh Anta Diop, MA thesis. *ProQuest Dissertations & Theses Global*, [the ProQuest page's URL].\n\nIn text: (Ndiaye 12)\n\n**Chicago** — the note:\n\n1. Awa S. Ndiaye, \"Mobile Money and Market Traders in Dakar,\" MA thesis, Université Cheikh Anta Diop, 2020, ProQuest.\n\nand the bibliography entry:\n\nNdiaye, Awa S. \"Mobile Money and Market Traders in Dakar.\" MA thesis, Université Cheikh Anta Diop, 2020."
+        },
+        {
+          "title": "A thesis written in another language (sample)",
+          "body": "The title stays in the language it was written in. APA adds the English translation in square brackets and translates the bracketed degree description into English as well; MLA and Chicago keep the original title and add a translation only when it helps your reader — the FAQ at the bottom of this page gives the rule in full. This sample thesis was written in Spanish and read on ProQuest:\n\n**APA 7**\n\nVargas, L. M. (2019). Memoria y posconflicto en la novela colombiana [Memory and post-conflict in the Colombian novel] [Master's thesis, Universidad Nacional de Colombia]. ProQuest.\n\nIn text: (Vargas, 2019)\n\n**MLA 9** — the original title, with the translation in brackets:\n\nVargas, Lucía M. *Memoria y posconflicto en la novela colombiana* [Memory and Post-conflict in the Colombian Novel]. 2019. Universidad Nacional de Colombia, MA thesis. *ProQuest Dissertations & Theses Global*, [the ProQuest page's URL].\n\nIn text: (Vargas 41)\n\n**Chicago** — the note:\n\n1. Lucía M. Vargas, \"Memoria y posconflicto en la novela colombiana\" [Memory and post-conflict in the Colombian novel], MA thesis, Universidad Nacional de Colombia, 2019, ProQuest.\n\nand the bibliography entry:\n\nVargas, Lucía M. \"Memoria y posconflicto en la novela colombiana\" [Memory and post-conflict in the Colombian novel]. MA thesis, Universidad Nacional de Colombia, 2019."
         }
       ]
     },
     {
       "id": "what-changes",
       "title": "The fields that change between styles",
-      "body": "The facts never change, only their order and punctuation. Gather these five and any style is one rearrangement away.\n\n| Field | Where each style puts it |\n| --- | --- |\n| Degree type | APA: in brackets after the title · Chicago: before the university · MLA: after it, at the end of the entry |\n| Awarding university | the full name as written on the title page, in every style |\n| Database or archive | named after the university, when there is one; APA closes with the database URL or the DOI |",
+      "body": "The facts never change, only their order and punctuation. Gather these five and any style is one rearrangement away — or let the [citation generator](/#tool) do the rearranging for you.",
       "items": [
         {
           "title": "Degree type, written out",
@@ -135,7 +143,7 @@
       "items": [
         {
           "title": "Later published as a book or as articles",
-          "body": "Cite the published form instead, because that is the version your reader can find; the thesis stays in the entry only if your argument is about the manuscript itself."
+          "body": "Cite the published form instead, because that is the version your reader can find; the thesis stays in the entry only if your argument is about the manuscript itself. Shannon's thesis shows the switch — the same work, two entries:\n\n| Version you read | How the APA 7 entry runs |\n| --- | --- |\n| The published article (1938) | Shannon, C. E. (1938). A symbolic analysis of relay and switching circuits. *Transactions of the American Institute of Electrical Engineers*, 57(12), 713–723. https://doi.org/10.1109/T-AIEE.1938.5057767 |\n| The thesis manuscript (1937) | Shannon, C. E. (1937). A symbolic analysis of relay and switching circuits [Master's thesis, Massachusetts Institute of Technology]. MIT DSpace. https://dspace.mit.edu/handle/1721.1/11173 |\n\nSame facts about the work; the year, the degree line and the ending change because the version you used changed."
         },
         {
           "title": "Genuinely unpublished",

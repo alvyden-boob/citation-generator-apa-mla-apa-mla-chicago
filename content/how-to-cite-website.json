@@ -18,7 +18,7 @@
     {
       "id": "when-to-cite",
       "title": "When you need to cite a web page",
-      "body": "Cite a web page whenever a sentence in your paper draws on it — not only when you quote it word for word. That covers:\n\n- Any direct quotation: the words came from the page, and your reader must be able to find them there.\n- A statistic, figure or date you did not compute yourself.\n- A claim or argument you summarise, even in your own words.\n- Background you had to look up, even if it now feels like common knowledge.\n\nAnd cite the specific page you used, not the site's homepage — every entry below is built for one URL. If you are not sure whether a source counts or which type it is, the [How to Cite Sources](/how-to-cite/) guide sorts sources into types first."
+      "body": "The hub guide's rule on [when you must cite](/how-to-cite/#when-you-must-cite) applies to web pages like any other source — cite whenever a sentence draws on the page, not only when you quote it word for word: a statistic or date you did not compute, a claim you summarise, background you had to look up. What changes for a web page is the shape of the citation, plus one web-specific addition: cite the specific page you used, not the site's homepage — every entry below is built for one URL. If you are not sure whether a source counts or which type it is, the [How to Cite Sources](/how-to-cite/) guide sorts sources into types first."
     },
     {
       "id": "three-steps",
@@ -92,7 +92,7 @@
       "items": [
         {
           "title": "No author: start with the title",
-          "body": "Move the page title into the author slot.\n\nIn APA that means the entry begins: *Urban heat island*. (n.d.). In *Wikipedia*… — the real page cited in full below; MLA leads with the quoted title instead. Do not credit the site owner as the author unless the site itself names them as the writer. The shortened title carries the in-text citation in both styles, in the shape each style section above shows."
+          "body": "Move the page title into the author slot — MLA leads with the quoted title, APA sets it in italics. Do not credit the site owner as the author unless the site itself names them as the writer. The shortened title carries the in-text citation in both styles, in the shape each style section above shows; the wiki example below shows the full entry."
         },
         {
           "title": "No date: use n.d.",
@@ -100,14 +100,14 @@
         },
         {
           "title": "When a retrieval date is actually required",
-          "body": "Retrieval dates are rare. APA asks for one — formatted as 'Retrieved June 14, 2023, from' before the URL — only when the page content is designed to change over time and is not archived. A static news article or blog post never needs one; a page like a live price tracker does. The APA access date guide walks through every case."
+          "body": "Retrieval dates are rare — the table above already gives each style's condition and format. In short: a static news article or blog post never needs one; a page designed to keep changing, like a live price tracker, does. The [APA access date guide](/how-to-cite/apa-access-date/) walks through every case, one style at a time."
         }
       ]
     },
     {
       "id": "examples",
       "title": "Three real web page examples",
-      "body": "Each website citation example below is a real, live page — open the URL and compare the fields against the entry. All three styles cite the same three pages, so you can see the same fields rearrange from style to style. To skip the formatting, the citation generator on the homepage takes a pasted URL, a DOI or an ISBN; the [online citation generator](/citation-machine-online/) overview shows what it fills in on its own and what it leaves for you to check.",
+      "body": "Each website citation example below is a real, live page — open the URL and compare the fields against the entry. All three styles cite the same three pages, so you can see the same fields rearrange from style to style. If you would rather read about the tool before using it, the [online citation generator](/citation-machine-online/) overview shows what it fills in on its own and what it leaves for you to check.",
       "items": [
         {
           "title": "A government page with no date — U.S. EPA",
@@ -132,7 +132,7 @@
   "faq": [
     {
       "question": "How do I know which style my assignment needs?",
-      "answer": "Ask your instructor or check the assignment brief — the requirement is set by the course, not by the source type. Sciences usually require APA, humanities usually MLA, and history often Chicago. If nothing is specified, APA 7 is a safe default for web sources. If your sources go beyond web pages, the How to Cite Sources guide covers the full picture — book and journal entries as well as websites."
+      "answer": "Ask your instructor or check the assignment brief — the requirement is set by the course, not by the source type. Sciences usually require APA, humanities usually MLA, and history often Chicago. If nothing is specified, APA 7 is a safe default for web sources. If your sources go beyond web pages, the [How to Cite Sources](/how-to-cite/) guide covers the full picture — book and journal entries as well as websites."
     },
     {
       "question": "Can I cite a whole website, or only a single page?",
@@ -140,7 +140,7 @@
     },
     {
       "question": "Do I need to add the date I accessed the page?",
-      "answer": "Usually not — the three styles ask for it only in narrow cases:\n\n| Style | When an access or retrieval date is needed |\n| --- | --- |\n| APA 7 | Only when the page is designed to change over time and has no archived version |\n| MLA 9 | Only for unstable pages, such as unedited wikis |\n| Chicago | When no publication date is given and the page keeps changing |"
+      "answer": "Usually not. APA 7 asks for one only when a page is designed to change over time and has no archived version, MLA 9 keeps it only for unstable pages such as unedited wikis, and Chicago adds an access date when there is no publication date at all. The [APA access date guide](/how-to-cite/apa-access-date/) walks through every case, and the no-author, no-date section above shows each marker in place."
     },
     {
       "question": "Can the generator fill in an author or date the page does not show?",
