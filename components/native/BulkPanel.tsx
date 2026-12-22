@@ -86,7 +86,15 @@ export function BulkPanel({ style }: { style: StyleKey }) {
         } else {
           const lookup = await lookupSource(line);
           const filled = FIELD_KEYS.filter((k) => String(lookup.fields[k] ?? "").trim() !== "");
-          if (filled.length === 0) {
+          if (lookup.noteKey === "noteLookupUnavailable") {
+            // A service outage is not a missing record: say so plainly and let
+            // the visitor retry the line, never "No record found" for a 429.
+            results.push({
+              line,
+              status: "failed",
+              reason: "Crossref or Open Library could not be reached just now — check your connection and run this line again.",
+            });
+          } else if (filled.length === 0) {
             results.push({ line, status: "failed", reason: "No record found in Crossref or Open Library for this identifier." });
           } else {
             const fields = { ...EMPTY_FIELDS, ...lookup.fields } as SourceFields;

@@ -89,8 +89,14 @@ export default function LongTailGuide({
   // belongs under the tool itself, not beside it: its words render inside the
   // tool section and its id is never duplicated.
   const toolNote = workbenchStyle
-    ? content.sections.find((section) => section.id === "generator")
+    ? content.sections.find(
+        (section) => section.id === "generator" || section.id === "tool",
+      )
     : undefined;
+  // The embedded tool's section carries the content's own anchor: pages whose
+  // copy calls the section "generator" keep that id, the no-ads landing
+  // variant's copy links "#tool" and its tool section renders as id="tool".
+  const toolSectionId = toolNote?.id ?? "generator";
   return (
     <>
       <SkipLink config={config} />
@@ -132,7 +138,7 @@ export default function LongTailGuide({
           </section>
 
           {workbenchStyle ? (
-            <section className="tool-section" id="generator">
+            <section className="tool-section" id={toolSectionId}>
               <CitationWorkbench
                 strings={t}
                 initialStyle={workbenchStyle}
@@ -159,7 +165,7 @@ export default function LongTailGuide({
           ) : null}
 
           {content.sections.map((section) => {
-            if (workbenchStyle && toolNote && section.id === "generator") {
+            if (workbenchStyle && toolNote && (section.id === "generator" || section.id === "tool")) {
               return null;
             }
             if (section.id === "related") {
@@ -220,7 +226,7 @@ export default function LongTailGuide({
                 pointing at the tool on this page (QA closing-entry). */}
             <a
               className="btn-primary"
-              href={closingHref ?? (workbenchStyle ? "#generator" : "/#tool")}
+              href={closingHref ?? (workbenchStyle ? `#${toolSectionId}` : "/#tool")}
             >
               {primaryCta?.label ?? t.closingCta}
             </a>

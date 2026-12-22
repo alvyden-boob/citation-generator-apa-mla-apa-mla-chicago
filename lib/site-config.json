@@ -304,6 +304,17 @@
       "navLabel": "DOI Citation Generator",
       "lastModified": "2026-12-19",
       "canonical": "/doi-citation-generator/"
+    },
+    {
+      "path": "/citation-generator-no-ads/",
+      "contentKey": "citation-generator-no-ads",
+      "role": "landing_variant",
+      "title": "Citation Generator No Ads — APA, MLA & Chicago, Free",
+      "description": "An ad-free citation generator with no signup: paste a URL, DOI or ISBN, get APA 7, MLA 9 or Chicago citations, and check every field marked Found, Assumed or Typed.",
+      "index": true,
+      "navLabel": "No-Ads Generator",
+      "lastModified": "2026-12-22",
+      "canonical": "/citation-generator-no-ads/"
     }
   ],
   "nav": [
@@ -322,6 +333,10 @@
     {
       "label": "Citation Machine",
       "href": "/citation-machine-online/"
+    },
+    {
+      "label": "No-Ads Generator",
+      "href": "/citation-generator-no-ads/"
     },
     {
       "label": "DOI Citation Generator",
@@ -1284,6 +1299,10 @@
         {
           "label": "Citation Generator",
           "href": "/"
+        },
+        {
+          "label": "No-Ads Generator",
+          "href": "/citation-generator-no-ads/"
         },
         {
           "label": "How it works",

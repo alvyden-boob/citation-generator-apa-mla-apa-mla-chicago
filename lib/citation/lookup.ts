@@ -35,7 +35,15 @@ function withTimeout<T>(promise: Promise<T>, ms = LOOKUP_TIMEOUT_MS): Promise<T>
   });
 }
 
-async function fetchJson(url: string): Promise<unknown> {
+function lookupUnavailable(error: unknown): boolean {
+  // fetch's own network failure rejects with TypeError, a bounded fetch times
+  // out with "lookup-timeout", and fetchJson throws http-429 / http-5xx. None
+  // of those is a missing record, so the visitor gets the honest reason.
+  const message = error instanceof Error ? error.message : "";
+  return error instanceof TypeError || /lookup-timeout|http-(429|5\d\d)/.test(message);
+}
+
+async function fetchJson(url: string, attempt = 0): Promise<unknown> {
   // Both the connection and the body read are bounded: a service that accepts
   // the request but stalls the body must never hang the generate step, or the
   // visitor is left in "working" forever with nothing to export.
@@ -46,8 +54,25 @@ async function fetchJson(url: string): Promise<unknown> {
       signal: AbortSignal.timeout(LOOKUP_TIMEOUT_MS),
     }),
   );
+  // A burst (a bulk run especially) can trip Crossref's rate limiter or hit a
+  // momentary 5xx; one back-off-and-retry turns that into a real answer
+  // instead of a false "not found".
+  if ((response.status === 429 || response.status >= 500) && attempt < 1) {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    return fetchJson(url, attempt + 1);
+  }
   if (!response.ok) throw new Error(`http-${response.status}`);
   return await withTimeout(response.json());
+}
+
+// Crossref's polite pool: requests that carry a contact mailto get steadier
+// rate limits than anonymous ones.
+const CROSSREF_MAILTO = "mailto=support%40citationgeneratoronline.com";
+
+function isLookupUnavailable(error: unknown): boolean {
+  if (error instanceof TypeError) return true; // network failure
+  const message = error instanceof Error ? error.message : "";
+  return /lookup-timeout|http-(429|5\d\d)/.test(message);
 }
 
 type CrossrefAuthor = { given?: string; family?: string; name?: string };
@@ -109,13 +134,15 @@ async function lookupDoi(doi: string): Promise<LookupResult> {
     const { fields, provenance } = fieldsFromCrossref(work, doiUrl);
     if (!Object.keys(fields).length) throw new Error("empty-record");
     return { fields, provenance, noteKey: null, stageKey: "stageCrossrefDoi" };
-  } catch {
-    // No record (or the service is unreachable): the DOI itself is still
-    // usable — an assumed field the visitor keeps or corrects.
+  } catch (error) {
+    // No record (or the service is unreachable — a different answer, kept
+    // separate so the visitor is never told "No record found" during an
+    // outage): the DOI itself is still usable — an assumed field the visitor
+    // keeps or corrects.
     return {
       fields: { urlDoi: doiUrl },
       provenance: { "url-doi": "assumed" },
-      noteKey: "noteNoDoiRecord",
+      noteKey: lookupUnavailable(error) ? "noteLookupUnavailable" : "noteNoDoiRecord",
       stageKey: "stageCrossrefDoi",
     };
   }
@@ -154,11 +181,11 @@ async function lookupIsbn(isbn: string): Promise<LookupResult> {
     if (yearMatch) (fields.year = yearMatch[0]), (provenance.year = "found");
     (fields.urlDoi = `https://openlibrary.org/isbn/${isbn}`), (provenance["url-doi"] = "found");
     return { fields, provenance, noteKey: null, stageKey: "stageOpenLibrary" };
-  } catch {
+  } catch (error) {
     return {
       fields: {},
       provenance: {},
-      noteKey: "noteNoIsbnRecord",
+      noteKey: lookupUnavailable(error) ? "noteLookupUnavailable" : "noteNoIsbnRecord",
       stageKey: "stageOpenLibrary",
     };
   }
