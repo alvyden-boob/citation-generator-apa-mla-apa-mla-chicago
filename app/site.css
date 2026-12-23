@@ -985,14 +985,6 @@ select.field.select {
     grid-template-columns: 1fr;
   }
 
-  .row-three {
-    grid-template-columns: 1fr;
-  }
-
-  .row-two {
-    grid-template-columns: 1fr;
-  }
-
   .hero-title {
     font-size: 31px;
   }
@@ -1316,6 +1308,12 @@ select.field.select {
   .hero-ctas { order: 4; margin: 12px 0 0; }
   .shell > :is(section, p):not(.hero):not(.tool-section) { order: 10; }
   .closing-row { flex-direction: column; align-items: flex-start; }
+  /* Fields stack full-width on the phone tool card: the compact two/three
+     column rows leave ~118px a field, which clips the example placeholders
+     ("The title as printed", "e.g. Riverhead Press"). */
+  .row-duo,
+  .row-two,
+  .row-three { grid-template-columns: 1fr; }
 }
 @media (max-width: 960px) {
   .tool-card {
