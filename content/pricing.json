@@ -68,7 +68,7 @@
         },
         {
           "title": "Monthly or annual, your choice",
-          "body": "Annual works out to about $4.08 a month — 18% less than monthly. It is selected by default; switch before checkout if you prefer monthly."
+          "body": "Annual is $49 a year, 18% less than the $4.99 monthly billing. It is selected by default; switch before checkout if you prefer monthly."
         }
       ]
     },
@@ -169,7 +169,7 @@
     {
       "question": "What does annual billing cost?",
       "answer": [
-        "Pro annual is $49 a year — about $4.08 a month, 18% less than monthly — and Studio annual is $99 a year, 17% less than monthly. Annual is selected by default on each plan card; switch to monthly before checkout if you prefer."
+        "Pro annual is $49 a year, 18% less than the $4.99 monthly billing; Studio annual is $99 a year, 17% less than the $9.99 monthly billing. Annual is selected by default on each plan card; switch to monthly before checkout if you prefer."
       ]
     },
     {
