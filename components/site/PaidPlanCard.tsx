@@ -63,10 +63,13 @@ export default function PaidPlanCard({ plan }: { plan: PaidPlan }) {
       {plan.tagline ? <p className="ss-plan-tagline">{plan.tagline}</p> : null}
       <div className="ss-plan-price">{priceRow(price, true)}</div>
       {other ? (
+        // The alt line names the OTHER billing period explicitly, so a text
+        // extraction can never attribute the other period's price to this
+        // card's own plan (QA honest-selling:price-shown-not-charged).
         <p className="ss-plan-altprice">
           {other.period === "per year"
-            ? `or ${other.amount} ${other.period}${other.save ? ` — ${other.save.toLowerCase()}` : ""}`
-            : `or ${other.amount} ${other.period}`}
+            ? `Annual billing: ${other.amount} ${other.period}${other.save ? ` — ${other.save.toLowerCase()}` : ""}`
+            : `Monthly billing: ${other.amount} ${other.period}`}
         </p>
       ) : null}
       <div
