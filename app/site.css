@@ -172,6 +172,10 @@ summary:focus-visible {
   line-height: 1;
   display: inline-block;
   padding: 14px 2px;
+  /* Tap target: a short label ("About") stays a comfortable 44px-wide
+     control without widening the longer ones or the header rhythm. */
+  min-width: 44px;
+  text-align: center;
 }
 
 .site-nav a:hover {

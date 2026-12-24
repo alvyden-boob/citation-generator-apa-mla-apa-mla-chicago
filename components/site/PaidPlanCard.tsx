@@ -40,6 +40,10 @@ export default function PaidPlanCard({ plan }: { plan: PaidPlan }) {
   const [billing, setBilling] = useState<Billing>(defaultBilling);
   const price = billing === "annual" ? plan.annual : plan.monthly;
   const other = billing === "annual" ? plan.monthly : plan.annual;
+  // The checkout link names the tier the button actually charges (pro,
+  // pro-annual, studio, studio-annual); the data-product attribute must
+  // match that link, not the card's display id.
+  const checkoutPlan = /plan=([\w-]+)/.exec(price.href)?.[1] ?? plan.id;
 
   const priceRow = (p: PlanPrice, strong: boolean) => (
     <>
@@ -100,7 +104,7 @@ export default function PaidPlanCard({ plan }: { plan: PaidPlan }) {
         <a
           className="ss-primary"
           data-shipsite-checkout
-          data-product={plan.id}
+          data-product={checkoutPlan}
           href={price.href}
           rel="nofollow"
         >

@@ -203,7 +203,8 @@ export function BulkPanel({ style }: { style: StyleKey }) {
           </p>
         ) : null}
         <div className="capability-actions">
-          <a className="btn-primary primary" href="/pricing" data-tool-action="bulk-get-pro" data-shipsite-cta>Get Pro — $4.99/month</a>
+          <a className="btn-primary primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro" data-tool-action="bulk-get-pro" data-shipsite-cta>Get Pro — $4.99/month</a>
+          <a className="btn-secondary" href="/pricing/" data-tool-action="bulk-see-pro">What Pro includes</a>
           <a className="btn-secondary" href={signInHref} data-tool-action="bulk-sign-in">
             Sign in with Google
           </a>
