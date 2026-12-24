@@ -1,157 +1,143 @@
 {
-  "title": "How to Cite a YouTube Video in APA, MLA & Chicago (Examples)",
-  "description": "How to cite a YouTube video in APA 7, MLA 9 and Chicago, with real worked examples and the fields to gather: channel, upload date, title and URL.",
-  "h1": "How to cite a YouTube video",
-  "heroText": "A YouTube citation needs five facts: the channel that uploaded it, the video's exact title, the upload date, the platform, and the URL. Every style arranges those same five facts differently, and the worked examples below use a real video so you can copy the shape field for field.",
+  "title": "How to Cite a YouTube Video in APA, MLA & Chicago | Citation Generator",
+  "description": "Cite a YouTube video in APA 7 or MLA 9: channel names and usernames, upload dates, timestamp references, and how to cite a whole channel.",
+  "h1": "How to Cite a YouTube Video",
+  "heroText": "A YouTube citation names the channel that published the video, the video's own title, its upload date and its URL — and if you quote a moment, the timestamp. The APA 7 and MLA 9 shapes below differ most in who counts as the author, and both can be produced by pasting the video link into the free citation generator on the home page.",
   "ctas": [
     {
-      "label": "Cite a YouTube video with the generator",
-      "href": "/#tool",
+      "label": "Cite a video now",
+      "href": "/",
       "primary": true
+    },
+    {
+      "label": "Browse all citing guides",
+      "href": "/how-to-cite/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "examples",
-      "title": "Real worked examples: the same video in three styles",
-      "body": "Each example cites a real video: jawed's 19-second clip 'Me at the zoo', uploaded on 23 April 2005, the first video ever posted to YouTube. The channel name stands in the author position in every style, because YouTube channels are credited like authors when no individual is named. If the thing you are citing is a plain web page rather than a video, the shape changes: follow the how to cite a website guide instead.",
-      "items": [
+      "id": "apa-youtube-entry",
+      "title": "APA 7 entry",
+      "body": "APA treats the channel as the author and marks the work as a video. The [APA Style examples](https://apastyle.apa.org/style-grammar-guidelines/references/examples) list this audiovisual shape alongside other media.",
+      "steps": [
         {
-          "title": "APA 7",
-          "body": "jawed. (2005, April 23). Me at the zoo [Video]. YouTube. https://www.youtube.com/watch?v=jNQXAC9IVRw\n\nIn text: (jawed, 2005)"
+          "title": "Name the channel, then the username",
+          "body": "Channel name, then the exact username in square brackets: CrashCourse [@crashcourse]. If the channel and username are identical, give it once."
         },
         {
-          "title": "MLA 9",
-          "body": "jawed. \"Me at the Zoo.\" YouTube, 23 Apr. 2005, finished with the watch URL shown in the APA entry — MLA leaves the URL optional, so keep it when your reader needs help reaching the clip.\n\nIn text: (jawed)"
+          "title": "Date, title and platform",
+          "body": "The upload date in parentheses, the video title in italics, then [Video] in square brackets, then YouTube and the URL."
         },
         {
-          "title": "Chicago",
-          "body": "jawed. \"Me at the Zoo.\" YouTube, April 23, 2005, followed by the URL from the APA entry.\n\nIn a Chicago note: jawed, \"Me at the Zoo,\" YouTube, April 23, 2005 — the URL drops out of the note, because the bibliography entry at the end of the paper already carries it."
+          "title": "A worked example",
+          "body": "CrashCourse [@crashcourse]. (2023, May 4). The immune system, explained [Video]. YouTube. Then end with the video's URL, copied straight from the address bar."
         }
       ]
     },
     {
-      "id": "what-to-gather",
-      "title": "The five fields every YouTube citation needs",
-      "body": "Gather these before you format anything. The generator looks up the first four from the URL you paste and marks any field it could not verify as assumed, so you never paste a guessed value.",
-      "items": [
+      "id": "mla-youtube-entry",
+      "title": "MLA 9 entry",
+      "body": "MLA puts the video title first in quotation marks and names the uploader as a contributor. The [MLA Works Cited quick guide](https://style.mla.org/works-cited-a-quick-guide/) shows the same container pattern the [MLA citation structure guide](/how-to-cite/mla-citation-structure/) maps element by element.",
+      "steps": [
         {
-          "title": "The channel, exactly as displayed",
-          "body": "Copy the channel name from the page, not from memory: many channels display a handle that differs from their full name. Use the display name, since that is what a reader sees when they open the link."
+          "title": "Title, platform, uploader",
+          "body": "\"The Immune System, Explained.\" YouTube, uploaded by CrashCourse, 4 May 2023, then the video URL without the leading https://. Use \"uploaded by\" unless the uploader is clearly the author."
         },
         {
-          "title": "The video's exact title",
-          "body": "Titles on YouTube are often written in sentence case with creative capitalisation. Copy the title as uploaded; the styles keep the uploader's spelling, and MLA asks you to reproduce capitalisation as given when it is unusual."
-        },
-        {
-          "title": "The full upload date",
-          "body": "APA wants the day, month and year (2005, April 23); MLA and Chicago write the day and month in their own orders (23 Apr. 2005, April 23, 2005). An upload is dated to the day, unlike most web pages."
-        },
-        {
-          "title": "Platform and URL",
-          "body": "YouTube is named as the platform in every style, and the URL goes last in APA and Chicago or after the date in MLA. Use the standard watch URL; it survives channel renames better than a shortened link."
+          "title": "When the uploader is the author",
+          "body": "If a person made the video and posts it on their own channel, start with their surname, then the title, and drop the uploaded-by phrase."
         }
       ]
     },
     {
-      "id": "special-cases",
-      "title": "Three cases that come up constantly",
-      "body": "Most YouTube citation trouble is one of these. Each has a settled answer in the style guides.",
+      "id": "timestamps-and-channels",
+      "title": "Timestamps and whole channels",
+      "body": "Quoting a spoken moment means pointing your reader at the exact second it happens, and both styles have a way to do that without a page number.",
       "items": [
         {
-          "title": "The video has no named individual author",
-          "body": "Credit the channel as the author, as the examples above do. A channel behaves like an organisation author, so you never leave the author slot empty for a channel upload."
+          "title": "Timestamps in MLA",
+          "body": "In the text, add the range in hours, minutes and seconds after the quote: (23:40-45). MLA treats the timestamp like a page number for time-based media."
         },
         {
-          "title": "You are quoting a moment, not the whole video",
-          "body": "MLA asks for a timestamp in the in-text citation instead of a page: (jawed 00:00:12-00:00:19). APA points readers to the moment in prose, for example 'at 0:12, jawed says…'."
+          "title": "Timestamps in APA",
+          "body": "APA uses minutes and seconds in parentheses: (CrashCourse, 2023, 12:45). Repeat the pattern every time you quote a new moment from the same video."
         },
         {
-          "title": "The title has no capitalisation you can trust",
-          "body": "When a title is written in all capitals or all lower case, styles differ: MLA reproduces it as is; APA and Chicago rewrite it in sentence case. The generator follows APA sentence case and shows you the title it used."
+          "title": "Citing the channel itself",
+          "body": "To cite a channel rather than one video, treat its profile page as a webpage: the channel name as author and title, YouTube as site, the channel URL at the end."
         }
       ]
-    },
-    {
-      "id": "quick-answers",
-      "title": "The direct answer in each of the three formats",
-      "body": "If you already have your five facts, this is the whole answer. Every row cites the same real video used in the worked examples above — the channel jawed and its clip Me at the zoo, uploaded on 23 April 2005 — so you can read one column straight down and see exactly how the shape changes between styles. Copy the pattern, not the example: swap in your own channel, date, title and URL, in the same order.\n\n| Style | Reference list or works cited entry | In-text citation |\n| --- | --- | --- |\n| APA 7 | jawed. (2005, April 23). Me at the zoo [Video]. YouTube. https://www.youtube.com/watch?v=jNQXAC9IVRw | (jawed, 2005) |\n| MLA 9 | jawed. \"Me at the Zoo.\" YouTube, 23 Apr. 2005, www.youtube.com/watch?v=jNQXAC9IVRw | (jawed) — or (jawed 00:00:12) when quoting a moment |\n| Chicago (bibliography and note) | jawed. \"Me at the Zoo.\" YouTube, April 23, 2005. https://www.youtube.com/watch?v=jNQXAC9IVRw | Footnote: jawed, \"Me at the Zoo,\" YouTube, April 23, 2005, www.youtube.com/watch?v=jNQXAC9IVRw. |\n\nTwo habits cover almost every request. When your YouTube citation has to be in APA 7, the full date sits in parentheses right after the channel and the bracketed [Video] tag always follows the title. When you write the YouTube entry in an MLA works cited list, the channel opens the entry, the video title sits in quotation marks, and YouTube itself is named as the container before the date."
-    },
-    {
-      "id": "entry-anatomy",
-      "title": "A real entry, taken apart piece by piece",
-      "body": "Take the APA entry apart once and every other format falls out of it, because all three styles shuffle the same five pieces into different orders.",
-      "items": [
-        {
-          "title": "The channel takes the author slot",
-          "body": "jawed opens the entry because it is the name a reader sees on the channel page. YouTube is never the author of an upload: it is the platform the video lives on, and it is named separately."
-        },
-        {
-          "title": "The date is a full day, in parentheses",
-          "body": "(2005, April 23) is APA's order: year first, then month and day, wrapped in parentheses. Only APA wraps it; MLA (23 Apr. 2005) and Chicago (April 23, 2005) run the same full date into the middle of the entry unwrapped."
-        },
-        {
-          "title": "The title keeps sentence case and gains [Video]",
-          "body": "Me at the zoo is written in sentence case — first word capitalised, the rest as uploaded — and the bracketed [Video] tag follows it, telling readers what kind of source the entry points to. MLA keeps the title's own capitalisation inside quotation marks instead."
-        },
-        {
-          "title": "YouTube is named as the platform",
-          "body": "Every style names YouTube as where the video lives, in plain text — not as a website title in italics, and not as the author. This is the piece people forget most often when hand-writing an entry."
-        },
-        {
-          "title": "The URL is the full watch address",
-          "body": "The standard watch URL — https://www.youtube.com/watch?v=… — goes last in APA and Chicago and after the date in MLA. It survives channel renames; a youtu.be short link or a share link with tracking parameters may not."
-        }
-      ]
-    },
-    {
-      "id": "in-text",
-      "title": "The YouTube video in-text citation, style by style",
-      "body": "A YouTube video in-text citation never carries a page number, because a video has no pages: it names the channel, and it adds a timestamp only when you quote or point at a specific moment. The three styles reach for those two facts differently.\n\n| Style | Mentioning the video | Quoting a moment |\n| --- | --- | --- |\n| APA 7 | (jawed, 2005) — the channel-date pair, like any organisation author | Put the moment in prose, for example: at 0:12, jawed says… — or add a timestamp to the citation itself: (jawed, 2005, 0:12) |\n| MLA 9 | (jawed) — the channel stands where a page number would | Add a timestamp in place of the page number: (jawed 00:00:12) |\n| Chicago | No parenthetical at all: each mention carries a footnote | The footnote repeats the entry in short form: jawed, \"Me at the Zoo,\" YouTube. |\n\nIn the body of your paper, name the channel on first mention in prose too — \"in jawed's 19-second clip…\" — so the parenthetical citation confirms rather than introduces it. If you cite several videos by the same channel in one APA paper, the year disambiguates them; if two are from the same year, APA lowercases letters after the year (2005a, 2005b) in the order the reference list runs."
-    },
-    {
-      "id": "channel-or-user",
-      "title": "Channel names, @handles and anonymous uploads",
-      "body": "The question how to cite a YouTube channel comes up in two different situations, and they have different answers: citing one video that a channel uploaded, and citing the channel's own page as your source. Both start from the same rule — the name a visitor sees on the channel page is the name the citation uses.\n\n| Situation | What goes in the author slot | What follows it |\n| --- | --- | --- |\n| A video the channel uploaded | The channel's display name, e.g. Veritasium — not the @handle | The rest of the video entry, as the tables above show |\n| The channel's own page | APA treats it like a page on a site: channel name as author, (n.d.) because the page carries no single upload date | The channel name as the title, YouTube as the platform, and the channel URL in place of a video URL |\n| A channel page in MLA | The channel name, followed by YouTube as the container | An access date, because the page's contents change as uploads accumulate |\n\n| The rule | What it means for your entry |\n| --- | --- |\n| **The @handle is an address, not a credit.** | The @Name form in the address bar can be renamed without changing the channel, so cite the display name instead — exactly as the what-to-gather section above advises. |\n| **An upload with no name at all** — a rare, anonymous account | APA moves the video title into the author position and MLA opens the entry with the title; neither style leaves a blank where the author belongs. |\n| **The generator follows the same rule.** | When it cannot verify a channel name it leaves the author field empty with an assumed marker rather than inventing one. |"
-    },
-    {
-      "id": "missing-elements",
-      "title": "What to do when an element is missing",
-      "body": "Videos are posted by people, so entries are built from what the page actually shows. Each style has a settled convention for the piece you cannot find, and none of them involves guessing.\n\n| Missing piece | APA 7 | MLA 9 |\n| --- | --- | --- |\n| Upload date | Use (n.d.) in place of the year, in the entry and in the in-text citation | Write n.d. where the date sits and give your access date in prose, since the guide's FAQ covers deleted videos too |\n| Title | Describe the video in square brackets where the title would sit, e.g. [Video interview with a zookeeper] | Same convention: a bracketed description, alphabetised by the first word |\n| Channel name | The title moves into the author position — the entry never opens with YouTube itself | The entry opens with the title instead |\n| Exact day of upload | Cite with what the page shows; if only the year is visible, the year alone is honest | Cite the month and year in MLA's date order when the day is not shown |\n\nThe one thing every style refuses is invention: no style lets you reconstruct a plausible date from a comment timestamp or a title from the video's URL slug. Leave the element to its missing-piece convention, and mark it as assumed if your department asks you to show provenance."
-    },
-    {
-      "id": "common-mistakes",
-      "title": "Common mistakes, and the fix for each",
-      "body": "These are the errors markers see most often in YouTube citations. Each has a one-line fix.\n\n| Mistake | The fix |\n| --- | --- |\n| Crediting YouTube as the author | YouTube is the platform; the channel that uploaded the video is the author. The platform slot comes later in the entry. |\n| Dropping the [Video] tag in APA | The bracketed tag follows the title in every APA video entry, even when the title already says what it is. |\n| Pasting a youtu.be short link or a share link | Use the standard watch URL, which stays stable when the channel is renamed and carries no tracking parameters. |\n| Recording only the year | Every style wants the full date: (2005, April 23), 23 Apr. 2005, April 23, 2005. |\n| Citing the @handle instead of the display name | Handles are addresses and can be renamed; cite the display name from the channel page. |\n| Mixing styles across the list | An APA in-text citation cannot point at an MLA works cited entry: the shapes only match when the reference list and the in-text citations follow one style. |\n| Guessing a title from the URL slug | The video ID in the watch URL (the part after v=) is not a title. Cite the title exactly as the video page shows it, or use the missing-title convention above. |"
-    },
-    {
-      "id": "generator-compare",
-      "title": "Hand-written versus generator output, side by side",
-      "body": "The same source, produced both ways, differs in where the risk sits. A hand-written entry is only as good as the style rules you hold in your head; a generated one makes its work visible instead.\n\n| What you check | Hand-written | Generator output |\n| --- | --- | --- |\n| Field order | Remembered per style, easy to swap under time pressure | Built from the style's rule every time, APA, MLA and Chicago alike |\n| Capitalisation | Applied by hand to each title | APA sentence case applied automatically, with the title shown so you can confirm it |\n| Where a guess can hide | Nowhere visible: a wrong entry still looks finished | Every field the source could not verify is flagged assumed, so nothing slips in silently |\n| Covering all three styles | The entry is rewritten by hand for each style | The same source renders in APA, MLA and Chicago, plus the matching in-text citations |\n| Correcting a field | Find it, re-derive the rule, rewrite the entry | Edit the one field; every format re-renders immediately |\n\nThe comparison is not a promise of perfection: a generator is a draftsman, not an oracle. You still read the entry and confirm the five facts against the video page — that check is yours whichever way the entry was written."
-    },
-    {
-      "id": "use-the-generator",
-      "title": "Hand the source to the generator",
-      "body": "Everything above reduces to a mechanical job: read five facts off the video page and arrange them in the style's order, three times over. That is exactly what a generator is for. This site's own citation generator is free and needs no account:\n\n- **Paste or type the source.** Paste the video's URL — or type the fields yourself if you prefer.\n- **Every style at once.** It produces the APA, MLA and Chicago entries and the matching YouTube video in-text citations.\n- **Nothing invented.** Every field it could not verify is marked assumed rather than filled in with a guess.\n- **Yours to finish.** Each item stays editable, so the final read-through and any tweak are yours.\n\n[Cite a YouTube video with the free generator](/#tool) — paste a source, pick a style, copy the entry."
-    },
-    {
-      "id": "related",
-      "title": "Related",
-      "body": "This guide is one of the source-type guides under the beginner's guide [how to cite sources](/how-to-cite/). For pages rather than videos, see [how to cite a website](/how-to-cite/website/); for films, see [how to cite a movie in MLA](/how-to-cite/movie/); for print journalism, see [how to cite a news article](/how-to-cite/news-article-citation/). And for the order every MLA element follows, see [MLA citation structure](/how-to-cite/mla-citation-structure/)."
     }
   ],
   "faq": [
     {
-      "question": "Who counts as the author of a YouTube video?",
-      "answer": "The channel that uploaded it. YouTube credits uploads to channels, not to individuals, so the channel name takes the author position in APA, MLA and Chicago alike, exactly as the real example above shows with jawed."
+      "question": "Do I cite the person speaking or the channel?",
+      "answer": "The channel that published the video, because that is the record your reader can find. If the speaker's name matters to your argument, mention it in your sentence, and for a formal interview consider citing the original publication instead of the re-upload."
     },
     {
-      "question": "Do I cite a YouTube video like a website?",
-      "answer": "No. A video citation names the platform and the upload date, and the title belongs to the video rather than to the page. A web page citation instead names the site as the container and usually needs an access date. Start from this guide for videos and from the website guide for pages."
+      "question": "What year do I use if the video was re-uploaded?",
+      "answer": "Cite the version you actually watched, with its upload date and URL. In the text you can note that the original appeared earlier, but the entry must lead to the copy your reader can open."
     },
     {
-      "question": "What if the video is private or deleted by the time I cite it?",
-      "answer": "Cite it as it stood when you used it, with the date you accessed it in prose. If your department allows archived copies, cite the archive URL as the source you actually consulted."
+      "question": "Can the tool build the entry from the link?",
+      "answer": "Yes. Paste the video URL into the free citation generator and it reads the video's public metadata, labels what it found and what it assumed, and returns an editable APA 7, MLA 9 or Chicago entry. Check the channel name against the page, since usernames sometimes differ from display names."
+    },
+    {
+      "question": "How do I cite a YouTube Short or a live stream?",
+      "answer": "The same entry shape works: title, platform, uploader, date, URL. For a live stream that was saved as a video, use the saved recording's date. A Short takes [Video] in APA like any other upload."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Cite a YouTube Video",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Citation Generator",
+          "url": "https://citationgeneratoronline.com/"
+        },
+        "url": "https://citationgeneratoronline.com/how-to-cite/youtube-video/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I cite the person speaking or the channel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The channel that published the video, because that is the record your reader can find. If the speaker's name matters to your argument, mention it in your sentence, and for a formal interview consider citing the original publication instead of the re-upload."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What year do I use if the video was re-uploaded?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cite the version you actually watched, with its upload date and URL. In the text you can note that the original appeared earlier, but the entry must lead to the copy your reader can open."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the tool build the entry from the link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste the video URL into the free citation generator and it reads the video's public metadata, labels what it found and what it assumed, and returns an editable APA 7, MLA 9 or Chicago entry. Check the channel name against the page, since usernames sometimes differ from display names."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cite a YouTube Short or a live stream?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The same entry shape works: title, platform, uploader, date, URL. For a live stream that was saved as a video, use the saved recording's date. A Short takes [Video] in APA like any other upload."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

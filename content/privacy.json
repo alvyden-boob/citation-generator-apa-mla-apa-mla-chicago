@@ -1,45 +1,58 @@
 {
-  "title": "Privacy Policy | Free Citation Generator (APA, MLA & Chicago)",
-  "description": "This free citation generator stores your reference list only in your own browser and keeps nothing on its servers. Read what leaves your browser and what never does.",
-  "h1": "Privacy Policy",
-  "heroText": "This site is built to collect as close to nothing as a working tool can. Your reference list never leaves your device, no account exists to store details about you, and no advertising or tracking scripts run on these pages.",
-  "ctas": [],
+  "title": "Privacy Policy – Citation Generator",
+  "description": "What Citation Generator handles when you generate citations or buy a plan: what stays in your browser, what processors hold, and how to reach us.",
+  "h1": "Privacy Policy – Citation Generator",
+  "heroText": "This site collects as little as a citing tool can. Most of your data never leaves your browser.",
+  "ctas": [
+    {
+      "label": "Back to the generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-is-stored",
-      "title": "What is stored, and where",
-      "body": "The only thing this site keeps of yours is the reference list you build, and it is kept in your own browser's storage on your own device. It stays there until you clear it, or until your browser evicts it. No copy exists on this site's servers."
+      "id": "data-we-handle",
+      "title": "What data exists",
+      "body": "Three categories, each with a narrow purpose.",
+      "items": [
+        {
+          "title": "What you paste",
+          "body": "Sources, text and settings you give the tool are processed in your own browser and kept only for the request. They are not stored afterwards unless you save them yourself."
+        },
+        {
+          "title": "Account email",
+          "body": "If you sign in or buy a plan, your email is held for sign-in, receipts and notices while your account is open, then deleted on request."
+        },
+        {
+          "title": "Payment details",
+          "body": "Card and payment data are held by the hosted payment provider during checkout, never by this site."
+        }
+      ]
     },
     {
-      "id": "what-leaves-your-browser",
-      "title": "What leaves your browser",
-      "body": "When you paste a URL, DOI or ISBN, that identifier is sent to public metadata lookup services so the citation fields can fill in: Crossref (api.crossref.org) for journal articles and equivalent public ISBN lookup services for books. What those services do with a request is governed by their own policies; this site retains nothing. Manual entry always remains available if a lookup is unavailable."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses only the cookies sign-in and checkout need. There are no advertising or tracking cookies; clearing this site's cookies in your browser withdraws any consent they carry."
     },
     {
-      "id": "cookies-and-tracking",
-      "title": "Cookies, advertising and tracking",
-      "body": "This site sets no cookies and runs no advertising or tracking scripts. Page counts are measured in aggregate, without cookies or device identifiers."
-    },
-    {
-      "id": "children",
-      "title": "Children",
-      "body": "This site collects no personal information from any visitor, including children under 13. There are no accounts to create and no forms that ask for a name, an email address or a school — except the contact form, which you fill in only if you choose to write to us."
-    },
-    {
-      "id": "your-choices",
-      "title": "Your choices and questions",
-      "body": "Delete your reference list at any time by clearing your browser's site data. Questions about anything on this page go through the [contact page](/contact/)."
-    },
-    {
-      "id": "your-files",
-      "title": "Your files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "rights",
+      "title": "Your rights and contact",
+      "body": "You can ask what data is held, correct it, or have it deleted, by writing through the [contact page](/contact/) form. This policy is read together with the [terms of use](/terms/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "url": "https://site.example/privacy/"
+    "@type": "Article",
+    "headline": "Privacy Policy – Citation Generator",
+    "url": "https://citationgeneratoronline.com/privacy/",
+    "author": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    }
   }
 }

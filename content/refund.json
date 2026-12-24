@@ -1,0 +1,39 @@
+{
+  "title": "Refunds & Cancellations – Citation Generator",
+  "description": "How to cancel a Pro or Studio plan or request a refund for a subscription or a one-time Bulk Export Pack on Citation Generator.",
+  "h1": "Refunds & Cancellations",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "You can cancel a Pro or Studio subscription at any time from your account. Your plan stays active until the end of the period you already paid for, and no further charge is made."
+    },
+    {
+      "id": "requesting-a-refund",
+      "title": "Requesting a refund",
+      "body": "Write to us through the form on the contact page with the email you paid with, the plan you bought and roughly when the payment went through, and we will review your request. If something did not work as this site promised, we make it right."
+    },
+    {
+      "id": "one-time-pack",
+      "title": "One-time purchases",
+      "body": "The Bulk Export Pack is a single payment, not a subscription, so nothing renews. If a pack did not do what you needed, write to us through the contact page and we will handle it the same way as a subscription refund request."
+    },
+    {
+      "id": "terms",
+      "title": "The full terms",
+      "body": "Payments, renewals and your rights as a buyer are set out in the Terms of Use, which governs everything above."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://citationgeneratoronline.com/refund/",
+    "url": "https://citationgeneratoronline.com/refund/",
+    "name": "Refunds & Cancellations",
+    "publisher": {
+      "@id": "https://citationgeneratoronline.com/#organization"
+    }
+  }
+}

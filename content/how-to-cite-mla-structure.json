@@ -1,0 +1,231 @@
+{
+  "title": "MLA Citation Structure – Order of Elements | Citation Generator",
+  "description": "How every MLA 9 entry is built: the nine elements in fixed order, containers, the Works Cited page and the hanging indent, with examples.",
+  "h1": "MLA Citation Structure: The Order of Elements",
+  "heroText": "Every MLA 9 entry is one list of up to nine elements in a fixed order: who wrote it, what it is called, and where it lives, ending with the date and location. Learn the order once and any source type becomes a fill-in exercise, whether you write entries by hand or check what the free citation generator on the home page produces.",
+  "ctas": [
+    {
+      "label": "Generate an MLA entry",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the MLA website guide",
+      "href": "/how-to-cite/website/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "container-model",
+      "title": "The container idea",
+      "body": "MLA 9 asks of every source: what is the work, and what is it inside? A chapter is inside a book, an article inside a journal, a page inside a website, a song inside an album. The [MLA Style Center explains citing an article in its container](https://style.mla.org/citing-an-article-in-a-container/), and the [Works Cited quick guide](https://style.mla.org/works-cited-a-quick-guide/) shows the whole pattern. Bigger containers can hold smaller ones: an episode sits in a series, which sits on a streaming service, and each layer gets its own title and details.",
+      "image": {
+        "src": "/images/styles-shelf.png",
+        "alt": "Library shelves holding rows of books",
+        "credit": "Ssümçiğ via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/modern-library-interior-with-bookshelves-38323235/"
+      }
+    },
+    {
+      "id": "nine-elements",
+      "title": "The nine elements in order",
+      "body": "Use each element that your source has, in this order, and skip the ones it does not. The sequence never changes; what changes is which slots are filled.",
+      "table": {
+        "caption": "The nine MLA elements and what belongs in each",
+        "columns": [
+          "#",
+          "Element",
+          "What goes in it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1",
+              "Author",
+              "The person or group mainly responsible; surname first. No author means the title moves up."
+            ],
+            "status": "working",
+            "recordKey": "mla-el-1",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://style.mla.org/works-cited-a-quick-guide/"
+          },
+          {
+            "cells": [
+              "2",
+              "Title of source",
+              "The work's own title in quotation marks, or italics when it is self-contained, such as a whole book."
+            ],
+            "status": "working",
+            "recordKey": "mla-el-2",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://style.mla.org/works-cited-a-quick-guide/"
+          },
+          {
+            "cells": [
+              "3",
+              "Title of container",
+              "What holds the work: journal, website, series, album. In italics, followed by a comma."
+            ],
+            "status": "working",
+            "recordKey": "mla-el-3",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://style.mla.org/citing-an-article-in-a-container/"
+          },
+          {
+            "cells": [
+              "4",
+              "Other contributors",
+              "Editors, translators, performers, introduced by their role, such as edited by."
+            ],
+            "status": "working",
+            "recordKey": "mla-el-4",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://style.mla.org/works-cited-a-quick-guide/"
+          },
+          {
+            "cells": [
+              "5",
+              "Version",
+              "Editions and versions, for example 2nd ed. or the director's cut."
+            ],
+            "status": "working",
+            "recordKey": "mla-el-5",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://style.mla.org/works-cited-a-quick-guide/"
+          },
+          {
+            "cells": [
+              "6",
+              "Number",
+              "Volume, issue, season or episode: vol. 12, no. 3, season 2, episode 7."
+            ],
+            "status": "working",
+            "recordKey": "mla-el-6",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://style.mla.org/works-cited-a-quick-guide/"
+          },
+          {
+            "cells": [
+              "7",
+              "Publisher",
+              "Who produced the container: the university press, the studio, the network. Many websites have none."
+            ],
+            "status": "working",
+            "recordKey": "mla-el-7",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://style.mla.org/works-cited-a-quick-guide/"
+          },
+          {
+            "cells": [
+              "8",
+              "Publication date",
+              "The date the container's version you used was issued, as full as the source gives."
+            ],
+            "status": "working",
+            "recordKey": "mla-el-8",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://style.mla.org/works-cited-a-quick-guide/"
+          },
+          {
+            "cells": [
+              "9",
+              "Location",
+              "Pages, a DOI, or a URL. MLA wants the URL without https:// for web sources."
+            ],
+            "status": "working",
+            "recordKey": "mla-el-9",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://style.mla.org/works-cited-a-quick-guide/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "works-cited-page",
+      "title": "The Works Cited page and the hanging indent",
+      "body": "Entries are collected alphabetically by the first element — usually the author's surname — on a page headed Works Cited, with a bibliography reserved for Chicago's consulted-sources list. Each MLA entry is set with a hanging indent: the first line flush left and every following line indented half an inch. Word processors do this with a paragraph setting rather than the tab key, and Pro bulk export on the pricing page returns rich text with the hanging indent already applied.",
+      "steps": [
+        {
+          "title": "Alphabetise by the first element",
+          "body": "Ignore A, An and The at the start of a title. Two works by one author are ordered by title, with three hyphens in place of the repeated name."
+        },
+        {
+          "title": "Set the hanging indent",
+          "body": "Select the entries, open the paragraph settings, and set a hanging indentation of 0.5 inches. The list reads as a clean left rail of first lines, which is how markers spot a correctly formatted Works Cited at a glance."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What if my source fits more than one container?",
+      "answer": "List them largest to smallest: the series, then the episode; the website, then the page. Each container level gets its own title, and details such as dates belong to the level they describe. Most everyday sources stop at one container, so do not invent extra layers that the source does not have."
+    },
+    {
+      "question": "Do I need both an author and an editor?",
+      "answer": "Only when the work names both and the editor matters to your use. List the author in slot one and the editor in other contributors as edited by Name. When no author exists, the editor moves into the author slot, followed by a comma and editor."
+    },
+    {
+      "question": "How does MLA handle a source with no date?",
+      "answer": "Skip the publication date element entirely and let the location, such as the URL, end the entry. Add an access date only for a source without a fixed version, such as a page that updates constantly, written as accessed 3 November 2025."
+    },
+    {
+      "question": "Does the tool follow this element order?",
+      "answer": "Yes. The free citation generator on the home page assembles MLA 9 entries in exactly this sequence from the metadata it finds, marks assumed fields, and returns editable text, so you can compare its output against the nine-element table and fix anything the lookup got wrong."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "MLA Citation Structure: The Order of Elements",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Citation Generator",
+          "url": "https://citationgeneratoronline.com/"
+        },
+        "url": "https://citationgeneratoronline.com/how-to-cite/mla-citation-structure/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What if my source fits more than one container?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "List them largest to smallest: the series, then the episode; the website, then the page. Each container level gets its own title, and details such as dates belong to the level they describe. Most everyday sources stop at one container, so do not invent extra layers that the source does not have."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need both an author and an editor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only when the work names both and the editor matters to your use. List the author in slot one and the editor in other contributors as edited by Name. When no author exists, the editor moves into the author slot, followed by a comma and editor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does MLA handle a source with no date?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Skip the publication date element entirely and let the location, such as the URL, end the entry. Add an access date only for a source without a fixed version, such as a page that updates constantly, written as accessed 3 November 2025."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the tool follow this element order?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The free citation generator on the home page assembles MLA 9 entries in exactly this sequence from the metadata it finds, marks assumed fields, and returns editable text, so you can compare its output against the nine-element table and fix anything the lookup got wrong."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

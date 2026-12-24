@@ -1,0 +1,44 @@
+{
+  "title": "Cookie Policy – Citation Generator",
+  "description": "How Citation Generator uses cookies: no advertising trackers, a session cookie only when you sign in, and payment-provider cookies during checkout.",
+  "h1": "Cookie Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What this site sets",
+      "body": "The free tools run in your browser without an account, so an anonymous visit sets no tracking cookies. Two situations set cookies, each listed below."
+    },
+    {
+      "id": "sign-in",
+      "title": "Signing in",
+      "body": "If you sign in to manage a Pro or Studio plan, the sign-in provider sets a session cookie so the site can keep you signed in between pages. Clearing your browser's cookies signs you out."
+    },
+    {
+      "id": "checkout",
+      "title": "Paying for a plan",
+      "body": "During checkout the payment provider sets its own cookies to process the payment securely and prevent fraud. We do not control those cookies; the provider's own policy governs them."
+    },
+    {
+      "id": "no-ads",
+      "title": "No advertising cookies",
+      "body": "The tool pages carry no advertising and no advertising trackers, so no ad network follows you around this site. The site is funded by its optional paid plans, not by advertising."
+    },
+    {
+      "id": "questions",
+      "title": "Questions or deletion requests",
+      "body": "Write to us through the form on the contact page. Tell us which browser and account you use, and we will tell you what the site stores and delete what you ask."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://citationgeneratoronline.com/cookies/",
+    "url": "https://citationgeneratoronline.com/cookies/",
+    "name": "Cookie Policy",
+    "publisher": {
+      "@id": "https://citationgeneratoronline.com/#organization"
+    }
+  }
+}

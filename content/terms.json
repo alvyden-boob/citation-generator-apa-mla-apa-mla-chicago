@@ -1,45 +1,54 @@
 {
-  "title": "Terms of Use | Free Citation Generator (APA, MLA & Chicago)",
-  "description": "Terms for using this free citation generator: acceptable use, the accuracy boundary you should know before submitting, and the limits of our responsibility.",
-  "h1": "Terms of Use",
-  "heroText": "These terms cover your use of this free citation generator. The short version: use it honestly, check its output before you rely on it, and remember it is a formatting aid, not a guarantee.",
-  "ctas": [],
+  "title": "Terms of Use – Citation Generator",
+  "description": "The rules for using Citation Generator: acceptable use, the warranty boundary, liability, termination and our independence from the brands named on the site.",
+  "h1": "Terms of Use – Citation Generator",
+  "heroText": "Plain terms for a citing tool: use it honestly, check your results, and know what the service does and does not promise.",
+  "ctas": [
+    {
+      "label": "Back to the generator",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "acceptable-use",
-      "title": "Using this site",
-      "body": "You may use the generator for your own coursework and research. Do not attempt to disrupt the site, abuse the public metadata services it relies on, or misrepresent the tool as your own product."
+      "title": "Acceptable use",
+      "body": "Use the tool to cite sources you are entitled to cite, in work that is yours. Do not use it to misrepresent authorship, evade paywalls or access controls, or process material you have no right to use."
     },
     {
-      "id": "accuracy-boundary",
-      "title": "Accuracy of the output",
-      "body": "The citations this tool produces are a formatting aid. Fields filled by lookup are labelled as found or assumed, and you remain responsible for verifying every field against your actual source before submitting work. This site offers no warranty that a citation is correct or complete."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "What this site is not",
-      "body": "This site is an independent free tool run by its owner. It is not affiliated with, endorsed by or connected to the APA, MLA or Chicago style authorities, or any citation-service company."
+      "id": "warranty",
+      "title": "Warranty boundary",
+      "body": "The service is provided as is. Every generated citation shows found and assumed fields and stays editable precisely because no generator is perfect: you are responsible for checking a result against the relevant style manual before you submit it. No particular accuracy or outcome is guaranteed."
     },
     {
       "id": "liability",
-      "title": "Limits of responsibility",
-      "body": "The site is provided as is. To the fullest extent the law allows, its owner is not liable for lost marks, academic penalties or other losses arising from citations you did not verify."
+      "title": "Liability",
+      "body": "To the extent the law allows, the site's owner is not liable for lost marks, rejected submissions or other damages arising from citations you submit unchecked, nor for losses from service downtime."
     },
     {
       "id": "termination",
-      "title": "Ending your access",
-      "body": "You can stop using the site at any time; deleting your browser data removes everything of yours. The owner may limit or end access to the site for abuse of the terms above."
+      "title": "Termination",
+      "body": "You may stop using the site and cancel any plan at any time. Access to paid features may be ended for breach of these terms, and accounts can be closed on request through the [contact page](/contact/)."
     },
     {
-      "id": "billing-refunds",
-      "title": "Billing & Refunds",
-      "body": "Every citation tool on this site runs free in your browser, with no account and no usage limits, and stays that way.\n\nPro is an optional supporter plan for readers who want to fund the site:\n\n| Term | What it means |\n| --- | --- |\n| Price | USD $4.99 per month, charged when you subscribe and renewed monthly until you cancel. |\n| Refund guarantee | Unhappy? Full refund within 7 days of purchase — no questions asked; write to us through the contact form and the refund goes back to your original payment method. |\n| Cancelling | At any time, from the billing portal linked on the pricing page — cancelling stops all future charges at the end of the period already paid. |\n| Refunds | If a payment is taken in error, write to us through the contact form and we will refund that charge in full, returned to the original payment method. |"
+      "id": "independence",
+      "title": "Independence",
+      "body": "Citation Generator is independent and not affiliated with, endorsed by or officially connected to APA, MLA, Chicago style bodies or any other brand named on this site. Style names are used to describe the formats the tool produces. See also the [privacy policy](/privacy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Use",
-    "url": "https://site.example/terms/"
+    "@type": "Article",
+    "headline": "Terms of Use – Citation Generator",
+    "url": "https://citationgeneratoronline.com/terms/",
+    "author": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    }
   }
 }

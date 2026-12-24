@@ -1,150 +1,152 @@
 {
-  "title": "How to Cite a Website — APA 7, MLA 9 & Chicago (Free)",
-  "description": "Step-by-step guides to citing any webpage in APA, MLA or Chicago — with real examples and a free generator that fills in missing authors or dates.",
-  "h1": "How to Cite a Website in APA, MLA & Chicago",
-  "heroText": "A web page needs the same five fields in every style — author, page title, site name, date and URL. This guide walks through them step by step: how to cite a website APA style and MLA style in full, Chicago's footnotes, the no-author and no-date cases, and three real pages cited in all three styles. When you would rather not type it out, the free generator takes a pasted URL and builds all three citations for you.",
-  "hero": {
-    "src": "/images/derived/why-this-reading-room.w960.webp",
-    "alt": "Students working at tables in a quiet library reading room."
-  },
+  "title": "How to Cite a Website in APA, MLA & Chicago | Citation Generator",
+  "description": "The full APA 7 and MLA 9 entry for a webpage, with worked examples, what to do when the author or date is missing, and how each in-text citation looks.",
+  "h1": "How to Cite a Website",
+  "heroText": "A webpage citation needs the author, the page title, the site it sits on, the date it was published or updated, and the URL. Below are the exact APA 7 and MLA 9 shapes, a worked example of each, and what to do when a field is missing — or paste the link into the free citation generator on the home page and edit what it finds.",
   "ctas": [
     {
-      "label": "Generate a website citation",
+      "label": "Cite a website now",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See the bulk export plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "when-to-cite",
-      "title": "When you need to cite a web page",
-      "body": "Cite a web page whenever a sentence in your paper draws on it — not only when you quote it word for word. That covers:\n\n- Any direct quotation: the words came from the page, and your reader must be able to find them there.\n- A statistic, figure or date you did not compute yourself.\n- A claim or argument you summarise, even in your own words.\n- Background you had to look up, even if it now feels like common knowledge.\n\nAnd cite the specific page you used, not the site's homepage — every entry below is built for one URL. If you are not sure whether a source counts or which type it is, the [How to Cite Sources](/how-to-cite/) guide sorts sources into types first."
-    },
-    {
-      "id": "three-steps",
-      "anchors": [
-        "what-changes"
-      ],
-      "title": "The three-step universal process",
-      "body": "Before you cite a web page in any style, collect the same five fields — every citation below is built from them:\n\n- **1. Author.** Whoever the page itself credits: a named writer, or the organisation for an organisational page. If no one is credited, use the no-author rule in the section below.\n- **2. Page title.** Exactly as the page shows it; the styles change only its case and punctuation.\n- **3. Site name.** The website or publication the page sits on — the thing that holds the page.\n- **4. Date.** The publication or last-updated date shown on the page. If there is none, each style has a marker for it.\n- **5. URL.** Copied from the page itself after you click through — never from the search-results bar.\n\nWith the five fields in hand, pick your style below. The MLA field order has a deeper logic — nine core elements — that [MLA Citation Structure](/how-to-cite/mla-citation-structure/) explains, and the [APA access date guide](/how-to-cite/apa-access-date/) covers when a retrieval date is actually required.\n\nOr skip the typing: paste the URL into the [citation generator on the homepage](/) — adding the title or author only if the page does not state them — and it builds the APA, MLA and Chicago citations for the same page, ready to copy as rich text with the italics and hanging indent intact.",
-      "image": {
-        "src": "/images/derived/how-it-works-cards.w960.webp",
-        "alt": "Hands writing a citation on an index card at a desk."
-      }
-    },
-    {
-      "id": "apa",
-      "anchors": [
-        "in-text",
-        "reference-list"
-      ],
-      "title": "APA 7: citing a web page (reference + in-text)",
-      "body": "If you are looking up how to cite a website APA style, the rule set is short. An **APA website citation** has two parts: the reference list entry, and a short in-text citation in the body of your paper. APA 7 dropped the old \"Retrieved from\" wording — a plain URL closes the entry, with no period after it.\n\nThe five fields from the universal process above, in APA's slots:\n\n| Field | APA 7 slot for a web page |\n| --- | --- |\n| Author | Surname and initials — or the organisation once, when it is both author and site |\n| Date | (Year, Month Day) in parentheses right after it; (n.d.) when the page shows none |\n| Title | The page title in sentence case, in italics |\n| Site name | Plain text after the title; left empty when it repeats the author |\n| URL | A plain URL, no \"Retrieved from\", no period after it |",
-      "items": [
+      "id": "apa-website-entry",
+      "title": "APA 7 website entry",
+      "body": "An apa citation for a webpage runs author, date, title, site name, URL. The [APA Style examples page](https://apastyle.apa.org/style-grammar-guidelines/references/examples) shows the same shape for webpage and webpage-on-a-website references.",
+      "steps": [
         {
-          "title": "Reference list entry",
-          "body": "Author, A. A. (Year, Month Day). *Title of the page in sentence case, in italics*. Site Name. https://…\n\nWhen the author and the site are the same organisation, write the name once, as the author — the site name slot stays empty."
+          "title": "Write the author, then the date",
+          "body": "Author's surname, a comma, initials, then the date in parentheses: (2025, March 12). Use n.d. when the page gives no date at all."
         },
         {
-          "title": "In-text citation",
-          "body": "(Author, Year) at the point of use — (Deresiewicz, 2014) — or the author named in your sentence with the year beside it: Deresiewicz (2014). With no author, the citation starts with a short form of the title: (\"Urban heat island,\" n.d.)."
+          "title": "Give the page title and the site name",
+          "body": "The page title is in sentence case and italic when the page stands alone; the site name follows in italics."
+        },
+        {
+          "title": "End with the URL",
+          "body": "Copy the full URL with no period after it. A worked example: Lee, J. (2025, March 12). How sleep affects memory. Sleep Science Journal, then the page's full URL."
         }
       ]
     },
     {
-      "id": "mla",
-      "title": "MLA 9: citing a web page (works cited + in-text)",
-      "body": "Looking up how to cite a website MLA style gets you two things: the Works Cited entry, and the shortest in-text form of the three styles. MLA 9 arranges every source into nine core elements, and a web page usually fills five of them.\n\nWhere those fields sit in MLA 9:\n\n| Field | MLA 9 slot for a web page |\n| --- | --- |\n| Author | Surname, First Name — spelled out, as the page prints it |\n| Title | \"In quotation marks,\" title case |\n| Site name | In italics, after the title |\n| Date | Day Month Year, last among the descriptive elements |\n| URL | Without the https://, closing the entry |",
-      "items": [
+      "id": "mla-website-entry",
+      "title": "MLA 9 website entry",
+      "body": "MLA treats the page as a work inside its container, the website. The [MLA Works Cited quick guide](https://style.mla.org/works-cited-a-quick-guide/) walks through the same nine-element order this site's [MLA citation structure guide](/how-to-cite/mla-citation-structure/) breaks down in detail.",
+      "steps": [
         {
-          "title": "Works Cited entry",
-          "body": "Author Surname, First Name. \"Title of the Page.\" *Site Name*, Day Month Year, URL without the https://."
+          "title": "Start with the author and page title",
+          "body": "Author surname first, then the page title in quotation marks. If no person wrote it, the site or organisation moves into the author slot."
         },
         {
-          "title": "In-text citation",
-          "body": "(Deresiewicz) — just the author, no page numbers, because most web pages have none. With no author, cite by a shortened title: (\"Urban Heat Island\")."
+          "title": "Name the container and the date",
+          "body": "The website name follows in italics, then the day month year the page was published or updated, then the URL without https:// is optional but commonly kept."
+        },
+        {
+          "title": "A worked example",
+          "body": "Lee, Jamie. \"How Sleep Affects Memory.\" Sleep Science Journal, 12 Mar. 2025, followed by the page URL."
         }
       ]
     },
     {
-      "id": "chicago",
-      "title": "Chicago: web page citation and footnotes",
-      "body": "Chicago cites a web page twice: a bibliography entry at the end of the paper, and a numbered footnote at the bottom of the page where you used it. Notes-bibliography is the form most history courses ask for.",
+      "id": "missing-fields",
+      "title": "When the author or date is missing",
+      "body": "Most missing-field questions come from pages published by organisations. The fix is the same in both styles: use what exists, and let the next element take the empty slot's position.",
       "items": [
         {
-          "title": "Bibliography entry",
-          "body": "The bibliography reuses the works-cited skeleton above — surname first, quoted title, italic site name — with two changes: the date prints as Month Day, Year before the URL, and the URL keeps its full https:// address.\n\nWhen the page shows no date at all, close with an access date instead: Accessed Month Day, Year."
+          "title": "No named author",
+          "body": "Start the entry with the page title in APA, or with the organisation that runs the site if it clearly stands behind the content. Never invent a person's name."
         },
         {
-          "title": "Footnote — the first note",
-          "body": "Author First Name Surname, \"Title of the Page,\" *Site Name*, Month Day, Year, URL.\n\nThe footnote reverses the author's name order and ends the entry with the URL."
+          "title": "No date anywhere",
+          "body": "APA uses n.d. in the date slot and you still end with the URL. MLA simply moves to the next element and the entry ends with the URL."
         },
         {
-          "title": "Shortened note",
-          "body": "Every note after the first to the same source shortens to the surname and a short title: Deresiewicz, \"Death of the Artist.\" Number the notes to match your footnotes."
+          "title": "Citing a whole site, not one page",
+          "body": "Name the site or organisation as the author, use the site's homepage title, and give the homepage URL. Explain in your text why you are citing the whole site."
         }
       ]
     },
     {
-      "id": "missing-info",
-      "title": "No author or no date?",
-      "body": "Web sources are the most likely place you will meet an incomplete citation. Each style has a rule for the common gaps:\n\n| The gap | APA 7 | MLA 9 | Chicago |\n| --- | --- | --- | --- |\n| No author | The title moves into the author slot; cite by the shortened title in text | The entry starts with the title in quotation marks | — |\n| No date | (n.d.) in its place | The date is skipped; an access date only for unstable pages such as unedited wikis | n.d., or an access date when the page shows no date at all |\n| Retrieval date | Only when the page is designed to change over time and is not archived — \"Retrieved June 14, 2023, from\" before the URL | An access date only for unstable pages, such as unedited wikis | Accessed Month Day, Year, when the page shows no publication date |",
-      "items": [
-        {
-          "title": "No author: start with the title",
-          "body": "Move the page title into the author slot.\n\nIn APA that means the entry begins: *Urban heat island*. (n.d.). In *Wikipedia*… — the real page cited in full below; MLA leads with the quoted title instead. Do not credit the site owner as the author unless the site itself names them as the writer. The shortened title carries the in-text citation in both styles, in the shape each style section above shows."
-        },
-        {
-          "title": "No date: use n.d.",
-          "body": "If the page shows no publication or revision date, APA writes (n.d.) in its place — the EPA page cited below does exactly this. Chicago uses n.d. the same way. MLA simply skips the date, adding an access date only for unstable pages such as unedited wikis."
-        },
-        {
-          "title": "When a retrieval date is actually required",
-          "body": "Retrieval dates are rare. APA asks for one — formatted as 'Retrieved June 14, 2023, from' before the URL — only when the page content is designed to change over time and is not archived. A static news article or blog post never needs one; a page like a live price tracker does. The APA access date guide walks through every case."
-        }
-      ]
-    },
-    {
-      "id": "examples",
-      "title": "Three real web page examples",
-      "body": "Each website citation example below is a real, live page — open the URL and compare the fields against the entry. All three styles cite the same three pages, so you can see the same fields rearrange from style to style. To skip the formatting, the citation generator on the homepage takes a pasted URL, a DOI or an ISBN; the [online citation generator](/citation-machine-online/) overview shows what it fills in on its own and what it leaves for you to check.",
-      "items": [
-        {
-          "title": "A government page with no date — U.S. EPA",
-          "body": "**APA 7:** U.S. Environmental Protection Agency. (n.d.). *Basics of climate change*. https://www.epa.gov/climatechange-science/basics-climate-change\n\nIn text: (U.S. Environmental Protection Agency, n.d.)\n\n**MLA 9:** \"Basics of Climate Change.\" *U.S. Environmental Protection Agency*, www.epa.gov/climatechange-science/basics-climate-change. In text: (\"Basics of Climate Change\")\n\n**Chicago:** U.S. Environmental Protection Agency. \"Basics of Climate Change.\" Accessed December 13, 2026. https://www.epa.gov/climatechange-science/basics-climate-change.\n\nThe organisation is both author and site, so APA writes the name once as the author and marks the missing date (n.d.); Chicago has no date to print, so it closes with an access date instead."
-        },
-        {
-          "title": "A wiki page — no author, no date",
-          "body": "**APA 7:** *Urban heat island*. (n.d.). In *Wikipedia*. Retrieved December 13, 2026, from https://en.wikipedia.org/wiki/Urban_heat_island\n\nIn text: (Urban heat island, n.d.)\n\n**MLA 9:** \"Urban Heat Island.\" *Wikipedia*, en.wikipedia.org/wiki/Urban_heat_island. In text: (\"Urban Heat Island\")\n\n**Chicago:** \"Urban Heat Island,\" *Wikipedia*, accessed December 13, 2026, https://en.wikipedia.org/wiki/Urban_heat_island.\n\nNobody is credited, so the title leads every entry. A wiki is designed to keep changing, which is why the APA entry carries a retrieval date where the static EPA page needed none."
-        },
-        {
-          "title": "A magazine article — named author and date",
-          "body": "**APA 7:** Deresiewicz, W. (2014, December 28). The death of the artist—and the birth of the creative entrepreneur. *The Atlantic*. https://www.theatlantic.com/magazine/archive/2015/01/the-death-of-the-artist-and-the-birth-of-the-creative-entrepreneur/383497/\n\nIn text: (Deresiewicz, 2014)\n\n**MLA 9:** Deresiewicz, William. \"The Death of the Artist—and the Birth of the Creative Entrepreneur.\" *The Atlantic*, 28 Dec. 2014, www.theatlantic.com/magazine/archive/2015/01/the-death-of-the-artist-and-the-birth-of-the-creative-entrepreneur/383497/. In text: (Deresiewicz)\n\n**Chicago:** Deresiewicz, William. \"The Death of the Artist—and the Birth of the Creative Entrepreneur.\" *The Atlantic*, December 28, 2014. https://www.theatlantic.com/magazine/archive/2015/01/the-death-of-the-artist-and-the-birth-of-the-creative-entrepreneur/383497/.\n\nA named author changes only the first field; the rest of every entry is the same shape as the pages above — and the first Chicago footnote reverses the name."
-        }
-      ]
-    },
-    {
-      "id": "mistakes",
-      "title": "Common mistakes and FAQ",
-      "body": "Most wrong website citations come from letting the browser do the thinking. Check yours against these four before it reaches your paper:\n\n| The mistake | What to check instead |\n| --- | --- |\n| Naming Google as the author | Google found the page; it did not write it. The author is whoever the page itself credits — a named journalist, a blogger, an organisation. If no one is credited, start with the title instead. |\n| Citing the search-result URL | A google.com/search link points to your search, not the source. Copy the URL from the page itself, after you click through, and paste that into your citation. |\n| Repeating the organisation twice | The site name is required in MLA and Chicago. APA handles an organisational page differently — its reference shape above gives the name a single slot. MLA goes further: when the site publishes the page itself, the entry starts with the title. |\n| Citing the homepage instead of the page | The entry describes one URL. If your sentence draws on a specific article, its citation carries that article's title and address — the site's homepage is cited only when you refer to the site as a whole. |"
+      "id": "in-text-website",
+      "title": "In the text of your paper",
+      "body": "APA puts the author and date in parentheses: (Lee, 2025). With no author, a shortened page title takes the slot. MLA puts the author and, when quoting, the page or paragraph: (Lee). Both in-text forms must match the first word of the entry so a reader can find it in the reference list or Works Cited."
     }
   ],
   "faq": [
     {
-      "question": "How do I know which style my assignment needs?",
-      "answer": "Ask your instructor or check the assignment brief — the requirement is set by the course, not by the source type. Sciences usually require APA, humanities usually MLA, and history often Chicago. If nothing is specified, APA 7 is a safe default for web sources. If your sources go beyond web pages, the How to Cite Sources guide covers the full picture — book and journal entries as well as websites."
+      "question": "Do I use the date the page was published or the date I read it?",
+      "answer": "APA 7 asks for the publication or last-updated date on the page, not the date you visited; the access date question is covered in detail in the guide on APA access dates. MLA also wants the publication date. Only a few unstable sources, such as constantly edited pages, take an access date."
     },
     {
-      "question": "Can I cite a whole website, or only a single page?",
-      "answer": "Cite the specific page you actually used, the way the examples above do. A citation to a whole site's homepage is only appropriate when you are referring to the site in general rather than any one page on it."
+      "question": "Can the tool fill the entry for me?",
+      "answer": "Yes. Paste the page's URL into the free citation generator on the home page. It looks up the page metadata, shows which fields it confirmed and which it assumed, and hands back an editable APA 7, MLA 9 or Chicago entry you can copy straight into your document."
     },
     {
-      "question": "Do I need to add the date I accessed the page?",
-      "answer": "Usually not — the three styles ask for it only in narrow cases:\n\n| Style | When an access or retrieval date is needed |\n| --- | --- |\n| APA 7 | Only when the page is designed to change over time and has no archived version |\n| MLA 9 | Only for unstable pages, such as unedited wikis |\n| Chicago | When no publication date is given and the page keeps changing |"
+      "question": "What if the page has no title?",
+      "answer": "Describe the page in square brackets, such as [Homepage of the Sleep Science Journal], and give the URL. In APA the description takes the title slot in sentence case; in MLA put the description where the title goes, without quotation marks. Do not leave the slot empty."
     },
     {
-      "question": "Can the generator fill in an author or date the page does not show?",
-      "answer": "It fills what it can verify and labels the rest. A field it could not confirm stays empty and marked Assumed for you to complete — never silently filled with a guess. The finished citation arrives in APA, MLA and Chicago at once, ready to copy as rich text with the italics and hanging indent intact."
+      "question": "Should the URL be a hyperlink in my reference list?",
+      "answer": "APA says links may be live or plain text; both are accepted, so follow your instructor's preference. MLA asks for the URL without angle brackets. Either way, check the link resolves before you submit, because a dead link in an entry is the most common correction markers make."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Cite a Website",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Citation Generator",
+          "url": "https://citationgeneratoronline.com/"
+        },
+        "url": "https://citationgeneratoronline.com/how-to-cite/website/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I use the date the page was published or the date I read it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "APA 7 asks for the publication or last-updated date on the page, not the date you visited; the access date question is covered in detail in the guide on APA access dates. MLA also wants the publication date. Only a few unstable sources, such as constantly edited pages, take an access date."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the tool fill the entry for me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste the page's URL into the free citation generator on the home page. It looks up the page metadata, shows which fields it confirmed and which it assumed, and hands back an editable APA 7, MLA 9 or Chicago entry you can copy straight into your document."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the page has no title?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Describe the page in square brackets, such as [Homepage of the Sleep Science Journal], and give the URL. In APA the description takes the title slot in sentence case; in MLA put the description where the title goes, without quotation marks. Do not leave the slot empty."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should the URL be a hyperlink in my reference list?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "APA says links may be live or plain text; both are accepted, so follow your instructor's preference. MLA asks for the URL without angle brackets. Either way, check the link resolves before you submit, because a dead link in an entry is the most common correction markers make."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

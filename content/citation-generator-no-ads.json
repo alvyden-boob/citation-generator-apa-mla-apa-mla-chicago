@@ -1,124 +1,153 @@
 {
-  "title": "Citation Generator No Ads — APA, MLA & Chicago, Free",
-  "description": "An ad-free citation generator with no signup: paste a URL, DOI or ISBN, get APA 7, MLA 9 or Chicago citations, and check every field marked Found, Assumed or Typed.",
-  "h1": "No-Ad Citation Generator (APA, MLA & Chicago)",
-  "heroText": "Paste a URL, DOI or ISBN and the citation appears in your browser — no ad between your input and the result. The generator below is the same free tool as the home page, embedded here so the whole job happens on this screen, phone or desktop.",
+  "title": "Citation Generator No Ads – Free APA, MLA & Chicago, No Sign-Up",
+  "description": "A free citation generator with no ads: paste a URL, DOI, ISBN or title and get a paste-ready APA 7, MLA 9 or Chicago citation. Runs in your browser, no sign-up.",
+  "h1": "Citation Generator No Ads – The Tool, Nothing Else",
+  "heroText": "You searched for a citation generator with no ads because you want the result, not a maze of banners and upgrade pop-ups. On this page that is what you get: paste a link, a DOI, an ISBN or just a title, and the tool returns a paste-ready citation in APA 7, MLA 9 or Chicago, free, without an account and without asking you to close anything first.",
   "ctas": [
     {
-      "label": "Learn the rules behind a citation",
-      "href": "/how-to-cite/"
+      "label": "Open the free citation generator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Pro bulk export",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "The generator",
-      "body": "The generator is embedded directly under this page's heading: one input box, one style picker, one result panel with its field labels beside it. Nothing loads ahead of it and nothing stands between your paste and the finished citation."
-    },
-    {
-      "id": "steps",
-      "title": "Three steps, one screen",
-      "body": "The whole job fits on the first screen, and none of the steps opens a new page or asks who you are.",
+      "id": "what-you-get",
+      "title": "What the tool gives you",
+      "body": "The same generator that runs on the home page runs here, already set for a quiet, ad-free session. Paste one source at a time and the tool shows which fields it found and which it filled by assumption, so you can edit before you copy.",
       "items": [
         {
-          "title": "1. Paste a URL, DOI or ISBN",
-          "body": "One box takes all three. A webpage link, a journal article's DOI or a book's ISBN — paste what you have and the metadata lookup goes to work."
+          "title": "Three styles, chosen per citation",
+          "body": "APA 7th edition, MLA 9 and Chicago style citation, with Chicago able to produce its notes-and-bibliography form. The style you pick stays selected while you work through a list of sources."
         },
         {
-          "title": "2. Choose APA 7, MLA 9 or Chicago",
-          "body": "Pick the style your assignment names. The citation re-formats instantly when you switch, from the same pasted source."
+          "title": "Editable before you copy",
+          "body": "The result is text you can correct in place: change an author's name, fix a date, then copy the finished citation. Nothing is locked into an image or a special format."
         },
         {
-          "title": "3. Copy it or add it to your saved list",
-          "body": "Copy the finished citation as clipboard text, or add it to the reference list you are building on this device. Exporting the whole list is covered below."
+          "title": "Honest about missing fields",
+          "body": "If the lookup cannot confirm the publisher or the publication date, the tool labels it as assumed instead of hiding it, so a reviewer reading your list knows what came from the source and what came from you."
+        }
+      ],
+      "table": {
+        "caption": "What you can paste and what the tool looks up",
+        "columns": [
+          "What you paste",
+          "What the tool looks up",
+          "Typical use"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A web page URL",
+              "Page title, site name, author and date from the page itself",
+              "Citing an article, blog post or documentation"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "works-cited-output",
+      "title": "From single citations to a finished list",
+      "body": "A paper rarely needs one citation, so the output is built to stack into the list your style guide asks for.",
+      "items": [
+        {
+          "title": "Works cited for MLA",
+          "body": "Every MLA 9 citation you generate is ready to drop straight into a works cited page, alphabetised by the author or title once you paste them into your document. MLA's own quick guide arranges entries from the same core elements the tool fills for you."
+        },
+        {
+          "title": "Reference list for APA",
+          "body": "An APA 7 citation goes onto a reference list instead, with hanging indents in the Pro export and the same author–date order."
+        },
+        {
+          "title": "Bibliography for Chicago",
+          "body": "For a Chicago style citation, entries fit a bibliography at the end of the paper, and footnotes follow the Chicago quick guide's note form."
         }
       ]
     },
     {
-      "id": "field-labels",
-      "title": "Every field tells you where it came from",
-      "body": "Beside every result sits a field panel, one row per field the style needs. Each filled field carries a label that says how it got there, so a silent autofill guess never reaches your reference list unnoticed.",
-      "items": [
-        {
-          "title": "Found",
-          "body": "Read from the source itself or from the metadata lookup: the paste produced it, and it matches the record."
-        },
-        {
-          "title": "Assumed",
-          "body": "Filled in by the tool because the record was missing it — worth a glance before you copy, which is exactly why it is labelled."
-        },
-        {
-          "title": "Typed",
-          "body": "Entered by you. Anything the lookup missed, you type into the panel, and the citation re-formats around it."
-        }
-      ]
+      "id": "how-it-stays-free",
+      "title": "How the tool stays free and ad-free",
+      "body": "This page has no banner, no interstitial and no sign-up wall because the site is not paid for by advertising. It is an independent site run by its owner, funded by the optional Pro and Studio plans for bulk export — never by advertising on the tool. If you cite a handful of sources a week, the free generator is all you will ever need; if you turn 50 DOIs or ISBNs into a formatted list in one paste, the bulk plans exist for that job."
     },
     {
-      "id": "example",
-      "title": "A worked example, labels and all",
-      "body": "This real journal article was cited by pasting its DOI alone. Here is the APA 7 result, exactly as the panel labelled it: Watson, J. D., & Crick, F. H. C. (1953). Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid. Nature, 171(4), 737–738. https://doi.org/10.1038/171737a0",
-      "items": [
-        {
-          "title": "Found: authors, year, title, journal, volume, pages, DOI",
-          "body": "All of it came back from the DOI lookup — Watson and Crick, 1953, Nature, volume 171, pages 737–738 — so those fields are marked Found and need no second look."
-        },
-        {
-          "title": "Assumed: the issue number",
-          "body": "The record did not carry an issue number, so the tool filled in issue 4 from the volume's page range. That is the one field to check before copying, and the label says so."
-        },
-        {
-          "title": "Typed: nothing, this time",
-          "body": "Every field this style needs was found or assumed, so nothing needed typing. When a lookup does miss a field, you type it into the panel and it is labelled Typed."
-        }
-      ]
+      "id": "who-this-suits",
+      "title": "Who this page is for",
+      "body": "Some visitors are writing under a deadline, with one browser tab per task, and every ad or video recommendation costs a minute. Others are on a library or school computer where pop-ups are blocked along with the site's own buttons. The no-ads version exists for both: one input, one result, nothing else on the screen competing with your own work.",
+      "image": {
+        "src": "/images/why-this-reading-room.png",
+        "alt": "A quiet reading room with long library tables",
+        "credit": "Pixabay via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/library-high-angle-photro-159775/"
+      }
     },
     {
-      "id": "styles-and-sources",
-      "title": "Three styles, three source types, one set of fields",
-      "body": "The same pasted source and the same field panel feed every style this generator handles: websites by URL, books by ISBN and journal articles by DOI. Each reference shows the in-text form beside it, so both halves of the citation leave the page together. For the rule behind any single style decision, the how-to-cite guides take them one at a time.",
-      "items": [
-        {
-          "title": "APA 7",
-          "body": "Reference list entry plus the in-text form beside it, e.g. (Watson & Crick, 1953)."
-        },
-        {
-          "title": "MLA 9",
-          "body": "Works-cited entry plus the in-text form beside it, e.g. (Watson and Crick 737)."
-        },
-        {
-          "title": "Chicago",
-          "body": "Bibliography entry plus the note or author–date form it pairs with, ready for the same fields."
-        }
-      ]
+      "id": "citing-in-your-browser",
+      "title": "Runs in your browser",
+      "body": "The lookups and the formatting happen in your browser: your source list never leaves the page you are working on, and you can keep citing with no account at all. If you want the reasoning behind a format — why an access date is dropped in APA, or how MLA orders its elements — the guides cover it step by step."
     },
     {
-      "id": "no-ads",
-      "title": "Why there is no ad and no signup here",
-      "body": "The whole job runs in your browser: the metadata lookup, the formatting and the saved list all happen on your device. That is why nothing sits between pasting a source and the finished citation — there is no account step in the flow and no ad slot to load before your result, on this page or anywhere the generator runs. If you reached this page after searching for a citation machine online, this is that tool under its plainer name: the same generator, with nothing inserted ahead of the answer."
-    },
-    {
-      "id": "export",
-      "title": "Export and paste without losing the formatting",
-      "body": "Copy a single citation as clipboard text, or export the whole saved list as plain text, BibTeX or CSL JSON. For documents that need a hanging indent, the export carries hanging-indent guidance so the reference list survives the trip into your paper without re-formatting by hand. One-by-one is the free flow here; bulk processing — a whole list of DOIs or ISBNs cited in a single run — is the supporter plan's extra, described on /pricing/."
-    },
-    {
-      "id": "start",
-      "title": "Generate your first citation",
-      "body": "The generator at the top of this page is ready: paste a URL, DOI or ISBN, pick your style, and generate the citation right here."
+      "id": "start-citing",
+      "title": "Cite your first source",
+      "body": "The tool is at the top of this page, ready when you are."
     }
   ],
   "faq": [
     {
-      "question": "Is it really free?",
-      "answer": "Yes — generating and checking citations costs nothing, and no account is needed. The optional supporter plan that funds the site is described on /pricing/."
+      "question": "Is the citation generator on this page really free?",
+      "answer": "Yes. Every style and every source type is free, with no daily cap and no account. The only paid part of the site is bulk export: Pro turns up to 50 pasted DOIs or ISBNs into citations at once and exports the list as formatted text."
     },
     {
-      "question": "Where is my list saved?",
-      "answer": "In this browser's local storage only. Nothing you paste or save is stored on a server, and clearing your browser data clears the list."
+      "question": "Does the site keep a history of my citations?",
+      "answer": "No. Citations are built in your browser and are not stored on a server after you leave the page. If you want to keep a list, copy it into your document as you go; the bulk export plans produce a finished list file for larger jobs."
     },
     {
-      "question": "What if a field is wrong?",
-      "answer": "Edit it. Every field in the panel accepts changes and the citation re-formats as you fix them, so a wrong guess or a typo never blocks a correct paste."
+      "question": "Does the tool work on a phone or a tablet?",
+      "answer": "Yes. The generator runs in a current browser, so you can paste a DOI from a reading list or a link from an app and copy the result straight into your document. The layout adapts to a small screen, with nothing hidden behind a pop-up."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the citation generator on this page really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every style and every source type is free, with no daily cap and no account. The only paid part of the site is bulk export: Pro turns up to 50 pasted DOIs or ISBNs into citations at once and exports the list as formatted text."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the site keep a history of my citations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Citations are built in your browser and are not stored on a server after you leave the page. If you want to keep a list, copy it into your document as you go; the bulk export plans produce a finished list file for larger jobs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the tool work on a phone or a tablet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The generator runs in a current browser, so you can paste a DOI from a reading list or a link from an app and copy the result straight into your document. The layout adapts to a small screen, with nothing hidden behind a pop-up."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,68 +1,63 @@
 {
-  "title": "About Citation Generator — Free APA, MLA & Chicago",
-  "description": "Who makes this free citation generator, how its Found / Assumed / Typed labels show which fields are verified, inferred or your own input, and why it is free with no signup.",
+  "title": "About Citation Generator",
+  "description": "What Citation Generator does, how it builds each entry, what it honestly does not do, and who runs it.",
   "h1": "About Citation Generator",
-  "heroText": "This is a free, browser-based citation generator for students and early-career researchers. You paste a source, it returns a paste-ready citation in APA 7, MLA 9 or Chicago, and it shows you exactly which fields it found on its own and which ones it guessed. This page explains who it is for, how a result is built, what happens to your data, and why none of it costs anything or asks for an account.",
+  "heroText": "Citation Generator is a free, independent site for one job: turning a pasted URL, DOI, ISBN or title into a correct, paste-ready citation in APA 7th edition, MLA 9 or Chicago. It was built for students and researchers who lose time to formatting rules and ads, not to writing.",
   "ctas": [
     {
-      "label": "Generate a citation",
+      "label": "Try the generator",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Send a correction or question",
-      "href": "/contact/"
+      "label": "Write to the owner",
+      "href": "/contact/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "who-it-is-for",
-      "title": "Who this site is for",
-      "body": "The generator is built for one situation: an assignment deadline, and a draft whose sources still need formatting. That means students writing term papers and early-career researchers preparing submissions — people who need a correct citation in seconds, not a software suite to manage for years. The three styles it formats directly are APA 7, MLA 9 and Chicago, the styles behind most coursework requirements. Two more styles have their own dedicated generators: the [Harvard citation generator](/harvard-citation-generator/) and the [IEEE citation generator](/ieee-citation-generator/)."
+      "id": "what-it-does",
+      "title": "How an entry is built",
+      "body": "The tool resolves metadata in your browser from public catalogues such as [Crossref](https://www.crossref.org/) and [Open Library](https://openlibrary.org/), then formats what it found against the current APA 7, MLA 9 or Chicago rules. Nothing you paste is uploaded, no account is needed, and every result shows which fields were found and which were assumed so you can edit before copying."
     },
     {
-      "id": "how-it-works",
-      "title": "How a citation is built",
-      "body": "You start by pasting what you have — a URL, a DOI, an ISBN, or even a partial title. The tool then runs metadata lookups from your own browser to free public sources: Crossref when you paste a DOI, Open Library when you paste an ISBN. Whatever it retrieves is assembled into a citation by an open CSL formatting engine, and the whole thing happens in your browser. Nothing is sent to or stored on a server, so there is no step where your source list or draft details pass through anyone else's hands."
-    },
-    {
-      "id": "field-confidence",
-      "title": "Nothing is autofilled silently",
-      "body": "Every result comes with a field-confidence panel that sorts each field of your citation into one of three categories. This is the part of the tool we consider more important than speed, because silent autofill is where wrong citations come from.",
+      "id": "limits",
+      "title": "What it does not do",
+      "body": "It is a citing tool, deliberately narrow: no AI writing or paraphrasing help, no plagiarism checking, no reference-manager library or export to file formats such as BibTeX, and no institution accounts. Metadata comes from public catalogues, so an obscure or newly published source may come back with gaps you fill in yourself — the found-versus-assumed labels make those gaps visible.",
       "items": [
         {
-          "title": "Found fields",
-          "body": "Fields read directly from the metadata source — Crossref or Open Library, or the page itself. You can trust these to match the source, though glancing at them is still worth a second."
+          "title": "No writing help",
+          "body": "It formats citations; it does not draft, paraphrase or check your prose."
         },
         {
-          "title": "Assumed fields",
-          "body": "Fields filled by rule rather than read from a source — for example, a publication date inferred from surrounding evidence. Each one is flagged in the panel so you can review it before the citation goes into your paper."
+          "title": "No reference library",
+          "body": "It does not store your sources or export citation-manager files like BibTeX."
         },
         {
-          "title": "Typed fields",
-          "body": "Fields entered by you. Anything you typed yourself is marked as yours, so you always know which parts of the entry came from your own keyboard."
+          "title": "No accuracy guarantee",
+          "body": "Check anything unusual against the style manual; the tool labels assumptions, it does not promise perfection."
         }
       ]
     },
     {
-      "id": "why-free",
-      "title": "Why it is free, with no signup",
-      "body": "Because delivery runs entirely in your browser, the tool has no per-use cost to cover. That single technical fact is what makes everything else possible: there is no account to create, no quota to count against, and no ad standing between you and your result. Your data and your reference list stay on your own device, which is not a policy promise but a consequence of how the tool works — a server that never receives your sources cannot lose, sell or leak them."
-    },
-    {
-      "id": "accuracy",
-      "title": "How accuracy is checked",
-      "body": "The generator is validated against canonical style samples — a real book, a real journal article and a real webpage — each with a documented expected output for each style. Those sample sets are run through the formatter so that the output can be compared, character by character, against what the style authorities specify. Where the tool has known gaps or limits, they are stated plainly rather than papered over: if a lookup cannot find a field, the field-confidence panel says so, and if a style edge case is not handled, that is visible to you instead of hidden."
-    },
-    {
-      "id": "what-this-is-not",
-      "title": "What this site is not",
-      "body": "It is not a reference manager — it will not sync a library across your devices the way dedicated managers do. It is not a plagiarism checker, and it is not an AI writing tool; it formats citations, full stop. It also makes no claims about being better than other generators — you can judge the output for yourself on the homepage, which is the only comparison we think matters."
-    },
-    {
-      "id": "where-to-go-next",
-      "title": "Where to go from here",
-      "body": "If you have a source waiting to be cited, the [generator on the homepage](/) is the place to start. If you want to understand the rule behind a style decision — why a date sits where it sits, when an access date is needed — the [how-to-cite guides](/how-to-cite/) cover the reasoning, so you can fix a citation yourself next time. And if something looks wrong in a result, or you have a question the site does not answer, the [contact page](/contact/) is read by a person who will respond. That is what this site is for: getting your citations right, showing its work, and staying out of your way."
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "An independent site run by its owner, funded by the optional Pro and Studio plans for bulk export — never by advertising on the tool. If a result looks wrong or a source type is missing, [tell the owner](/contact/); reports drive what gets fixed next."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About Citation Generator",
+    "url": "https://citationgeneratoronline.com/about/",
+    "author": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    }
+  }
 }

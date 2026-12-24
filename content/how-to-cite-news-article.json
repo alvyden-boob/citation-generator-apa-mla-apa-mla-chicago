@@ -1,0 +1,143 @@
+{
+  "title": "How to Cite a News Article in APA, MLA & Chicago | Citation Generator",
+  "description": "Cite a news article in APA 7 and MLA 9: full dates, page sections, missing authors and wire-service stories, with worked examples.",
+  "h1": "How to Cite a News Article",
+  "heroText": "A news article citation needs the reporter, the headline, the paper's name, the full date and — for online pieces — the URL. News differs from a plain webpage in one way that trips people up: the date runs to the day, and print copies add a section and page. Paste the article link into the free citation generator on the home page for an editable entry in your style.",
+  "ctas": [
+    {
+      "label": "Cite an article now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the website citing guide",
+      "href": "/how-to-cite/website/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "apa-news-entry",
+      "title": "APA 7 entry",
+      "body": "An apa citation for a newspaper article follows the author, date, title, source shape of any periodical, with the paper's name in italics.",
+      "steps": [
+        {
+          "title": "Author, full date, headline",
+          "body": "Reporter surname and initials, then (2025, November 3), then the headline in sentence case. A headline that ends in a question mark or exclamation point keeps its mark."
+        },
+        {
+          "title": "Newspaper, section, URL",
+          "body": "The newspaper name in italics, then the URL. A print article instead gives the page or section: p. A1, or A1, A6 when the story jumps."
+        },
+        {
+          "title": "A worked example",
+          "body": "Okafor, N. (2025, November 3). City votes to expand night bus routes. The Metro Ledger, then the article's URL."
+        }
+      ]
+    },
+    {
+      "id": "mla-news-entry",
+      "title": "MLA 9 entry",
+      "body": "MLA treats the paper as the container the article sits in, the same pattern the [MLA citation structure guide](/how-to-cite/mla-citation-structure/) explains for every source type, and the [MLA Works Cited quick guide](https://style.mla.org/works-cited-a-quick-guide/) shows it in brief.",
+      "steps": [
+        {
+          "title": "Author, headline, container",
+          "body": "\"City Votes to Expand Night Bus Routes.\" The Metro Ledger, 3 Nov. 2025, p. A1. Online articles end with the URL instead of the page."
+        },
+        {
+          "title": "Include the edition or section when print",
+          "body": "Morning and evening editions of the same paper differ, so MLA adds the edition after the date, for example, late ed., before the page number."
+        }
+      ]
+    },
+    {
+      "id": "wire-and-no-author",
+      "title": "Wire stories and missing reporters",
+      "body": "Agency copy and unsigned pieces are common in news, and both styles have settled answers rather than improvisation.",
+      "items": [
+        {
+          "title": "Wire-service stories",
+          "body": "When a story carries a news agency's name, such as Reuters or the Associated Press, that agency is the author in both styles, even if a local paper printed it."
+        },
+        {
+          "title": "No named reporter",
+          "body": "Start with the headline in APA, or in quotation marks in MLA. The paper's name then follows immediately, so the entry still identifies the source in one line."
+        },
+        {
+          "title": "Press releases",
+          "body": "Cite a press release as its own type, naming the issuing organisation as the author, the release title, and the date it was issued. Mark it [Press release] in APA."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I cite the online version or the print version I read?",
+      "answer": "Cite the one you actually read. If you read it in print, give the section and page and leave out the URL; if you read it online, give the URL and leave out the page number. Mixing the two makes it impossible for a reader to find the copy you used."
+    },
+    {
+      "question": "What if the article was updated after it was published?",
+      "answer": "APA asks for the original publication date, and you may add the updated date in the entry if the change matters to your point. MLA keeps the original date. Either way, the date in your entry is a day, not a month, because news dates run to the day."
+    },
+    {
+      "question": "How do I cite an opinion column or editorial?",
+      "answer": "Cite the writer as the author and add the type in brackets in APA: [Opinion column] or [Editorial]. MLA has no bracket, so mention the type in your sentence instead. The entry shape itself is the same as any other news article."
+    },
+    {
+      "question": "Can I cite an article I found through a search result?",
+      "answer": "Yes, as long as you open and read the article itself: the entry points at the newspaper's page, never at a search-results page. If the link has since gone dead, note that you accessed an archived copy and give the archive URL if your style allows it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Cite a News Article",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Citation Generator",
+          "url": "https://citationgeneratoronline.com/"
+        },
+        "url": "https://citationgeneratoronline.com/how-to-cite/news-article-citation/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I cite the online version or the print version I read?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cite the one you actually read. If you read it in print, give the section and page and leave out the URL; if you read it online, give the URL and leave out the page number. Mixing the two makes it impossible for a reader to find the copy you used."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the article was updated after it was published?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "APA asks for the original publication date, and you may add the updated date in the entry if the change matters to your point. MLA keeps the original date. Either way, the date in your entry is a day, not a month, because news dates run to the day."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cite an opinion column or editorial?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cite the writer as the author and add the type in brackets in APA: [Opinion column] or [Editorial]. MLA has no bracket, so mention the type in your sentence instead. The entry shape itself is the same as any other news article."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cite an article I found through a search result?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, as long as you open and read the article itself: the entry points at the newspaper's page, never at a search-results page. If the link has since gone dead, note that you accessed an archived copy and give the archive URL if your style allows it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
