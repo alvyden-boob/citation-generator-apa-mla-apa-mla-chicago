@@ -7,6 +7,7 @@ import "./globals.css";
 import "./site.css";
 import "./legal-contact.css";
 import { AnalyticsTags } from "../components/site/Analytics";
+import { ClarityTags } from "../components/site/ClarityTags";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -17,7 +18,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       {children}
-      {/* The owner's analytics (lib/site-config.json analyticsTags), production only. */}
+      {/* Microsoft Clarity (lib/site-config.json analyticsTags.clarity, the
+          same key AnalyticsTags reads), production only like the GA4/GTM
+          loaders. Mounted beside AnalyticsTags from the layout so every page
+          carries it; its effect appends the standard bootstrap (window.clarity
+          queue stub, then the clarity.ms loader) as ordinary code, never script
+          text. One loader per document: it tags its loader
+          data-analytics-tag="clarity" — the attribute AnalyticsTags'
+          appendLoader checks — and returns early when that attribute or a
+          clarity.ms loader is already in the head, so a remount never installs
+          a twin and the two components can never both load it. */}
+      <ClarityTags />
+      {/* The owner's analytics (lib/site-config.json analyticsTags), production
+          only. */}
+
       <AnalyticsTags />
     </>
   );
