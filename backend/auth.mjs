@@ -121,19 +121,31 @@ async function createSessionCookie(env, email) {
   return cookieHeader(SESSION_COOKIE, `${payload}.${mac}`, SESSION_TTL_S);
 }
 
-// Pro recognition: the signed-in email must match the buyer_email the payment
-// webhook recorded on an active purchase.
-async function proByEmail(env, email) {
-  if (!env.DB || !email) return false;
+// Paid recognition: the signed-in email must match the buyer_email the
+// payment webhook recorded on an active purchase, or hold active Bulk Pack
+// credits recorded for that identity.
+async function entitlementsByEmail(env, email) {
+  const empty = { isPro: false, tier: null, bulkCredits: 0 };
+  if (!env.DB || !email) return empty;
   try {
     const row = await env.DB
-      .prepare("SELECT status FROM shipsite_purchases WHERE lower(buyer_email) = ?1 AND status = 'active' LIMIT 1")
+      .prepare("SELECT tier FROM shipsite_purchases WHERE lower(buyer_email) = ?1 AND status = 'active' LIMIT 1")
       .bind(email.toLowerCase())
       .first();
-    return Boolean(row);
+    let bulkCredits = 0;
+    try {
+      const credits = await env.DB
+        .prepare("SELECT COUNT(*) AS n FROM shipsite_credits WHERE buyer_identity = ?1 AND status = 'active'")
+        .bind(email.toLowerCase())
+        .first();
+      bulkCredits = Number(credits?.n ?? 0) || 0;
+    } catch {
+      // A fresh environment without the credits table still recognises subscriptions.
+    }
+    return { isPro: Boolean(row), tier: row?.tier ?? null, bulkCredits };
   } catch {
     // A fresh environment without the table must not fail sign-in itself.
-    return false;
+    return empty;
   }
 }
 
@@ -224,9 +236,17 @@ async function googleCallback(request, env, url) {
 async function authSession(request, env) {
   const configured = Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
   const session = await readSession(request, env);
-  if (!session) return authJson({ signedIn: false, isPro: false, googleConfigured: configured });
-  const isPro = await proByEmail(env, session.email);
-  return authJson({ signedIn: true, email: session.email, isPro, googleConfigured: configured });
+  if (!session)
+    return authJson({ signedIn: false, isPro: false, tier: null, bulkCredits: 0, googleConfigured: configured });
+  const ent = await entitlementsByEmail(env, session.email);
+  return authJson({
+    signedIn: true,
+    email: session.email,
+    isPro: ent.isPro,
+    tier: ent.tier,
+    bulkCredits: ent.bulkCredits,
+    googleConfigured: configured,
+  });
 }
 
 function signOut() {

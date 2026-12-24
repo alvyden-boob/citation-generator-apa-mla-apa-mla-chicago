@@ -83,10 +83,17 @@ export default function PricingStatus() {
           Payment is temporarily unavailable — this was a temporary
           payment-channel outage. Click Retry to start checkout again.
         </p>
-        {/* A plain anchor: the browser performs the real checkout request
-            (302 to the payment channel) itself. If the channel is still down
-            the backend sends ?billing=error back and this alert stays. */}
-        <a className="ss-primary" href="/api/pay/checkout?plan=pro">
+        {/* A checkout anchor with the attributes the contract expects: the
+            browser performs the real checkout request (302 to the payment
+            channel) itself, straight to the named plan. If the channel is
+            still down the backend sends ?billing=error back and this alert
+            stays. */}
+        <a
+          className="ss-primary"
+          data-shipsite-checkout
+          data-product="pro"
+          href="/api/pay/checkout?plan=pro"
+        >
           Retry checkout
         </a>
         {health && <p className="billing-alert-text">{health}</p>}

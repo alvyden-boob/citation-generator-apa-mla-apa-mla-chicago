@@ -1,26 +1,31 @@
 {
-  "title": "Citation Generator — Free Tools + Pro Supporter Plan",
-  "description": "Pro is an optional supporter plan at USD $4.99/month. Cancel within 7 days for a full refund — no questions asked. Every citation tool stays free.",
+  "title": "Citation Generator — Pricing: Free, Pro, Studio & Bulk Pack",
+  "description": "The citation generator is free forever. Bulk processing from $4.99/month Pro ($49/year, save 18%), Studio $9.99/month ($99/year, save 17%) with Word .docx export, or a $6 one-time Bulk Pack. Unhappy? Full refund within 7 days of purchase.",
   "h1": "Pricing",
-  "lastModified": "2026-12-16",
-  "heroText": "The citation generator, the reference list and every export are free and stay free: they run in your browser, and nothing that works there is behind a paywall. Pro is a supporter plan for readers who want to fund what gets built next.",
+  "lastModified": "2026-12-24",
+  "heroText": "The citation generator, the reference list and every export stay free: they run in your browser, with no account and no quota. The paid tiers fund what gets built next and add bulk processing — pick Pro or Studio, or a one-time Bulk Pack if you only need one big run.",
+  "grandfatherNote": "Already on Pro at $4.99/month? Nothing changes: existing subscribers keep their price and every benefit — new tiers and annual plans never raise it.",
   "freePlan": {
     "name": "Free",
     "amount": "$0",
-    "period": "free forever",
-    "terms": "No account, no quota, no usage counters — everything runs in your browser.",
+    "period": "forever",
+    "terms": "No account, no quota, nothing to install.",
     "features": [
       {
-        "title": "Every style and source type",
-        "body": "APA 7, MLA 9, Chicago and the rest, from a link, DOI, ISBN or a few title words."
+        "title": "Every style and every source",
+        "body": "APA 7, MLA 9, Chicago, Harvard and IEEE — journals, books, websites, videos, the lot."
       },
       {
-        "title": "The reference list, saved as you work",
-        "body": "JSON backup and re-import, and every export format, free."
+        "title": "One full-featured generator",
+        "body": "Paste a DOI, ISBN or link; the fields are labelled found vs assumed so you can check them."
       },
       {
-        "title": "Plain-text and rich-text copying",
-        "body": "Italics and the hanging indent survive the trip into your document."
+        "title": "A real reference list",
+        "body": "Build, reorder and export the whole list — it saves itself as you work."
+      },
+      {
+        "title": "Rich-text copying",
+        "body": "Copy any citation with the italics and hanging indent intact, or export the list."
       }
     ],
     "cta": {
@@ -28,99 +33,168 @@
       "href": "/#tool"
     }
   },
-  "sections": [
+  "paidPlans": [
     {
-      "id": "plan",
-      "title": "Pro — the supporter plan",
-      "body": "Pro adds the one capability free users cannot do today: bulk processing. Paste a whole list of DOIs or ISBNs on the tool page and every citation comes back in one run, with the same found-vs-assumed field labels as the single generator — no pasting sources one at a time while you wait on your own device. If Pro is not for you, the refund policy section below spells out how to get your money back.",
-      "spec": "Bulk DOI/ISBN processing — up to 50 sources per run. One DOI or ISBN per line; export as plain text or rich text with a hanging indent.",
-      "items": [
+      "id": "pro",
+      "name": "Pro",
+      "featured": true,
+      "tagline": "Bulk processing for reading lists",
+      "monthly": { "amount": "$4.99", "period": "per month", "href": "/api/pay/checkout?plan=pro" },
+      "annual": { "amount": "$49", "period": "per year", "href": "/api/pay/checkout?plan=pro-annual", "save": "Save 18%" },
+      "annualDefault": true,
+      "hook": "First month $1, then $4.99/month — new customers only.",
+      "terms": "Unhappy? Full refund within 7 days of purchase.",
+      "spec": "Bulk DOI/ISBN processing — up to 50 sources per run. One DOI or ISBN per line, each fetched and labelled found-vs-assumed exactly like the single generator; the whole run exports as plain text or rich text with a hanging indent.",
+      "features": [
         {
           "title": "Cite a whole reading list in one run",
-          "body": "Stop pasting sources one at a time: hand over your DOIs and ISBNs and every citation is generated for you, so you are not left waiting on your own device."
+          "body": "Paste up to 50 DOIs or ISBNs — one per line — and every citation is generated at once."
         },
         {
-          "title": "The same clean result as the generator",
-          "body": "Every bulk entry carries the same found-vs-assumed field labels, so you can see which fields came from the real source record."
+          "title": "The same clean result",
+          "body": "The found-vs-assumed labels you get from a single citation, applied across the whole batch."
         },
         {
-          "title": "One price, billed monthly",
-          "body": "With the refund guarantee stated above."
+          "title": "Export the whole batch",
+          "body": "Plain text, or rich text with the hanging indent that pastes straight into your document."
         },
         {
           "title": "Early previews",
-          "body": "New source types and formats land for Pro supporters first, with a say in what gets built next."
+          "body": "New styles and source types reach Pro first, while they are still being checked."
         },
         {
           "title": "Priority help",
-          "body": "A citation that looks wrong, or a source type we do not handle yet: Pro questions are answered first through the contact form."
+          "body": "Write through the contact form and your question is answered first."
         },
         {
-          "title": "Cancel anytime",
-          "body": "Manage or cancel your plan from the billing portal linked on this page."
+          "title": "Monthly or annual, your choice",
+          "body": "Annual works out to about $4.08 a month — 18% less than monthly. It is selected by default; switch before checkout if you prefer monthly."
         }
       ]
     },
     {
+      "id": "studio",
+      "name": "Studio",
+      "tagline": "Long lists, Word export, priority",
+      "monthly": { "amount": "$9.99", "period": "per month", "href": "/api/pay/checkout?plan=studio" },
+      "annual": { "amount": "$99", "period": "per year", "href": "/api/pay/checkout?plan=studio-annual", "save": "Save 17%" },
+      "annualDefault": true,
+      "terms": "Unhappy? Full refund within 7 days of purchase.",
+      "spec": "Everything in Pro, with the bulk limit raised to 200 sources per run, the whole batch exported as Word .docx, and the priority processing queue.",
+      "features": [
+        {
+          "title": "200 sources per run",
+          "body": "Four times Pro's limit: paste an entire bibliography and generate it in one go."
+        },
+        {
+          "title": "Export the batch as Word .docx",
+          "body": "The result downloads as a Word document with the hanging indent and italics intact, ready to open in Word or Google Docs."
+        },
+        {
+          "title": "Priority processing queue",
+          "body": "Your bulk runs are processed first when the queue is busy."
+        },
+        {
+          "title": "Everything in Pro",
+          "body": "Found-vs-assumed labels, plain-text and rich-text export, early previews and priority help — at the bigger limit."
+        }
+      ]
+    },
+    {
+      "id": "bulk-pack",
+      "name": "Bulk Pack",
+      "tagline": "One batch run, no subscription",
+      "price": { "amount": "$6", "period": "one-time", "href": "/api/pay/checkout?plan=bulk-pack" },
+      "terms": "Never expires. No subscription to cancel.",
+      "spec": "One batch run of up to 50 sources for a single $6 payment — the credit never expires and needs no subscription.",
+      "features": [
+        {
+          "title": "One batch, up to 50 sources",
+          "body": "The same bulk run Pro gives you: DOIs and ISBNs cited in one go, with the found-vs-assumed labels."
+        },
+        {
+          "title": "Pay once, keep it forever",
+          "body": "The credit never expires and there is no subscription to manage or cancel."
+        },
+        {
+          "title": "The same clean result",
+          "body": "Plain-text and rich-text export with the hanging indent, exactly like the generator."
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
       "id": "refund-policy",
       "title": "Refund policy",
-      "body": "If Pro is not for you, write to us through the contact form within 7 days of buying Pro and the refund goes back to your original payment method. Buying Pro: use the button above and finish checkout on our payment provider's hosted page. No account on this site is needed. Your first month is charged at purchase and the plan renews monthly until you cancel.",
-      "items": []
+      "body": [
+        "**Unhappy? Full refund within 7 days of purchase.** Write through the contact form with the email you bought with and we refund the whole payment to your original payment method — no questions asked.",
+        "Buying is the same on every tier: press the button on a plan card, sign in with Google so the purchase is matched to your email, and finish checkout on our payment provider's hosted page.",
+        "Pro and Studio renew monthly or yearly until you cancel — cancel any time and the plan runs to the end of the period you paid for. The Bulk Pack is a single payment: it never expires and nothing renews."
+      ]
     },
     {
       "id": "free-vs-pro",
-      "title": "Free vs Pro",
-      "body": "The free site already includes every citation style, every source type, the reference list with JSON backup and export, and rich-text copying. Pro adds no limits to any of that. The one exception is bulk processing: pasting a list of DOIs or ISBNs and citing them all in one run is Pro, and signing in with your purchase email unlocks it.",
-      "items": [],
+      "title": "What each tier gives you",
+      "body": [
+        "Bulk processing is what a subscription pays for. The free generator itself — every style, every source type, the reference list and its exports — is unchanged and stays free.",
+        "Pro and Studio are subscriptions; the Bulk Pack is a one-time purchase that never expires. Whatever you pick, the batch gate accepts your active subscription or an unused Bulk Pack credit — one run of whichever size your tier allows."
+      ],
       "compare": [
-        {
-          "row": "All five citation styles and every source type",
-          "free": "Included",
-          "pro": "Included"
-        },
-        {
-          "row": "Reference list with JSON backup and export",
-          "free": "Included",
-          "pro": "Included"
-        },
-        {
-          "row": "Rich-text copying (italics, hanging indent)",
-          "free": "Included",
-          "pro": "Included"
-        },
-        {
-          "row": "Bulk DOI/ISBN processing — up to 50 sources per run",
-          "free": "—",
-          "pro": "Included"
-        },
-        {
-          "row": "Price",
-          "free": "$0",
-          "pro": "$4.99 per month"
-        }
+        { "row": "Price", "free": "$0", "pro": "$4.99/mo or $49/yr", "studio": "$9.99/mo or $99/yr", "bulk": "$6 one-time" },
+        { "row": "All five styles, every source type", "free": "Included", "pro": "Included", "studio": "Included", "bulk": "—" },
+        { "row": "Reference list, backups and exports", "free": "Included", "pro": "Included", "studio": "Included", "bulk": "—" },
+        { "row": "Rich-text copying", "free": "Included", "pro": "Included", "studio": "Included", "bulk": "—" },
+        { "row": "Bulk run — up to 50 sources", "free": "—", "pro": "Included", "studio": "Included", "bulk": "One run" },
+        { "row": "Bulk run — up to 200 sources", "free": "—", "pro": "—", "studio": "Included", "bulk": "—" },
+        { "row": "Batch export as Word .docx", "free": "—", "pro": "—", "studio": "Included", "bulk": "—" },
+        { "row": "Priority processing queue", "free": "—", "pro": "—", "studio": "Included", "bulk": "—" },
+        { "row": "Renews", "free": "—", "pro": "Monthly or yearly", "studio": "Monthly or yearly", "bulk": "Never — one-time" }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Do I need Pro to use the citation generator?",
-      "answer": "No. The generator, all five citation styles, every source type, the reference list, JSON backup and every export are free, with no quotas, no usage counters and no account. Pro's one extra is Bulk DOI/ISBN processing — up to 50 sources per run, which needs a signed-in Pro purchase."
+      "question": "Do I need to pay to use the citation generator?",
+      "answer": [
+        "No. The generator, the reference list and every export are free and stay free — no account, no quota, no watermark. What a tier adds is bulk processing: Pro or Studio subscribers and Bulk Pack credit holders can paste a list of DOIs or ISBNs and generate them all at once."
+      ]
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Yes. Write through the contact form with the email you bought Pro with, and the refund goes back to your original payment method — the refund policy section above gives the details."
+      "answer": [
+        "Unhappy? Full refund within 7 days of purchase. Write through the contact form with the email you bought with; the refund goes back to your original payment method, no questions asked."
+      ]
     },
     {
-      "question": "What if I cancel or was charged in error?",
-      "answer": "A charge taken in error is refunded in full through the contact form, returned to the original payment method — and every purchase carries the refund guarantee above."
+      "question": "What does annual billing cost?",
+      "answer": [
+        "Pro annual is $49 a year — about $4.08 a month, 18% less than monthly — and Studio annual is $99 a year, 17% less than monthly. Annual is selected by default on each plan card; switch to monthly before checkout if you prefer."
+      ]
     },
     {
-      "question": "How do I cancel?",
-      "answer": "From the billing portal linked on this page. Cancelling stops all future charges at the end of the period you have already paid, and your plan stays active until then."
+      "question": "How does the Bulk Pack work?",
+      "answer": [
+        "$6 once buys one batch run of up to 50 sources. The credit never expires and there is no subscription. Sign in with Google after buying so the credit is matched to your email; the bulk gate accepts an active Pro or Studio subscription or an unused Bulk Pack credit, whichever you have."
+      ]
     },
     {
       "question": "Do I need an account?",
-      "answer": "Buying needs no account on this site: checkout runs on our payment provider's hosted page and your plan is recognised on this device. Using Pro bulk processing needs a passwordless Google sign-in matched to the email you purchased with."
+      "answer": [
+        "Not to generate citations — the free tool never asks you to sign in. Bulk processing (Pro, Studio or a Bulk Pack credit) needs a passwordless Google sign-in, and the plan or credit is recognised automatically when you sign in with the email you purchased with. If they don't match, you are asked to sign in with the purchase email."
+      ]
+    },
+    {
+      "question": "What if I cancel or was charged in error?",
+      "answer": [
+        "Cancel any time and the plan runs to the end of the period you paid for — no charge after that. If a renewal was taken in error, write through the contact form and it is refunded under the same 7-day guarantee."
+      ]
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": [
+        "Use the \"Manage or cancel your plan\" link on this page. It opens the payment provider's own customer portal, where you cancel Pro or Studio yourself; the change takes effect immediately and no further payment is taken."
+      ]
     }
   ]
 }

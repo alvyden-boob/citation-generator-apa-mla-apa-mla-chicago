@@ -68,9 +68,11 @@ export type PageSection = {
   steps?: { title: string; body: string; image?: PageImage }[];
   /** Small-print spec line under a plan card's features (pricing Pro card). */
   spec?: string;
-  /** Free-vs-Pro comparison rows rendered as a table (pricing page). */
-  compare?: { row: string; free: string; pro: string }[];
+  /** Free-vs-paid comparison rows rendered as a table (pricing page). */
+  compare?: { row: string; free: string; pro: string; studio?: string; bulk?: string }[];
 };
+
+export type PlanPrice = { amount: string; period: string; href: string; save?: string };
 
 export type PageFreePlan = {
   name: string;
@@ -93,6 +95,25 @@ export type PageContent = {
   ctas: PageCta[];
   /** The free plan card on the pricing page (content/pricing.json). */
   freePlan?: PageFreePlan;
+  /** Paid plan cards (content/pricing.json): subscription plans carry a
+   *  monthly+annual price pair; the one-time Bulk Pack carries a single
+   *  price instead. Shape matches components/site/PaidPlanCard's PaidPlan. */
+  paidPlans?: {
+    id: string;
+    name: string;
+    featured?: boolean;
+    tagline?: string;
+    monthly?: PlanPrice;
+    annual?: PlanPrice;
+    price?: PlanPrice;
+    annualDefault?: boolean;
+    hook?: string;
+    terms?: string;
+    spec?: string;
+    features?: { title: string; body: string }[];
+  }[];
+  /** Note about existing $4.99/month subscribers keeping their price. */
+  grandfatherNote?: string;
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
   schema?: Record<string, unknown>;

@@ -58,8 +58,16 @@ NEXT_PUBLIC_SITE_URL = "https://prj-a17b5611-664-citation-genera.shipsite-previe
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_a17b5611-664"
 WAFFO_STORE_ID = "STO_1DkIE6yFJrw0ZfPZfLxQ5Q"
-# Test-mode product in the same store (live-mode id is invisible to test keys).
+# Test-mode products in the same store (live-mode ids are invisible to test
+# keys). All five verified active in the test catalog on 2026-12-24
+# (read-only store lookup with the test keys): Pro monthly, Pro Annual,
+# Studio Monthly, Studio Annual, Bulk Pack.
 WAFFO_PRODUCT_PRO = "PROD_0LukgG41yt7c6sDkcy32Mz"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_78Nm3RTk7lbErym00lzOzf"
+WAFFO_PRODUCT_STUDIO = "PROD_2SKKTkl06858I7TDKAACXr"
+WAFFO_PRODUCT_STUDIO_ANNUAL = "PROD_0pFmp2ZKhGz16Y4zIZ40OK"
+WAFFO_PRODUCT_BULK_PACK = "PROD_6LSuFjjBGrgiw88QaAv1i4"
+WAFFO_COUPON_PRO_FIRST = ""
 
 [env.production]
 name = "shipsite-site-prj-a17b5611-664-citation-genera"

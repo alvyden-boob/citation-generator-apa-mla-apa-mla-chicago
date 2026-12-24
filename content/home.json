@@ -35,7 +35,7 @@
     {
       "id": "saved-export",
       "title": "Where your results are saved and how to export them",
-      "body": "The citation list is saved in your own browser as you build it — nothing is stored on a server, and a closed tab does not lose the entries you have already made. When the list is ready, press 'Export the list' and take it away as plain text, BibTeX or CSL JSON: plain text pastes straight into your document, BibTeX drops into LaTeX editors such as Overleaf, and CSL JSON imports into reference managers such as Zotero. The export runs on your device too — the list never leaves it except when you copy it out."
+      "body": "**Saved in your own browser, as you build it.** Nothing is stored on a server, and a closed tab does not lose the entries you have already made.\n\nWhen the list is ready, press 'Export the list' and take it away in one of three formats:\n\n- **Plain text** — pastes straight into your document.\n- **BibTeX** — drops into LaTeX editors such as Overleaf.\n- **CSL JSON** — imports into reference managers such as Zotero.\n\nThe export runs on your device too — the list never leaves it except when you copy it out."
     },
     {
       "id": "generator",
@@ -87,7 +87,7 @@
     {
       "id": "why-this-one",
       "title": "Why use this one",
-      "body": "Free, open about its guesses, and it keeps your work on your device. If your source is a web page, the guide to [how to cite a website](/how-to-cite/website/) shows what a complete entry needs before you paste.",
+      "body": "Free, open about its guesses, and it keeps your work on your device. If your source is a web page, the guide to [how to cite a website](/how-to-cite/website/) shows what a complete entry needs before you paste. Prefer the same generator with nothing else on the page? The [citation generator no ads](/citation-generator-no-ads/) version runs the identical engine on a stripped-down page.",
       "items": [
         {
           "title": "It shows its work",
