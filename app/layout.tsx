@@ -17,7 +17,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       {children}
-      {/* The owner's analytics (lib/site-config.json analyticsTags), production only. */}
+      {/* The owner's analytics (lib/site-config.json analyticsTags), production
+          only. Microsoft Clarity is not mounted here: this site is a static
+          export whose <head> is owned by components/PageRenderer.tsx, and a
+          next/script afterInteractive tag never reaches the served HTML — the
+          bootstrap is server-rendered by PageRenderer instead, beside the
+          GA4/GTM loaders this effect appends on the production client. */}
       <AnalyticsTags />
     </>
   );

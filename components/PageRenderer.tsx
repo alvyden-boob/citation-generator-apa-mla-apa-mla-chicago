@@ -1,5 +1,5 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
-import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
+import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor, siteConfig } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
@@ -10,6 +10,29 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
+
+// The owner's Microsoft Clarity project id (lib/site-config.json
+// analyticsTags.clarity — the same key components/site/Analytics.tsx reads),
+// so an id change stays a config change.
+type ClarityTags = { clarity?: string };
+const clarityProjectId = ((siteConfig.analyticsTags ?? {}) as ClarityTags).clarity ?? "";
+
+// The standard Microsoft Clarity inline bootstrap, held as one string so the
+// postbuild CSP manifest hashes the exact bytes the browser executes. It is
+// idempotent: an existing window.clarity queue or Clarity loader — the one
+// AnalyticsTags' appendLoader installs on the production client, or this
+// bootstrap's own from a previous mount — makes it return before creating
+// anything, so no remount or hydration ever installs a twin. Its loader is
+// tagged data-analytics-tag="clarity", which appendLoader checks for.
+const clarityBootstrap = clarityProjectId
+  ? `(function(c,l,a,r,i){if(!i)return;if((c[a]&&c[a].q)||` +
+    `l.querySelector('script[data-analytics-tag="clarity"],script[src*="clarity.ms/tag/"]'))return;` +
+    `c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};` +
+    `var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;` +
+    `t.setAttribute("data-analytics-tag","clarity");` +
+    `var y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)` +
+    `})(window,document,"clarity","script","${clarityProjectId}");`
+  : "";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -418,6 +441,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
+        {/* Microsoft Clarity (owner analyticsTags config), production only like
+            AnalyticsTags: the bootstrap is server-rendered into every page's
+            head, so the tracking tag sits in the initial HTML beside the
+            GA4/GTM loaders the client effect adds on the same environments. */}
+        {!preview && clarityBootstrap ? (
+          <script id="ms-clarity" dangerouslySetInnerHTML={{ __html: clarityBootstrap }} />
+        ) : null}
       </head>
       <body data-composition="native-authored">
         {/* Nothing is stamped around the page: the skip link, the preview
