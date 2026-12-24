@@ -170,6 +170,21 @@ export default {
     if (siteApi) return siteApi;
     const payApi = await handlePayApi(request, env, siteUrl);
     if (payApi) return payApi;
+    // An /api path no backend module claimed must never reach the assets
+    // layer: in serving environments without an assets binding (the backend
+    // smoke runs the worker without one) that fall-through throws, and where
+    // it does not it answers the 404 HTML page to a JSON consumer. Answer
+    // JSON, so an unknown API path stays an honest, diagnosable 404.
+    if (siteUrl.pathname.startsWith("/api/")) {
+      return new Response(JSON.stringify({ ok: false, error: "not_found" }), {
+        status: 404,
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-robots-tag": "noindex, nofollow",
+        },
+      });
+    }
 
     const publicHost = publicHostRedirect(request, env);
     if (publicHost) return new Response(null, {

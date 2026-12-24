@@ -12,6 +12,7 @@
 // each /api/auth/session read.
 
 const SESSION_COOKIE = "cg_session";
+const HINT_COOKIE = "shipsite_session_hint";
 const STATE_COOKIE = "cg_oauth_state";
 const RETURN_COOKIE = "cg_signin_return";
 const SESSION_TTL_S = 60 * 60 * 24 * 30; // 30 days
@@ -228,7 +229,7 @@ async function googleCallback(request, env, url) {
     status: 303,
     headers: {
       location: `${url.origin}${returnTo}`,
-      "set-cookie": [sessionCookie, clearState, clearReturn].join(", "),
+      "set-cookie": [sessionCookie, cookieHeader(HINT_COOKIE, "1", SESSION_TTL_S, false), clearState, clearReturn].join(", "),
     },
   });
 }
@@ -259,16 +260,53 @@ function signOut() {
 function signOutWithClear() {
   return new Response(JSON.stringify({ ok: true }), {
     status: 200,
-    headers: { ...AUTH_HEADERS, "set-cookie": cookieHeader(SESSION_COOKIE, "", 0) },
+    headers: { ...AUTH_HEADERS, "set-cookie": [cookieHeader(SESSION_COOKIE, "", 0), cookieHeader(HINT_COOKIE, "", 0, false)].join(", ") },
+  });
+}
+
+// The header's account control (components/AccountArea.tsx) reads
+// /api/auth/config on every page load to decide whether sign-in is offered at
+// all. It needs a boolean answer — even sign_in_ready: false is the honest
+// "not configured yet" — because anything else (the 404 HTML page the assets
+// layer answers for an unknown path, or a 500) makes the page and the API
+// disagree on the request. The Google redirect flow (/api/auth/google/start →
+// consent → /api/auth/google/callback) is what a ready sign-in links to, so no
+// one-tap client id is offered here: the browser flow is the implemented one.
+function authConfig(env) {
+  const clientId = typeof env.GOOGLE_CLIENT_ID === "string" ? env.GOOGLE_CLIENT_ID.trim() : "";
+  const clientSecret = typeof env.GOOGLE_CLIENT_SECRET === "string" ? env.GOOGLE_CLIENT_SECRET.trim() : "";
+  const sign_in_ready = /^[\w-]+\.apps\.googleusercontent\.com$/.test(clientId) && clientSecret.length > 0;
+  return authJson({ sign_in_ready, email_link_ready: false });
+}
+
+// The signed-in account the header's account control reads on every page load
+// and on pageshow (gated by the readable shipsite_session_hint hint cookie,
+// set alongside the session cookie at sign-in). Same session store as
+// /api/auth/session, in the envelope AccountArea documents: {"signedIn": true,
+// "user": {"email", "name", "picture"}, "plan": "<tier id>"|"free",
+// "subscription": true|false}. The site identifies a visitor by email alone.
+async function authMe(request, env) {
+  const session = await readSession(request, env);
+  if (!session) return authJson({ signedIn: false, plan: "free", subscription: false });
+  const ent = await entitlementsByEmail(env, session.email);
+  return authJson({
+    signedIn: true,
+    user: { email: session.email },
+    plan: ent.isPro ? (ent.tier || "pro") : "free",
+    subscription: ent.isPro,
+    bulkCredits: ent.bulkCredits,
   });
 }
 
 export async function handleAuthApi(request, env, url) {
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
   if (pathname === "/api/auth/session" && (request.method === "GET" || request.method === "HEAD")) return authSession(request, env);
+  if (pathname === "/api/auth/config" && (request.method === "GET" || request.method === "HEAD")) return authConfig(env);
+  if (pathname === "/api/auth/me" && (request.method === "GET" || request.method === "HEAD")) return authMe(request, env);
   if (pathname === "/api/auth/google/start" && request.method === "GET") return googleStart(request, env, url);
   if (pathname === "/api/auth/google/callback" && request.method === "GET") return googleCallback(request, env, url);
   if (pathname === "/api/auth/signout" && request.method === "POST") return signOutWithClear();
   if (pathname === "/api/auth/signout" && request.method === "GET") return signOutWithClear();
+  if (pathname === "/api/auth/logout" && request.method === "POST") return signOutWithClear();
   return null;
 }

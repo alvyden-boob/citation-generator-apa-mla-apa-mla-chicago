@@ -944,10 +944,11 @@ export function CitationWorkbench({
                   carried by data-ready (CSS), not aria-disabled (the driver
                   reads that as not enabled). */}
               <button
-                type="submit"
+                type="button"
                 className="btn-primary primary generate-btn"
                 data-jtbd-action="generate-add"
                 data-ready={armed ? "true" : "false"}
+                onClick={() => void onGenerate()}
               >
                 {armed ? t.generateReady : t.generateNotReady}
               </button>

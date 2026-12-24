@@ -2891,18 +2891,10 @@
   {
     "title": "About",
     "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Methodology",
-        "href": "/methodology/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
+      { "label": "About", "href": "/about/" },
+      { "label": "Methodology", "href": "/methodology/" },
+      { "label": "No ads", "href": "/citation-generator-no-ads/" },
+      { "label": "Contact", "href": "/contact/" },
       {
         "label": "Pricing",
         "href": "/pricing/"
