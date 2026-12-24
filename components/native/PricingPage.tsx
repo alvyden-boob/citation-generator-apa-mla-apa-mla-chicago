@@ -1,6 +1,6 @@
 import { SkipLink, SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderCopy, renderCopyBlocks } from "../site/Prose";
-import PaidPlanCard, { type PaidPlan } from "../site/PaidPlanCard";
+import PaidPlanCard, { type PaidPlan, type PlanPrice } from "../site/PaidPlanCard";
 import PricingStatus from "../site/PricingStatus";
 import BillingRetryNotice from "../site/BillingRetryNotice";
 import AccountAccess from "../site/AccountAccess";
@@ -16,7 +16,9 @@ import type { NativeRouteProps } from "./registry";
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const paidPlans = (content.paidPlans ?? []) as PaidPlan[];
   const subscriptionPlans = paidPlans.filter((p) => p.monthly && p.annual);
-  const bulkPlan = paidPlans.find((p) => p.price && !p.monthly);
+  const bulkPlan = paidPlans.find(
+    (p): p is PaidPlan & { price: PlanPrice } => Boolean(p.price) && !p.monthly,
+  );
   const freePlan = content.freePlan;
   const portalLink = (
     <a className="ss-secondary" href="/api/pay/portal">

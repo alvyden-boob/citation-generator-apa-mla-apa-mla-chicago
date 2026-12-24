@@ -23,6 +23,9 @@ export type PaidPlan = {
   tagline?: string;
   monthly: PlanPrice;
   annual: PlanPrice;
+  /** One-time plans (the $6 Bulk Pack) carry a single price instead of the
+   *  monthly/annual pair; they render inline, not through the toggle card. */
+  price?: PlanPrice;
   annualDefault?: boolean;
   hook?: string;
   terms?: string;
