@@ -108,7 +108,7 @@ export default function LongTailGuide({
               {tintAt > 0 ? (
                 <>
                   {h.slice(0, tintAt)}
-                  <span className="tint">{h.slice(tintAt)}</span>
+                  {h.slice(tintAt)}
                 </>
               ) : (
                 h

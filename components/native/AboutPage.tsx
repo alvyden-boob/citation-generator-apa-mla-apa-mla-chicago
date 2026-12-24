@@ -45,8 +45,6 @@ export default function AboutPage({
   const primaryCta = ctas.find((cta) => cta.primary) ?? ctas[0];
   const secondaryCtas = ctas.filter((cta) => cta !== primaryCta);
   const h = content.h1;
-  // Tint the product name in the headline, as the guide family tints its keyword.
-  const tintAt = h.toLowerCase().indexOf("citation generator");
   return (
     <>
       <SkipLink config={config} />
@@ -54,16 +52,7 @@ export default function AboutPage({
       <main id="main">
         <div className="shell">
           <section className="hero guide-hero">
-            <h1 className="hero-title">
-              {tintAt > 0 ? (
-                <>
-                  {h.slice(0, tintAt)}
-                  <span className="tint">{h.slice(tintAt)}</span>
-                </>
-              ) : (
-                h
-              )}
-            </h1>
+            <h1 className="hero-title">{h}</h1>
             <p className="hero-lede">{renderCopy(content.heroText)}</p>
             {ctas.length ? (
               <div className="hero-ctas">

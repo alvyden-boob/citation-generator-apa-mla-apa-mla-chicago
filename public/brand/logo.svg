@@ -1,1 +1,7 @@
-<svg viewBox="-112.675 -87.467 686.933 686.933" xmlns="http://www.w3.org/2000/svg"><path d="M376 136 A170 170 0 1 0 376 376" stroke="#17614f" stroke-width="76" fill="none" stroke-linecap="round"/><rect x="330" y="236" width="60" height="12" rx="6" fill="#5b6b64"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28" role="img" aria-label="Citation Generator">
+  <rect width="28" height="28" rx="6" fill="#17614F"/>
+  <rect x="6" y="7" width="4.4" height="6.2" rx="2.2" fill="#ffffff"/>
+  <rect x="12.4" y="7" width="4.4" height="6.2" rx="2.2" fill="#ffffff"/>
+  <rect x="6" y="16.4" width="16" height="2.1" rx="1.05" fill="#ffffff"/>
+  <rect x="9.8" y="20.6" width="12.2" height="2.1" rx="1.05" fill="#ffffff" opacity=".82"/>
+</svg>

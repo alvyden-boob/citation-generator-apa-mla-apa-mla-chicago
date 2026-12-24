@@ -5,7 +5,7 @@ import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 
 // The website-citation guide: a reading page in the site's own design
-// system — hero with the tinted headline and the one primary call to the
+// system — hero with the headline and the one primary call to the
 // tool, then the sections in order (item sections render as style cards),
 // the worked examples rendered straight from the copy (one cite card per
 // real web page), the questions, and one closing line back to the tool.
@@ -64,18 +64,7 @@ export default function GuidePage({
       <main id="main">
         <div className="shell">
           <section className="hero guide-hero">
-            <h1 className="hero-title">{(() => {
-              const h = content.h1;
-              const i = h.indexOf("APA");
-              return i > 0 ? (
-                <>
-                  {h.slice(0, i)}
-                  <span className="tint">{h.slice(i)}</span>
-                </>
-              ) : (
-                h
-              );
-            })()}</h1>
+            <h1 className="hero-title">{content.h1}</h1>
             <p className="hero-lede">{renderCopy(content.heroText)}</p>
             <div className="hero-ctas">
               {primaryCta ? (

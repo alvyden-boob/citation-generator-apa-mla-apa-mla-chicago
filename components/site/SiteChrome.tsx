@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 import { PageViewTracker } from "./PageViewTracker";
+import { AccountArea } from "../AccountArea";
 
 type NavLink = { label: string; href: string };
 
@@ -87,6 +88,13 @@ export function SiteHeader({
         <a className="btn-outline header-action" href="/#tool">
           {t.headerAction}
         </a>
+        {/* The account control at the header's right end (Owner,
+            2026-12-04: "Sign-in usually sits at the top right"). The slot
+            wrapper lets the phone rule hide the whole control without
+            fighting the kit's inline display style. */}
+        <div className="header-account-slot">
+          <AccountArea className="header-account" />
+        </div>
         <button
           type="button"
           className="menu-btn"
@@ -139,6 +147,7 @@ export function SiteHeader({
           <a className="btn-primary menu-action" href="/#tool" onClick={() => setMenuOpen(false)}>
             {t.headerAction}
           </a>
+          <AccountArea layout="list" />
       </nav>
     </header>
   );

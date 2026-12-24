@@ -1,21 +1,119 @@
 /* The site's own design system, layered on the approved recipe sheet
-   (components/native/recipe-styles.ts), which supplies the tokens, the
-   .tint highlighter, the .card tab, .field, .btn-primary and the
-   found/assumed label inks. This sheet owns layout, the chrome, the tool
-   surface and every state the recipe does not draw. One container, one
-   spacing scale, one button family. */
+   (components/native/recipe-styles.ts). The recipe sets the Desk
+   Bibliography tokens — porcelain ground #eef1ef, white cards, spruce
+   accent #17614f, Literata headings and citation text, Onest UI — and the
+   .ss-* control family. This sheet aliases the names the site's own
+   classes were written against onto that palette, draws the base classes
+   the recipe does not (.card, .field, .btn-primary), and owns layout, the
+   chrome, the tool surface and every state neither sheet draws. One
+   container, one spacing scale, one button family. */
 
 :root {
-  --edge-strong: #6e7d73;
+  /* Aliases onto the recipe's palette. */
+  --edge-strong: #6e7d73; /* form-field edges, ≥3:1 on white */
+  --edge: #c9d4cf; /* quiet edges: chips, table rules */
+  --line: var(--edge); /* AccountArea's hairlines (recipe defines the same value) */
+  --on-accent: #ffffff; /* text on the accent fill (recipe defines the same value) */
   --ink-soft: #3d4a42;
   --ink-mute: #4a5a50;
-  --band: #e3e8df;
-  --chip: #eff2ec;
-  --paper: #fffdf9;
+  --band: #e3e9e6; /* porcelain band (recipe --surface-alt) */
+  --chip: #e7eee9; /* light spruce chip */
+  --paper: #ffffff; /* card fill */
   --amber-wash: #f7efd8;
   --amber-deep: #5e4700;
+  --annotation: #8a6a00; /* assumed / notice ink */
+  --accent-ink: #0e3f33;
+  --text-muted: var(--text-quiet);
+  --font-heading: var(--font-display);
+  --radius: 10px;
+  --radius-control: 7px;
+  --radius-card: var(--radius, 10px);
+  --space-related: var(--ss-related, 16px);
+  --space-group: var(--ss-group, 32px);
+  --space-section: var(--ss-section, 88px);
   /* One reading measure for every flow of body text on the site. */
   --measure: 660px;
+}
+
+/* Base classes the earlier recipe owned, restyled for this design:
+   Literata headings, the plain white card (no tab), the field family with
+   a visible edge and spruce focus, and the solid-spruce primary button
+   whose not-ready state keeps its hue at lowered contrast. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading, serif);
+  font-weight: 600;
+}
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+}
+
+.field {
+  box-sizing: border-box;
+  background: var(--surface);
+  border: 1.5px solid var(--edge-strong);
+  border-radius: var(--radius-control);
+  padding: 10px 14px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+  min-height: 48px;
+}
+
+.field:hover {
+  border-color: #9fb0a7;
+}
+
+.field:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+  font: 600 16px var(--font-body, sans-serif);
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #124e40;
+}
+
+.btn-primary:active {
+  background: #0e3f33;
+}
+
+.btn-primary[aria-disabled="true"] {
+  background: #a7c6bc;
+  color: #3c4f48;
+  cursor: not-allowed;
+}
+
+.label-found {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.label-assumed {
+  color: var(--annotation);
+  font-weight: 600;
 }
 
 /* ---------- base ---------- */
@@ -69,13 +167,13 @@ a.ss-primary:focus-visible {
 }
 
 a.ss-secondary {
-  border: 1px solid var(--edge-strong, #6e7d73);
+  border: 1.5px solid var(--line, #c9d4cf);
   background: var(--surface, var(--paper));
-  color: var(--text, inherit);
+  color: var(--accent);
 }
 
 a.ss-secondary:hover {
-  background: var(--chip, #eff2ec);
+  border-color: var(--accent);
 }
 
 a.ss-secondary:focus-visible {
@@ -97,7 +195,7 @@ summary:focus-visible {
 }
 
 ::placeholder {
-  color: #66756b;
+  color: #5b6b64;
   opacity: 1;
 }
 
@@ -225,11 +323,11 @@ a.btn-outline {
 
 .btn-outline:hover {
   border-color: var(--accent);
-  background: rgba(29, 106, 80, 0.07);
+  background: rgba(23, 97, 79, 0.07);
 }
 
 .btn-outline:active {
-  background: rgba(29, 106, 80, 0.14);
+  background: rgba(23, 97, 79, 0.14);
 }
 
 .btn-ghost {
@@ -247,7 +345,7 @@ a.btn-outline {
 
 .btn-ghost:hover {
   border-color: var(--accent);
-  background: rgba(29, 106, 80, 0.07);
+  background: rgba(23, 97, 79, 0.07);
 }
 
 .btn-quiet {
@@ -264,7 +362,7 @@ a.btn-outline {
 }
 
 .btn-quiet:hover {
-  color: #155540;
+  color: #124e40;
 }
 
 /* ---------- fields (recipe owns shape; this fixes edge contrast) ---------- */
@@ -286,7 +384,7 @@ textarea.field.textarea {
 
 select.field.select {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231D6A50' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2317614F' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   padding-right: 38px;
@@ -390,7 +488,7 @@ select.field.select {
   display: block;
   height: 6px;
   border-radius: 3px;
-  background: #dfe5dd;
+  background: #d8e2dc;
   overflow: hidden;
 }
 
@@ -771,6 +869,13 @@ select.field.select {
   gap: 16px;
 }
 
+/* The home page's worked examples sit in the 5/12 side-stack: one card
+   a row, so each citation reads instead of squeezing to ~130px wide. */
+.example-cards {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
 .style-card {
   background: var(--surface);
   border-radius: var(--radius-card, 10px);
@@ -1035,7 +1140,7 @@ select.field.select {
 }
 
 .btn-quiet:hover {
-  color: #155540;
+  color: #124e40;
 }
 
 .btn-quiet:focus-visible,
@@ -1092,8 +1197,8 @@ select.field.select {
 }
 .tool-card {
   display: grid; gap: 12px 24px; padding: 20px clamp(16px, 2.4vw, 26px) 18px;
-  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
-  grid-template-areas: "head head" "input fields" "actions fields" "result fields" "export export";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "input" "actions" "fields" "result" "export";
 }
 .tool-form { display: contents; }
 .tc-input { grid-area: input; display: grid; gap: 10px; align-content: start; min-width: 0; }
@@ -1157,11 +1262,8 @@ select.field.select {
   .site-header .header-action { display: none; }
 }
 
-/* turn-6d: balanced bottom row; the start button hugs the selects;
-   URL/DOI takes its own full row; phone brand fits beside Menu. */
-.tool-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* turn-6d: URL/DOI takes its own full row; phone brand fits beside Menu. */
 .tool-card .capability-actions { align-self: start; }
-.tc-input { align-content: center; }
 .row-two > div:nth-child(3) { grid-column: 1 / -1; }
 @media (max-width: 480px) {
   .site-header .brand-name { font-size: 15.5px; }
@@ -1169,10 +1271,6 @@ select.field.select {
 }
 
 @media (max-width: 960px) {
-  .tool-card {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "head" "input" "actions" "fields" "result" "export";
-  }
   .tc-export { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -1225,18 +1323,18 @@ select.field.select {
    label must still read at AA contrast). Hover and active hold the quiet
    fill instead of deepening into the ready state. */
 .generate-btn[data-ready="false"] {
-  background: #1c624a;
-  color: #f4faf7;
+  background: #a7c6bc;
+  color: #3c4f48;
   cursor: pointer;
 }
 /* Hover must always read as hover (owner request orq_rpuj77bqz1): the quiet
    not-ready state deepens clearly on hover and darker still on press, and an
    inset ring marks hover in the ready state too. */
 .generate-btn[data-ready="false"]:hover {
-  background: #0e4433;
+  background: #8fb3a4;
 }
 .generate-btn[data-ready="false"]:active {
-  background: #093222;
+  background: #7ba394;
 }
 .generate-btn:hover {
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22);
@@ -1253,15 +1351,30 @@ select.field.select {
 .tc-fields textarea.field { min-height: 0; }
 .fields-heading { margin: 0 0 8px; }
 
-/* Tool card: fields right of input+start, export beside the result.  */
+/* Tool card: fields right of input+start, export beside the result.
+   The two-column split exists only once a result or reference list sits
+   in it: nothing stands in for a result that does not exist, and an
+   empty half-card reads as a blank canvas (owner rule, one-path). */
 .tool-card {
   padding: 18px 20px;
   gap: 10px 18px;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "head head"
-    "input fields"
-    "actions fields"
-    "result export";
+    "input"
+    "actions"
+    "fields"
+    "result"
+    "export";
+}
+@media (min-width: 961px) {
+  .tool-card:has(.citation-result),
+  .tool-card:has(.tc-export) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+      "input fields"
+      "actions fields"
+      "result export";
+  }
 }
 .tc-export { grid-template-columns: 1fr; gap: 8px; }
 
@@ -1310,7 +1423,7 @@ select.field.select {
      in DOM order, so no order override is needed. */
   .tool-ctas { margin-top: 12px; }
   .hero-ctas { order: 4; margin: 12px 0 0; }
-  .shell > :is(section, p):not(.hero):not(.tool-section) { order: 10; }
+  .shell > :is(section, p, .row-split):not(.hero):not(.tool-section) { order: 10; }
   .closing-row { flex-direction: column; align-items: flex-start; }
   /* Fields stack full-width on the phone tool card: the compact two/three
      column rows leave ~118px a field, which clips the example placeholders
@@ -1938,4 +2051,70 @@ li {
 }
 .pricing-compare td:nth-child(3) {
   font-weight: 600;
+}
+
+/* Home rows: the design's 7/5 splits — how-to-use beside the worked
+   examples, the honest limits beside why-this. One column on narrow screens. */
+.row-split {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-group, 48px);
+  align-items: start;
+}
+.side-stack {
+  display: grid;
+  gap: var(--space-group, 48px);
+  align-items: start;
+}
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-related, 20px);
+}
+.steps-list .step-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+}
+.steps-list .step-num {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--accent, #17614f);
+}
+.steps-list .step-card h3 { margin: 0 0 4px; }
+.steps-list .step-card p { margin: 0; color: var(--ink-soft, #3c4f48); }
+.limit-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-related, 20px);
+}
+.limit-cards .style-card { background: var(--band, #e3e9e6); border: 0; }
+.limit-cards .style-card h3 { margin-top: 0; }
+.example-cards .cite-note { margin: 0 0 6px; font-size: 15px; color: var(--ink-soft, #3c4f48); }
+.example-cards .cite-note:last-child { margin-bottom: 0; }
+.hero-photo figcaption,
+.verify-figure figcaption { margin-top: 8px; font-size: 13px; color: var(--text-quiet, #5b6b64); }
+.photo-credit { display: block; margin-top: 2px; }
+@media (max-width: 980px) {
+  .row-split { grid-template-columns: 1fr; gap: var(--space-section, 64px); }
+  .limit-cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  /* The account control moves into the phone menu (AccountArea
+     layout="list" renders inside the panel): brand + Menu keep the row.
+     Hiding the slot beats any inline display style the kit sets. */
+  .site-header .header-account-slot { display: none; }
+}
+@media (max-width: 480px) {
+  .site-header .brand { min-width: 0; }
+  .site-header .brand-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }

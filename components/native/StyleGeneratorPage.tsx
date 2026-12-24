@@ -3,14 +3,19 @@ import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import type { StyleKey, SourceTypeKey } from "../../lib/citation/types";
 
-// The style-specific generator pages (/ieee-citation-generator/,
-// /harvard-citation-generator/) and the tool-variant landing
-// (/citation-machine-online/). One long-tail renderer; the workbench style
+// The style-specific generator pages (/apa-citation-generator/,
+// /mla-citation-generator/, /chicago-citation-generator/,
+// /ieee-citation-generator/, /harvard-citation-generator/) and the
+// tool-variant landing (/citation-machine-online/). One long-tail renderer;
+// the workbench style
 // comes from the page's own route path, so the generator on each page opens
 // pre-set to that style and the visitor can still switch. The citation
 // machine page is a landing variant for its own search need, preset to
 // APA 7 — the style most of its visitors ask for first.
 const styleByRoute: Record<string, StyleKey> = {
+  "/apa-citation-generator/": "apa",
+  "/mla-citation-generator/": "mla",
+  "/chicago-citation-generator/": "chicago",
   "/ieee-citation-generator/": "ieee",
   "/harvard-citation-generator/": "harvard",
 };

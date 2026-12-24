@@ -124,6 +124,12 @@ const primary = {
   // Citation lookup — notes and errors
   errorLabel: "Error",
   heroPhotoAlt: "A student working through notes at a library desk, books within reach",
+  homeDeskPhotoCaption:
+    "A library desk mid-session: open notes, a browser, and books to check each entry against.",
+  homeDeskPhotoCredit: "Photo: Study Room(s) at ELAC Library by elaclibrary, CC BY 2.0",
+  homeVerifyPhotoCaption:
+    "Checking entries one by one against the sources — the entry-by-entry review behind the provenance badges.",
+  homeVerifyPhotoCredit: "Photo: Seamless Remote Work in a Library Setting by userpilot1, CC BY 2.0",
   accuracyImageAlt: "Open books and checked notes on a desk — the entry-by-entry review this section describes",
   errorTitleMissing: "Add a title — it is the one field every citation needs. Type it in the highlighted field and generate again.",
   noteNoDoiRecord: "Crossref has no record for this DOI, so the citation uses the DOI as you pasted it, marked assumed below.",

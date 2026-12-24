@@ -5,7 +5,7 @@ import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 
 // /how-to-cite/ — the beginner's guide, in the website guide's reading-page
-// family: the tinted h1 over the approved lede, one primary call to the tool,
+// family: the h1 over the approved lede, one primary call to the tool,
 // the approved sections as cards, the worked examples straight from the copy
 // (one card per source type, the three styles inside), the questions, a
 // related link to the website guide, and one closing line back to the tool.
@@ -89,7 +89,6 @@ export default function CiteSourcesGuidePage({
   const t = uiStringsFor(config.language);
   const cta = content.ctas?.find((one) => one.primary) ?? content.ctas?.[0];
   const h1 = content.h1;
-  const tintAt = h1.indexOf("APA");
   return (
     <>
       <SkipLink config={config} />
@@ -97,16 +96,7 @@ export default function CiteSourcesGuidePage({
       <main id="main">
         <div className="shell">
           <section className="hero guide-hero">
-            <h1 className="hero-title">
-              {tintAt > 0 ? (
-                <>
-                  {h1.slice(0, tintAt)}
-                  <span className="tint">{h1.slice(tintAt)}</span>
-                </>
-              ) : (
-                h1
-              )}
-            </h1>
+            <h1 className="hero-title">{h1}</h1>
             <p className="hero-lede">{renderCopy(content.heroText)}</p>
             <div className="hero-ctas">
               {cta ? (

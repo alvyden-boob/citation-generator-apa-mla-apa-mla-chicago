@@ -1,40 +1,60 @@
 {
   "title": "Terms of Service — Citation Generator",
-  "description": "The terms for using Citation Generator: what the tool does and doesn't promise, acceptable use, and where billing and refund terms live.",
+  "description": "Terms of Service for Citation Generator: data practices, commitments, and how to reach the operator.",
   "h1": "Terms of Service",
-  "heroText": "",
+  "heroText": "This page states the terms of service for Citation Generator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the Tool Promises",
-      "body": "Citation Generator turns a pasted URL, DOI, ISBN or title into a formatted citation in APA, MLA or Chicago. Entries come as drafted output built from the details you provide and from public records: check an entry before you submit it, because we cannot guarantee the accuracy of every upstream record."
-    },
-    {
       "id": "acceptable-use",
       "title": "Acceptable Use",
-      "body": "Don't use the site to misrepresent authorship or to break your institution's rules. The tool formats citations; it does not verify whether your use of a source is appropriate."
+      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
     },
     {
-      "id": "paid-plans-and-billing",
-      "title": "Paid Plans and Billing",
-      "body": "Paid plans are billed per the plan you choose. Current prices, included limits, and cancellation and refund terms are on the [pricing page](/pricing/) and the [refund page](/refund/)."
+      "id": "warranty-boundary",
+      "title": "Warranty Boundary",
+      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
     },
     {
-      "id": "liability-and-changes",
-      "title": "Liability and Changes",
-      "body": "The site is provided as is, without warranty. We may change or discontinue parts of it; continued use after a change means you accept the current terms, which sit alongside the [privacy policy](/privacy/)."
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "terms",
+      "title": "Terms",
+      "body": "By using Citation Generator you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy."
+    },
+    {
+      "id": "your-content",
+      "title": "Your Content",
+      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Intellectual Property",
+      "body": "The site's text, design, code and images belong to the operator of Citation Generator or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+    },
+    {
+      "id": "changes-to-these-terms",
+      "title": "Changes To These Terms",
+      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Service",
-    "description": "Citation Generator's terms of service.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Citation Generator"
-    },
-    "mainEntityOfPage": "https://citationgeneratoronline.com/terms/"
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "dateModified": "2026-12-24"
   }
 }
