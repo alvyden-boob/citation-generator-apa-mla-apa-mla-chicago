@@ -1,444 +1,981 @@
 {
-  "title": "Citation Generator (APA/MLA) — Free APA, MLA & Chicago Citations",
-  "description": "Turn a URL, DOI, ISBN or title into a paste-ready APA 7, MLA 9 or Chicago citation. Free, no account, and no ads before your result.",
-  "brandName": "Citation Generator (APA/MLA)",
+  "title": "Free Citation Generator — APA, MLA & Chicago | No Ads, No Sign-Up",
+  "description": "Turn any website, book, DOI, ISBN or title into a correct APA 7, MLA 9 or Chicago citation in seconds. Free, no ads, no sign-up. Copy your reference list instantly.",
+  "brandName": "Citation Generator",
   "domain": "citationgeneratoronline.com",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Free Citation Generator – APA 7th Edition, MLA & Chicago | Free Online",
-      "description": "Free online citation generator for APA 7th edition, MLA 9 and Chicago. Paste a URL, DOI, ISBN or title and get a ready citation, no signup — your reference list stays in your own browser.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Citation Generator",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "2e0ba23ef500aafe8baa1afe565ed2738cfdbee14cd1e991f54ed9feba979d49",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:e1af7db1d9db683395fcbb6d39ca75d534eda5bfda75c67b7edeb185d5321920",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-21"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact | Free Citation Generator (APA, MLA & Chicago)",
-      "description": "Found a citation that looks wrong, or missing a feature? Write to us through the form. Tell us what you pasted and what you expected so we can act on it.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "31f80d72dc8035ca5b89ed43fa353b088492568bfd5d64dfec94e0db0ff82bd3",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:e7c9829c0927c6cae49cd9a88b9de278cca0637223f5cce7ba92783a224777bd",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-03"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Pricing — Free Citation Tools + Pro Supporter Plan ($4.99/month)",
-      "description": "Every citation tool on this site is free. Paid tiers (Pro, Studio, Bulk Pack) start at USD $4.99 per month — unhappy? Full refund within 7 days of purchase — and fund development, bulk processing and priority help.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "landing",
-      "routeArchetype": "pricing",
-      "lastModified": "2026-12-14"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy | Free Citation Generator (APA, MLA & Chicago)",
-      "description": "This free citation generator stores your reference list only in your own browser and keeps nothing on its servers. Read what leaves your browser and what never does.",
-      "index": true,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy Policy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:88ee44728671ddb8e76d81d686b673ecd9ae72a976897859f69998a356d49f9d",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-03"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use | Free Citation Generator (APA, MLA & Chicago)",
-      "description": "Terms for using this free citation generator: acceptable use, the accuracy boundary you should know before submitting, and the limits of our responsibility.",
-      "index": true,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:c47e780c5789ad9a3c3356f915fb0b4f324e5d4cf08eb21c12ed703309b2373b",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-03"
-    },
-    {
-      "path": "/how-to-cite/website/",
-      "contentKey": "how-to-cite-website",
-      "role": "guide",
-      "title": "How to Cite a Website — APA 7, MLA 9 & Chicago (Free)",
-      "description": "Step-by-step guides to citing any webpage in APA, MLA or Chicago — with real examples and a free generator that fills in missing authors or dates.",
-      "index": true,
-      "navLabel": "Cite a Website",
-      "lastModified": "2026-12-05",
-      "canonical": "/how-to-cite/website/"
-    },
-    {
-      "path": "/ieee-citation-generator/",
-      "contentKey": "ieee-citation-generator",
-      "role": "tool",
-      "title": "IEEE Citation Generator — Free IEEE Style References",
-      "description": "Free IEEE citation generator. Paste a URL, DOI or ISBN, get a formatted IEEE reference and in-text citation instantly, with real worked examples.",
-      "index": true,
-      "navLabel": "IEEE Generator",
-      "lastModified": "2026-12-10",
-      "canonical": "/ieee-citation-generator/"
-    },
-    {
-      "path": "/harvard-citation-generator/",
-      "contentKey": "harvard-citation-generator",
-      "role": "tool",
-      "title": "Harvard Citation Generator — Free Harvard Style References",
-      "description": "Free Harvard citation generator. Paste a URL, DOI or ISBN, get a formatted Harvard reference and in-text citation instantly, with real worked examples.",
-      "index": true,
-      "navLabel": "Harvard Generator",
-      "lastModified": "2026-12-21",
-      "canonical": "/harvard-citation-generator/"
-    },
-    {
-      "path": "/how-to-cite/youtube-video/",
-      "contentKey": "how-to-cite-youtube-video",
-      "role": "guide",
-      "title": "How to Cite a YouTube Video in APA, MLA & Chicago (Examples)",
-      "description": "How to cite a YouTube video in APA 7, MLA 9 and Chicago, with three real worked examples and the missing-info cases handled.",
-      "index": true,
-      "navLabel": "Cite a YouTube Video",
-      "lastModified": "2026-12-10",
-      "canonical": "/how-to-cite/youtube-video/"
-    },
-    {
-      "path": "/how-to-cite/movie/",
-      "contentKey": "how-to-cite-movie",
-      "role": "guide",
-      "title": "How to Cite a Movie in APA, MLA & Chicago (Examples)",
-      "description": "How to cite a movie in APA 7, MLA 9 and Chicago, with real examples: Citizen Kane, The Wizard of Oz and Parasite, streaming versions and timestamps.",
-      "index": true,
-      "navLabel": "Cite a Movie",
-      "lastModified": "2026-12-17",
-      "canonical": "/how-to-cite/movie/"
-    },
-    {
-      "path": "/how-to-cite/news-article-citation/",
-      "contentKey": "how-to-cite-news-article-citation",
-      "role": "guide",
-      "title": "How to Cite a News Article in APA, MLA & Chicago (Examples)",
-      "description": "How to cite a newspaper article in APA 7, MLA 9 and Chicago, with three real worked examples from print and online papers.",
-      "index": true,
-      "navLabel": "Cite a News Article",
-      "lastModified": "2026-12-10",
-      "canonical": "/how-to-cite/news-article-citation/"
-    },
-    {
-      "path": "/how-to-cite/thesis/",
-      "contentKey": "how-to-cite-thesis",
-      "role": "guide",
-      "title": "How to Cite a Thesis or Dissertation in APA, MLA & Chicago (Examples)",
-      "description": "How to cite a thesis or dissertation in APA 7, MLA 9 and Chicago, with three real worked examples for published and unpublished works.",
-      "index": true,
-      "navLabel": "Cite a Thesis",
-      "lastModified": "2026-12-21",
-      "canonical": "/how-to-cite/thesis/"
-    },
-    {
-      "path": "/how-to-cite/",
-      "contentKey": "how-to-cite",
-      "role": "guide",
-      "title": "How to Cite Sources: Beginner Guide (APA, MLA, Chicago)",
-      "description": "Learn how to cite sources step by step: what every citation needs, APA 7 vs MLA 9 vs Chicago examples for a website, book and journal, and in-text vs reference list.",
-      "index": true,
-      "navLabel": "How to Cite",
-      "lastModified": "2026-12-08",
-      "canonical": "/how-to-cite/"
-    },
-    {
-      "path": "/citation-machine-online/",
-      "contentKey": "citation-machine-online",
-      "role": "tool_variant",
-      "title": "Free Online Citation Machine – APA, MLA & Chicago",
-      "description": "Free online citation machine for APA 7, MLA 9 and Chicago. Paste a URL, DOI, ISBN or title, get a formatted citation instantly — no signup, and you see what it assumed.",
-      "index": true,
-      "navLabel": "Citation Machine",
-      "lastModified": "2026-12-21",
-      "canonical": "/citation-machine-online/"
-    },
-    {
-      "path": "/how-to-cite/mla-citation-structure/",
-      "contentKey": "how-to-cite-mla-citation-structure",
-      "role": "guide",
-      "title": "MLA Citation Structure: The 9 Core Elements in Order",
-      "description": "Learn the nine MLA core elements in order — author, title, container, publisher, date, location — and what to do when one is missing, with an example.",
-      "index": true,
-      "navLabel": "MLA Citation Structure",
-      "lastModified": "2026-12-14",
-      "canonical": "/how-to-cite/mla-citation-structure/"
-    },
-    {
-      "path": "/how-to-cite/apa-access-date/",
-      "contentKey": "how-to-cite-apa-access-date",
-      "role": "guide",
-      "title": "APA Access Date: When to Add a Retrieval Date (APA 7)",
-      "description": "When does an APA citation need an access date? The APA 7 rule, the one exception, the exact format, and MLA vs Chicago — with a filled-in example.",
-      "index": true,
-      "navLabel": "APA access date",
-      "lastModified": "2026-12-15",
-      "canonical": "/how-to-cite/apa-access-date/"
-    },
-    {
-      "path": "/how-to-cite/bluebook/",
-      "contentKey": "how-to-cite-bluebook",
-      "role": "guide",
-      "title": "Bluebook Citation Format: Templates, Examples & How It Differs from APA and MLA",
-      "description": "The Bluebook citation format explained for law students: case, statute, article and website templates, law-school examples, and how Bluebook differs from APA and MLA.",
-      "index": true,
-      "navLabel": "Bluebook format",
-      "lastModified": "2026-12-18",
-      "canonical": "/how-to-cite/bluebook/"
-    },
-    {
-      "path": "/about/",
-      "contentKey": "about",
-      "role": "about",
-      "title": "About Citation Generator — Free APA, MLA & Chicago Citations",
-      "description": "Who makes this free citation generator, how its Found / Assumed / Typed labels show which fields are verified, inferred or your own input, and why it is free with no signup.",
-      "index": true,
-      "navLabel": "About",
-      "lastModified": "2026-12-13",
-      "canonical": "/about/"
-    },
-    {
-      "path": "/book-citation-generator/",
-      "contentKey": "book-citation-generator",
-      "role": "tool_variant",
-      "title": "Book Citation Generator — APA, MLA & Chicago | Free",
-      "description": "Generate book citations in APA 7, MLA 9 and Chicago by ISBN, author or title. Free, no signup, and see which fields the tool found or assumed.",
-      "index": true,
-      "navLabel": "Book Citation Generator",
-      "lastModified": "2026-12-15",
-      "canonical": "/book-citation-generator/"
-    },
-    {
-      "path": "/doi-citation-generator/",
-      "contentKey": "doi-citation-generator",
-      "role": "tool_variant",
-      "title": "DOI Citation Generator – APA, MLA & Chicago | Free",
-      "description": "Paste a DOI and get a ready APA 7, MLA 9 or Chicago citation in one step. Free, no signup, with every field labeled Found, Assumed or Typed.",
-      "index": true,
-      "navLabel": "DOI Citation Generator",
-      "lastModified": "2026-12-19",
-      "canonical": "/doi-citation-generator/"
-    },
-    {
-      "path": "/citation-generator-no-ads/",
-      "contentKey": "citation-generator-no-ads",
-      "role": "landing_variant",
-      "title": "Citation Generator No Ads — APA, MLA & Chicago, Free",
-      "description": "An ad-free citation generator with no signup: paste a URL, DOI or ISBN, get APA 7, MLA 9 or Chicago citations, and check every field marked Found, Assumed or Typed.",
-      "index": true,
-      "navLabel": "No-Ads Generator",
-      "lastModified": "2026-12-22",
-      "canonical": "/citation-generator-no-ads/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Free Citation Generator — APA, MLA & Chicago | No Ads, No Sign-Up",
+    "description": "Paste a URL, DOI, ISBN or title and get a copy-ready APA 7, MLA 9 or Chicago citation in your browser. Free, no ads, no sign-up, no quota.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "0271d128ef06f1f4e2519c7b3ea2705842b11e5bdfce6a3c47f3b082ced8779a",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:eece92c60d5e5613b4dd1de9e5d00f216d29de9101aff709899421ff2f6a4bef",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/apa-citation-generator/",
+    "contentKey": "apa-citation-generator",
+    "title": "Free APA Citation Generator (7th Edition) — No Ads, No Sign-Up",
+    "description": "Paste a website, book, DOI or title and get a correct APA 7 citation with its in-text form. A free APA citation generator that runs in your browser — no ads, no sign-up.",
+    "index": true,
+    "canonical": "/apa-citation-generator/",
+    "navLabel": "APA Generator",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/apa-citation-generator/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "58372f057fa0788d7a2b1eead1a2f20949476106d96b06884648a8e19718700b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c1ed29431cc8d894eb1a66da302bae30127958eb525c880244d012f028dd790a",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/mla-citation-generator/",
+    "contentKey": "mla-citation-generator",
+    "title": "Free MLA Citation Generator (9th Edition) — No Ads, No Sign-Up",
+    "description": "Paste a URL, DOI, ISBN or title and get a paste-ready MLA 9 citation. A free MLA citation generator with no ads and no sign-up — editable, copyable results.",
+    "index": true,
+    "canonical": "/mla-citation-generator/",
+    "navLabel": "MLA Generator",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:230e828475e41dc47e869109551cb6da7ed2efb712ed31cdaf80786202b1d8c8",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/chicago-citation-generator/",
+    "contentKey": "chicago-citation-generator",
+    "title": "Free Chicago Citation Generator (17th Edition) — No Ads",
+    "description": "Paste a URL, DOI, ISBN or title and get a Chicago 17th edition citation you can edit and copy. Free Chicago citation generator, no ads and no sign-up needed.",
+    "index": true,
+    "canonical": "/chicago-citation-generator/",
+    "navLabel": "Chicago Generator",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:290957d773a8edeec9512a0efd0e059eab2a6ed91a4d791eccc71fd3b941d15b",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Citation Generator Pricing — Pro & Backup Pack",
+    "description": "Every citation is free. Pro adds cloud reference lists, bulk conversion and hanging-indent export: $4.99/mo, $49/yr, or a $7.99 one-time Backup Pack.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "20e30492f02d0aef46f01abdede988abe672f04cbcb8771d4039effe2fa38f1a",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:f9a5753d879f13a3772bfefb87aa8c03b5cdcf3744f61936bd3de42941d6aee2",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/how-to-cite/",
+    "contentKey": "how-to-cite",
+    "title": "How to Cite Sources — APA, MLA & Chicago Guides | Citation Generator",
+    "description": "Learn how to cite a website, book, video, article or thesis in APA 7, MLA 9 or Chicago, with worked examples and a free generator that formats the entry for you.",
+    "index": true,
+    "canonical": "/how-to-cite/",
+    "navLabel": "How to Cite",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:ecc7efeadc0e0aed45cea31513236c0b67d3247f4fbdf82800f9532fe7605400",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/how-to-cite/website/",
+    "contentKey": "how-to-cite-website",
+    "title": "How to Cite a Website in APA, MLA & Chicago — Examples",
+    "description": " citing a website correctly in APA 7, MLA 9 and Chicago, with worked examples for pages with and without an author, plus a free generator for the final copy.",
+    "index": true,
+    "canonical": "/how-to-cite/website/",
+    "navLabel": "Cite a Website",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:893ab9286491ca24c261fa21c73759c3418b38726828bd596f47b8933179a229",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/how-to-cite/youtube-video/",
+    "contentKey": "how-to-cite-youtube-video",
+    "title": "How to Cite a YouTube Video in APA, MLA & Chicago",
+    "description": "How to cite a YouTube video in APA 7, MLA 9 and Chicago: who counts as the author, where the upload date and timestamp go, and worked examples for each style.",
+    "index": true,
+    "canonical": "/how-to-cite/youtube-video/",
+    "navLabel": "Cite a YouTube Video",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:bb7d6112889c202eb9bc1d454da55a402cebec3fa8df652bb5aa13e5cbe58aec",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/how-to-cite/movie/",
+    "contentKey": "how-to-cite-movie",
+    "title": "How to Cite a Movie in APA, MLA & Chicago — Examples",
+    "description": "How to cite a movie in APA 7, MLA 9 and Chicago, with worked examples for films you watched on a streaming service, plus timestamps and director credits.",
+    "index": true,
+    "canonical": "/how-to-cite/movie/",
+    "navLabel": "Cite a Movie",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b6e272c9d94600a6b7448a832aadcb1fb04628d780c339f951a54bbc9017273f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/how-to-cite/news-article-citation/",
+    "contentKey": "how-to-cite-news-article",
+    "title": "How to Cite a News Article in APA, MLA & Chicago",
+    "description": "How to cite a news article in APA 7, MLA 9 and Chicago: newspaper titles in italics or quotes, missing authors, page numbers and worked examples.",
+    "index": true,
+    "canonical": "/how-to-cite/news-article-citation/",
+    "navLabel": "Cite a News Article",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:e6e70baefa03b431444a9dfd115f2f5dcbc08e584af305aac914d4bc5e6ae21d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/how-to-cite/thesis/",
+    "contentKey": "how-to-cite-thesis",
+    "title": "How to Cite a Thesis or Dissertation in APA, MLA & Chicago",
+    "description": "How to cite a thesis or dissertation in APA 7, MLA 9 and Chicago, including unpublished theses, repository versions and DOI handling, with worked examples.",
+    "index": true,
+    "canonical": "/how-to-cite/thesis/",
+    "navLabel": "Cite a Thesis",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:f39aa47ced19914807650ec4567980061056af658dc7045d39d7ab130bd764a6",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/how-to-cite/mla-citation-structure/",
+    "contentKey": "how-to-cite-mla-structure",
+    "title": "MLA Citation Structure — Works Cited Rules & Format",
+    "description": "How the MLA citation structure works: the works cited page, the container system, ordering, hanging indents and in-text citations, with worked examples.",
+    "index": true,
+    "canonical": "/how-to-cite/mla-citation-structure/",
+    "navLabel": "MLA Structure",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:75ca95f7ef1d9e03522704cbf0af8570e670883ed1be8403e74f11f991898e87",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/how-to-cite/apa-access-date/",
+    "contentKey": "how-to-cite-apa-access-date",
+    "title": "APA Access Date — When You Need It and When You Don't",
+    "description": "When an APA citation needs an access date ('Retrieved Month Day, Year') and when it doesn't, with the rule for changing content, archives and plain webpages.",
+    "index": true,
+    "canonical": "/how-to-cite/apa-access-date/",
+    "navLabel": "APA Access Date",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:1f42e68d353da473ef41783ab64ddde2c770fa15f5886bc11ea2e9b99c627446",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/how-to-cite/bluebook/",
+    "contentKey": "how-to-cite-bluebook",
+    "title": "Bluebook Citation Guide — How to Cite Legal Sources",
+    "description": "A plain-language guide to Bluebook citation: when it applies, how a case and a statute citation are built, and the mistakes graders catch first.",
+    "index": true,
+    "canonical": "/how-to-cite/bluebook/",
+    "navLabel": "Bluebook",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:3ff613c9c7f09adcbbd8c0acde7fc5360eab16b1b96d6a5d1523238284de9466",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About Citation Generator",
+    "description": "Citation Generator is an independent site that turns sources into APA 7, MLA 9 and Chicago citations in your browser. Free to use, no ads.",
+    "index": true,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:d13c5064a5e172e4338699b356e8f70aa87c58424107e49473c492c994d34648",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/methodology/",
+    "contentKey": "methodology",
+    "title": "Methodology — How Our Citations Are Built | Citation Generator",
+    "description": "How the citation tool finds metadata: browser-side lookups in public records, found versus assumed labels, and why you should still check the result.",
+    "index": false,
+    "canonical": "/methodology/",
+    "navLabel": "Methodology",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5d905abb625244a9ad17d17662e4f00b756e8639187bbdcc104a6e85295795eb",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Citation Generator",
+    "description": "Report a wrong citation, request a source type or style, or ask about billing. Write through the form; a reply usually comes within a few days.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:9e1149c7de38f49c66d95d5916c873a6601ff635c597b881e1bac74d102c5e37",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — Citation Generator",
+    "description": "What Citation Generator collects (almost nothing), what happens to contact messages and payments, and how changes to this policy are published.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:9203826e1e2123e8e938d6832f2ba666ae0079ba7864c5bf7dd1ef04ff67aa65",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service — Citation Generator",
+    "description": "The terms for using Citation Generator: what the tool does and doesn't promise, acceptable use, and where billing and refund terms live.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:74b9b5357a99b181de0062c5bdb10e90dcde956f47eb5fabb18cd29339ce693f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/ieee-citation-generator/",
+    "contentKey": "ieee-citation-generator",
+    "title": "Free IEEE Citation Generator — No Ads, No Sign-Up",
+    "description": "Paste a URL, DOI, ISBN or title and get a paste-ready IEEE citation in seconds. Free to use, no ads, no sign-up, editable result.",
+    "index": true,
+    "canonical": "/ieee-citation-generator/",
+    "navLabel": "IEEE Generator",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:902f0a983341e615df7ac4219b31043c6dd2af0563bd2ad5d263c9b6a680b4ae",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/harvard-citation-generator/",
+    "contentKey": "harvard-citation-generator",
+    "title": "Free Harvard Citation Generator — No Ads, No Sign-Up",
+    "description": "Paste a URL, DOI, ISBN or title and get a paste-ready Harvard author-date citation. Free, no ads, no sign-up, and you can edit every field.",
+    "index": true,
+    "canonical": "/harvard-citation-generator/",
+    "navLabel": "Harvard Generator",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:59586125a9af73524a0af889cec7b23b3eabe0293d04522135a90e620d9f4239",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/book-citation-generator/",
+    "contentKey": "book-citation-generator",
+    "title": "Book Citation Generator — APA, MLA & Chicago, Free",
+    "description": "Paste a book title or ISBN and get a paste-ready citation in APA 7, MLA 9 or Chicago. Free book citation generator, no ads, no sign-up.",
+    "index": true,
+    "canonical": "/book-citation-generator/",
+    "navLabel": "Book Generator",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:4ccfb8b5d1dfd6d3e859ebd9f06bf7a3007568cadfda3a1162db08292f7d767d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/doi-citation-generator/",
+    "contentKey": "doi-citation-generator",
+    "title": "DOI Citation Generator — Paste a DOI, Get a Citation",
+    "description": "Paste a DOI and get a paste-ready APA 7, MLA 9 or Chicago citation for the article behind it. Free, no ads, no sign-up.",
+    "index": true,
+    "canonical": "/doi-citation-generator/",
+    "navLabel": "DOI Generator",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:53d558d8291995cbc6e9c81e50e098cd8635027757d456450f7b4f5c69182e6c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/citation-machine-online/",
+    "contentKey": "citation-machine-online",
+    "title": "Citation Machine Online — Free APA & MLA Generator",
+    "description": "A free online citation machine that turns a pasted URL, DOI, ISBN or title into APA 7 or MLA 9 citations. No ads, no sign-up, editable results.",
+    "index": true,
+    "canonical": "/citation-machine-online/",
+    "navLabel": "Citation Machine",
+    "role": "tool_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:0c9ad51c951442937a77d0f5924737465cab75f7bda37bf589fa5d2f9fb990ea",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/citation-generator-no-ads/",
+    "contentKey": "citation-generator-no-ads",
+    "title": "Citation Generator No Ads — Free & Distraction-Free",
+    "description": "A citation generator with no ads: paste a source, get an APA, MLA or Chicago citation, no sign-up, no interruptions. Free, online, distraction-free.",
+    "index": true,
+    "canonical": "/citation-generator-no-ads/",
+    "navLabel": "No-Ads Generator",
+    "role": "landing_variant",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:2565d4dc0b28073de8912197d10ff95c6baefccd66beb28723f13aeee29ed875",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy — Citation Generator",
+    "description": "How Citation Generator uses cookies: what we store, what we never store, and how to control cookies in your browser.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy — Citation Generator",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:82e040d68b300e0142efcddf46a73a88306c060faa7e9d6de4dce6482b608107",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refunds & Cancellations — Citation Generator",
+    "description": "How to cancel Citation Generator Pro and when we refund a charge: what to include in a request and how each request is reviewed.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds & Cancellations — Citation Generator",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0f0d77250714a908755d9d257625d5d46d8daa0f6fa0b0f0c83d2c83a50cc677",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  }
+],
   "nav": [
-    {
-      "label": "How it works",
-      "href": "/#how-it-works"
-    },
-    {
-      "label": "How to Cite",
-      "href": "/how-to-cite/"
-    },
-    {
-      "label": "Cite a Website",
-      "href": "/how-to-cite/website/"
-    },
-    {
-      "label": "Citation Machine",
-      "href": "/citation-machine-online/"
-    },
-    {
-      "label": "No-Ads Generator",
-      "href": "/citation-generator-no-ads/"
-    },
-    {
-      "label": "DOI Citation Generator",
-      "href": "/doi-citation-generator/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "About",
-      "href": "/about/"
-    },
-    {
-      "label": "Contact",
-      "href": "/contact/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Generator",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "APA",
+        "href": "/apa-citation-generator/"
+      },
+      {
+        "label": "MLA",
+        "href": "/mla-citation-generator/"
+      },
+      {
+        "label": "Chicago",
+        "href": "/chicago-citation-generator/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#ecefe9",
-    "surface": "#fbfaf7",
-    "text": "#16241e",
-    "accent": "#1d6a50",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#eef1ef",
+  "surface": "#ffffff",
+  "text": "#1d2a26",
+  "accent": "#17614f",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "A card file laid on a reading-room table: one page container",
-    "navigationModel": "Header with the brand left, two quiet links (Contact) and no",
-    "heroComposition": "A two-line serif headline over a one-sentence lede, the styl",
-    "radiusFamily": "Gentle and consistent: 10px on cards, 6px on controls, an in",
-    "buttonGeometry": "Rectangular with 6px corners, 44px minimum height, one fille",
-    "surfaceTreatment": "Cards are flat document-white surfaces one tone step off the",
-    "backgroundTexture": "None: the flat sage ground is the table; the cards carry all",
-    "dataDisplay": "Citations set in the serif with hanging indents like a print",
-    "iconLanguage": "No icon set: the coloured card tab and the two annotation in",
-    "sectionSequence": [
-      "generator-tool-first-screen",
-      "how-it-works-four-steps",
-      "styles-three-cards",
-      "why-this-one-prose-photograph",
-      "accuracy-boundary-back-to-the-tool"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "the citation fades up 200ms ease-out when it lands on the ca",
-      "the highlighter tint draws across headline words once on loa",
-      "list entries slide into the reference card as they are added"
-    ],
-    "typeScale": 1.4,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#ecefe9",
-      "surface": "#fbfaf7",
-      "text": "#16241e",
-      "accent": "#1d6a50",
-      "secondary": "#8a6a00",
-      "gradient": {
-        "angle": 165,
-        "from": "#d3dfd7",
-        "to": "#aec7bb"
-      },
-      "font": "'Public Sans', system-ui, sans-serif",
-      "headingFont": "'Newsreader', Georgia, serif"
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool-stage",
+    "how-to-use",
+    "examples-with-proof",
+    "limitations",
+    "why-this",
+    "one-action-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 70,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#eef1ef",
+    "surface": "#ffffff",
+    "text": "#1d2a26",
+    "accent": "#17614f",
+    "secondary": "#5b6b64",
+    "gradient": {
+      "angle": 165,
+      "from": "#d4e0dc",
+      "to": "#aec6bf"
     },
-    "variantDefaults": {
-      "hero": "Serif headline at display size with at most one flat amber h",
-      "tool": "White index card with a coloured top tab naming the card; co",
-      "prose": "Running prose in a 72ch column on the sage ground, no boxed",
-      "steps": "Equal columns, each step a small tabbed card, no ornamental",
-      "cards": "Three equal tabbed cards in one row, headings sharing the he"
-    },
-    "aestheticDirection": "annotated bibliography card",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1,
-        "section": 1
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 1,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Found, assumed, and yours alone.",
-      "lede": "Paste a link, DOI or title and copy a finished APA, MLA or Chicago citation — free, no signup."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Onest', 'Segoe UI', sans-serif",
+    "headingFont": "'Literata', Georgia, serif"
   },
+  "variantDefaults": {
+    "hero": "",
+    "cards": "",
+    "table": "",
+    "dropzone": "",
+    "primaryButton": "",
+    "secondaryButton": "",
+    "select": "",
+    "slider": "",
+    "quietLink": "",
+    "textInput": "",
+    "uploadArea": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.1
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your reference list, one paste at a time.",
+    "lede": "Paste a URL, DOI, ISBN or title and get a copy-ready APA 7, MLA 9 or Chicago citation — free, no ads, no sign-up."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "tool",
+        "emphasis": "lead",
+        "capability": "citation-generator"
+      },
+      {
+        "type": "hero",
+        "variant": "tool-stage: one compact h1 above one large white workbench c"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "numbered plainly at text size",
+                "source": "how-to-use"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "each card shows the worked citation as a real hanging-indent",
+                "source": "examples"
+              },
+              {
+                "type": "media",
+                "source": "why-this"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "quiet two-column list cards",
+                "source": "limitations"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "prose",
+                "source": "why-this"
+              },
+              {
+                "type": "actions",
+                "variant": "one action, the tool's own verb, linking back to the tool on",
+                "source": "why-this"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/apa-citation-generator/": {
     "root": {
       "type": "shell",
       "children": [
@@ -446,43 +983,39 @@
           "type": "nav"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "two-line headline, the style words carrying one flat amber h",
-              "emphasis": "lead",
-              "span": 12
-            }
-          ]
+          "type": "hero",
+          "variant": "tool-stage preset to APA 7: one compact h1, nothing above th"
+        },
+        {
+          "type": "tool",
+          "variant": "workbench preset APA 7: style chip pre-selected; result show",
+          "capability": "citation-generator"
         },
         {
           "type": "row",
-          "collapse": "stack",
           "children": [
             {
               "type": "group",
               "span": 7,
               "children": [
                 {
-                  "type": "tool",
-                  "variant": "index card: white surface, pine-green top tab with the card'",
-                  "source": "generator",
-                  "capability": "citation-lookup",
-                  "motion": "on success the citation fades up 200ms ease-out into the car"
+                  "type": "steps",
+                  "source": "how-to-use"
                 }
               ]
             },
             {
               "type": "group",
               "span": 5,
-              "sticky": true,
               "children": [
                 {
-                  "type": "tool",
-                  "variant": "list card: slim white card with an amber top tab, export for",
-                  "label": "Your reference list",
-                  "capability": "reference-list-export"
+                  "type": "cards",
+                  "variant": "APA worked entries as hanging-indent cards",
+                  "source": "examples"
+                },
+                {
+                  "type": "media",
+                  "source": "examples"
                 }
               ]
             }
@@ -492,53 +1025,29 @@
           "type": "row",
           "children": [
             {
-              "type": "steps",
-              "variant": "four plain steps in one row of equal columns, each step its",
-              "source": "how-it-works",
-              "span": 12
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "cards",
-              "variant": "three style cards side by side, each heading carrying the sa",
-              "source": "styles",
-              "span": 12
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "collapse": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "why-this-one",
-              "span": 7
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "source": "limitations"
+                }
+              ]
             },
             {
-              "type": "media",
-              "variant": "one library reading-room photograph, soft-rounded corners, q",
-              "span": 5
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "source": "accuracy",
-              "span": 7
-            },
-            {
-              "type": "actions",
-              "variant": "one action with the tool's own verb, linking to #generator;",
-              "label": "Generate a citation now",
-              "span": 5
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "limitations"
+                },
+                {
+                  "type": "actions",
+                  "variant": "one action back to this page's tool",
+                  "source": "limitations"
+                }
+              ]
             }
           ]
         },
@@ -548,846 +1057,1879 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "hero",
-                "variant": "two-line headline, the style words carrying one flat amber h",
-                "emphasis": "lead",
-                "span": 12
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "index card: white surface, pine-green top tab with the card'",
-                    "source": "generator",
-                    "capability": "citation-lookup",
-                    "motion": "on success the citation fades up 200ms ease-out into the car"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "sticky": true,
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "list card: slim white card with an amber top tab, export for",
-                    "label": "Your reference list",
-                    "capability": "reference-list-export"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "steps",
-                "variant": "four plain steps in one row of equal columns, each step its",
-                "source": "how-it-works",
-                "span": 12
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "cards",
-                "variant": "three style cards side by side, each heading carrying the sa",
-                "source": "styles",
-                "span": 12
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "prose",
-                "source": "why-this-one",
-                "span": 7
-              },
-              {
-                "type": "media",
-                "variant": "one library reading-room photograph, soft-rounded corners, q",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "prose",
-                "source": "accuracy",
-                "span": 7
-              },
-              {
-                "type": "actions",
-                "variant": "one action with the tool's own verb, linking to #generator;",
-                "label": "Generate a citation now",
-                "span": 5
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "one-line headline and the page's single sentence, no tint on",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "form",
-                    "variant": "index card with green top tab: name and email on one line, m",
-                    "capability": "contact-message",
-                    "children": [
-                      {
-                        "type": "input",
-                        "label": "Your name",
-                        "name": "name",
-                        "inputType": "text"
-                      },
-                      {
-                        "type": "input",
-                        "label": "Your email",
-                        "name": "email",
-                        "required": true,
-                        "inputType": "email"
-                      },
-                      {
-                        "type": "textarea",
-                        "label": "What you pasted and what you expected",
-                        "name": "message",
-                        "required": true
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-to-write"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "what-we-cannot-help"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    }
-  },
-  "capabilities": [
-    {
-      "id": "contact-message",
-      "title": "Write to the site",
-      "summary": "The contact form's message field with a live character count, delivered by the platform contact handler.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "count"
-        ],
-        "sourceInput": "message"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The message goes to the site owner only.",
-      "inputs": [
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
         {
-          "id": "message",
-          "kind": "text",
-          "label": "Your message",
-          "required": true
-        }
-      ],
-      "outputs": [
+          "type": "nav"
+        },
         {
-          "kind": "value",
-          "label": "Characters written"
-        }
-      ],
-      "states": {
-        "idle": "Form empty, character count 0",
-        "working": "Working…",
-        "success": "Status line confirms the message was sent",
-        "error": "Status line asks for the missing field",
-        "empty": "No result yet"
-      },
-      "validation": [
+          "type": "tool",
+          "emphasis": "lead",
+          "capability": "citation-generator"
+        },
         {
-          "id": "msg-length",
-          "rule": "message must not be empty",
-          "message": "Write a few words so we can act on it."
+          "type": "hero",
+          "variant": "tool-stage: one compact h1 above one large white workbench c"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "numbered plainly at text size",
+                  "source": "how-to-use"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "each card shows the worked citation as a real hanging-indent",
+                  "source": "examples"
+                },
+                {
+                  "type": "media",
+                  "source": "why-this"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "quiet two-column list cards",
+                  "source": "limitations"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "why-this"
+                },
+                {
+                  "type": "actions",
+                  "variant": "one action, the tool's own verb, linking back to the tool on",
+                  "source": "why-this"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
         }
-      ],
-      "limits": {},
-      "telemetry": [
-        "contact-submit"
       ]
     }
-  ],
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "tool-stage: one compact h1 above one large white workbench c"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "numbered plainly at text size",
+                  "source": "how-to-use"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "each card shows the worked citation as a real hanging-indent",
+                  "source": "examples"
+                },
+                {
+                  "type": "media",
+                  "source": "why-this"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "quiet two-column list cards",
+                  "source": "limitations"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "why-this"
+                },
+                {
+                  "type": "actions",
+                  "variant": "one action, the tool's own verb, linking back to the tool on",
+                  "source": "why-this"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "citation-lookup",
-      "title": "Citation generator",
-      "jtbd": "Turn a pasted URL, DOI, ISBN or partial title into a paste-ready APA 7, MLA 9 or Chicago citation, filling fields by keyless public lookup with manual-entry fallback and showing found vs missing fields.",
-      "inputs": [
-        {
-          "id": "query",
-          "kind": "text",
-          "label": "Paste a URL, DOI, ISBN or partial title",
-          "placeholder": "https://… or 10.xxxx/… or a few title words",
-          "typical": {
-            "kind": "text",
-            "profile": "one identifier or a short title fragment, under 200 characters"
+  {
+    "id": "citation-generator",
+    "title": "Citation Generator",
+    "jtbd": "Turns a pasted URL, DOI, ISBN or title into a paste-ready APA 7, MLA 9 or Chicago citation: detects the input, resolves metadata with keyless browser-side lookups, shows found versus missing fields, and returns editable, copyable text.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "text",
+        "label": "Paste a URL, DOI, ISBN or title",
+        "placeholder": "https://example.com/article, 10.1000/xyz, 9780140328721, or a title",
+        "required": true
+      },
+      {
+        "id": "style",
+        "kind": "select",
+        "label": "Style",
+        "required": true,
+        "options": [
+          {
+            "value": "APA 7",
+            "label": "APA 7"
+          },
+          {
+            "value": "MLA 9",
+            "label": "MLA 9"
+          },
+          {
+            "value": "Chicago",
+            "label": "Chicago"
           }
-        },
-        {
-          "id": "style",
-          "kind": "select",
-          "label": "Style",
-          "required": true,
-          "options": [
-            {
-              "value": "apa",
-              "label": "APA 7"
-            },
-            {
-              "value": "mla",
-              "label": "MLA 9"
-            },
-            {
-              "value": "chicago",
-              "label": "Chicago"
-            }
-          ]
-        },
-        {
-          "id": "source-type",
-          "kind": "select",
-          "label": "Source type",
-          "required": true,
-          "options": [
-            {
-              "value": "website",
-              "label": "Website"
-            },
-            {
-              "value": "book",
-              "label": "Book"
-            },
-            {
-              "value": "journal",
-              "label": "Journal article"
-            }
-          ]
-        },
-        {
-          "id": "authors",
-          "kind": "text",
-          "label": "Authors (one per line: Last, First)",
-          "placeholder": "Smith, Jane",
-          "multiline": true
-        },
-        {
-          "id": "title",
-          "kind": "text",
-          "label": "Title",
-          "placeholder": "Title of the source",
-          "required": true
-        },
-        {
-          "id": "container",
-          "kind": "text",
-          "label": "Publisher / Site / Journal",
-          "placeholder": "Journal of Media Studies"
-        },
-        {
-          "id": "year",
-          "kind": "text",
-          "label": "Year",
-          "placeholder": "2020"
-        },
-        {
-          "id": "volume",
-          "kind": "text",
-          "label": "Volume"
-        },
-        {
-          "id": "issue",
-          "kind": "text",
-          "label": "Issue"
-        },
-        {
-          "id": "pages",
-          "kind": "text",
-          "label": "Pages",
-          "placeholder": "45-58"
-        },
-        {
-          "id": "url-doi",
-          "kind": "text",
-          "label": "URL / DOI",
-          "placeholder": "https://… or 10.xxxx/…"
-        }
-      ],
-      "output": {
-        "label": "Citation",
-        "description": "The full formatted reference in the chosen style, the in-text form beside it, and a found/assumed label on every filled field; Copy copies the reference, Generate & add to list appends it to the brows"
-      },
-      "acceptance": [
-        {
-          "id": "apa-journal-manual",
-          "given": {
-            "style": "apa",
-            "source-type": "journal",
-            "authors": "Smith, Jane",
-            "title": "Reading in public",
-            "container": "Journal of Media Studies",
-            "year": "2020",
-            "volume": "12",
-            "issue": "3",
-            "pages": "45-58"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Smith, J. (2020)"
-            },
-            {
-              "kind": "contains",
-              "value": "Reading in public"
-            },
-            {
-              "kind": "contains",
-              "value": "Journal of Media Studies, 12(3), 45-58"
-            },
-            {
-              "kind": "contains",
-              "value": "(Smith, 2020)"
-            }
-          ]
-        },
-        {
-          "id": "mla-book-manual",
-          "given": {
-            "style": "mla",
-            "source-type": "book",
-            "authors": "Okoro, Amara",
-            "title": "Cities of Glass",
-            "container": "Riverhead Press",
-            "year": "2019"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Okoro, Amara."
-            },
-            {
-              "kind": "contains",
-              "value": "Cities of Glass"
-            },
-            {
-              "kind": "contains",
-              "value": "Riverhead Press, 2019"
-            }
-          ]
-        },
-        {
-          "id": "chicago-website-manual",
-          "given": {
-            "style": "chicago",
-            "source-type": "website",
-            "authors": "Lee, Min",
-            "title": "Quiet skies",
-            "container": "The Field Report",
-            "year": "2021",
-            "url-doi": "https://fieldreport.example/quiet-skies"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Min Lee"
-            },
-            {
-              "kind": "contains",
-              "value": "Quiet skies"
-            },
-            {
-              "kind": "contains",
-              "value": "The Field Report, 2021"
-            }
-          ]
-        },
-        {
-          "id": "doi-paste-recognised",
-          "given": {
-            "query": "10.1000/xyz-123",
-            "style": "apa",
-            "source-type": "journal",
-            "title": "Placeholder title"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "DOI"
-            },
-            {
-              "kind": "contains",
-              "value": "assumed"
-            }
-          ],
-          "expectedState": "success"
-        },
-        {
-          "id": "missing-title-error",
-          "given": {
-            "style": "apa",
-            "source-type": "website",
-            "title": ""
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Add a title"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Formatting runs entirely in the browser. A pasted identifier is fetched keylessly against public metadata services (Crossref api.crossref.org for DOIs and journal titles, public ISBN lookups for books"
-    },
-    {
-      "id": "reference-list-export",
-      "title": "Reference list",
-      "jtbd": "Keep a reference list in the visitor's browser storage and export it without an account as plain text, BibTeX, CSL JSON or a clipboard copy.",
-      "inputs": [
-        {
-          "id": "export-format",
-          "kind": "select",
-          "label": "Export as",
-          "required": true,
-          "options": [
-            {
-              "value": "plain",
-              "label": "Plain text"
-            },
-            {
-              "value": "bibtex",
-              "label": "BibTeX"
-            },
-            {
-              "value": "csljson",
-              "label": "CSL JSON"
-            },
-            {
-              "value": "copy",
-              "label": "Copy to clipboard"
-            }
-          ]
-        }
-      ],
-      "output": {
-        "label": "Exported reference list",
-        "description": "The whole list in the chosen format, shown in a copyable block; Clipboard text copies it directly. Entries are added from the citation generator's Generate & add to list action; each entry can be remo"
-      },
-      "acceptance": [
-        {
-          "id": "add-and-export-bibtex",
-          "given": {
-            "export-format": "bibtex"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "type",
-              "target": "[data-field='authors']",
-              "text": "Smith, Jane"
-            },
-            {
-              "do": "type",
-              "target": "[data-field='title']",
-              "text": "Reading in public"
-            },
-            {
-              "do": "type",
-              "target": "[data-field='container']",
-              "text": "Journal of Media Studies"
-            },
-            {
-              "do": "type",
-              "target": "[data-field='year']",
-              "text": "2020"
-            },
-            {
-              "do": "type",
-              "target": "[data-field='volume']",
-              "text": "12"
-            },
-            {
-              "do": "type",
-              "target": "[data-field='issue']",
-              "text": "3"
-            },
-            {
-              "do": "type",
-              "target": "[data-field='pages']",
-              "text": "45-58"
-            },
-            {
-              "do": "click",
-              "target": "Generate & add to list"
-            },
-            {
-              "do": "assert-count",
-              "target": "[data-ref-list] [data-ref-entry]",
-              "min": 1
-            },
-            {
-              "do": "select",
-              "target": "[data-export-format]",
-              "value": "bibtex"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-export-block]",
-              "contains": "@article"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-export-block]",
-              "contains": "Reading in public"
-            }
-          ]
-        },
-        {
-          "id": "export-csl-json-valid",
-          "given": {
-            "export-format": "csljson"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "type",
-              "target": "[data-field='authors']",
-              "text": "Okoro, Amara"
-            },
-            {
-              "do": "type",
-              "target": "[data-field='title']",
-              "text": "Cities of Glass"
-            },
-            {
-              "do": "type",
-              "target": "[data-field='container']",
-              "text": "Riverhead Press"
-            },
-            {
-              "do": "type",
-              "target": "[data-field='year']",
-              "text": "2019"
-            },
-            {
-              "do": "click",
-              "target": "Generate & add to list"
-            },
-            {
-              "do": "select",
-              "target": "[data-export-format]",
-              "value": "csljson"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-export-block]",
-              "contains": "Cities of Glass"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The list lives in the visitor's own browser storage on their own device; nothing is sent to or kept on the site's servers. Clearing browser data deletes it."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Turn a pasted URL, DOI, ISBN or partial title into a paste-ready APA 7, MLA 9 or Chicago citation, filling fields by keyless public lookup with manual-entry fallback and showing found vs missing fields.",
-      "Keep a reference list in the visitor's browser storage and export it without an account as plain text, BibTeX, CSL JSON or a clipboard copy."
+        ]
+      }
     ],
-    "requiresAuth": false,
-    "requiresBilling": true
+    "output": {
+      "label": "Paste-ready citation",
+      "description": "The formatted reference (plus in-text form for APA), each found field labelled and each missing field flagged for the visitor to fill, with Copy beside it"
+    },
+    "acceptance": [
+      {
+        "id": "ac-doi-apa",
+        "given": {
+          "source": "10.1038/s41586-020-2649-2",
+          "style": "APA 7"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "doi.org/10.1038/s41586-020-2649-2"
+          },
+          {
+            "kind": "not-contains",
+            "value": "undefined"
+          }
+        ]
+      },
+      {
+        "id": "ac-isbn-chicago",
+        "given": {
+          "source": "9780140328721",
+          "style": "Chicago"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "9780140328721"
+          },
+          {
+            "kind": "not-contains",
+            "value": "undefined"
+          }
+        ]
+      },
+      {
+        "id": "ac-url-mla",
+        "given": {
+          "source": "https://en.wikipedia.org/wiki/Citation",
+          "style": "MLA 9"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "wikipedia.org/wiki/Citation"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      },
+      {
+        "id": "ac-error",
+        "given": {
+          "source": "not-a-real-doi-xyz",
+          "style": "APA 7"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "could not resolve"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "No account, no quota, no ads; the free tool keeps working with the network lookups disabled (manual form fallback)."
   },
+  {
+    "id": "pro-bulk",
+    "title": "Pro bulk conversion",
+    "jtbd": "Pro bulk: turns up to 50 pasted DOIs or ISBNs into citations in the chosen style via Crossref or Open Library, keeping found/assumed labels, exporting plain text and rich text with hanging indents, and listing failed entries with reasons.",
+    "inputs": [
+      {
+        "id": "sources",
+        "kind": "text",
+        "label": "Paste up to 50 DOIs or ISBNs, one per line",
+        "placeholder": "10.1000/abc 9780140328721 …",
+        "required": true
+      },
+      {
+        "id": "style",
+        "kind": "select",
+        "label": "Style",
+        "required": true,
+        "options": [
+          {
+            "value": "APA 7",
+            "label": "APA 7"
+          },
+          {
+            "value": "MLA 9",
+            "label": "MLA 9"
+          },
+          {
+            "value": "Chicago",
+            "label": "Chicago"
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "kind": "select",
+        "label": "Export format",
+        "required": true,
+        "options": [
+          {
+            "value": "txt",
+            "label": "Plain text (.txt)"
+          },
+          {
+            "value": "rtf",
+            "label": "Rich text (.rtf, hanging indents and italics)"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Bulk reference list",
+      "description": "One formatted entry per resolved source in order, plus a failed-entry list with reasons; exports as plain text or rich text with hanging indents"
+    },
+    "acceptance": [
+      {
+        "id": "ac-bulk-mixed",
+        "given": {
+          "sources": "10.1038/s41586-020-2649-2\n10.1000/abc\n9780140328721\nnot-a-real-doi-xyz",
+          "style": "APA 7"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "doi.org/10.1038/s41586-020-2649-2"
+          },
+          {
+            "kind": "contains",
+            "value": "could not resolve"
+          }
+        ]
+      },
+      {
+        "id": "ac-bulk-rtf",
+        "given": {
+          "export": "rtf",
+          "sources": "10.1038/s41586-020-2649-2",
+          "style": "APA 7"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "rtf"
+          }
+        ]
+      },
+      {
+        "id": "ac-bulk-limit",
+        "given": {
+          "sources": "10.1000/a001\n10.1000/a002\n10.1000/a003\n10.1000/a004\n10.1000/a005\n10.1000/a006\n10.1000/a007\n10.1000/a008\n10.1000/a009\n10.1000/a010\n10.1000/a011\n10.1000/a012\n10.1000/a013\n10.1000/a014\n10.1000/a015\n10.1000/a016\n10.1000/a017\n10.1000/a018\n10.1000/a019\n10.1000/a020\n10.1000/a021\n10.1000/a022\n10.1000/a023\n10.1000/a024\n10.1000/a025\n10.1000/a026\n10.1000/a027\n10.1000/a028\n10.1000/a029\n10.1000/a030\n10.1000/a031\n10.1000/a032\n10.1000/a033\n10.1000/a034\n10.1000/a035\n10.1000/a036\n10.1000/a037\n10.1000/a038\n10.1000/a039\n10.1000/a040\n10.1000/a041\n10.1000/a042\n10.1000/a043\n10.1000/a044\n10.1000/a045\n10.1000/a046\n10.1000/a047\n10.1000/a048\n10.1000/a049\n10.1000/a050\n10.1000/a051",
+          "style": "APA 7"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "50"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Paid feature: requires sign-in; the free single-citation tool above is untouched and unlimited."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Turns a pasted URL, DOI, ISBN or title into a paste-ready APA 7, MLA 9 or Chicago citation: detects the input, resolves metadata with keyless browser-side lookups, shows found versus missing fields, and returns editable, copyable text.","Pro bulk: turns up to 50 pasted DOIs or ISBNs into citations in the chosen style via Crossref or Open Library, keeping found/assumed labels, exporting plain text and rich text with hanging indents, and listing failed entries with reasons."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "c833fd6eeed04f516d88de211573dd37ac6d1032221d05e77edee0aa98a9d68e",
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "db1e8a100ac453fa82b4a281f9f1133f57cf9652b0333f2760566d0ba69388d7",
   "assetPlan": [
-    {
-      "path": "/images/hero-study-desk.png",
-      "subject": "A library study desk at deadline time: an open draft, loose index cards with handwritten notes, a laptop showing a reference list, one desk lamp on.",
-      "purpose": "",
-      "alt": "A study desk with an open notebook, handwritten index cards and a laptop at a library carrel.",
-      "source": "https://images.pexels.com/photos/8085250/pexels-photo-8085250.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-woman-using-a-laptop-8085250/",
-      "license": "pexels-license",
-      "attribution": "Ron Lach via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set wide behind or beside the why-this-one prose below the fold at a quiet scale with a soft-rounded crop; never behind the tool card on the first screen.",
-      "shape": "wide rectangle with 10px rounded corners matching the card radius",
-      "caption": "The desk the citation has to survive: notes, a draft, and the source that has to be cited right."
-    },
-    {
-      "path": "/images/how-it-works-cards.png",
-      "subject": "Two hands writing a source's details on a white index card at a wooden desk, pen in hand.",
-      "purpose": "",
-      "alt": "Hands writing a citation by hand on an index card at a desk.",
-      "source": "https://images.pexels.com/photos/8035282/pexels-photo-8035282.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-of-person-sitting-at-desk-studying-with-cards-8035282/",
-      "license": "pexels-license",
-      "attribution": "Ron Lach via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-it-works",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A half-width figure beside the four steps, quiet caption underneath in small text.",
-      "shape": "4:3 rectangle, 10px rounded corners",
-      "caption": "Before generators, every citation was written out by hand and checked line by line."
-    },
-    {
-      "path": "/images/styles-shelf.png",
-      "subject": "A row of bound academic journals and hardback monographs on a library shelf, spines legible as objects.",
-      "purpose": "",
-      "alt": "Bound academic journals on a library shelf.",
-      "source": "https://images.pexels.com/photos/38323235/pexels-photo-38323235.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/modern-library-interior-with-bookshelves-38323235/",
-      "license": "pexels-license",
-      "attribution": "Ssümçiğ via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "styles",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A narrow band figure under the three style cards, full container width, lightly desaturated toward the sage ground.",
-      "shape": "wide banner crop, 10px rounded corners",
-      "caption": "APA, MLA and Chicago were written for shelves like this one; the rules still carry their logic."
-    },
-    {
-      "path": "/images/why-this-reading-room.png",
-      "subject": "A quiet library reading room in daylight: tables, lamps, a few students working alone.",
-      "purpose": "",
-      "alt": "Students working at tables in a quiet library reading room.",
-      "source": "https://images.pexels.com/photos/159775/library-la-trobe-study-students-159775.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/library-high-angle-photro-159775/",
-      "license": "pexels-license",
-      "attribution": "Pixabay via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "why-this-one",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set beside the why-this-one prose as a soft-rounded half-width figure, slightly cooled to sit with the sage ground.",
-      "shape": "4:5 vertical crop, 10px rounded corners",
-      "caption": "Where the work happens: quiet tables, one source at a time."
-    }
-  ],
-  "recipeCss": ":root{--background:#ECEFE9;--surface:#FBFAF7;--text:#16241E;--accent:#1D6A50;--accent-ink:#FFFFFF;--annotation:#8A6A00;--tint:#E9D77A;--edge:#C9CEC4;--space-related:16px;--space-group:32px;--space-section:88px;--radius-card:10px;--radius-control:6px;--font-heading:'Newsreader',Georgia,serif;--font-body:'Public Sans',system-ui,sans-serif}html{background:var(--background)}body{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6;margin:0}h1,h2,h3{font-family:var(--font-heading);font-weight:600;line-height:1.15;text-wrap:balance}.tint{background:linear-gradient(transparent 55%,var(--tint) 55%,var(--tint) 92%,transparent 92%)}.card{background:var(--surface);border-radius:var(--radius-card);position:relative}.card::before{content:'';position:absolute;top:0;left:24px;width:96px;height:8px;border-radius:0 0 6px 6px;background:var(--accent)}.card--amber::before{background:var(--annotation)}.field{border:1px solid var(--edge);background:var(--surface);border-radius:var(--radius-control);padding:10px 14px;font:inherit;color:var(--text)}.field:hover{border-color:#9AA69C}.field:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.btn-primary{background:var(--accent);color:var(--accent-ink);border:none;border-radius:var(--radius-control);padding:12px 24px;font:inherit;font-weight:600;min-height:44px;cursor:pointer}.btn-primary:hover{background:#155540}.btn-primary:active{background:#0F4634}.btn-primary[aria-disabled='true']{background:#8FB6A6;cursor:not-allowed}.label-found{color:var(--accent);font-weight:600}.label-assumed{color:var(--annotation);font-weight:600}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  {
+    "path": "/images/hero-study-desk.png",
+    "subject": "A student working at a laptop at a desk at night with printed pages and notes",
+    "purpose": "",
+    "alt": "A student writing an essay at a laptop, ready to add citations",
+    "source": "https://images.pexels.com/photos/8085250/pexels-photo-8085250.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-woman-using-a-laptop-8085250/",
+    "license": "pexels-license",
+    "attribution": "Ron Lach via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "why-this",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "shape": "rounded rectangle, 10px corners",
+    "caption": "The moment the tool is for: a draft open, sources to add, one page to fill."
+  },
+  {
+    "path": "/images/styles-shelf.png",
+    "subject": "Library bookshelves with rows of colourful books",
+    "purpose": "",
+    "alt": "A library bookshelf, a typical source for an APA reference list",
+    "source": "https://images.pexels.com/photos/38323235/pexels-photo-38323235.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/modern-library-interior-with-bookshelves-38323235/",
+    "license": "pexels-license",
+    "attribution": "Ssümçiğ via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/apa-citation-generator/",
+    "sectionId": "examples",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "shape": "rounded rectangle",
+    "caption": "The shelves behind most reference lists."
+  },
+  {
+    "path": "/images/how-it-works-cards.png",
+    "subject": "Hands placing a white card among rows of printed index cards",
+    "purpose": "",
+    "alt": "A person sorting reference cards at a desk",
+    "source": "https://images.pexels.com/photos/8035282/pexels-photo-8035282.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-of-person-sitting-at-desk-studying-with-cards-8035282/",
+    "license": "pexels-license",
+    "attribution": "Ron Lach via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/methodology/",
+    "sectionId": "found-versus-assumed",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "shape": "rounded rectangle",
+    "caption": "One record at a time, found fields checked against assumed ones."
+  },
+  {
+    "path": "/images/why-this-reading-room.png",
+    "subject": "Elevated view of a library reading room with long wooden tables and green lamps",
+    "purpose": "",
+    "alt": "A library reading room with long tables and green lamps",
+    "source": "https://images.pexels.com/photos/159775/library-la-trobe-study-students-159775.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/library-high-angle-photro-159775/",
+    "license": "pexels-license",
+    "attribution": "Pixabay via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/about/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "",
+    "shape": "wide rounded rectangle",
+    "caption": "The room this tool was built for."
+  },
+  {
+    "path": "/images/entities/mla-ex-book.svg",
+    "subject": "Book",
+    "purpose": "",
+    "alt": "Book",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "mla-ex-book",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/mla-ex-journal.svg",
+    "subject": "Journal article",
+    "purpose": "",
+    "alt": "Journal article",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "mla-ex-journal",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/mla-ex-website.svg",
+    "subject": "Website",
+    "purpose": "",
+    "alt": "Website",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "mla-ex-website",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/mla-ex-video.svg",
+    "subject": "YouTube video",
+    "purpose": "",
+    "alt": "YouTube video",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "mla-ex-video",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/chi-ex-book-nb.svg",
+    "subject": "Notes-bibliography (book)",
+    "purpose": "",
+    "alt": "Notes-bibliography (book)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "chi-ex-book-nb",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/chi-ex-journal-nb.svg",
+    "subject": "Notes-bibliography (journal)",
+    "purpose": "",
+    "alt": "Notes-bibliography (journal)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "chi-ex-journal-nb",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/chi-ex-book-ad.svg",
+    "subject": "Author-date (book)",
+    "purpose": "",
+    "alt": "Author-date (book)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "chi-ex-book-ad",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/chi-ex-website.svg",
+    "subject": "Website (bibliography)",
+    "purpose": "",
+    "alt": "Website (bibliography)",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "chi-ex-website",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cloud-saved-reference-lists.svg",
+    "subject": "Cloud-saved reference lists",
+    "purpose": "",
+    "alt": "Cloud-saved reference lists",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Cloud-saved reference lists",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/citations-per-list.svg",
+    "subject": "Citations per list",
+    "purpose": "",
+    "alt": "Citations per list",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Citations per list",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/bulk-doi-isbn-batches.svg",
+    "subject": "Bulk DOI/ISBN batches",
+    "purpose": "",
+    "alt": "Bulk DOI/ISBN batches",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Bulk DOI/ISBN batches",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/batch-size.svg",
+    "subject": "Batch size",
+    "purpose": "",
+    "alt": "Batch size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Batch size",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rich-text-export-with-hanging-indents.svg",
+    "subject": "Rich-text export with hanging indents",
+    "purpose": "",
+    "alt": "Rich-text export with hanging indents",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Rich-text export with hanging indents",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cross-device-sync-of-saved-lists.svg",
+    "subject": "Cross-device sync of saved lists",
+    "purpose": "",
+    "alt": "Cross-device sync of saved lists",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Cross-device sync of saved lists",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/failed-entries-listed-with-reasons.svg",
+    "subject": "Failed entries listed with reasons",
+    "purpose": "",
+    "alt": "Failed entries listed with reasons",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Failed entries listed with reasons",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/credits-expire.svg",
+    "subject": "Credits expire",
+    "purpose": "",
+    "alt": "Credits expire",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Credits expire",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ads.svg",
+    "subject": "Ads",
+    "purpose": "",
+    "alt": "Ads",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Ads",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/apa-7th-edition.svg",
+    "subject": "APA 7th edition",
+    "purpose": "",
+    "alt": "APA 7th edition",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "APA 7th edition",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/mla-9th-edition.svg",
+    "subject": "MLA 9th edition",
+    "purpose": "",
+    "alt": "MLA 9th edition",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "MLA 9th edition",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/chicago-17th-edition.svg",
+    "subject": "Chicago 17th edition",
+    "purpose": "",
+    "alt": "Chicago 17th edition",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Chicago 17th edition",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-neutral-you-present-the-author-s-position-neutrally-without-any-special-emphasis.svg",
+    "subject": "Neutral: You present the author’s position neutrally, without any special emphasis.",
+    "purpose": "",
+    "alt": "Neutral: You present the author’s position neutrally, without any special emphasis.",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_neutral-you-present-the-author-s-position-neutrally-without-any-special-emphasis",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-supportive-a-position-is-taken-in-agreement-with-what-came-before.svg",
+    "subject": "Supportive: A position is taken in agreement with what came before.",
+    "purpose": "",
+    "alt": "Supportive: A position is taken in agreement with what came before.",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_supportive-a-position-is-taken-in-agreement-with-what-came-before",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-argumentative-a-position-is-taken-for-or-against-something-with-the-implication-that-the-debate-is-ongoing.svg",
+    "subject": "Argumentative: A position is taken for or against something, with the implication that the debate is ongoing.",
+    "purpose": "",
+    "alt": "Argumentative: A position is taken for or against something, with the implication that the debate is ongoing.",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_argumentative-a-position-is-taken-for-or-against-something-with-the-implication-that-the-debate-is-ongoing",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-github-workflows.svg",
+    "subject": ".github/ workflows",
+    "purpose": "",
+    "alt": ".github/ workflows",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_github-workflows",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-build.svg",
+    "subject": "build",
+    "purpose": "",
+    "alt": "build",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_build",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-samples.svg",
+    "subject": "samples",
+    "purpose": "",
+    "alt": "samples",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_samples",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-src.svg",
+    "subject": "src",
+    "purpose": "",
+    "alt": "src",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_src",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-gitignore.svg",
+    "subject": ".gitignore",
+    "purpose": "",
+    "alt": ".gitignore",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_gitignore",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-dockerfile.svg",
+    "subject": "Dockerfile",
+    "purpose": "",
+    "alt": "Dockerfile",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_dockerfile",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-license.svg",
+    "subject": "LICENSE",
+    "purpose": "",
+    "alt": "LICENSE",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_license",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-makefile.svg",
+    "subject": "Makefile",
+    "purpose": "",
+    "alt": "Makefile",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_makefile",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-readme-md.svg",
+    "subject": "README.md",
+    "purpose": "",
+    "alt": "README.md",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_readme-md",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-compile-sh.svg",
+    "subject": "compile.sh",
+    "purpose": "",
+    "alt": "compile.sh",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_compile-sh",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-logo-png.svg",
+    "subject": "logo.png",
+    "purpose": "",
+    "alt": "logo.png",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_logo-png",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/author.svg",
+    "subject": "Author",
+    "purpose": "",
+    "alt": "Author",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Author",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/date-position.svg",
+    "subject": "Date position",
+    "purpose": "",
+    "alt": "Date position",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Date position",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/page-title.svg",
+    "subject": "Page title",
+    "purpose": "",
+    "alt": "Page title",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Page title",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/access-date.svg",
+    "subject": "Access date",
+    "purpose": "",
+    "alt": "Access date",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Access date",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/url.svg",
+    "subject": "URL",
+    "purpose": "",
+    "alt": "URL",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "URL",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/title-format.svg",
+    "subject": "Title format",
+    "purpose": "",
+    "alt": "Title format",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Title format",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/upload-date.svg",
+    "subject": "Upload date",
+    "purpose": "",
+    "alt": "Upload date",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Upload date",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/timestamp.svg",
+    "subject": "Timestamp",
+    "purpose": "",
+    "alt": "Timestamp",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Timestamp",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/who-leads.svg",
+    "subject": "Who leads",
+    "purpose": "",
+    "alt": "Who leads",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Who leads",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/title.svg",
+    "subject": "Title",
+    "purpose": "",
+    "alt": "Title",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Title",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/studio.svg",
+    "subject": "Studio",
+    "purpose": "",
+    "alt": "Studio",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Studio",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/paper-name.svg",
+    "subject": "Paper name",
+    "purpose": "",
+    "alt": "Paper name",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Paper name",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/date.svg",
+    "subject": "Date",
+    "purpose": "",
+    "alt": "Date",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Date",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/no-author.svg",
+    "subject": "No author",
+    "purpose": "",
+    "alt": "No author",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "No author",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/ends-with.svg",
+    "subject": "Ends with",
+    "purpose": "",
+    "alt": "Ends with",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Ends with",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/degree-label.svg",
+    "subject": "Degree label",
+    "purpose": "",
+    "alt": "Degree label",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Degree label",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/identifier.svg",
+    "subject": "Identifier",
+    "purpose": "",
+    "alt": "Identifier",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Identifier",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/in-text.svg",
+    "subject": "In-text",
+    "purpose": "",
+    "alt": "In-text",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "In-text",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/title-of-piece.svg",
+    "subject": "Title of piece",
+    "purpose": "",
+    "alt": "Title of piece",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Title of piece",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/container.svg",
+    "subject": "Container",
+    "purpose": "",
+    "alt": "Container",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Container",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/in-text-citation.svg",
+    "subject": "In-text citation",
+    "purpose": "",
+    "alt": "In-text citation",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "In-text citation",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/news-article.svg",
+    "subject": "News article",
+    "purpose": "",
+    "alt": "News article",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "News article",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/live-dashboard.svg",
+    "subject": "Live dashboard",
+    "purpose": "",
+    "alt": "Live dashboard",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Live dashboard",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/dictionary-entry.svg",
+    "subject": "Dictionary entry",
+    "purpose": "",
+    "alt": "Dictionary entry",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Dictionary entry",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/blog-post.svg",
+    "subject": "Blog post",
+    "purpose": "",
+    "alt": "Blog post",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Blog post",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/archived-snapshot.svg",
+    "subject": "Archived snapshot",
+    "purpose": "",
+    "alt": "Archived snapshot",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Archived snapshot",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/publisher.svg",
+    "subject": "Publisher",
+    "purpose": "",
+    "alt": "Publisher",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Publisher",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/year-position.svg",
+    "subject": "Year position",
+    "purpose": "",
+    "alt": "Year position",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Year position",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/edition.svg",
+    "subject": "Edition",
+    "purpose": "",
+    "alt": "Edition",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Edition",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/doi.svg",
+    "subject": "DOI",
+    "purpose": "",
+    "alt": "DOI",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "DOI",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/isbn.svg",
+    "subject": "ISBN",
+    "purpose": "",
+    "alt": "ISBN",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "ISBN",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cookie-necessary.svg",
+    "subject": "Strictly necessary",
+    "purpose": "",
+    "alt": "Strictly necessary",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cookie-necessary",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cookie-preference.svg",
+    "subject": "Preference",
+    "purpose": "",
+    "alt": "Preference",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cookie-preference",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cookie-analytics.svg",
+    "subject": "Analytics",
+    "purpose": "",
+    "alt": "Analytics",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cookie-analytics",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cookie-checkout.svg",
+    "subject": "Checkout",
+    "purpose": "",
+    "alt": "Checkout",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cookie-checkout",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#eef1ef;--surface:#ffffff;--surface-alt:#e3e9e6;--text:#1d2a26;--text-quiet:#5b6b64;--accent:#17614f;--on-accent:#ffffff;--line:#c9d4cf;--radius:10px;--radius-small:7px;--font-body:'Onest','Segoe UI',sans-serif;--font-display:'Literata',Georgia,serif;}body{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6;}.citation-entry{font-family:var(--font-display);text-indent:-2rem;padding-left:2rem;}::selection{background:#cfe3db;}.ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius-small);min-height:44px;padding:0 1.5rem;}.ss-primary:hover{background:#124e40;}.ss-primary:active{background:#0e3f33;}.ss-primary[aria-disabled='true']{background:#a7c6bc;color:#3c4f48;cursor:not-allowed;}.ss-secondary{background:var(--surface);border:1.5px solid var(--line);color:var(--accent);border-radius:var(--radius-small);min-height:44px;padding:0 1.25rem;}.ss-secondary:hover{border-color:var(--accent);}.quiet-link{color:var(--accent);text-decoration:underline;min-height:24px;}.ss-field input,.ss-field select{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-small);min-height:48px;padding:0 0.75rem;color:var(--text);}.ss-field input:focus-visible,.ss-field select:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px;}.ss-select{appearance:none;padding-right:2rem;}.ss-drop{border:1.5px dashed var(--line);border-radius:var(--radius);background:var(--surface);min-height:96px;}.ss-drop.drag-over{border-style:solid;border-color:var(--accent);}input[type='range']{appearance:none;height:4px;border-radius:2px;background:var(--line);}input[type='range']::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--accent);}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "contact-message",
-      "citation-lookup",
-      "reference-list-export"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "citation-generator",
+    "pro-bulk"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Onest:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Literata:wght@400;700&display=swap"],
   "ogImage": "/images/hero-study-desk.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Tool",
-      "links": [
-        {
-          "label": "Citation Generator",
-          "href": "/"
-        },
-        {
-          "label": "No-Ads Generator",
-          "href": "/citation-generator-no-ads/"
-        },
-        {
-          "label": "How to Cite",
-          "href": "/how-to-cite/"
-        },
-        {
-          "label": "Cite a Website",
-          "href": "/how-to-cite/website/"
-        },
-        {
-          "label": "MLA Citation Structure",
-          "href": "/how-to-cite/mla-citation-structure/"
-        },
-        {
-          "label": "APA access date",
-          "href": "/how-to-cite/apa-access-date/"
-        },
-        {
-          "label": "Bluebook format",
-          "href": "/how-to-cite/bluebook/"
-        }
-      ]
-    },
-    {
-      "title": "Citation styles",
-      "links": [
-        {
-          "label": "DOI Citation Generator",
-          "href": "/doi-citation-generator/"
-        },
-        {
-          "label": "IEEE Citation Generator",
-          "href": "/ieee-citation-generator/"
-        },
-        {
-          "label": "Harvard Citation Generator",
-          "href": "/harvard-citation-generator/"
-        },
-        {
-          "label": "Book Citation Generator",
-          "href": "/book-citation-generator/"
-        }
-      ]
-    },
-    {
-      "title": "Trust",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Use",
-          "href": "/terms/"
-        },
-        {
-          "label": "Refund guarantee",
-          "href": "/pricing/#plan"
-        }
-      ]
-    },
-    {
-      "title": "Site",
-      "links": [
-        {
-          "label": "About",
-          "href": "/about/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "An independent free site run by its owner, not affiliated with the APA, MLA or Chicago style authorities or any citation-service company. Citations are a formatting aid — check every field against your source before you submit.",
-  "attribution": false,
-  "analyticsTags": {
-    "ga4": "G-7K67MZQZ42",
-    "clarity": "znlxd4mp7j",
-    "cloudflare": "ddf3c6fe107e4faaa72fe02c421ba4f6",
-    "gtm": "GTM-KN248PCP",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "citationgeneratoronline.com"
-    }
+  {
+    "title": "Generators",
+    "links": [
+      {
+        "label": "APA citation generator",
+        "href": "/apa-citation-generator/"
+      },
+      {
+        "label": "MLA citation generator",
+        "href": "/mla-citation-generator/"
+      },
+      {
+        "label": "Chicago citation generator",
+        "href": "/chicago-citation-generator/"
+      },
+      {
+        "label": "IEEE citation generator",
+        "href": "/ieee-citation-generator/"
+      },
+      {
+        "label": "Harvard citation generator",
+        "href": "/harvard-citation-generator/"
+      },
+      {
+        "label": "Book citation generator",
+        "href": "/book-citation-generator/"
+      },
+      {
+        "label": "DOI citation generator",
+        "href": "/doi-citation-generator/"
+      },
+      {
+        "label": "Citation Machine online",
+        "href": "/citation-machine-online/"
+      }
+    ]
+  },
+  {
+    "title": "Guides",
+    "links": [
+      {
+        "label": "How to cite",
+        "href": "/how-to-cite/"
+      },
+      {
+        "label": "Cite a website",
+        "href": "/how-to-cite/website/"
+      },
+      {
+        "label": "Cite a YouTube video",
+        "href": "/how-to-cite/youtube-video/"
+      },
+      {
+        "label": "Cite a movie",
+        "href": "/how-to-cite/movie/"
+      },
+      {
+        "label": "Cite a news article",
+        "href": "/how-to-cite/news-article-citation/"
+      },
+      {
+        "label": "Cite a thesis",
+        "href": "/how-to-cite/thesis/"
+      },
+      {
+        "label": "MLA citation structure",
+        "href": "/how-to-cite/mla-citation-structure/"
+      },
+      {
+        "label": "APA access date",
+        "href": "/how-to-cite/apa-access-date/"
+      }
+    ]
+  },
+  {
+    "title": "About",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Methodology",
+        "href": "/methodology/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie policy",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refunds & cancellations",
+        "href": "/refund/"
+      }
+    ]
   }
+],
+  "footerNote": "Citation Generator is an independent site, not affiliated with the APA, the MLA or any publisher. It formats citations to the public style rules; always check the result against your instructor's edition. Content last updated time."
 }

@@ -1,200 +1,266 @@
 {
-  "title": "Citation Generator — Pricing: Free, Pro, Studio & Bulk Pack",
-  "description": "The citation generator is free forever. Bulk processing from $4.99/month Pro ($49/year, save 18%), Studio $9.99/month ($99/year, save 17%) with Word .docx export, or a $6 one-time Bulk Pack. Unhappy? Full refund within 7 days of purchase.",
-  "h1": "Pricing",
-  "lastModified": "2026-12-24",
-  "heroText": "The citation generator, the reference list and every export stay free: they run in your browser, with no account and no quota. The paid tiers fund what gets built next and add bulk processing — pick Pro or Studio, or a one-time Bulk Pack if you only need one big run.",
-  "grandfatherNote": "Already on Pro at $4.99/month? Nothing changes: existing subscribers keep their price and every benefit — new tiers and annual plans never raise it.",
-  "freePlan": {
-    "name": "Free",
-    "amount": "$0",
-    "period": "forever",
-    "terms": "No account, no quota, nothing to install.",
-    "features": [
-      {
-        "title": "Every style and every source",
-        "body": "APA 7, MLA 9, Chicago, Harvard and IEEE — journals, books, websites, videos, the lot."
-      },
-      {
-        "title": "One full-featured generator",
-        "body": "Paste a DOI, ISBN or link; the fields are labelled found vs assumed so you can check them."
-      },
-      {
-        "title": "A real reference list",
-        "body": "Build, reorder and export the whole list — it saves itself as you work."
-      },
-      {
-        "title": "Rich-text copying",
-        "body": "Copy any citation with the italics and hanging indent intact, or export the list."
-      }
-    ],
-    "cta": {
-      "label": "Use the generator",
-      "href": "/#tool"
-    }
-  },
-  "paidPlans": [
+  "title": "Citation Generator Pricing — Pro & Backup Pack",
+  "description": "Every citation is free. Pro adds cloud reference lists, bulk conversion and hanging-indent export: $4.99/mo, $49/yr, or a $7.99 one-time Backup Pack.",
+  "h1": "Pricing — Pro & Backup Pack",
+  "heroText": "Everything on Citation Generator is free to use in your browser, forever, with no ads. The plans below are for students who want their reference lists saved in the cloud and synced between devices, need a whole bibliography converted in bulk, or want their finished list exported. New to citing? The [citation guides](/how-to-cite/) show what a good citation looks like.",
+  "ctas": [
     {
-      "id": "pro",
-      "name": "Pro",
-      "featured": true,
-      "tagline": "Bulk processing for reading lists",
-      "monthly": { "amount": "$4.99", "period": "per month", "href": "/api/pay/checkout?plan=pro" },
-      "annual": { "amount": "$49", "period": "per year", "href": "/api/pay/checkout?plan=pro-annual", "save": "Save 18%" },
-      "annualDefault": true,
-      "hook": "First month $1, then $4.99/month — new customers only.",
-      "terms": "Unhappy? Full refund within 7 days of purchase.",
-      "spec": "Bulk DOI/ISBN processing — up to 50 sources per run. One DOI or ISBN per line, each fetched and labelled found-vs-assumed exactly like the single generator; the whole run exports as plain text or rich text with a hanging indent.",
-      "features": [
-        {
-          "title": "Cite a whole reading list in one run",
-          "body": "Paste up to 50 DOIs or ISBNs — one per line — and every citation is generated at once."
-        },
-        {
-          "title": "The same clean result",
-          "body": "The found-vs-assumed labels you get from a single citation, applied across the whole batch."
-        },
-        {
-          "title": "Export the whole batch",
-          "body": "Plain text, or rich text with the hanging indent that pastes straight into your document."
-        },
-        {
-          "title": "Early previews",
-          "body": "New styles and source types reach Pro first, while they are still being checked."
-        },
-        {
-          "title": "Priority help",
-          "body": "Write through the contact form and your question is answered first."
-        },
-        {
-          "title": "Monthly or annual, your choice",
-          "body": "Annual works out to about $4.08 a month — 18% less than monthly. It is selected by default; switch before checkout if you prefer monthly."
-        }
-      ]
-    },
-    {
-      "id": "studio",
-      "name": "Studio",
-      "tagline": "Long lists, Word export, priority",
-      "monthly": { "amount": "$9.99", "period": "per month", "href": "/api/pay/checkout?plan=studio" },
-      "annual": { "amount": "$99", "period": "per year", "href": "/api/pay/checkout?plan=studio-annual", "save": "Save 17%" },
-      "annualDefault": true,
-      "terms": "Unhappy? Full refund within 7 days of purchase.",
-      "spec": "Everything in Pro, with the bulk limit raised to 200 sources per run, the whole batch exported as Word .docx, and the priority processing queue.",
-      "features": [
-        {
-          "title": "200 sources per run",
-          "body": "Four times Pro's limit: paste an entire bibliography and generate it in one go."
-        },
-        {
-          "title": "Export the batch as Word .docx",
-          "body": "The result downloads as a Word document with the hanging indent and italics intact, ready to open in Word or Google Docs."
-        },
-        {
-          "title": "Priority processing queue",
-          "body": "Your bulk runs are processed first when the queue is busy."
-        },
-        {
-          "title": "Everything in Pro",
-          "body": "Found-vs-assumed labels, plain-text and rich-text export, early previews and priority help — at the bigger limit."
-        }
-      ]
-    },
-    {
-      "id": "bulk-pack",
-      "name": "Bulk Pack",
-      "tagline": "One batch run, no subscription",
-      "price": { "amount": "$6", "period": "one-time", "href": "/api/pay/checkout?plan=bulk-pack" },
-      "terms": "Never expires. No subscription to cancel.",
-      "spec": "One batch run of up to 50 sources for a single $6 payment — the credit never expires and needs no subscription.",
-      "features": [
-        {
-          "title": "One batch, up to 50 sources",
-          "body": "The same bulk run Pro gives you: DOIs and ISBNs cited in one go, with the found-vs-assumed labels."
-        },
-        {
-          "title": "Pay once, keep it forever",
-          "body": "The credit never expires and there is no subscription to manage or cancel."
-        },
-        {
-          "title": "The same clean result",
-          "body": "Plain-text and rich-text export with the hanging indent, exactly like the generator."
-        }
-      ]
+      "label": "Generate a free citation",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "refund-policy",
-      "title": "Refund policy",
-      "body": [
-        "**Unhappy? Full refund within 7 days of purchase.** Write through the contact form with the email you bought with and we refund the whole payment to your original payment method — no questions asked.",
-        "Buying is the same on every tier: press the button on a plan card, sign in with Google so the purchase is matched to your email, and finish checkout on our payment provider's hosted page.",
-        "Pro and Studio renew monthly or yearly until you cancel — cancel any time and the plan runs to the end of the period you paid for. The Bulk Pack is a single payment: it never expires and nothing renews."
+      "id": "plans",
+      "title": "Plans",
+      "body": "Two ways to subscribe, one free path that never changes.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The complete generator in your browser: any source type, all three styles, found-and-missing field checks, no account and no ads."
+        },
+        {
+          "title": "Pro — monthly",
+          "body": "$1 for your first month, then $4.99/mo — cancel anytime. Ten cloud lists (1,000 citations each) synced across devices, bulk conversion up to 50 DOIs or ISBNs per batch (20 batches a month), and rich-text export with hanging indents."
+        },
+        {
+          "title": "Pro — annual",
+          "body": "$4.08/mo, billed $49 yearly — 18% less than the $4.99 monthly billing. Same features as monthly Pro: 10 cloud lists, 50-source bulk batches, hanging-indent export."
+        },
+        {
+          "title": "Backup Pack — one-time",
+          "body": "$7.99 once, never expires. Five cloud lists and five bulk batches of up to 50 DOIs or ISBNs, with hanging-indent export. For a single paper or a finals week, without a subscription."
+        },
+        {
+          "title": "27-day money-back guarantee",
+          "body": "Every purchase is covered by a 27-day money-back guarantee. Card, Apple Pay and Google Pay are taken at a hosted checkout — payment details never touch this site."
+        }
+      ],
+      "table": {
+        "caption": "Plan limits at a glance",
+        "columns": [
+          "Free",
+          "Pro monthly",
+          "Pro annual",
+          "Backup Pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$1 first month, then $4.99/mo",
+              "$4.08/mo, billed $49 yearly"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Cloud-saved reference lists",
+              "0",
+              "10",
+              "10"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Citations per list",
+              "—",
+              "1,000",
+              "1,000"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Bulk DOI/ISBN batches",
+              "—",
+              "20 per month",
+              "20 per month"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Batch size",
+              "—",
+              "up to 50",
+              "up to 50"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Rich-text export with hanging indents",
+              "—",
+              "✓",
+              "✓"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          }
+        ]
+      }
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Only the cloud features differ; generating citations is the same on every plan.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Free",
+          "Pro monthly",
+          "Pro annual",
+          "Backup Pack"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cross-device sync of saved lists",
+              "—",
+              "✓",
+              "✓"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Failed entries listed with reasons",
+              "—",
+              "✓",
+              "✓"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Credits expire",
+              "—",
+              "resets each month",
+              "resets each year"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Ads",
+              "none",
+              "none",
+              "none"
+            ],
+            "status": "working",
+            "observedAt": "2026-12-24"
+          }
+        ]
+      }
+    },
+    {
+      "id": "packs",
+      "title": "Backup Pack",
+      "body": "One purchase, no renewal.",
+      "items": [
+        {
+          "title": "What $7.99 buys",
+          "body": "Five cloud-saved reference lists and five bulk batches, each up to 50 DOIs or ISBNs, plus hanging-indent export. Unused lists and batches never expire."
+        },
+        {
+          "title": "Works beside a subscription",
+          "body": "Already a Pro subscriber? The pack's lists and batches are used only after your subscription's monthly allowance, so it makes a spare battery for finals week."
+        }
       ]
     },
     {
-      "id": "free-vs-pro",
-      "title": "What each tier gives you",
-      "body": [
-        "Bulk processing is what a subscription pays for. The free generator itself — every style, every source type, the reference list and its exports — is unchanged and stays free.",
-        "Pro and Studio are subscriptions; the Bulk Pack is a one-time purchase that never expires. Whatever you pick, the batch gate accepts your active subscription or an unused Bulk Pack credit — one run of whichever size your tier allows."
-      ],
-      "compare": [
-        { "row": "Price", "free": "$0", "pro": "$4.99/mo or $49/yr", "studio": "$9.99/mo or $99/yr", "bulk": "$6 one-time" },
-        { "row": "All five styles, every source type", "free": "Included", "pro": "Included", "studio": "Included", "bulk": "—" },
-        { "row": "Reference list, backups and exports", "free": "Included", "pro": "Included", "studio": "Included", "bulk": "—" },
-        { "row": "Rich-text copying", "free": "Included", "pro": "Included", "studio": "Included", "bulk": "—" },
-        { "row": "Bulk run — up to 50 sources", "free": "—", "pro": "Included", "studio": "Included", "bulk": "One run" },
-        { "row": "Bulk run — up to 200 sources", "free": "—", "pro": "—", "studio": "Included", "bulk": "—" },
-        { "row": "Batch export as Word .docx", "free": "—", "pro": "—", "studio": "Included", "bulk": "—" },
-        { "row": "Priority processing queue", "free": "—", "pro": "—", "studio": "Included", "bulk": "—" },
-        { "row": "Renews", "free": "—", "pro": "Monthly or yearly", "studio": "Monthly or yearly", "bulk": "Never — one-time" }
-      ]
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Subscriptions renew monthly or yearly until you cancel; the Backup Pack is a one-time purchase that never renews. Full answers below."
     }
   ],
   "faq": [
     {
-      "question": "Do I need to pay to use the citation generator?",
-      "answer": [
-        "No. The generator, the reference list and every export are free and stay free — no account, no quota, no watermark. What a tier adds is bulk processing: Pro or Studio subscribers and Bulk Pack credit holders can paste a list of DOIs or ISBNs and generate them all at once."
-      ]
+      "question": "How does the $1 first month work?",
+      "answer": "New customers pay $1 for the first month of Pro, then $4.99/mo. The intro price applies once per customer; renewals bill at the regular rate, and the checkout shows today's charge and the renewal price before you pay."
+    },
+    {
+      "question": "What happens when I cancel?",
+      "answer": "Cancel any time from your account. You keep Pro features until the end of the period you already paid for, and nothing renews after that."
     },
     {
       "question": "Can I get a refund?",
-      "answer": [
-        "Unhappy? Full refund within 7 days of purchase. Write through the contact form with the email you bought with; the refund goes back to your original payment method, no questions asked."
-      ]
+      "answer": "Yes. Every purchase carries a 27-day money-back guarantee — request it on the refund page and the charge is returned."
     },
     {
-      "question": "What does annual billing cost?",
-      "answer": [
-        "Pro annual is $49 a year — about $4.08 a month, 18% less than monthly — and Studio annual is $99 a year, 17% less than monthly. Annual is selected by default on each plan card; switch to monthly before checkout if you prefer."
-      ]
-    },
-    {
-      "question": "How does the Bulk Pack work?",
-      "answer": [
-        "$6 once buys one batch run of up to 50 sources. The credit never expires and there is no subscription. Sign in with Google after buying so the credit is matched to your email; the bulk gate accepts an active Pro or Studio subscription or an unused Bulk Pack credit, whichever you have."
-      ]
-    },
-    {
-      "question": "Do I need an account?",
-      "answer": [
-        "Not to generate citations — the free tool never asks you to sign in. Bulk processing (Pro, Studio or a Bulk Pack credit) needs a passwordless Google sign-in, and the plan or credit is recognised automatically when you sign in with the email you purchased with. If they don't match, you are asked to sign in with the purchase email."
-      ]
-    },
-    {
-      "question": "What if I cancel or was charged in error?",
-      "answer": [
-        "Cancel any time and the plan runs to the end of the period you paid for — no charge after that. If a renewal was taken in error, write through the contact form and it is refunded under the same 7-day guarantee."
-      ]
-    },
-    {
-      "question": "How do I cancel?",
-      "answer": [
-        "Use the \"Manage or cancel your plan\" link on this page. It opens the payment provider's own customer portal, where you cancel Pro or Studio yourself; the change takes effect immediately and no further payment is taken."
-      ]
+      "question": "Pack credits or subscription?",
+      "answer": "The Backup Pack's five lists and five bulk batches never expire and are used up as you go. Pro's ten lists and twenty monthly batches reset each billing cycle. Either credential unlocks the same cloud features."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://citationgeneratoronline.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://citationgeneratoronline.com/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the $1 first month work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "New customers pay $1 for the first month of Pro, then $4.99/mo. The intro price applies once per customer; renewals bill at the regular rate, and the checkout shows today's charge and the renewal price before you pay."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel any time from your account. You keep Pro features until the end of the period you already paid for, and nothing renews after that."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every purchase carries a 27-day money-back guarantee — request it on the refund page and the charge is returned."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Pack credits or subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Backup Pack's five lists and five bulk batches never expire and are used up as you go. Pro's ten lists and twenty monthly batches reset each billing cycle. Either credential unlocks the same cloud features."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

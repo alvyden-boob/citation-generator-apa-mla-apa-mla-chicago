@@ -1,8 +1,8 @@
 {
-  "title": "Free Online Citation Machine – APA, MLA & Chicago",
-  "description": "Free online citation machine for APA 7, MLA 9 and Chicago. Paste a URL, DOI, ISBN or title, get a formatted citation instantly — no signup, and you see what it assumed.",
-  "h1": "Free Online Citation Machine for APA, MLA & Chicago",
-  "heroText": "The generator is right here on this page. Paste a URL, a DOI, an ISBN, or just a partial title, pick your style, and a formatted citation appears instantly — free, with no signup and no ad before the result. Every field it filled in on its own is flagged, so you can check the machine's guesses before anything reaches your paper.",
+  "title": "Citation Machine Online — Free APA & MLA Generator",
+  "description": "A free online citation machine that turns a pasted URL, DOI, ISBN or title into APA 7 or MLA 9 citations. No ads, no sign-up, editable results.",
+  "h1": "Citation Machine Online — Free APA & MLA Generator",
+  "heroText": "This is a citation machine that runs online, straight from the first screen: paste a URL, DOI, ISBN or title, pick APA 7 or MLA 9, and copy a paste-ready citation. Free, with no ads and no account — the tool above does the work before you spend a cent.",
   "ctas": [
     {
       "label": "Generate a citation now",
@@ -10,122 +10,153 @@
       "primary": true
     },
     {
-      "label": "Learn the rules behind a citation",
-      "href": "/how-to-cite/"
+      "label": "See Chicago and other styles",
+      "href": "/chicago-citation-generator/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "direct-answer",
-      "anchors": ["what-a-citation-machine-does"],
-      "title": "What a citation machine actually does (direct answer the AI missed)",
-      "body": "A citation machine takes the identifiers you already have — a URL, a DOI, an ISBN, or a few words of the title — and turns each one into a formatted reference. Behind the scenes it looks the identifier up in a metadata database (Crossref for DOIs, Open Library for ISBNs, the page's own markup for URLs), collects the fields a citation needs — author, year, title, journal or publisher — and arranges them into the template the style you picked prescribes: initials here, italics there, the year in its slot.\n\nThat much is true of every citation machine. What separates a trustworthy one from the rest is that it shows which fields were found, which were guessed and which you typed. A machine that prints every field with the same confidence can be silently wrong in the one spot you did not check; a machine that labels each field Found, Assumed or Typed tells you exactly where to spend your ten seconds of checking.\n\nThat is what the machine on this page does — paste an identifier above and each field arrives with its label already attached."
-    },
-    {
-      "id": "three-steps",
-      "anchors": ["what-it-does", "start"],
-      "title": "Three steps, open and go",
-      "body": "The generator sits at the top of this page — nothing to install, no account, no sign-up. The whole job is three moves:\n\n- **1. Paste your source.** A URL, a DOI, an ISBN, or a few words of the title — whatever you have.\n- **2. Pick a style.** The dropdown sets the format; switch it at any point and every citation already on the page re-formats on the spot.\n- **3. Copy.** One click for plain text, one for rich text — the rich-text copy carries italics and the standard 0.5-inch hanging indent straight into Word or Google Docs.\n\nNo signup sits between you and any of the three. The result appears on the same screen, on a phone as easily as on a laptop."
-    },
-    {
-      "id": "supported",
-      "anchors": ["styles"],
-      "title": "Supported styles and source types",
-      "body": "One machine covering the formats and sources most courses and papers ask for. Pick a style first; everything after that adapts to it.",
-      "items": [
+      "id": "how-free-works",
+      "title": "How the free tool works",
+      "body": "Paste one source, review the metadata the tool resolved, edit any field, and copy. There is no registration step and nothing is held behind a paywall on this page — the result comes back as editable, copyable text either way.",
+      "steps": [
         {
-          "title": "Five citation styles",
-          "body": "APA 7, MLA 9, Chicago notes-bibliography, IEEE and Harvard — switch between them on the dropdown and the list you are building re-formats immediately. Two of the five have their own guide pages: the [Harvard citation generator](/harvard-citation-generator/) and the [IEEE citation generator](/ieee-citation-generator/)."
+          "title": "Paste your source",
+          "body": "A web link, DOI, ISBN or title; the tool detects which it received."
         },
         {
-          "title": "Seven source types",
-          "body": "Web pages, books, journal articles, newspaper articles, YouTube videos, theses and dissertations, and AI chatbot conversations (ChatGPT, Claude, Gemini). Each type shows the fields its styles actually use — a YouTube citation keeps the video's channel and upload date, a thesis carries its university and repository — so you never type fields your style will throw away. If a thesis or dissertation is next on your list, [cite a thesis or dissertation](/how-to-cite/thesis/) walks through that entry field by field in APA, MLA and Chicago."
+          "title": "Pick the style",
+          "body": "APA 7 or MLA 9 on this page; Chicago and other presets live on their own pages."
         },
         {
-          "title": "One source, every style",
-          "body": "You enter the source's fields once. The machine arranges them per style — initials in APA, full names in MLA, footnotes in Chicago — so comparing styles for one source takes one dropdown change, not three re-typings."
+          "title": "Copy the citation",
+          "body": "The entry arrives with found and missing fields marked, so you fix rather than trust blindly."
         }
       ]
     },
     {
-      "id": "journal-field-labels",
-      "anchors": ["journal-entry-fields"],
-      "title": "A real journal article entry, every field labelled",
-      "body": "The Oke 1982 journal article worked through in the examples on this page is also the clearest way to see what the machine fills on its own. Paste its DOI — 10.1002/qj.49710845502 — and the finished entry needs these eight fields, each with the label the machine gives it:\n\n| Field | Value in the entry | Label |\n| --- | --- | --- |\n| Author | Oke, T. R. | Found (metadata lookup) |\n| Year | 1982 | Found (metadata lookup) |\n| Article title | *The energetic basis of the urban heat island* | Found (metadata lookup) |\n| Journal | *Quarterly Journal of the Royal Meteorological Society* | Found (metadata lookup) |\n| Volume | 108 | Found (metadata lookup) |\n| Issue | 455 | Found (metadata lookup) |\n| Pages | 1–24 | Found (metadata lookup) |\n| DOI | 10.1002/qj.49710845502 | Typed (the identifier you pasted) |\n\nSeven of the eight fill themselves from the DOI's metadata record; the eighth is the identifier you supplied. If a field is missing from the record — an older article without an issue number, say — the machine leaves it empty and marks it Assumed for you to fill in, rather than inventing a value. Every field stays editable, so you can correct an Assumed guess in place before it reaches your paper."
+      "id": "input-table",
+      "title": "What each input type resolves",
+      "body": "Different inputs resolve differently, and the table below is the honest map of what each one can fill. Rows reflect the tool's current lookups.",
+      "table": {
+        "caption": "Input types and what the tool resolves from them",
+        "columns": [
+          "Input",
+          "Detects",
+          "Typically resolves",
+          "Best for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "URL",
+              "Web page",
+              "Author, page title, site name, date",
+              "Citing a website, news page or video page"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "DOI",
+              "Scholarly identifier",
+              "Authors, article title, journal, volume, pages, year",
+              "Journal articles and conference papers"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "ISBN",
+              "Book identifier",
+              "Author, title, publisher, year, edition",
+              "Citing a book in any supported style"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Title",
+              "Search query",
+              "Closest matching source, then its fields",
+              "Sources you only have on paper or in a PDF"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
     },
     {
-      "id": "differences",
-      "anchors": ["field-confidence"],
-      "title": "Honest differences from the brand machines people search for",
-      "body": "Citation machines tend to look alike and differ in what happens after the paste. Four differences decide whether the output can be trusted: If what you want is the same machine with even fewer distractions around it, the [citation generator no ads](/citation-generator-no-ads/) runs the identical engine on a page that keeps nothing between your paste and the result.",
-      "items": [
-        {
-          "title": "No signup, no paywall",
-          "body": "The full job — paste, generate, switch styles, export the finished list — happens on this page without an account. Nothing is held behind an upgrade button, because everything runs in your browser."
-        },
-        {
-          "title": "Every field shows where it came from",
-          "body": "Each field is labelled Found (verified in a source database), Assumed (the system's guess — check it) or Typed (you entered it). Where other machines print a confident-looking citation and let the errors ride, this one tells you exactly which parts to verify before they reach your paper."
-        },
-        {
-          "title": "Better empty than fake",
-          "body": "When a real value cannot be fetched — a YouTube page whose title is unreachable, a page with no credited author — the field is left empty and marked Assumed for you to fill in. It is never silently filled with a guess read off the URL."
-        },
-        {
-          "title": "Your list stays on your device",
-          "body": "Nothing you paste is uploaded anywhere. The list saves itself to your browser after every change, so a crash cannot take the entries you just added, and it disappears only when you clear it yourself."
-        }
-      ]
+      "id": "honest-labels",
+      "title": "Found versus missing, on every result",
+      "body": "A machine that silently guesses authors or dates produces citations that fail. This one labels what the lookup confirmed and leaves the rest marked for you, which is the difference between a citation you check in seconds and one your grader checks for you."
     },
     {
-      "id": "examples",
-      "anchors": ["before-you-paste"],
-      "title": "Real source examples",
-      "body": "Three expected outputs for three real, checkable sources — a web page, a book and a journal article — so you know exactly what the machine produces before you paste your own. In your finished list, every entry across all styles uses a hanging indent: first line at the margin, every following line indented.",
-      "items": [
-        {
-          "title": "A web page — WHO fact sheet",
-          "body": "**APA 7:** World Health Organization. (2026, July 31). *Heat and health*. https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health\n\n**MLA 9:** the organisation is both author and publisher, so MLA starts with the title and moves the organisation behind it: \"Heat and Health.\" World Health Organization, 31 July 2026, www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health.\n\n**Chicago:** the bibliography keeps the organisation as author and closes with the date, then the same full https:// address the APA entry above ends with: World Health Organization. \"Heat and Health.\" July 31, 2026. ⟨URL as in the APA entry⟩.\n\nIn text: APA gives (World Health Organization, 2026); MLA gives (\"Heat and Health\"); Chicago uses a numbered footnote — full on first mention, shortened afterwards."
-        },
-        {
-          "title": "A book — Jane Jacobs, 1961",
-          "body": "**APA 7:** Jacobs, J. (1961). *The death and life of great American cities*. Random House.\n\n**MLA 9:** the initials open into the full name and the title flips to headline case in italics — Jacobs, Jane — and the year closes the entry: Random House, 1961.\n\n**Chicago:** the bibliography entry adds the city of publication before the publisher, in MLA's order: New York: Random House, 1961.\n\nIn text: APA gives (Jacobs, 1961); MLA gives (Jacobs 42), with a page number for any quotation; Chicago's footnote carries the page too."
-        },
-        {
-          "title": "A journal article — Oke, 1982",
-          "body": "**APA 7:** Oke, T. R. (1982). The energetic basis of the urban heat island. *Quarterly Journal of the Royal Meteorological Society, 108*(455), 1–24. https://doi.org/10.1002/qj.49710845502\n\n**MLA 9:** the article title moves into quotation marks in headline case, and the volume and issue are spelled out with their words after the journal: *Quarterly Journal of the Royal Meteorological Society*, vol. 108, no. 455, 1982, pp. 1–24.\n\n**Chicago:** the volume drops its \"vol.\", the issue keeps \"no.\", and the year moves inside parentheses after the issue: *Quarterly Journal of the Royal Meteorological Society* 108, no. 455 (1982): 1–24.\n\nIn text: APA gives (Oke, 1982); MLA gives (Oke 14); Chicago's footnote does the work, so nothing extra sits in the sentence."
-        }
-      ]
-    },
-    {
-      "id": "export",
-      "anchors": ["reference-list"],
-      "title": "Export and formatting that survives pasting",
-      "body": "A citation is not finished until it pastes cleanly into the document you are writing. The machine keeps the formatting the whole way through:\n\n- **Copy rich text** keeps the italics on titles and journal names and applies the standard 0.5-inch hanging indent, so Word or Google Docs shows the list the way a style manual prescribes — first line at the margin, every following line indented.\n- **Export the list** in plain text, BibTeX or CSL JSON — or copy the whole list straight to the clipboard — ready to drop under References, Works Cited or Bibliography.\n- **Export and import a JSON backup** so a cleared browser or a new laptop can restore the whole list exactly as you left it.\n\nThe list also saves itself to your browser after every change, so a crash cannot take the entries you have just added — and the reminder beside the backup controls tells you to download the backup before you close a long session."
-    },
-    {
-      "id": "hand-to-generator",
-      "anchors": ["same-fields"],
-      "title": "Same fields handed to the generator on this page",
-      "body": "The generator embedded at the top of this page does exactly what the table above shows: it takes the same URL, DOI and ISBN lookup, labels every field it fills Found, Assumed or Typed, re-formats the whole list the moment you switch between the five styles, and exports the finished list — plain text, rich text, BibTeX or a JSON backup — without a signup screen anywhere in the path."
+      "id": "beyond-free",
+      "title": "When free is not enough",
+      "body": "Long projects move past one-paste-at-a-time. The paid plan adds bulk batches of up to 50 DOIs or ISBNs, cloud-saved lists, and plain and rich text exports with hanging indents. [The pricing page lists what it adds and what it costs](/pricing/); the free tool here stays exactly as it is."
     }
   ],
   "faq": [
     {
-      "question": "Is this citation machine actually free?",
-      "answer": "Yes. There is no paywall, no signup screen and no quota to stay under — the full job, from pasting a source to exporting the finished list, happens on this page without an account. If that ever changes, it will be said here, not sprung on you mid-citation."
+      "question": "Is this citation machine free to use?",
+      "answer": "Yes. Paste a source and get the citation with no ads, no sign-up and no limit stated on the free one-at-a-time use."
     },
     {
-      "question": "Is it accurate?",
-      "answer": "It is as accurate as the metadata it finds, which is why nothing is hidden: every field on a generated citation is labelled Found, Assumed or Typed. The examples section above uses real sources you can open yourself and compare against the published style rules. The machine formats; you glance at the flagged fields, and the result is as good as a hand-built one."
+      "question": "Which styles does it generate?",
+      "answer": "APA 7 and MLA 9 are preset on this page; Chicago, IEEE and Harvard generators sit on their own pages of this site."
     },
     {
-      "question": "Which citation styles does it support?",
-      "answer": "Every style the machine covers — the full five-style list sits in the \"Five citation styles\" card above — is one dropdown change away, and everything you have already built re-formats on the spot. If you want a page dedicated to one of them, the [Harvard citation generator](/harvard-citation-generator/) and the [IEEE citation generator](/ieee-citation-generator/) walk through those styles' rules with the same machine embedded. For a source type that needs its own walkthrough, [how to cite a phd thesis](/how-to-cite/thesis/) shows the fields a thesis or dissertation entry needs, worked out in all three styles."
+      "question": "Does it work without an account?",
+      "answer": "Yes. No registration, no email, no sign-in — the result is editable text you copy immediately."
     },
     {
-      "question": "How do I see what the machine filled in by itself?",
-      "answer": "Read the label on each field: Found means it came from the source itself or a metadata lookup, Assumed means the machine's best guess, Typed means you entered it. Anything marked Assumed is worth a ten-second glance before pasting — a quick correction there is what keeps the citation off your marker's list of errors."
+      "question": "What if the tool cannot find a field?",
+      "answer": "It leaves the field marked as missing instead of guessing, so you fill it from the source you are holding."
+    },
+    {
+      "question": "Can it handle my whole bibliography at once?",
+      "answer": "One source per paste on the free tool; the paid plan's batch mode takes up to 50 identifiers per run."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Citation Generator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://citationgeneratoronline.com/citation-machine-online/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this citation machine free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste a source and get the citation with no ads, no sign-up."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work without an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. No registration, no email, no sign-in; the result is editable text you copy immediately."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

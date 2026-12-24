@@ -1,45 +1,40 @@
 {
-  "title": "Terms of Use | Free Citation Generator (APA, MLA & Chicago)",
-  "description": "Terms for using this free citation generator: acceptable use, the accuracy boundary you should know before submitting, and the limits of our responsibility.",
-  "h1": "Terms of Use",
-  "heroText": "These terms cover your use of this free citation generator. The short version: use it honestly, check its output before you rely on it, and remember it is a formatting aid, not a guarantee.",
+  "title": "Terms of Service — Citation Generator",
+  "description": "The terms for using Citation Generator: what the tool does and doesn't promise, acceptable use, and where billing and refund terms live.",
+  "h1": "Terms of Service",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
+      "id": "the-service",
+      "title": "What the Tool Promises",
+      "body": "Citation Generator turns a pasted URL, DOI, ISBN or title into a formatted citation in APA, MLA or Chicago. Entries come as drafted output built from the details you provide and from public records: check an entry before you submit it, because we cannot guarantee the accuracy of every upstream record."
+    },
+    {
       "id": "acceptable-use",
-      "title": "Using this site",
-      "body": "You may use the generator for your own coursework and research. Do not attempt to disrupt the site, abuse the public metadata services it relies on, or misrepresent the tool as your own product."
+      "title": "Acceptable Use",
+      "body": "Don't use the site to misrepresent authorship or to break your institution's rules. The tool formats citations; it does not verify whether your use of a source is appropriate."
     },
     {
-      "id": "accuracy-boundary",
-      "title": "Accuracy of the output",
-      "body": "The citations this tool produces are a formatting aid. Fields filled by lookup are labelled as found or assumed, and you remain responsible for verifying every field against your actual source before submitting work. This site offers no warranty that a citation is correct or complete."
+      "id": "paid-plans-and-billing",
+      "title": "Paid Plans and Billing",
+      "body": "Paid plans are billed per the plan you choose. Current prices, included limits, and cancellation and refund terms are on the [pricing page](/pricing/) and the [refund page](/refund/)."
     },
     {
-      "id": "non-affiliation",
-      "title": "What this site is not",
-      "body": "This site is an independent free tool run by its owner. It is not affiliated with, endorsed by or connected to the APA, MLA or Chicago style authorities, or any citation-service company."
-    },
-    {
-      "id": "liability",
-      "title": "Limits of responsibility",
-      "body": "The site is provided as is. To the fullest extent the law allows, its owner is not liable for lost marks, academic penalties or other losses arising from citations you did not verify."
-    },
-    {
-      "id": "termination",
-      "title": "Ending your access",
-      "body": "You can stop using the site at any time; deleting your browser data removes everything of yours. The owner may limit or end access to the site for abuse of the terms above."
-    },
-    {
-      "id": "billing-refunds",
-      "title": "Billing & Refunds",
-      "body": "Every citation tool on this site runs free in your browser, with no account and no usage limits, and stays that way.\n\nPro is an optional supporter plan for readers who want to fund the site:\n\n| Term | What it means |\n| --- | --- |\n| Price | USD $4.99 per month, charged when you subscribe and renewed monthly until you cancel. |\n| Refund guarantee | Unhappy? Full refund within 7 days of purchase — no questions asked; write to us through the contact form and the refund goes back to your original payment method. |\n| Cancelling | At any time, from the billing portal linked on the pricing page — cancelling stops all future charges at the end of the period already paid. |\n| Refunds | If a payment is taken in error, write to us through the contact form and we will refund that charge in full, returned to the original payment method. |"
+      "id": "liability-and-changes",
+      "title": "Liability and Changes",
+      "body": "The site is provided as is, without warranty. We may change or discontinue parts of it; continued use after a change means you accept the current terms, which sit alongside the [privacy policy](/privacy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Use",
-    "url": "https://site.example/terms/"
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "description": "Citation Generator's terms of service.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    },
+    "mainEntityOfPage": "https://citationgeneratoronline.com/terms/"
   }
 }

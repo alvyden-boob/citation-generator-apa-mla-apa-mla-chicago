@@ -1,255 +1,407 @@
 {
-  "title": "How to Cite Sources: Beginner Guide (APA, MLA, Chicago)",
-  "description": "Learn how to cite sources step by step: what every citation needs, APA 7 vs MLA 9 vs Chicago examples for a website, book and journal, and in-text vs reference list.",
-  "h1": "How to Cite Sources: A Beginner's Guide to APA 7, MLA 9 and Chicago",
-  "heroText": "Every citation, in every style, is built from the same handful of fields. The three major styles differ mainly in how they arrange those fields, which punctuation they use, and how they shorten the entry when you cite it inside your paper. This guide walks through the parts once, shows when a citation is required, then works through the three source types you will meet most: a website, a book and a journal article.",
-  "hero": {
-    "src": "/images/derived/styles-shelf.w960.webp",
-    "alt": "Bound academic journals and monographs on a library shelf."
-  },
+  "title": "How to Cite Sources — APA, MLA & Chicago Guides | Citation Generator",
+  "description": "Learn how to cite a website, book, video, article or thesis in APA 7, MLA 9 or Chicago, with worked examples and a free generator that formats the entry for you.",
+  "h1": "How to Cite Anything: APA, MLA & Chicago",
+  "heroText": "How you cite a source depends on two things: the style your assignment names and the type of source you used. The guides below give the pattern for each type in APA 7, MLA 9 and Chicago, and the [free citation generator](/) formats a finished entry for you from a URL, DOI, ISBN or title.",
   "ctas": [
     {
-      "label": "Generate a citation free",
+      "label": "Generate my citation",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-every-citation-needs",
-      "title": "What every citation needs",
-      "body": "Before style rules matter, gather five fields. If you have all five, any style's formatting becomes mechanical. The style authorities publish official format charts on these same fields: the MLA Style Center's [citations by format](https://style.mla.org/works-cited/citations-by-format/) and the APA Style [reference examples](https://apastyle.apa.org/style-grammar-guidelines/references/examples). For the whole MLA entry laid out element by element, see [MLA Citation Structure](/how-to-cite/mla-citation-structure/).",
+      "id": "why-citations-exist",
+      "title": "What a Citation Does",
+      "body": "A citation does two jobs: it credits whoever created the source, and it lets your reader find that source and check what you said about it. Every formatting rule serves one of those jobs.",
       "items": [
         {
-          "title": "Author",
-          "body": "Who is responsible for the content — so a reader can judge the source and find more by the same writer. This can be a person or an organisation."
+          "title": "Credit",
+          "body": "Naming the author separates your own ideas from the ideas you built on, which is what academic originality rules actually ask for."
         },
         {
-          "title": "Title",
-          "body": "The name of the specific thing you used, so the exact work is identifiable even among many by the same author."
+          "title": "Traceability",
+          "body": "A complete entry gives enough detail for someone else to pull the same book, article or page and read it themselves."
         },
         {
-          "title": "Container or source",
-          "body": "The larger publication that holds the work — the website, the book publisher, the journal — so the reader knows where the work lives."
-        },
-        {
-          "title": "Year",
-          "body": "When the version you used was published, so readers can tell which edition or revision you relied on."
-        },
-        {
-          "title": "URL or DOI",
-          "body": "A stable address that leads straight back to the source — a DOI for journal articles, a URL for everything else."
+          "title": "Context",
+          "body": "Where and when a source appeared tells your reader how much weight to give it — a peer-reviewed study and a blog post are not the same evidence."
         }
       ]
     },
     {
-      "id": "when-you-must-cite",
-      "title": "When you must cite",
-      "body": "The rule is simple: if the idea, the exact words, or the evidence came from somewhere other than your own head, the source needs a citation. Four cases cover almost everything:",
-      "items": [
+      "id": "cite-in-four-steps",
+      "title": "Cite a Source in Four Steps",
+      "body": "The steps are the same for every style; only the finished pattern changes.",
+      "steps": [
         {
-          "title": "Quotes",
-          "body": "Someone else's exact words, in quotation marks, always need a citation — plus the page number when the style asks for one."
+          "title": "Pick the style",
+          "body": "APA 7, MLA 9 and Chicago are the three styles most coursework asks for. Your assignment sheet names one — if it doesn't, ask your instructor, because switching styles later means redoing every entry."
         },
         {
-          "title": "Paraphrases",
-          "body": "Restating an idea in your own words does not make it yours. If the idea originated with another author, cite them."
+          "title": "Gather the fields",
+          "body": "Author, title, date, and where it appeared: a publisher, a journal or a URL. For a book, the ISBN identifies the exact edition; for an article, the DOI points to one specific paper."
         },
         {
-          "title": "Statistics",
-          "body": "Numbers, percentages and study findings belong to whoever measured them. Cite the report, article or dataset where the figure was published — not a page that merely repeats it."
+          "title": "Put the fields in order",
+          "body": "Each style fixes the order of fields, what gets italicized and where periods go. The guides below show the finished pattern for each source type; copy its punctuation exactly."
         },
         {
-          "title": "Images",
-          "body": "Photographs, charts, maps and figures you did not create are works like any other, and take a full citation."
+          "title": "Check the entry against the example",
+          "body": "Compare your entry with a worked example in the same style. Small things — a missing comma, the wrong italic — are what graders notice, and they cost nothing to fix."
         }
       ]
     },
     {
-      "id": "examples",
-      "title": "The same sources, three formats",
-      "body": "These worked examples use sample sources so you can compare the formats directly. Each source is written out in full in one style, and the notes beside it spell out exactly what the other two styles change, so the same five fields can be rebuilt into any of the three.",
+      "id": "collection-list",
+      "title": "Guides by Source Type",
+      "body": "Each guide below covers one source type across all three styles, with a worked example you can copy the punctuation from.",
       "items": [
         {
-          "title": "A website",
-          "body": "APA 7: Rivera, M. (2023, June 14). How urban gardens support pollinators. GreenCity Report. [the page's full URL]\n\nMLA 9 spells the author's first name out, wraps the page title in quotation marks, moves the date to day-first after the site name, and trims the https:// from the address. Chicago instead writes the date month-first beside the site name; in the paper, it cites the page in a numbered note."
+          "title": "Cite a website",
+          "body": "A page can lack an author, a date or both, and each style has a fixed answer for that. See [how to cite a website](/how-to-cite/website/)."
         },
         {
-          "title": "A book",
-          "body": "MLA 9: Okonkwo, Chidi. The Salt Roads: A History of Coastal Trade. Harborline Press, 2021.\n\nAPA 7 keeps the year beside the author in parentheses, shortens first names to initials, and sets the title in sentence case. Chicago follows MLA's order and adds the place of publication before the publisher."
+          "title": "Cite a YouTube video",
+          "body": "Username, exact title, upload date and platform name: the details differ by style. See [how to cite a YouTube video](/how-to-cite/youtube-video/)."
         },
         {
-          "title": "A journal article",
-          "body": "APA 7: Chen, L., & Alvarez, S. (2022). Birdsong and urban noise. Journal of Urban Ecology, 8(1), 45–62. [the article's DOI]\n\nMLA 9 spells both names out, keeps the article's title in quotation marks, and closes with the volume, issue, year and page range after the journal's name. Chicago's bibliography writes the year in parentheses before the pages and ends with the article's DOI; in the paper, the article appears as the numbered footnote shown in the section below."
+          "title": "Cite a movie",
+          "body": "Whether the director's name or the title leads depends on the style. See [how to cite a movie](/how-to-cite/movie/)."
+        },
+        {
+          "title": "Cite a news article",
+          "body": "Print and online articles carry different fields. See [how to cite a news article](/how-to-cite/news-article-citation/)."
+        },
+        {
+          "title": "Cite a thesis",
+          "body": "Unpublished and institutional-repository works are formatted differently. See [how to cite a thesis or dissertation](/how-to-cite/thesis/)."
+        },
+        {
+          "title": "MLA works cited structure",
+          "body": "MLA arranges entries alphabetically with a hanging indent. See [the works cited page rules](/how-to-cite/mla-citation-structure/)."
+        },
+        {
+          "title": "APA access date",
+          "body": "APA asks for a retrieval date only in rare cases. See [when APA wants an access date](/how-to-cite/apa-access-date/)."
+        },
+        {
+          "title": "Bluebook for legal sources",
+          "body": "Legal writing follows Bluebook, not APA or MLA. See [the Bluebook guide](/how-to-cite/bluebook/)."
         }
       ]
     },
     {
-      "id": "how-to-cite-step-by-step",
-      "title": "How to cite a source, step by step",
-      "body": "Four steps take any source from a tab open in your browser to a finished entry. Work them in order once and they become a habit you stop noticing.",
-      "items": [
-        {
-          "title": "Step 1: Identify the source type",
-          "body": "Decide what the thing actually is: a web page, a book, a journal article, or something else such as a video or a report. The type decides which fields exist (a journal has a volume and page numbers, a website usually does not) and which of the style's format rules apply."
-        },
-        {
-          "title": "Step 2: Gather the five fields",
-          "body": "Work through the checklist in the first section above before you touch formatting. On a journal article the DOI usually sits beside the abstract; on a book the publisher and year sit on the copyright page. Missing a field now means stopping halfway through the entry later, so note anything absent (no author, no date) as explicitly missing."
-        },
-        {
-          "title": "Step 3: Pick the style",
-          "body": "Use the style your course or publisher requires, and stay in it for the whole paper. If nothing is specified, match your subject: APA for the sciences, MLA for the humanities, Chicago for history. Check the assignment brief before you write rather than after."
-        },
-        {
-          "title": "Step 4: Place the in-text citation and build the reference list",
-          "body": "As you write, drop the short in-text form (the next section shows each style's) wherever a borrowed idea appears, and collect the full entries into one list at the end. Sort the list alphabetically by the first element of each entry, apply the style's hanging indent, and check every in-text citation has a matching entry and the reverse."
-        }
-      ]
+      "id": "apa-mla-or-chicago",
+      "title": "APA, MLA or Chicago?",
+      "body": "Same source, three layouts — the differences are the order of fields, what gets italicized and where the full entries live.",
+      "table": {
+        "caption": "Where each style is used and where its entries appear",
+        "columns": [
+          "Style",
+          "Typical subject areas",
+          "Full entries appear on"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "APA 7th edition",
+              "Social sciences, education, nursing",
+              "Reference list"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "MLA 9th edition",
+              "Humanities, literature, languages",
+              "Works cited page"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Chicago 17th edition",
+              "History, fine arts, some publishing",
+              "Bibliography or footnotes"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
     },
     {
-      "id": "in-text-vs-reference-list",
-      "title": "In-text citation vs the reference list",
-      "body": "Each style cites a source twice: once briefly inside your paper, and once fully at the end. The short form always points back to the full entry, which starts with the same first element — usually the author's name. Below, the journal article from the examples shows each style's short form inside your paper, beside the full entry it points to.",
+      "id": "when-fields-are-missing",
+      "title": "When a Source Is Missing Details",
+      "body": "Real sources are often incomplete, and every style has a standard answer for it. The generator shows you which fields it found and which it filled by rule, so nothing is guessed silently.",
       "items": [
-        {
-          "title": "APA 7: author–date",
-          "body": "In text: (Chen & Alvarez, 2022)\n\nReference list: the APA 7 journal entry in the examples above. The in-text pair of surname and year matches that entry, and the list it sits in is sorted alphabetically and headed 'References'."
-        },
-        {
-          "title": "MLA 9: author–page",
-          "body": "In text: (Chen and Alvarez 47)\n\nWorks Cited: the MLA 9 pattern from the book example above, with the journal name, then volume, issue, year and pages, in place of the publisher. Both surnames plus the page you read replace a year: MLA 9 keeps both authors in the in-text citation for a two-author work. The full list is headed 'Works Cited'."
-        },
-        {
-          "title": "Chicago: notes–bibliography",
-          "body": "Footnote: 1. Lin Chen and Sofia Alvarez, \"Birdsong and Urban Noise,\" Journal of Urban Ecology 8, no. 1 (2022): 47.\n\nBibliography: the same article's full entry, turned around so the surname leads and the entry alphabetises under Chen. The first note to a source runs nearly full length; every later note shortens it to the authors, a short title and the page. The full entries are collected in a 'Bibliography'."
-        }
-      ]
-    },
-    {
-      "id": "citing-in-the-paper",
-      "title": "Citing sources in the body of your paper",
-      "body": "Every borrowed idea gets its marker at the exact spot the borrowing happens — at the end of the sentence that carries it, before the full stop that closes that sentence. The marker is short because the full entry sits in the list at the end; what it must carry depends on how you used the source:\n\n| You used | The marker carries |\n| --- | --- |\n| A direct quote | The author and the page, with the year beside them in APA 7: (Paretsky, 2021, p. 47) — in MLA 9, (Paretsky and Duval 47) |\n| A paraphrase | The author and year in APA 7 — (Paretsky, 2021); the author and page in MLA 9 |\n| A statistic or figure | The same marker as a paraphrase: the numbers belong to their source exactly as its words do |\n| A work you name in your sentence | The author moves into your prose and only the year or page stays in the parentheses — writing Paretsky (2021) argues means the name is not repeated in the marker |\n\nA marker never stands as a sentence of its own: attach it to the sentence doing the borrowing, and when one sentence draws on two different sources, each gets its own marker.",
-      "items": [
-        {
-          "title": "Two authors",
-          "body": "APA 7 joins them with an ampersand inside the parentheses and with and in your prose: (Brandt & Okafor, 2022). MLA 9 names both surnames: (Brandt and Okafor 88). A Chicago note writes both names out in full."
-        },
-        {
-          "title": "Three or more authors",
-          "body": "APA 7 and MLA 9 both shorten from the first citation to the first surname plus et al.: (Okafor et al., 2022) in APA 7, (Okafor et al. 88) in MLA 9. Chicago keeps every name in the first note and shortens the later ones to the first surname and et al."
-        },
         {
           "title": "No author",
-          "body": "Move the title into the author's place, shortened to a few words: an article title in quotation marks and a book title in italics — that is MLA 9's pattern — or the title standing where the surname would, APA 7's. Whatever the style, the borrowed sentence never goes without its marker."
+          "body": "Start the entry with the title and alphabetize by it."
         },
         {
-          "title": "Two works by one author, same year",
-          "body": "APA 7 letters them in the order the reference list sorts them: (Okafor, 2022a), then (Okafor, 2022b). MLA 9 tells them apart by title; Chicago by a short title in the note."
+          "title": "No date",
+          "body": "APA and MLA both mark the year as n.d.; Chicago drops the date from the note."
         },
         {
-          "title": "The same source again",
-          "body": "APA 7 and MLA 9 repeat the full marker every time the source is used — nothing shortens from one sentence to the next. Chicago is the exception: the second and later notes shrink to the authors, a short title and the page."
+          "title": "No page numbers",
+          "body": "APA and MLA cite the paragraph, section or timestamp you actually used."
         }
       ]
     },
     {
-      "id": "bibliography-vs-works-cited",
-      "title": "Bibliography, Works Cited or References: what each style calls the list",
-      "body": "The list at the end of a term paper carries three different headings, and the heading is not decoration: it tells the reader which sources the paper vouches for. APA 7 heads its list 'References' and MLA 9 heads it 'Works Cited', and both hold exactly the sources the in-text citations point to — nothing more. Chicago's notes–bibliography style heads it 'Bibliography', the one heading that widens the list, because it may also include background works you read but never cited. Chicago's author–date variant, the sciences' version of the style, goes back to 'References'.\n\n| Style | The list is headed | What it may hold | Sorted by |\n| --- | --- | --- | --- |\n| APA 7 | References | Only sources cited in the text | Surname, then year |\n| MLA 9 | Works Cited | Only sources cited in the text | Surname; title when there is no author |\n| Chicago, notes–bibliography | Bibliography | Cited sources — and, optionally, works consulted | Surname |\n| Chicago, author–date | References | Only sources cited in the text | Surname, then year |",
-      "items": [
-        {
-          "title": "The entry shape follows the heading",
-          "body": "In a Chicago bibliography the surname leads and periods separate the elements; the same source in a footnote runs in sentence order with commas. An APA 7 reference puts the year in parentheses straight after the author and shortens given names to initials; an MLA 9 works-cited entry spells the name out and ends with the date. Copy the shape that matches the heading — never a mixture."
-        },
-        {
-          "title": "A mislabelled list is a marked mistake",
-          "body": "An APA paper whose list is headed 'Bibliography', or a Works Cited that quietly adds books the paper never cited, tells the marker the list was assembled from a template rather than grown from the paper. Settle the heading last, after the entries are in."
-        },
-        {
-          "title": "The names describe the job",
-          "body": "References lists what the paper referenced; Works Cited, what its citations named; a Bibliography, the works behind the paper, cited or not. When an instructor names one heading, they are also setting the list's scope — so give the list exactly that heading."
-        }
-      ]
+      "id": "format-it-for-me",
+      "title": "Skip the Typing",
+      "body": "Once you know the pattern, paste a URL, DOI, ISBN or title into the [free generator](/) and get the finished, editable entry in seconds — or start directly from the [APA](/apa-citation-generator/), [MLA](/mla-citation-generator/) or [Chicago](/chicago-citation-generator/) tool."
     },
     {
-      "id": "citing-ai-tools",
-      "title": "Citing AI tools (ChatGPT, Claude and friends)",
-      "body": "A chatbot answer is now a source your marker may ask about. Each style has settled how to cite one, and the examples below follow each style body's own published guidance.",
-      "items": [
-        {
-          "title": "APA 7: the company is the author",
-          "body": "APA 7: OpenAI. (2023). ChatGPT (Mar 14 version) [Large language model]. https://chat.openai.com/chat\n\nIn text: (OpenAI, 2023). If your school counts the transcript as a private conversation, describe the prompt in your text and treat the answer as a personal communication, which takes no reference-list entry."
-        },
-        {
-          "title": "MLA 9: the prompt is the title",
-          "body": "Works Cited: \"Summarize the plot of Hamlet\" prompt. ChatGPT, GPT-4, OpenAI, 15 Mar. 2023, chat.openai.com.\n\nIn text, use a short version of the prompt in quotation marks, and say in your prose that the wording is AI-generated."
-        },
-        {
-          "title": "Chicago: cite it in a note",
-          "body": "Footnote: 1. Text generated by ChatGPT, GPT-4, OpenAI, March 15, 2023, chat.openai.com.\n\nChicago puts the prompt in your prose rather than in the note, so a reader can see exactly what you asked for."
-        }
-      ]
-    },
-    {
-      "id": "other-languages-and-fields",
-      "title": "Sources in other languages and niche fields",
-      "body": "Most generators are tuned for English essays. A citation keeps the language its source was published in, and the same entry shape covers a national journal, a thesis or a government report.",
-      "items": [
-        {
-          "title": "APA 7: original title first, translation in brackets",
-          "body": "APA 7: Piaget, J. (1966). La psychologie de l'enfant [The child's psychology]. Presses Universitaires de France.\n\nCite the title in the language it was published in, then add your own English translation in square brackets. In text it stays (Piaget, 1966)."
-        },
-        {
-          "title": "MLA 9 and Chicago: keep the original",
-          "body": "MLA 9 leaves a non-English title as written, with an English translation in square brackets when it helps your reader; Chicago does the same in notes and bibliographies.\n\nCite the original script whenever your reader can read it; transliterate only when it would not render."
-        },
-        {
-          "title": "Niche sources the tool still formats",
-          "body": "A DOI from a non-English journal, an ISBN for a foreign-language book, a thesis or government report at a URL: the lookup fills what the database returns and keeps every accent, umlaut and non-Latin character as it is. What the database lacks, you fill in the manual fields."
-        }
-      ]
-    },
-    {
-      "id": "generate-instantly",
-      "title": "Skip the manual formatting",
-      "body": "Once you know the shape of an entry, the fastest way to produce one is to let the citation generator do it: paste a URL, a DOI or an ISBN into the [citation generator on the homepage](/), pick your style, and get a paste-ready citation with each found or missing field shown. No signup, and it stays free. The tool also exports your whole reference list when the paper is finished. And when an instructor asks you to show how to cite sources by hand first, the worked examples above are the three templates to copy. If you would rather read about the tool before using it — what it looks up, what it flags, and what it leaves to your judgement — the [online citation generator](/citation-machine-online/) page walks through that end to end. And if ads are what you are trying to escape, the [no-ad citation generator](/citation-generator-no-ads/) is the same tool on a page with nothing between your paste and the result.",
-      "items": [
-        {
-          "title": "Going deeper on websites",
-          "body": "Websites are the most common source — and the most common source of trouble. When your reference list fills up with web pages, the [dedicated website guide](/how-to-cite/website/) covers the awkward cases this page leaves out: no author, no date, and when a retrieval date is actually required — a question the [APA access date guide](/how-to-cite/apa-access-date/) answers rule by rule."
-        },
-        {
-          "title": "By style",
-          "body": "If your course has fixed on one style, jump straight to the generator preset for it: the [APA citation generator](/?style=apa), the [MLA citation generator](/?style=mla), or the [Chicago citation generator](/?style=chicago). If you are writing in IEEE or Harvard style, the [IEEE citation generator](/ieee-citation-generator/) and the [Harvard citation generator](/harvard-citation-generator/) cover those formats. If your list is mostly books, the [book citation generator](/book-citation-generator/) is preset for ISBN and title lookups."
-        },
-        {
-          "title": "More source types",
-          "body": "When the source is not a page, a book or a paper, these guides cover it: how to cite a [YouTube video](/how-to-cite/youtube-video/), a [movie](/how-to-cite/movie/) in MLA, a [news article](/how-to-cite/news-article-citation/), or a [thesis or dissertation](/how-to-cite/thesis/)."
-        }
-      ]
+      "id": "cite-guides-directory",
+      "title": "How to Cite",
+      "body": "",
+      "table": {
+        "columns": [
+          "Name",
+          "name",
+          "example-sentence",
+          "signal-words-and-phrases"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Neutral: You present the author’s position neutrally, without any special emphasis.",
+              "",
+              "According to recent research, food services are responsible for one-third of anthropogenic greenhouse gas emissions.",
+              "According to, analyzes, asks, describes, discusses, explains, in the words of, notes, observes, points out, reports, writes"
+            ],
+            "recordKey": "rec_neutral-you-present-the-author-s-position-neutrally-without-any-special-emphasis",
+            "evidenceRefs": [
+              "ev_049"
+            ],
+            "sourceUrl": "https://www.scribbr.com/citation/generator/",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          },
+          {
+            "cells": [
+              "Supportive: A position is taken in agreement with what came before.",
+              "",
+              "Recent research has confirmed Einstein’s theory of general relativity by observing light from behind a black hole.",
+              "Agrees, confirms, endorses, reinforces, promotes, supports"
+            ],
+            "recordKey": "rec_supportive-a-position-is-taken-in-agreement-with-what-came-before",
+            "evidenceRefs": [
+              "ev_049"
+            ],
+            "sourceUrl": "https://www.scribbr.com/citation/generator/",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          },
+          {
+            "cells": [
+              "Argumentative: A position is taken for or against something, with the implication that the debate is ongoing.",
+              "",
+              "Allen Ginsberg denies the importance of artistic revision …",
+              "Argues, contends, denies, insists, maintains"
+            ],
+            "recordKey": "rec_argumentative-a-position-is-taken-for-or-against-something-with-the-implication-that-the-debate-is-ongoing",
+            "evidenceRefs": [
+              "ev_049"
+            ],
+            "sourceUrl": "https://www.scribbr.com/citation/generator/",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          },
+          {
+            "cells": [
+              ".github/ workflows",
+              ".github/ workflows",
+              "",
+              ""
+            ],
+            "recordKey": "rec_github-workflows",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          },
+          {
+            "cells": [
+              "build",
+              "build",
+              "",
+              ""
+            ],
+            "recordKey": "rec_build",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          },
+          {
+            "cells": [
+              "samples",
+              "samples",
+              "",
+              ""
+            ],
+            "recordKey": "rec_samples",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          },
+          {
+            "cells": [
+              "src",
+              "src",
+              "",
+              ""
+            ],
+            "recordKey": "rec_src",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          },
+          {
+            "cells": [
+              ".gitignore",
+              ".gitignore",
+              "",
+              ""
+            ],
+            "recordKey": "rec_gitignore",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          },
+          {
+            "cells": [
+              "Dockerfile",
+              "Dockerfile",
+              "",
+              ""
+            ],
+            "recordKey": "rec_dockerfile",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          },
+          {
+            "cells": [
+              "LICENSE",
+              "LICENSE",
+              "",
+              ""
+            ],
+            "recordKey": "rec_license",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          },
+          {
+            "cells": [
+              "Makefile",
+              "Makefile",
+              "",
+              ""
+            ],
+            "recordKey": "rec_makefile",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          },
+          {
+            "cells": [
+              "README.md",
+              "README.md",
+              "",
+              ""
+            ],
+            "recordKey": "rec_readme-md",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          },
+          {
+            "cells": [
+              "compile.sh",
+              "compile.sh",
+              "",
+              ""
+            ],
+            "recordKey": "rec_compile-sh",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          },
+          {
+            "cells": [
+              "logo.png",
+              "logo.png",
+              "",
+              ""
+            ],
+            "recordKey": "rec_logo-png",
+            "evidenceRefs": [
+              "ev_013"
+            ],
+            "sourceUrl": "https://github.com/nshan651/excite-cli",
+            "observedAt": "2026-12-24T16:49:51.777Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24T16:49:51.777Z"
+      }
     }
   ],
   "faq": [
     {
-      "question": "What are the 5 parts of a citation?",
-      "answer": "Author, title, container (the website, journal or publisher that holds the work), year, and a URL or DOI — the five fields the first section of this guide explains one by one."
+      "question": "What is an in-text citation?",
+      "answer": "A short pointer in the body of your paper — (Smith, 2024) in APA or (Smith 24) in MLA — that matches a full entry in your reference list or works cited page. The full entry is what the guides on this page format."
     },
     {
-      "question": "Do I have to cite paraphrasing?",
-      "answer": "Yes. The quotation marks go, but the in-text citation stays: the idea still belongs to whoever first published it. The one exception is common knowledge an educated reader could find in several general sources, which needs no citation."
+      "question": "How is a Chicago citation different from APA or MLA?",
+      "answer": "Chicago usually puts the note at the bottom of the page as a footnote, with a bibliography at the end, while APA and MLA put author and page in parentheses in the text. That notes-based system is why Chicago is common in history writing."
     },
     {
-      "question": "Which citation style should I use?",
-      "answer": "The style your instructor or publisher sets, which is why the assignment brief is the first place to look. As a rough pattern, sciences usually use APA, humanities usually MLA, and history often Chicago. Whichever applies, use it consistently from the first in-text citation to the last entry in the reference list."
+      "question": "What is the difference between a reference list and a works cited page?",
+      "answer": "They are the same kind of list — every source the paper quotes or paraphrases, gathered at the end. APA calls it a reference list and MLA calls it a works cited page; the ordering and formatting rules differ slightly between them."
     },
     {
-      "question": "Is a URL enough for a citation?",
-      "answer": "No. A URL is only the locator; a citation still needs an author, a title, the site or publication that holds the page, and a date. When a page hides one of those fields, our citation generator shows what it found and what is missing instead of inventing an entry."
-    },
-    {
-      "question": "Is a bibliography the same as a Works Cited page?",
-      "answer": "No — the heading changes what the list may hold. A Works Cited (MLA 9) and a References list (APA 7) contain only the sources your in-text citations actually point to, while a bibliography, Chicago's heading, may also list background works you consulted without citing them. The entry punctuation differs too: a Chicago bibliography entry separates its elements with periods, while APA and MLA keep the entry shapes their own styles prescribe."
+      "question": "What is a hanging indent?",
+      "answer": "The second and later lines of each entry start half an inch in, so the first line sticks out. It is the required layout for reference lists and works cited pages, and word processors set it with one paragraph setting."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Cite Anything: APA, MLA & Chicago",
+    "description": "Step-by-step guides for citing sources in APA 7, MLA 9 and Chicago style, with examples and a free generator.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    },
+    "mainEntityOfPage": "https://citationgeneratoronline.com/how-to-cite/"
+  },
+  "hero": {
+    "src": "/images/hero-study-desk.png",
+    "alt": "A student at a desk working on citations with a laptop",
+    "credit": "Ron Lach via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/a-woman-using-a-laptop-8085250/"
+  }
 }

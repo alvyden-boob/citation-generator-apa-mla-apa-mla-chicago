@@ -1,0 +1,67 @@
+{
+  "title": "Methodology — How Our Citations Are Built | Citation Generator",
+  "description": "How the citation tool finds metadata: browser-side lookups in public records, found versus assumed labels, and why you should still check the result.",
+  "h1": "How Our Citations Are Built",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "where-metadata-comes-from",
+      "title": "Where the Metadata Comes From",
+      "body": "The tool reads public records and the page itself, in your browser, and shows you what it found. Nothing is uploaded and no account is needed.",
+      "items": [
+        {
+          "title": "A DOI",
+          "body": "Resolved against Crossref's public record, which holds the publisher-registered metadata for that paper."
+        },
+        {
+          "title": "An ISBN",
+          "body": "Looked up in Open Library's public edition records to identify the exact book."
+        },
+        {
+          "title": "A URL",
+          "body": "Read from the page's own published metadata: the title, author and date fields the page declares."
+        },
+        {
+          "title": "A title",
+          "body": "Searched in the same public records to find the matching work."
+        }
+      ]
+    },
+    {
+      "id": "found-versus-assumed",
+      "title": "Found Versus Assumed",
+      "body": "Accuracy in a citation generator is two different jobs: reading the metadata correctly, then applying the style's rules. The tool separates them for you — every field in the result is labeled.",
+      "items": [
+        {
+          "title": "Found",
+          "body": "A public record supplied the field as it is shown."
+        },
+        {
+          "title": "Assumed",
+          "body": "The field was filled by the style's rule — an organization as author, or n.d. for a missing date — and is marked so you can confirm it."
+        },
+        {
+          "title": "Missing",
+          "body": "The field is shown as missing rather than invented. You decide what to put there."
+        }
+      ]
+    },
+    {
+      "id": "why-you-still-check",
+      "title": "Why You Still Check",
+      "body": "A record can be wrong upstream: a book's publisher field can be absent from Open Library, or a page can name the site rather than the writer as its author. That is why the result is editable — fix the field, then copy the entry. The [APA access date guide](/how-to-cite/apa-access-date/) covers one rule people get wrong often, and the [DOI tool](/doi-citation-generator/) and [book tool](/book-citation-generator/) start from the fields that resolve most reliably."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How Our Citations Are Built",
+    "description": "How Citation Generator finds and labels citation metadata.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    },
+    "mainEntityOfPage": "https://citationgeneratoronline.com/methodology/"
+  }
+}

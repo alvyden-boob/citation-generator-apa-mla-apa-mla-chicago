@@ -1,109 +1,129 @@
 {
-  "title": "DOI Citation Generator – APA, MLA & Chicago | Free",
-  "description": "Paste a DOI and get a ready APA 7, MLA 9 or Chicago citation in one step. Free, no signup, with every field labeled Found, Assumed or Typed.",
-  "h1": "DOI Citation Generator — Citation from DOI in APA, MLA & Chicago",
-  "heroText": "The generator below is preset for DOI input: paste a DOI, and an APA 7, MLA 9 or Chicago citation comes back in one step — free, with no signup and no ad before the result.",
+  "title": "DOI Citation Generator — Paste a DOI, Get a Citation",
+  "description": "Paste a DOI and get a paste-ready APA 7, MLA 9 or Chicago citation for the article behind it. Free, no ads, no sign-up.",
+  "h1": "DOI Citation Generator",
+  "heroText": "Paste a DOI — the string that starts with 10., such as 10.1234/ab.cde — and this free tool turns it into a paste-ready citation in APA 7, MLA 9 or Chicago. A DOI is the most reliable input a citation tool can get: it is a permanent identifier, and it usually resolves every field the citation needs.",
   "ctas": [
     {
-      "label": "Generate a citation from your DOI",
+      "label": "Convert my DOI now",
       "href": "/doi-citation-generator/",
       "primary": true
     },
     {
-      "label": "Learn the rules behind the format",
-      "href": "/how-to-cite/"
+      "label": "Cite a journal article by title",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "paste-a-doi",
-      "title": "Paste a DOI, get the citation",
-      "body": "This doi citation generator sits at the top of the page, already set to DOI mode — no dropdown to hunt for, nothing to install, no account. It works in one step: the moment you paste a DOI, the generator queries Crossref, the registry that holds the metadata for scholarly works, and returns the article's title, authors, journal, volume, issue, pages and year already arranged into the style you picked. There is no ad between your paste and the result, and the input works the same on a phone screen as on a laptop."
-    },
-    {
-      "id": "worked-example",
-      "title": "Try it with a real paper",
-      "body": "You can watch the paste-to-citation flow before typing anything of your own. The tool on this page ships with a real journal article preset — a 1982 paper from the *Quarterly Journal of the Royal Meteorological Society* — so the whole doi citation maker's path is laid out for you:",
+      "id": "what-a-doi-is",
+      "title": "Why a DOI beats a URL",
+      "body": "A DOI is a permanent identifier assigned to scholarly works and registered with [Crossref](https://www.crossref.org/), the open infrastructure that connects more than 190 million metadata records of the scholarly record. Where a web page can move or disappear, a DOI keeps pointing at the same article forever — and it carries the article's full metadata with it.",
       "items": [
         {
-          "title": "The paste",
-          "body": "The DOI `10.1002/qj.49710845502` is already in the input box. A DOI is a short string starting with 10. — copy it straight from the paper or the database record, leading zeros and punctuation included."
+          "title": "In your citation",
+          "body": "APA and MLA ask for a DOI in place of a URL whenever one exists for the work."
         },
         {
-          "title": "The lookup",
-          "body": "The generator sends the DOI to Crossref, which answers with the publisher's own registered metadata: authors, the full journal name, volume 108, issue 455, pages 1–24, the year 1982. Nothing is guessed at this stage — every one of those fields comes back Found."
-        },
-        {
-          "title": "The result",
-          "body": "A formatted reference-list entry appears on the same screen, arranged per the style in the dropdown. Change the style and the same DOI re-formats on the spot — no second lookup, no re-paste."
+          "title": "Find it fast",
+          "body": "The DOI sits on the article's landing page, usually near the title or in the citation tools the publisher provides."
         }
       ]
     },
     {
-      "id": "field-provenance",
-      "title": "Every field says where it came from",
-      "body": "A citation is only as good as the metadata behind it, so beside every result each field carries one of three labels. This is what makes the output checkable instead of a silent autofill you have to take on faith:",
-      "items": [
+      "id": "what-it-resolves",
+      "title": "What a pasted DOI resolves",
+      "body": "The tool sends the DOI to the public metadata record and reads back the fields your citation is built from: authors, article title, journal name, volume, issue, pages and year. Each field arrives labelled as confirmed; anything the record lacks is shown as missing rather than filled with a guess.",
+      "steps": [
         {
-          "title": "Found",
-          "body": "The field was returned by Crossref from the publisher's own registered record. With a DOI lookup, most fields earn this label — it means the value matches what the publisher registered, not what the generator inferred."
+          "title": "Paste the DOI",
+          "body": "With or without the https://doi.org/ prefix — the tool strips it either way."
         },
         {
-          "title": "Assumed",
-          "body": "The generator filled the field itself and is telling you so. Even a clean Crossref record can leave a gap — a page range the publisher never registered, a field your style wants that the registry does not carry. Rather than invent a value, the generator marks it Assumed so you know exactly which part to check against the paper itself."
+          "title": "Review the fields",
+          "body": "Confirmed and missing fields are listed separately for the style you chose."
         },
         {
-          "title": "Typed",
-          "body": "You entered it yourself — a corrected author name, a missing page, an edition. The label never overrides what you typed."
+          "title": "Copy the result",
+          "body": "Edit any line, then copy the citation or the formatted reference-list entry."
         }
       ]
     },
     {
-      "id": "style-examples",
-      "title": "One DOI, three styles",
-      "body": "The same worked paper, shown as the finished reference-list entries each style produces — APA and MLA in full, Chicago as the moves that reshape the MLA entry into its bibliography form. In your final list every entry uses a hanging indent — first line at the margin, every following line indented — and the rich-text copy carries that indent straight into Word or Google Docs.",
-      "items": [
-        {
-          "title": "APA 7",
-          "body": "Oke, T. R. (1982). The energetic basis of the urban heat island. *Quarterly Journal of the Royal Meteorological Society, 108*(455), 1–24. https://doi.org/10.1002/qj.49710845502\n\nInitials for first names, the year in parentheses after the authors, the DOI as a plain https:// link at the end."
-        },
-        {
-          "title": "MLA 9",
-          "body": "Oke, T. R. \"The Energetic Basis of the Urban Heat Island.\" *Quarterly Journal of the Royal Meteorological Society*, vol. 108, no. 455, 1982, pp. 1–24.\n\nFull first names, the article title in quotation marks, and the volume, issue and pages spelled out with their words."
-        },
-        {
-          "title": "Chicago",
-          "body": "Three moves turn the MLA entry above into Chicago's bibliography form — the author and the article title stay exactly as MLA prints them. The volume drops \"vol.\" and sits straight after the journal's italicised name. The issue follows as no. 455, and the year moves into parentheses after the issue. The pages then close the entry after a colon, leaving the tail *Quarterly Journal of the Royal Meteorological Society* 108, no. 455 (1982): 1–24 — paste the same DOI and switch the style menu to Chicago for the full finished entry."
-        }
-      ]
+      "id": "sample",
+      "title": "A worked example",
+      "body": "Paste a journal article's DOI with APA selected and the tool returns the authors, year in parentheses, article title, journal name, volume, issue, page range, and the DOI as a https://doi.org/ link — APA 7's required ending for any work with a DOI."
     },
     {
-      "id": "doi-vs-url-vs-isbn",
-      "title": "DOI, URL or ISBN: which identifier fits your source?",
-      "body": "Three identifiers, three kinds of source — picking the right one is most of the battle. A DOI is a permanent handle assigned to a scholarly work: it never changes, even if the publisher moves the paper, which is why a citation from doi is the most reliable route for journal articles. A URL points at a web page and can break or change at any time, so for websites the site's general [citation machine](/citation-machine-online/) takes the address and fetches what the page itself carries. An ISBN identifies a book edition, and the [book citation generator](/book-citation-generator/) looks it up through Open Library to pull the title, author and publisher. If your source is a journal article, paste its DOI here; if it is a book, use the ISBN route; if it is a web page, use the URL."
+      "id": "journal-article",
+      "title": "From DOI to journal article citation",
+      "body": "Most DOI lookups are journal articles, and the entry follows the journal article citation pattern: author list, year, title in sentence case for APA, journal name in italics, then volume, issue and pages. Conference papers and book chapters carry DOIs too, and the tool shapes their entries from the same record."
     },
     {
-      "id": "reference-list",
-      "title": "Build your reference list where you are",
-      "body": "One citation is rarely the whole job, so every result can be added to a doi reference generator list that lives in your own browser storage — not on a server. Nothing you paste is uploaded anywhere, no account is involved, and the list survives a page refresh or a closed tab until you clear it yourself. When the paper is due, copy the finished list to your clipboard or export it as plain text and drop it under References, Works Cited or Bibliography. The tool is ready at the top of this page — paste your next DOI and keep going."
+      "id": "bulk-dois",
+      "title": "Fifty DOIs at a time",
+      "body": "Free use takes one DOI per paste. The paid Pro plan processes batches of up to 50 DOIs or ISBNs, twenty runs a month, and exports the finished list in plain and rich text with hanging indents, with failed entries listed and reasons given. [Pricing and limits are here](/pricing/)."
     }
   ],
   "faq": [
     {
-      "question": "What does a DOI look like, and where do I find it?",
-      "answer": "It is a short string starting with 10. followed by a period and the publisher's prefix — like the 10.1002/qj.49710845502 in the example above. Most journal articles print it on the first page or beside the abstract, and databases such as Google Scholar and publisher sites list it with the citation details. If the article's landing page address ends in the same string, that URL contains the DOI too."
+      "question": "Do I include the https://doi.org/ part when I paste?",
+      "answer": "Either way works. The tool accepts a bare DOI string or a full doi.org link and normalizes it before the lookup."
     },
     {
-      "question": "What if the generator can't find my DOI?",
-      "answer": "First check the paste: a missing character or a stray space will stop the Crossref lookup. If the DOI is correct and still comes back empty, the article may simply have no registered DOI — papers published before DOIs became standard often don't. In that case paste the article's title or its URL into the same generator and it will run the lookup a different way."
+      "question": "What if my DOI does not resolve?",
+      "answer": "The tool reports the failure instead of inventing fields. Check the DOI for typos, or fall back to pasting the article title."
     },
     {
-      "question": "Why would a field still be marked Assumed when I gave a DOI?",
-      "answer": "Crossref returns whatever the publisher registered, and registration is not always complete — a page range or an issue number can be missing from the record even for a well-known paper. When your chosen style needs a field the registry does not carry, the generator marks it Assumed instead of guessing, and you fill it in from the paper itself."
+      "question": "Should my citation show the DOI or the URL?",
+      "answer": "For works with a DOI, APA and MLA both ask for the DOI in its doi.org link form. A URL is only for sources that have no DOI."
     },
     {
-      "question": "How do I cite the source in the body of my paper?",
-      "answer": "The entry on this page is the reference-list half of the citation. The in-text half — the parenthetical or footnote that points at the entry — follows its own rules per style, and the [how-to-cite guides](/how-to-cite/) walk through those rules with examples for APA, MLA and Chicago."
+      "question": "Is the DOI lookup free?",
+      "answer": "Yes — paste a DOI, get the citation, no ads and no sign-up. Batch processing is the paid plan's feature."
+    },
+    {
+      "question": "Which DOI-based styles can I pick?",
+      "answer": "APA 7, MLA 9 and Chicago on this page, with IEEE and Harvard available on their own generator pages."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Citation Generator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://citationgeneratoronline.com/doi-citation-generator/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I include the https://doi.org/ part when I paste?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Either way works; the tool accepts a bare DOI string or a full doi.org link."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should my citation show the DOI or the URL?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For works with a DOI, APA and MLA both ask for the DOI in its doi.org link form."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

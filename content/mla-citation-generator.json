@@ -1,0 +1,189 @@
+{
+  "title": "Free MLA Citation Generator (9th Edition) — No Ads, No Sign-Up",
+  "description": "Paste a URL, DOI, ISBN or title and get a paste-ready MLA 9 citation. A free MLA citation generator with no ads and no sign-up — editable, copyable results.",
+  "h1": "Free MLA Citation Generator",
+  "heroText": "Drop in a URL, DOI, ISBN or just a title and this MLA citation generator returns a paste-ready citation in the MLA 9th edition format, with the fields it found shown next to the ones it could not confirm. It is free, runs without an account, and every result stays editable before you copy it into your works cited page.",
+  "ctas": [
+    {
+      "label": "Generate my MLA citation",
+      "href": "/mla-citation-generator/",
+      "primary": true
+    },
+    {
+      "label": "See how MLA structure works",
+      "href": "/how-to-cite/mla-citation-structure/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-use",
+      "title": "How to use it",
+      "body": "Three steps, no sign-up and nothing to install. The tool runs in your browser: the page you paste is looked up from there, and nothing you enter is stored on a server.",
+      "steps": [
+        {
+          "title": "Paste your source",
+          "body": "Paste a web address, a DOI, an ISBN or a plain title. The tool detects which one you gave it and looks up the matching metadata, so you never pick a source type first."
+        },
+        {
+          "title": "Check what was found",
+          "body": "Each field the lookup filled — author, title, container, date, URL — is shown beside any field it could not confirm, so you fix exactly what is missing instead of guessing."
+        },
+        {
+          "title": "Edit and copy",
+          "body": "The citation arrives as editable text. Adjust a name, a capitalization or a date, then copy the finished MLA citation straight into your works cited page. The hanging indent is applied for you."
+        },
+        {
+          "title": "Repeat for every source",
+          "body": "Work down your reference list one source at a time, or paste a DOI into the dedicated [DOI citation generator](/doi-citation-generator/) when your whole list is journal articles."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "What the results look like",
+      "body": "Every result follows the same MLA 9 pattern: author, title, container, contributors, version, publisher, date, location. These worked examples show the format you get back for the three source types students cite most; the [full MLA citation structure guide](/how-to-cite/mla-citation-structure/) explains each slot. The [MLA Style Center](https://style.mla.org/) publishes the rules these examples follow, so when a field looks uncertain you can check the same source the format comes from. Web sources that show a DOI should carry it in the location slot, since a DOI is more stable than the page URL that printed it.",
+      "table": {
+        "caption": "MLA 9 example citations",
+        "columns": [
+          "Source type",
+          "Example citation"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Book",
+              "Kimmerer, Robin Wall. Braiding Sweetgrass. Milkweed Editions, 2013."
+            ],
+            "status": "working",
+            "recordKey": "mla-ex-book",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://style.mla.org/"
+          },
+          {
+            "cells": [
+              "Journal article",
+              "Salmela, Mikko. \"Walk Me Home.\" Nordic Journal of Music Therapy, vol. 30, no. 1, 2021, pp. 4-24."
+            ],
+            "status": "working",
+            "recordKey": "mla-ex-journal",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://style.mla.org/"
+          },
+          {
+            "cells": [
+              "Website",
+              "Goldsborough, Reid. \"Phishing Grows More Deceptive.\" Snopes, 12 Oct. 2023, www.snopes.com/articles/2023/10/phishing/."
+            ],
+            "status": "working",
+            "recordKey": "mla-ex-website",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://style.mla.org/"
+          },
+          {
+            "cells": [
+              "YouTube video",
+              "\"How Do Vaccines Work?\" YouTube, uploaded by Ted-Ed, 8 Mar. 2021, www.youtube.com/oWq0jZdQmYw."
+            ],
+            "status": "working",
+            "recordKey": "mla-ex-video",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://style.mla.org/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "limitations",
+      "title": "What it does and does not do",
+      "body": "The generator fills the mechanical part of citing so you can spend your attention on the judgment calls. It has honest limits worth knowing before you paste.",
+      "items": [
+        {
+          "title": "Metadata comes from public lookups",
+          "body": "Where a source publishes incomplete metadata, the missing field is labelled instead of guessed. You confirm the result, the tool does not silently invent an author or a date."
+        },
+        {
+          "title": "Free use returns text you copy",
+          "body": "The free tool gives you editable, copyable citations. If you want a saved list in the cloud, batch DOI or ISBN lookups and plain-text or rich-text export with hanging indents, the Pro plan covers that."
+        },
+        {
+          "title": "No reference-manager library files",
+          "body": "Reference managers exchange citations as CSL JSON, and this generator does not export that format. It returns text you paste anywhere — into a document, a slide deck or a works cited page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this MLA citation generator really free?",
+      "answer": "Yes. Generating MLA 9 citations is free on this page, with no ads and no account required. The paid Pro plan exists for heavier jobs: cloud-saved lists, batches of up to 50 DOIs or ISBNs per run, and exports with hanging indents. You never need it to format a single citation."
+    },
+    {
+      "question": "What is the difference between MLA 9 and APA style?",
+      "answer": "MLA 9, from the Modern Language Association, is standard in literature and humanities courses and puts the author first with the title in quotation marks. APA, used in social sciences, adds the publication year in brackets right after the author. If your instructor asked for APA, use the [APA citation generator](/apa-citation-generator/) instead."
+    },
+    {
+      "question": "Do I still need a DOI or URL in MLA 9?",
+      "answer": "MLA 9 asks for a DOI when the source has one, and otherwise a stable URL. When you paste an identifier the tool fills that slot for you. Our guide to [citing a website](/how-to-cite/website/) shows when a URL is required and when it can be dropped."
+    },
+    {
+      "question": "What happens if the author's name is missing?",
+      "answer": "The citation starts with the title, which is what MLA 9 prescribes for anonymous works, and the field panel shows that no author was found so you can double-check the page yourself. Nothing is guessed, and the result stays editable."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Citation Generator — MLA Citation Generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://citationgeneratoronline.com/mla-citation-generator/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this MLA citation generator really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Generating MLA 9 citations is free on this page, with no ads and no account required. The paid Pro plan exists for heavier jobs: cloud-saved lists, batches of up to 50 DOIs or ISBNs per run, and exports with hanging indents."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between MLA 9 and APA style?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MLA 9, from the Modern Language Association, is standard in literature and humanities courses and puts the author first with the title in quotation marks. APA, used in social sciences, adds the publication year in brackets right after the author."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I still need a DOI or URL in MLA 9?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MLA 9 asks for a DOI when the source has one, and otherwise a stable URL."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if the author's name is missing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The citation starts with the title, which is what MLA 9 prescribes for anonymous works, and the field panel shows that no author was found so you can double-check the page yourself."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

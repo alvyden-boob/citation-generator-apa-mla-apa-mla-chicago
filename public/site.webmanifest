@@ -1,11 +1,11 @@
 {
-  "name": "Citation Generator (APA/MLA)",
+  "name": "Citation Generator",
   "short_name": "Citation Generator",
-  "description": "Turn a URL, DOI, ISBN or title into a paste-ready APA 7, MLA 9 or Chicago citation. Free, no account, and no ads before your result.",
+  "description": "Turn any website, book, DOI, ISBN or title into a correct APA 7, MLA 9 or Chicago citation in seconds. Free, no ads, no sign-up. Copy your reference list instantly.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ecefe9",
-  "theme_color": "#ecefe9",
+  "background_color": "#eef1ef",
+  "theme_color": "#eef1ef",
   "icons": [
     {
       "src": "/favicon.svg",

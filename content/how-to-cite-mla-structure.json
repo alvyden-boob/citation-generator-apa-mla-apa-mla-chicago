@@ -1,0 +1,170 @@
+{
+  "title": "MLA Citation Structure — Works Cited Rules & Format",
+  "description": "How the MLA citation structure works: the works cited page, the container system, ordering, hanging indents and in-text citations, with worked examples.",
+  "h1": "MLA Citation Structure — Works Cited Rules & Format",
+  "heroText": "MLA's citation structure rests on four ideas: every source leads with its author, sits inside its container, is alphabetised on the works cited page, and points to that page with a short in-text citation. Master those and any source type becomes routine.",
+  "ctas": [
+    {
+      "label": "Generate my MLA citations",
+      "href": "/mla-citation-generator/",
+      "primary": true
+    },
+    {
+      "label": "How to cite a website in MLA",
+      "href": "/how-to-cite/website/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "core-pattern",
+      "title": "The core pattern: author, title, container",
+      "body": "Nearly every MLA entry answers the same three questions in order: who made it, what it is called, and what larger work holds it. That larger work — a journal, a website, a streaming platform — is the container, and it takes italics while the work inside takes quotation marks.",
+      "steps": [
+        {
+          "title": "Author",
+          "body": "Surname, First name. The author of the specific piece, not the site it lives on."
+        },
+        {
+          "title": "Title of the piece",
+          "body": "In quotation marks for articles, pages, episodes and poems; in italics when the piece is self-contained, like a whole book or film."
+        },
+        {
+          "title": "Container",
+          "body": "Site or journal in italics, then other contributors, version, number, publisher, date, location (pages or URL)."
+        }
+      ]
+    },
+    {
+      "id": "works-cited-page",
+      "title": "The works cited page",
+      "body": "The works cited page is where every in-text citation lands, and its formatting is checked as strictly as the entries themselves.",
+      "items": [
+        {
+          "title": "Order",
+          "body": "Alphabetical by the first word of each entry — usually the surname, otherwise the title (skip A, An, The)."
+        },
+        {
+          "title": "Hanging indent",
+          "body": "Every entry's first line sits flush left and every following line is indented half an inch."
+        },
+        {
+          "title": "Heading and spacing",
+          "body": "'Works Cited' centred at the top, double-spaced throughout, one page after the last page of text."
+        },
+        {
+          "title": "Multiple works, one author",
+          "body": "Three hyphens (———) replace the author's name from the second entry on, ordered alphabetically by title."
+        }
+      ]
+    },
+    {
+      "id": "in-text",
+      "title": "In-text citations and the connection back",
+      "body": "Each in-text citation must point to exactly one works cited entry, so MLA keeps them deliberately minimal.",
+      "items": [
+        {
+          "title": "Basic form",
+          "body": "(Surname page) — (Morrison 112). No comma, no 'p.'."
+        },
+        {
+          "title": "Two authors",
+          "body": "(Ng and Silva 45). Three or more: (Ng et al. 45)."
+        },
+        {
+          "title": "No page numbers",
+          "body": "Web sources usually have none: cite the author alone, or add a paragraph or timestamp marker if the source has stable ones."
+        },
+        {
+          "title": "Title in place of an author",
+          "body": "Use a short form of the title in quotation marks: (\"Ferry Lines\")."
+        }
+      ]
+    },
+    {
+      "id": "style-table",
+      "title": "The structure, summarised",
+      "body": "The four moving parts of every MLA citation and where each one appears.",
+      "table": {
+        "caption": "MLA structure: part, role, format",
+        "columns": [
+          "Part",
+          "What it answers",
+          "Format"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Author",
+              "Who made the piece",
+              "Surname, First name"
+            ],
+            "status": "working",
+            "sourceUrl": "https://www.mla.org/MLA-Style"
+          },
+          {
+            "cells": [
+              "Title of piece",
+              "What the piece is called",
+              "Quotes for parts, italics for wholes"
+            ],
+            "status": "working",
+            "sourceUrl": "https://www.mla.org/MLA-Style"
+          },
+          {
+            "cells": [
+              "Container",
+              "What holds the piece",
+              "Italics, then publication details"
+            ],
+            "status": "working",
+            "sourceUrl": "https://www.mla.org/MLA-Style"
+          },
+          {
+            "cells": [
+              "In-text citation",
+              "Where the quote came from",
+              "(Surname page)"
+            ],
+            "status": "working",
+            "sourceUrl": "https://www.mla.org/MLA-Style"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do 'works cited' and 'bibliography' mean the same thing?",
+      "answer": "No. A works cited page lists only the sources you actually cited in the text; a bibliography may also include background reading. MLA papers use 'Works Cited' as the heading, exactly that wording."
+    },
+    {
+      "question": "Do I number the entries on the works cited page?",
+      "answer": "Never. Entries are alphabetised, not numbered, and each starts on a new line with a hanging indent — the first line flush left, the rest indented half an inch."
+    },
+    {
+      "question": "What if my teacher asks for a bibliography instead?",
+      "answer": "Follow the assignment. You will format the entries the same way, change the heading to 'Bibliography', and add any works you consulted but did not cite."
+    },
+    {
+      "question": "What goes first when the author is an organisation?",
+      "answer": "The organisation's full name, alphabetised under the first significant word — 'United Nations Environmental Programme' files under U. Long names can be shortened in the in-text citation, never in the entry."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "MLA Citation Structure — Works Cited Rules & Format",
+    "author": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator",
+      "url": "https://citationgeneratoronline.com/"
+    },
+    "mainEntityOfPage": "https://citationgeneratoronline.com/how-to-cite/mla-citation-structure/"
+  }
+}

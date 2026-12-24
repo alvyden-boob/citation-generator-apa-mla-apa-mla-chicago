@@ -1,0 +1,106 @@
+{
+  "title": "Cookie Policy — Citation Generator",
+  "description": "How Citation Generator uses cookies: what we store, what we never store, and how to control cookies in your browser.",
+  "h1": "Cookie Policy",
+  "heroText": "Citation Generator uses a small number of cookies to keep the site working and to understand which pages people visit. We do not run advertising on the site and we do not sell data about you, so there are no advertising cookies and no cross-site trackers here.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-cookies-are",
+      "title": "What cookies are",
+      "body": "A cookie is a small text file a website saves in your browser so it can remember something between visits. Cookies can be deleted at any time from your browser settings; the site keeps working without them, you just lose any preferences you saved."
+    },
+    {
+      "id": "cookies-we-use",
+      "title": "Cookies this site uses",
+      "body": "These are the only cookie categories the site sets. Each one exists for a specific job; nothing is set for advertising or profiling.",
+      "table": {
+        "caption": "Cookie categories on Citation Generator",
+        "columns": [
+          "Category",
+          "What it does",
+          "Why it needs saving"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Strictly necessary",
+              "Keeps your session while you use the tool",
+              "Lets a signed-in paid plan keep its saved lists and keep you signed in between pages"
+            ],
+            "status": "working",
+            "recordKey": "cookie-necessary",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://citationgeneratoronline.com/cookies/"
+          },
+          {
+            "cells": [
+              "Preference",
+              "Remembers your chosen citation style and format",
+              "So you do not pick APA 7, MLA 9 or Chicago again on every visit, or whether you want an in-text citation or a full reference list entry"
+            ],
+            "status": "working",
+            "recordKey": "cookie-preference",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://citationgeneratoronline.com/cookies/"
+          },
+          {
+            "cells": [
+              "Analytics",
+              "Counts visits to pages in aggregate",
+              "Shows us which guides and generators people actually use, so we know what to improve; the counts are not tied to you personally"
+            ],
+            "status": "working",
+            "recordKey": "cookie-analytics",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://citationgeneratoronline.com/cookies/"
+          },
+          {
+            "cells": [
+              "Checkout",
+              "Set by the payment provider during a purchase",
+              "Needed to complete a Pro subscription or Backup Pack payment securely"
+            ],
+            "status": "working",
+            "recordKey": "cookie-checkout",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://citationgeneratoronline.com/cookies/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "controlling-cookies",
+      "title": "How to control cookies",
+      "body": "You can block or delete cookies in your browser's privacy settings; every browser explains this in its own help pages. Blocking strictly necessary cookies may stop signed-in features like saved lists from working, but the free generator itself keeps working because the citation work happens in your browser.",
+      "image": {
+        "src": "/images/how-it-works-cards.png",
+        "alt": "A person studying at a desk with reference cards",
+        "credit": "Ron Lach via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/close-up-of-person-sitting-at-desk-studying-with-cards-8035282/"
+      }
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If we add a cookie category, we update this page and change the date below. Questions about cookies go through the message form on the contact page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy — Citation Generator",
+    "url": "https://citationgeneratoronline.com/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    }
+  }
+}

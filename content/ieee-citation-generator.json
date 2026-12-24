@@ -1,96 +1,143 @@
 {
-  "title": "IEEE Citation Generator — Free IEEE Style References",
-  "description": "Free IEEE citation generator: paste a URL, DOI, ISBN or title and get a paste-ready IEEE reference with its [1] in-text marker and real worked examples.",
-  "h1": "IEEE citation generator",
-  "heroText": "Paste a URL, DOI, ISBN or a few details and get a paste-ready IEEE reference, initials before surnames, quoted article titles and the full vol./no./pp. tail included, plus the [1] in-text marker. The generator is the same workbench that powers APA, MLA and Chicago on this site, pre-set to IEEE. Switching style re-formats the whole list instantly.",
+  "title": "Free IEEE Citation Generator — No Ads, No Sign-Up",
+  "description": "Paste a URL, DOI, ISBN or title and get a paste-ready IEEE citation in seconds. Free to use, no ads, no sign-up, editable result.",
+  "h1": "Free IEEE Citation Generator",
+  "heroText": "This page's generator is already set to IEEE style: paste a link, DOI, ISBN or title and you get the numbered [1]-style citation with its reference-list entry, ready to copy. It is free, needs no account, and shows you which fields it found and which it left for you to check.",
   "ctas": [
     {
-      "label": "Add your IEEE source",
-      "href": "#generator",
+      "label": "Generate my IEEE citation",
+      "href": "/ieee-citation-generator/",
       "primary": true
+    },
+    {
+      "label": "Learn how to cite anything",
+      "href": "/how-to-cite/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "examples",
-      "title": "Real IEEE examples: a website, a journal article and a book",
-      "body": "Each example cites a real publication, in the exact shape the generator prints. For web pages the pattern is the same as any website citation, and the [how to cite a website](/how-to-cite/website/) guide walks through it step by step. In a formatted document the journal and book titles below are set in italics; the generator marks them the same way.",
-      "items": [
+      "id": "how-it-works",
+      "title": "From pasted source to IEEE citation",
+      "body": "The tool reads what you paste, resolves the source's metadata, and hands back text you can edit before copying. Nothing is uploaded to an account; the work happens in your browser.",
+      "steps": [
         {
-          "title": "Website",
-          "body": "Branch, J., 'Snow Fall: The avalanche at Tunnel Creek,' The New York Times, 2012. [Online]. Available: https://www.nytimes.com/projects/2012/snow-fall/"
+          "title": "Paste the source",
+          "body": "Drop in a web link, a DOI, an ISBN or a bare title. The tool detects which one it received."
         },
         {
-          "title": "Journal article",
-          "body": "S. Zhang, C. Zhu, J. K. O. Sin, and P. K. T. Mok, 'A novel ultrathin elevated channel low-temperature poly-Si TFT,' IEEE Electron Device Letters, vol. 20, no. 11, pp. 569-571, Nov. 1999."
+          "title": "Review found and missing fields",
+          "body": "It labels what it confirmed — authors, title, year, venue — and what it could not find, so nothing is silently guessed."
         },
         {
-          "title": "Book",
-          "body": "W. K. Chen, Linear Networks and Systems, Belmont, CA, USA: Wadsworth, 1993."
+          "title": "Edit and copy",
+          "body": "Fix any field, then copy the citation or the formatted reference-list entry into your paper."
         }
       ]
     },
     {
-      "id": "ieee-basics",
-      "title": "How an IEEE reference is built",
-      "body": "IEEE is the citation style of engineering and the technical sciences. It reads differently from APA or MLA, and each difference is a rule the generator applies for you.",
+      "id": "ieee-style",
+      "title": "How IEEE formats sources",
+      "body": "IEEE is the numbered style used across engineering and computer science: sources are cited in text as [1], [2] in order of first appearance, and the reference list follows that same order. [IEEE's Author Center](https://ieeeauthorcenter.ieee.org/) publishes the guidance authors follow, and your course or journal may add its own variations.",
       "items": [
         {
-          "title": "Authors come first-name-initial first",
-          "body": "IEEE puts initials before the family name: J. A. Smith, not John A. Smith. Up to six authors are all listed; from seven, the entry names the first author followed by et al."
+          "title": "In-text numbers",
+          "body": "Citations appear as bracketed numbers before the punctuation that follows them, not as author-date."
         },
         {
-          "title": "Article titles sit in quotation marks",
-          "body": "The title of a paper, a chapter or a web page is wrapped in single quotation marks, while the journal or book that contains it is set in italics. That two-level structure is what markers check first."
+          "title": "References in order",
+          "body": "The reference list is numbered in the order sources first appear, not alphabetized."
         },
         {
-          "title": "Volume, issue and pages use abbreviations",
-          "body": "The tail of a journal entry reads vol. 20, no. 11, pp. 569-571, followed by the month and year. The generator fills this tail from the fields it finds, and leaves a gap you can type into when a field is missing."
-        },
-        {
-          "title": "The reference list is numbered",
-          "body": "Entries are numbered [1], [2], [3] in the order they are first cited in the text, not alphabetically. The generator's reference list panel numbers the entries for you and keeps the order as you add sources."
+          "title": "Author initials first",
+          "body": "IEEE writes given names as initials before the surname, which differs from APA and MLA."
         }
       ]
     },
     {
-      "id": "in-text",
-      "title": "IEEE in-text citations are numbers",
-      "body": "Instead of an author-date note, IEEE cites a source by its list number in square brackets — the easiest style to maintain while you draft, because the text never changes when you reorder references.\n\n- **Usually before the closing punctuation:** the result matched the model in [1].\n- **After an author you have named in the sentence:** Kalman [2] derived the filter directly.\n- **Every entry the generator produces carries its number**, so what you paste into the text matches the list you paste at the end.",
+      "id": "sample",
+      "title": "A sample result",
+      "body": "Paste a journal article's DOI and the tool returns its IEEE entry already shaped, like this worked example shows.",
       "items": [
         {
-          "title": "One source, one number",
-          "body": "If you cite the same Snow Fall page three times, all three points in the text carry [1]. The generator shows the number beside each entry so you can copy the right one."
+          "title": "What you get",
+          "body": "One bracketed reference-list line with authors in IEEE order, the article title, the journal name in short form, volume, issue, pages and year."
         },
         {
-          "title": "Ranges collapse",
-          "body": "Citing three adjacent sources together is written [1]-[3], not [1], [2], [3]. Write the range by hand after pasting, or list them side by side."
+          "title": "What you edit",
+          "body": "Any field the metadata lookup could not confirm stays marked, so a wrong or missing detail never slips through unnoticed."
         }
       ]
     },
     {
-      "id": "references-list",
-      "title": "A complete IEEE References list: worked example",
-      "body": "A single citation is not the whole deliverable. A course paper, a lab report or a thesis hands in a full **References** section: every source the text cites, numbered [1], [2], [3] in the order each is first cited, each entry in the IEEE shape shown above. The list below is one complete example — a book, a journal article, a conference paper and a website — in the exact shape the generator prints and numbers; in a formatted document the container titles are set in italics.\n\n[1] W. K. Chen, *Linear Networks and Systems*, Belmont, CA, USA: Wadsworth, 1993.\n[2] R. E. Kalman, 'New results in linear filtering and prediction theory,' Journal of Basic Engineering, vol. 83, no. 1, pp. 95-108, Mar. 1961.\n[3] K. He, X. Zhang, S. Ren, and J. Sun, 'Deep residual learning for image recognition,' in Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR), Las Vegas, NV, USA, 2016, pp. 770-778.\n[4] National Weather Service, 'Heat safety tips and resources,' National Weather Service. [Online]. Available: https://www.weather.gov/safety/heat"
+      "id": "many-sources",
+      "title": "Working through a long reference list",
+      "body": "Free use handles sources one at a time. The paid Pro plan adds bulk batches: paste up to 50 DOIs or ISBNs at once and get the whole list back with found-versus-assumed labels kept, exports in plain and rich text with hanging indents, and failed entries listed with their reasons. [See what Pro includes](/pricing/)."
     },
     {
-      "id": "related",
-      "title": "Related",
-      "body": "New to citing altogether? The beginner's guide [how to cite sources](/how-to-cite/) explains what every citation needs, whichever style your department uses. For the web-page pattern in detail, see [how to cite a website](/how-to-cite/website/), and for the author-date alternative used across UK and Australian universities, try the [Harvard citation generator](/harvard-citation-generator/). Need all three major styles from one paste-and-check page? The [free online citation machine](/citation-machine-online/) formats APA 7, MLA 9 and Chicago side by side. Citing a print or electronic book? The [book citation generator](/book-citation-generator/) presets the same in-browser engine to one source type and looks titles up by ISBN. Already holding the DOI from a database record? The [DOI citation generator](/doi-citation-generator/) resolves it through Crossref and formats the finished APA, MLA or Chicago entry for you. Curious who runs this tool, how its Found/Assumed/Typed provenance works and why it stays free with no signup? Read [About Citation Generator](/about/)."
+      "id": "free-use",
+      "title": "What free use covers",
+      "body": "The IEEE preset is part of the site's free tool: no ads, no sign-up, and the same found-versus-missing honesty as every other style here. If a source's metadata is incomplete, the tool says so rather than filling gaps with guesses."
     }
   ],
   "faq": [
     {
-      "question": "Is the IEEE citation generator free?",
-      "answer": "Yes. The generator runs in your browser, and the IEEE style is one of the five styles it supports with no account, quota or paywall. Your reference list is stored on your own device."
+      "question": "Is this IEEE citation generator really free?",
+      "answer": "Yes. The IEEE style is one of the free presets: paste a source, get your citation, no ads and no account. The paid plan only adds bulk batches and saved lists for long projects."
     },
     {
-      "question": "How do I cite a website in IEEE?",
-      "answer": "Name the author, put the page title in quotation marks, italicise the site name, add the year, then close with [Online]. Available: and the URL. The generator does this from a pasted URL, and the [website guide](/how-to-cite/website/) shows the pattern in all five styles."
+      "question": "Does the tool check my numbering order?",
+      "answer": "It produces each source's entry. The numbers follow whichever order you insert citations into your document, so keep your reference list in order of first appearance as IEEE requires."
     },
     {
-      "question": "Does the generator number my reference list automatically?",
-      "answer": "Yes. Entries are numbered in the order you add them, and when you copy or export the list the [1], [2], [3] markers go with the entries, ready to paste."
+      "question": "Which source types can I paste?",
+      "answer": "A web link, DOI, ISBN or title. The tool detects the input and pulls the matching metadata, marking anything it cannot confirm."
+    },
+    {
+      "question": "Can I edit the result?",
+      "answer": "Yes. Every citation comes back as editable, copyable text, so journal-specific tweaks like shortened journal names are yours to make."
+    },
+    {
+      "question": "Do I need to sign up to save citations?",
+      "answer": "Not on the free tool: you copy the result straight away. Cloud-saved lists are a paid-plan feature, and that page explains the limits."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Citation Generator",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "url": "https://citationgeneratoronline.com/ieee-citation-generator/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this IEEE citation generator really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The IEEE style is one of the free presets; the paid plan only adds bulk batches and saved lists."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which source types can I paste?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A web link, DOI, ISBN or title; the tool detects the input and pulls the matching metadata."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,0 +1,182 @@
+{
+  "title": "How to Cite a News Article in APA, MLA & Chicago",
+  "description": "How to cite a news article in APA 7, MLA 9 and Chicago: newspaper titles in italics or quotes, missing authors, page numbers and worked examples.",
+  "h1": "How to Cite a News Article in APA, MLA & Chicago",
+  "heroText": "A news article citation looks like a journal citation with two twists: the newspaper name is part of the entry, and many articles have no named author. Here is the same article cited in all three styles.",
+  "ctas": [
+    {
+      "label": "Generate my article citation",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Cite a website instead",
+      "href": "/how-to-cite/website/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-changes",
+      "title": "What makes a news article different",
+      "body": "Three details separate a news citation from a website citation: the publication's name is always included, print articles carry page numbers, and online ones usually carry a URL instead.",
+      "items": [
+        {
+          "title": "No author",
+          "body": "All three styles fall back to the article title; in APA and Chicago, also alphabetise the reference list entry by that title."
+        },
+        {
+          "title": "Print or online",
+          "body": "A print article ends with page numbers (p. B1); the online version ends with the URL. Cite the version you actually read."
+        },
+        {
+          "title": "Wire stories",
+          "body": "When the byline names a wire service instead of a person, treat the outlet's policy as your guide — most student citations can start with the title."
+        }
+      ]
+    },
+    {
+      "id": "apa-steps",
+      "title": "APA 7 format",
+      "body": "Pattern: Author, A. A. (Year, Month Day). Title of article. Newspaper Name. URL. Worked example: Chen, L. (2025, November 3). Ferry lines reopen after storm. Coastal Herald, followed by the article's URL. In-text: (Chen, 2025).",
+      "steps": [
+        {
+          "title": "Author and full date",
+          "body": "News moves fast, so APA wants the complete date: (2025, November 3)."
+        },
+        {
+          "title": "Title and paper",
+          "body": "Article title in sentence case, plain text; newspaper name in italics with its city in brackets only if the name alone is ambiguous."
+        },
+        {
+          "title": "URL",
+          "body": "End with the URL, no period. No access date unless the page is expected to change."
+        }
+      ]
+    },
+    {
+      "id": "mla-steps",
+      "title": "MLA 9 format",
+      "body": "Pattern: Author, \"Title of Article,\" Newspaper Name, day month year, page or URL. The paper name sits in italics between the quoted title and the date. Worked example: Chen, Lin, \"Ferry Lines Reopen After Storm,\" Coastal Herald, 3 Nov. 2025, then the article's URL without https://. In-text: (Chen).",
+      "steps": [
+        {
+          "title": "Author and title",
+          "body": "Surname, First name, then the headline in quotation marks."
+        },
+        {
+          "title": "Paper and date",
+          "body": "Newspaper name in italics — the container — then the date: 3 Nov. 2025."
+        },
+        {
+          "title": "Pages or URL",
+          "body": "Print: p. B1. Online: the URL without https://."
+        }
+      ]
+    },
+    {
+      "id": "chicago-steps",
+      "title": "Chicago format",
+      "body": "Chicago gives newspaper citations a note with the paper name in italics and no page number unless you cite a specific passage.",
+      "steps": [
+        {
+          "title": "Note",
+          "body": "Lin Chen, \"Ferry Lines Reopen After Storm,\" Coastal Herald, November 3, 2025, coastalherald.example/ferry-reopen."
+        },
+        {
+          "title": "Bibliography",
+          "body": "Chen, Lin. \"Ferry Lines Reopen After Storm.\" Coastal Herald, November 3, 2025."
+        }
+      ]
+    },
+    {
+      "id": "style-table",
+      "title": "Comparison at a glance",
+      "body": "One article, three styles.",
+      "table": {
+        "caption": "One news article, three styles",
+        "columns": [
+          "Element",
+          "APA 7",
+          "MLA 9",
+          "Chicago"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Paper name",
+              "Italics",
+              "Italics",
+              "Italics in note"
+            ],
+            "status": "working",
+            "sourceUrl": "https://apastyle.apa.org/style-grammar-guidelines/references/examples"
+          },
+          {
+            "cells": [
+              "Date",
+              "Full, after author",
+              "Day month year",
+              "Month day, year"
+            ],
+            "status": "working",
+            "sourceUrl": "https://apastyle.apa.org/style-grammar-guidelines/references/examples"
+          },
+          {
+            "cells": [
+              "No author",
+              "Title first",
+              "Title first",
+              "Title first"
+            ],
+            "status": "working",
+            "sourceUrl": "https://apastyle.apa.org/style-grammar-guidelines/references/examples"
+          },
+          {
+            "cells": [
+              "Ends with",
+              "URL",
+              "Page or URL",
+              "URL in note"
+            ],
+            "status": "working",
+            "sourceUrl": "https://apastyle.apa.org/style-grammar-guidelines/references/examples"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cite an op-ed or opinion piece?",
+      "answer": "Cite it like any article by its named author; if you want the reader to know it is an opinion piece, say so in your own sentence — none of the three styles adds a special label."
+    },
+    {
+      "question": "Can I cite an article behind a paywall?",
+      "answer": "Yes. The citation describes the article, not your subscription. Give the author, title, paper, date and URL exactly as you would for an open page."
+    },
+    {
+      "question": "What about a press release?",
+      "answer": "APA treats a press release as its own type and asks for the bracketed label [Press release] after the title; MLA and Chicago cite it like a short web document from the issuing organisation."
+    },
+    {
+      "question": "Do I include the section of the paper, like 'Business'?",
+      "answer": "MLA used to ask for it; MLA 9 makes it optional, and APA and Chicago never do. The date and page or URL are what a reader needs."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Cite a News Article in APA, MLA & Chicago",
+    "author": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator",
+      "url": "https://citationgeneratoronline.com/"
+    },
+    "mainEntityOfPage": "https://citationgeneratoronline.com/how-to-cite/news-article-citation/"
+  }
+}

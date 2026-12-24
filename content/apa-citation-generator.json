@@ -1,0 +1,141 @@
+{
+  "title": "Free APA Citation Generator (7th Edition) — No Ads, No Sign-Up",
+  "description": "Paste a website, book, DOI or title and get a correct APA 7 citation with its in-text form. A free APA citation generator that runs in your browser — no ads, no sign-up.",
+  "h1": "APA Citation Generator",
+  "heroText": "This page is the same generator preset to APA 7, the current edition of the APA citation style. Paste a website URL, a DOI, an ISBN or a title, and you get the full reference plus the in-text citation for your paper — free, with no ads and no account. If you also write in MLA or Chicago, the main [citation generator](/) covers all three.",
+  "ctas": [
+    {
+      "label": "Generate my APA citation",
+      "href": "/apa-citation-generator/",
+      "primary": true
+    },
+    {
+      "label": "Read the APA access-date rules",
+      "href": "/how-to-cite/apa-access-date/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-use",
+      "title": "How to use the APA generator",
+      "body": "The style is fixed to APA 7, so the only work left is your source.",
+      "steps": [
+        {
+          "title": "Paste the source",
+          "body": "A URL, DOI, ISBN or title all work. The lookup fills what APA 7 needs: author, date, title, and the source (site name, journal or publisher)."
+        },
+        {
+          "title": "Review the fields",
+          "body": "Found fields and missing fields are shown separately. An APA reference without a date, for example, is flagged so you can confirm it really has none."
+        },
+        {
+          "title": "Copy the reference and the in-text citation",
+          "body": "You get the full reference, formatted to the APA's own [7th edition rules](https://apastyle.apa.org), and the matching in-text form such as (Author, year). Copy both straight into your paper."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "APA 7 examples",
+      "body": "What each input turns into, in APA 7.",
+      "items": [
+        {
+          "title": "Website",
+          "body": "A URL becomes: “Author, A. A. (2023, March 14). Title of the page. Site Name.” The page's URL ends the reference, and the in-text citation is (Author, 2023)."
+        },
+        {
+          "title": "Journal article with a DOI",
+          "body": "A DOI becomes: “Author, A. B., & Author, C. D. (2021). Article title. Journal Name, 12(3), 45–62.” The DOI stays as a full link, as APA 7 requires."
+        },
+        {
+          "title": "Book",
+          "body": "An ISBN becomes: “Author, A. A. (Year). Title of the book (2nd ed.). Publisher.” Edition and publisher come from the library record when they are listed."
+        },
+        {
+          "title": "The final reference list",
+          "body": "In your document, each APA reference gets a hanging indent and double spacing. Paste the plain text and apply that formatting in your editor — the generator hands you correct entries, one per source."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "APA limits to know",
+      "body": "Where automatic lookups stop, in APA terms.",
+      "items": [
+        {
+          "title": "No author or no date",
+          "body": "When a source lists no author, APA starts the reference with the title; with no date it uses (n.d.). The lookup flags these fields so you can fill or confirm them."
+        },
+        {
+          "title": "Access dates are rarely needed",
+          "body": "APA 7 wants a retrieval date only for content designed to change, like a wiki page. The [APA access-date guide](/how-to-cite/apa-access-date/) covers the exact cases."
+        },
+        {
+          "title": "Only-DOI workflows",
+          "body": "If your bibliography is a stack of DOIs, the dedicated [DOI generator](/doi-citation-generator/) is preset for exactly that input."
+        },
+        {
+          "title": "Not an annotated bibliography",
+          "body": "The tool builds reference entries. Annotations, which some APA assignments add under each entry, are written by you."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is an APA 7 citation?",
+      "answer": "It is the reference format of the American Psychological Association's 7th edition: author, date, title and source in one entry, plus a short in-text citation in the paper, like (Author, year). Paste a source above to get both forms at once."
+    },
+    {
+      "question": "Is this APA citation generator free?",
+      "answer": "Yes — generating and copying APA citations is free, with no account, ads or limit. Pro adds cloud-saved lists, bulk DOI conversion and hanging-indent export; see the [pricing page](/pricing/)."
+    },
+    {
+      "question": "How do I cite a source with no author or date in APA?",
+      "answer": "Start the reference with the title in the author position, and use (n.d.) when no date is given. The tool flags missing fields; confirm or fill them and the citation stays valid."
+    },
+    {
+      "question": "Does an APA citation need an access date?",
+      "answer": "Usually no. APA 7 adds a retrieval date only for content meant to change over time, such as a wiki entry or a live statistic. The access-date guide linked above lists the cases."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Citation Generator — APA 7",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any web browser",
+        "url": "https://citationgeneratoronline.com/apa-citation-generator/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is an APA 7 citation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is the reference format of the American Psychological Association's 7th edition: author, date, title and source in one entry, plus a short in-text citation in the paper, like (Author, year). Paste a source to get both forms at once."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this APA citation generator free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — generating and copying APA citations is free, with no account, ads or limit. Pro adds cloud-saved lists, bulk DOI conversion and hanging-indent export."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "title": "Refunds & Cancellations — Citation Generator",
+  "description": "How to cancel Citation Generator Pro and when we refund a charge: what to include in a request and how each request is reviewed.",
+  "h1": "Refunds and Cancellations",
+  "heroText": "You can cancel Pro at any time from your account settings. Cancellation stops future billing right away, and your paid features — cloud saved lists and bulk runs — stay available until the end of the period you already paid for. For a refund of a charge already made, write to us through the form on the contact page and we will review it.",
+  "ctas": [
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling your subscription",
+      "body": "Cancelling takes two steps and takes effect immediately.",
+      "steps": [
+        {
+          "title": "Open your account settings",
+          "body": "Sign in and go to the billing section of your account."
+        },
+        {
+          "title": "Choose cancel",
+          "body": "Your subscription stops renewing. You are not charged again, and there is no cancellation fee."
+        },
+        {
+          "title": "Keep working until the period ends",
+          "body": "Everything Pro includes — saved lists, bulk batches of DOI and ISBN citations, whether one website entry or a set of journal article citations — keeps working until the end of the period you already paid for. After that your account returns to the free tool, which keeps working as it always has."
+        }
+      ]
+    },
+    {
+      "id": "requesting-a-refund",
+      "title": "Asking for a refund",
+      "body": "If a charge looks wrong, or the paid product did not do what its page said it does, we want to hear it. Write through the form on the contact page and include:",
+      "items": [
+        {
+          "title": "Your account email",
+          "body": "So we can find the subscription or one-time purchase."
+        },
+        {
+          "title": "The date and amount of the charge",
+          "body": "Exactly as it appears on your bank or card statement."
+        },
+        {
+          "title": "What went wrong",
+          "body": "A sentence or two is enough — for example the bulk export failed repeatedly, or you were charged after you cancelled."
+        }
+      ],
+      "image": {
+        "src": "/images/hero-study-desk.png",
+        "alt": "A student writing at a desk with a laptop",
+        "credit": "Ron Lach via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-woman-using-a-laptop-8085250/"
+      }
+    },
+    {
+      "id": "how-we-handle-it",
+      "title": "How we handle requests",
+      "body": "We review each request personally. Charges made in error, double charges, and renewals after a timely cancellation are refunded in full. Requests that do not meet that bar are answered honestly: we tell you what we can do and why, not with a form letter. Refunds go back to the original payment method."
+    },
+    {
+      "id": "what-we-cannot-do",
+      "title": "What we cannot do",
+      "body": "We cannot reverse a charge your card issuer is already handling as a dispute — finish the conversation with us first, and we can fix most problems directly. We also cannot refund the price of an assignment's grade: the tool formats citations, it does not check them against your school's specific requirements, so always compare the output against your style guide."
+    },
+    {
+      "id": "one-time-purchases",
+      "title": "One-time purchases",
+      "body": "The Backup Pack is a one-time purchase, not a subscription, so there is nothing to cancel and it never renews. If it never worked for you, write to us and we will make it right."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When does cancelling take effect?",
+      "answer": "Immediately. The moment you cancel, no further billing is scheduled. You keep the paid features until the end of the period you already paid for, then the account returns to the free tool."
+    },
+    {
+      "question": "Can I get a refund on the monthly plan?",
+      "answer": "Yes, when the charge was made in error, was charged twice, or renewed after you cancelled in time. Contact us through the site's message form with your account email, the charge date and amount, and what went wrong. We review every request ourselves."
+    },
+    {
+      "question": "What happens to my saved lists when I cancel?",
+      "answer": "At the end of your paid period the account returns to the free tool. Citations you already copied stay yours — nothing you generated is taken away. Cloud saved lists tied to the paid plan are no longer available once the period ends."
+    },
+    {
+      "question": "Does the one-time pack renew?",
+      "answer": "No. The Backup Pack is charged once and never renews or bills again. If it did not work as described, tell us through the contact form and we will make it right."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds & Cancellations — Citation Generator",
+    "url": "https://citationgeneratoronline.com/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Citation Generator"
+    }
+  }
+}

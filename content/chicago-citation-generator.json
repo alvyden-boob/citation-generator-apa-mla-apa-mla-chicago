@@ -1,0 +1,189 @@
+{
+  "title": "Free Chicago Citation Generator (17th Edition) — No Ads",
+  "description": "Paste a URL, DOI, ISBN or title and get a Chicago 17th edition citation you can edit and copy. Free Chicago citation generator, no ads and no sign-up needed.",
+  "h1": "Free Chicago Citation Generator",
+  "heroText": "Paste a web address, DOI, ISBN or title and this Chicago citation generator hands back a citation in the Chicago Manual of Style's 17th edition, with found fields shown next to the ones it could not confirm. It is free, needs no account, and every result is editable before you copy it.",
+  "ctas": [
+    {
+      "label": "Generate my Chicago citation",
+      "href": "/chicago-citation-generator/",
+      "primary": true
+    },
+    {
+      "label": "Cite a website with examples",
+      "href": "/how-to-cite/website/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-use",
+      "title": "How it works",
+      "body": "The page's tool is preset to Chicago style, so you paste and read rather than configure. Lookups run in your browser and nothing you paste is stored.",
+      "steps": [
+        {
+          "title": "Paste the source",
+          "body": "A URL, a DOI, an ISBN or a bare title all work. The tool recognizes the input on its own and fetches the metadata for it, so a book's ISBN or a paper's DOI is enough to start."
+        },
+        {
+          "title": "Review the found fields",
+          "body": "Author, title, publisher, date and location appear with a label for anything the lookup could not confirm. You correct only what is flagged, not the whole citation."
+        },
+        {
+          "title": "Edit and copy",
+          "body": "The result is editable text in Chicago's bibliography form. Fix a detail, copy it into your bibliography, and repeat for the rest of your list. Hanging indents are formatted for you."
+        },
+        {
+          "title": "Need another style?",
+          "body": "The same input works across the site: switch to the [APA generator](/apa-citation-generator/) or [MLA generator](/mla-citation-generator/) when a class asks for a different manual."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Chicago examples, both systems",
+      "body": "Chicago 17th edition supports two systems, and the difference is where the citation lives. These worked examples show both, so you can match the one your instructor or journal requires. Notes-bibliography suits humanities writing, where numbered footnotes carry each reference; author-date suits sciences and social sciences, where the date sits inside the parenthesis. The [Chicago Manual of Style Online](https://www.chicagomanualofstyle.org/home.html) is the authority both systems come from, and our [guide to citing a movie](/how-to-cite/movie/) walks through one of the trickier source types.",
+      "table": {
+        "caption": "Chicago 17th edition example citations",
+        "columns": [
+          "System",
+          "Example citation"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Notes-bibliography (book)",
+              "Kimmerer, Robin Wall. Braiding Sweetgrass. Minneapolis: Milkweed Editions, 2013."
+            ],
+            "status": "working",
+            "recordKey": "chi-ex-book-nb",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.chicagomanualofstyle.org/home.html"
+          },
+          {
+            "cells": [
+              "Notes-bibliography (journal)",
+              "Salmela, Mikko. \"Walk Me Home.\" Nordic Journal of Music Therapy 30, no. 1 (2021): 4-24."
+            ],
+            "status": "working",
+            "recordKey": "chi-ex-journal-nb",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.chicagomanualofstyle.org/home.html"
+          },
+          {
+            "cells": [
+              "Author-date (book)",
+              "Kimmerer, Robin Wall. 2013. Braiding Sweetgrass. Minneapolis: Milkweed Editions."
+            ],
+            "status": "working",
+            "recordKey": "chi-ex-book-ad",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.chicagomanualofstyle.org/home.html"
+          },
+          {
+            "cells": [
+              "Website (bibliography)",
+              "Goldsborough, Reid. \"Phishing Grows More Deceptive.\" Snopes. Accessed December 24, 2026. www.snopes.com/articles/2023/10/phishing/."
+            ],
+            "status": "working",
+            "recordKey": "chi-ex-website",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.chicagomanualofstyle.org/home.html"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "limitations",
+      "title": "Honest limits",
+      "body": "A generator saves formatting time, not judgment time. Here is what this one leaves to you.",
+      "items": [
+        {
+          "title": "Unconfirmed fields are labelled, never guessed",
+          "body": "When a lookup returns no publication date or no publisher, the tool marks that field as missing instead of filling it. You decide what the source actually says."
+        },
+        {
+          "title": "Free use is single citations",
+          "body": "The free tool formats one source at a time and returns copyable text. Batch runs of up to 50 DOIs or ISBNs, saved cloud lists and rich-text export with hanging indents belong to the Pro plan or the one-time Backup Pack."
+        },
+        {
+          "title": "Footnotes are written by you",
+          "body": "The generator produces bibliography-form entries. If your paper uses full footnotes or shortened notes, the same fields rearrange into note form — the [thesis and dissertation guide](/how-to-cite/thesis/) shows the pattern for long academic sources."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which Chicago system does the generator output?",
+      "answer": "It returns the bibliography entry form, which both Chicago systems share. In notes-bibliography style you also write a footnote from the same fields; in author-date you add an in-text citation with the year. The example table above shows how the same book looks in each system."
+    },
+    {
+      "question": "Is this Chicago citation generator free to use?",
+      "answer": "Yes. Formatting Chicago 17th edition citations is free on this page, with no ads and no sign-up. Pro plans add cloud-saved lists and batch DOI or ISBN runs, but a single citation never needs an account or payment."
+    },
+    {
+      "question": "Can I cite a website without a publication date?",
+      "answer": "Chicago allows an access date for undated web sources, written as \"accessed Month Day, Year\". Paste the URL and the tool fills what it finds; if no date is published, the access date appears in the location slot and you can adjust it to the day you visited."
+    },
+    {
+      "question": "Does it handle DOIs and ISBNs?",
+      "answer": "Both. A DOI resolves to the journal article's metadata and an ISBN to the book's record, each filling author, title and publisher fields automatically. For lists of papers, the [DOI citation generator](/doi-citation-generator/) formats many at once."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Citation Generator — Chicago Citation Generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://citationgeneratoronline.com/chicago-citation-generator/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which Chicago system does the generator output?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It returns the bibliography entry form, which both Chicago systems share. In notes-bibliography style you also write a footnote from the same fields; in author-date you add an in-text citation with the year."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this Chicago citation generator free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Formatting Chicago 17th edition citations is free on this page, with no ads and no sign-up. Pro plans add cloud-saved lists and batch DOI or ISBN runs, but a single citation never needs an account or payment."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cite a website without a publication date?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chicago allows an access date for undated web sources, written as accessed Month Day, Year. Paste the URL and the tool fills what it finds; if no date is published, the access date appears in the location slot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it handle DOIs and ISBNs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both. A DOI resolves to the journal article's metadata and an ISBN to the book's record, each filling author, title and publisher fields automatically."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
