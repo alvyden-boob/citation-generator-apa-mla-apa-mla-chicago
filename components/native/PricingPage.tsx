@@ -1,27 +1,23 @@
 import { SkipLink, SiteHeader, SiteFooter } from "../site/SiteChrome";
 import { renderCopy, renderCopyBlocks } from "../site/Prose";
+import PaidPlanCard, { type PaidPlan } from "../site/PaidPlanCard";
 import PricingStatus from "../site/PricingStatus";
 import BillingRetryNotice from "../site/BillingRetryNotice";
 import AccountAccess from "../site/AccountAccess";
 import type { NativeRouteProps } from "./registry";
 
-// The pricing page: the free promise up front, then the two plan cards side by
-// side (Free and Pro — Pro featured, $4.99/month, full refund if you cancel
-// within 7 days) with their prices on the first screen, the refund policy,
-// the Free-vs-Pro comparison, then the FAQ. Copy is the approved
-// content/pricing.json, rendered verbatim; the buy control is the site's own
-// checkout link (/api/pay/checkout, handled by backend/pay.mjs — Waffo).
-const CHECKOUT_HREF = "/api/pay/checkout?plan=pro";
-
+// The pricing page: the free promise up front, then the four tier cards —
+// Free, Pro (featured, annual $49/yr selected by default with the save badge
+// and the $1 first-month hook), Studio (annual $99/yr, Word .docx export) and
+// the one-time $6 Bulk Pack — then the refund policy, the tier comparison and
+// the FAQ. Copy is content/pricing.json, rendered verbatim; each paid card's
+// buy control is the site's own checkout link (/api/pay/checkout, handled by
+// backend/pay.mjs — Waffo), following the billing period shown.
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
-  const planSection = content.sections.find((section) => section.id === "plan");
-  const otherSections = content.sections.filter((section) => section.id !== "plan");
+  const paidPlans = (content.paidPlans ?? []) as PaidPlan[];
+  const subscriptionPlans = paidPlans.filter((p) => p.monthly && p.annual);
+  const bulkPlan = paidPlans.find((p) => p.price && !p.monthly);
   const freePlan = content.freePlan;
-  const buyCta = (
-    <a className="ss-primary" data-shipsite-checkout data-product="pro" href={CHECKOUT_HREF} rel="nofollow">
-      Get Pro
-    </a>
-  );
   const portalLink = (
     <a className="ss-secondary" href="/api/pay/portal">
       Manage or cancel your plan
@@ -37,7 +33,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             <h1 className="legal-title">{content.h1}</h1>
             <p className="hero-lede legal-lede">{renderCopy(content.heroText)}</p>
             <div className="ss-action">
-              {buyCta}
+              <a className="ss-primary" href="#plan">
+                Compare the plans
+              </a>
               {" "}
               {portalLink}
             </div>
@@ -47,48 +45,22 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           </div>
         </header>
         <article className="legal-article">
-          {planSection ? (
-            <section id={planSection.id} className="legal-section" aria-labelledby={`legal-h-${planSection.id}`}>
-              <div className="shell">
-                <h2 id={`legal-h-${planSection.id}`} className="section-h2">
-                  {planSection.title}
-                </h2>
-                {/* The convention buyers know: the two plan cards side by side
-                    with their prices on the first screen, Pro highlighted. */}
-                <div className="ss-plans">
-                  {freePlan ? (
-                    <div className="ss-plan" data-shipsite-free-plan>
-                      <h3 className="ss-plan-name">{freePlan.name}</h3>
-                      <div className="ss-plan-price">
-                        <span className="ss-plan-amount">{freePlan.amount}</span>
-                        <span className="ss-plan-period">{freePlan.period}</span>
-                      </div>
-                      {freePlan.terms ? <p className="ss-plan-terms">{freePlan.terms}</p> : null}
-                      <ul className="ss-plan-features">
-                        {(freePlan.features ?? []).map((item) => (
-                          <li key={item.title}>
-                            <span>
-                              <strong>{item.title}.</strong> {renderCopy(item.body)}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="ss-plan-action">
-                        <a className="ss-secondary" href={freePlan.cta?.href ?? "/#tool"}>
-                          {freePlan.cta?.label ?? "Use the generator"}
-                        </a>
-                      </div>
-                    </div>
-                  ) : null}
-                  <div className="ss-plan" data-featured="" data-shipsite-paywall>
-                    <h3 className="ss-plan-name">Pro</h3>
+          <section id="plan" className="legal-section" aria-label="Plans">
+            <div className="shell">
+              {/* The convention buyers know: the plan cards side by side with
+                  their prices on the first screen, the featured tier (Pro)
+                  highlighted, annual billing selected by default. */}
+              <div className="ss-plans ss-plans-4">
+                {freePlan ? (
+                  <div className="ss-plan" data-shipsite-free-plan>
+                    <h3 className="ss-plan-name">{freePlan.name}</h3>
                     <div className="ss-plan-price">
-                      <span className="ss-plan-amount">$4.99</span>
-                      <span className="ss-plan-period">USD per month</span>
+                      <span className="ss-plan-amount">{freePlan.amount}</span>
+                      <span className="ss-plan-period">{freePlan.period}</span>
                     </div>
-                    <p className="ss-plan-terms">Billed monthly. Full refund if you cancel within 7 days — no questions asked.</p>
+                    {freePlan.terms ? <p className="ss-plan-terms">{freePlan.terms}</p> : null}
                     <ul className="ss-plan-features">
-                      {(planSection.items ?? []).map((item) => (
+                      {(freePlan.features ?? []).map((item) => (
                         <li key={item.title}>
                           <span>
                             <strong>{item.title}.</strong> {renderCopy(item.body)}
@@ -96,21 +68,51 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                         </li>
                       ))}
                     </ul>
-                    {planSection.spec ? <p className="ss-plan-spec">{renderCopy(planSection.spec)}</p> : null}
                     <div className="ss-plan-action">
-                      {buyCta}
-                      {" "}
-                      {portalLink}
+                      <a className="ss-secondary" href={freePlan.cta?.href ?? "/#tool"}>
+                        {freePlan.cta?.label ?? "Use the generator"}
+                      </a>
                     </div>
                   </div>
-                </div>
-                <div className="legal-col">
-                  <p className="section-body legal-body">{renderCopy(planSection.body)}</p>
-                </div>
+                ) : null}
+                {subscriptionPlans.map((plan) => (
+                  <PaidPlanCard key={plan.id} plan={plan} />
+                ))}
+                {bulkPlan ? (
+                  <div className="ss-plan" data-shipsite-paywall data-plan-id={bulkPlan.id}>
+                    <h3 className="ss-plan-name">{bulkPlan.name}</h3>
+                    {bulkPlan.tagline ? <p className="ss-plan-tagline">{bulkPlan.tagline}</p> : null}
+                    <div className="ss-plan-price">
+                      <span className="ss-plan-amount">{bulkPlan.price.amount}</span>
+                      <span className="ss-plan-period">{bulkPlan.price.period}</span>
+                    </div>
+                    {bulkPlan.terms ? <p className="ss-plan-terms">{bulkPlan.terms}</p> : null}
+                    <ul className="ss-plan-features">
+                      {(bulkPlan.features ?? []).map((item) => (
+                        <li key={item.title}>
+                          <span>
+                            <strong>{item.title}.</strong> {renderCopy(item.body)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    {bulkPlan.spec ? <p className="ss-plan-spec">{renderCopy(bulkPlan.spec)}</p> : null}
+                    <div className="ss-plan-action">
+                      <a className="ss-primary" data-shipsite-checkout data-product={bulkPlan.id} href={bulkPlan.price.href} rel="nofollow">
+                        Buy the {bulkPlan.name}
+                      </a>
+                    </div>
+                  </div>
+                ) : null}
               </div>
-            </section>
-          ) : null}
-          {otherSections.map((section) => (
+              {content.grandfatherNote ? (
+                <div className="legal-col">
+                  <p className="section-body legal-body" data-grandfathered>{renderCopy(content.grandfatherNote)}</p>
+                </div>
+              ) : null}
+            </div>
+          </section>
+          {content.sections.map((section) => (
             <section key={section.id} id={section.id} className="legal-section" aria-labelledby={`legal-h-${section.id}`}>
               <div className="shell">
                 <div className="legal-col">
@@ -126,6 +128,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                             <th scope="col">What you get</th>
                             <th scope="col">Free</th>
                             <th scope="col">Pro</th>
+                            <th scope="col">Studio</th>
+                            <th scope="col">Bulk Pack</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -134,6 +138,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                               <th scope="row">{row.row}</th>
                               <td>{row.free}</td>
                               <td>{row.pro}</td>
+                              <td>{row.studio}</td>
+                              <td>{row.bulk}</td>
                             </tr>
                           ))}
                         </tbody>

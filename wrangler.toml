@@ -60,6 +60,11 @@ SHIPSITE_PROJECT_ID = "prj_a17b5611-664"
 WAFFO_STORE_ID = "STO_1DkIE6yFJrw0ZfPZfLxQ5Q"
 # Test-mode product in the same store (live-mode id is invisible to test keys).
 WAFFO_PRODUCT_PRO = "PROD_0LukgG41yt7c6sDkcy32Mz"
+WAFFO_PRODUCT_PRO_ANNUAL = ""
+WAFFO_PRODUCT_STUDIO = ""
+WAFFO_PRODUCT_STUDIO_ANNUAL = ""
+WAFFO_PRODUCT_BULK_PACK = ""
+WAFFO_COUPON_PRO_FIRST = ""
 
 [env.production]
 name = "shipsite-site-prj-a17b5611-664-citation-genera"

@@ -4,18 +4,23 @@
 // and product by the environment it runs in ([env.preview] test keys,
 // [env.production] live keys), never by which keys it finds.
 //
-// This site sells one supporter tier: Pro, USD $4.99/month, charged at
-// purchase and covered by a refund guarantee — full refund if the buyer
-// cancels within 7 days, no questions asked. The tools themselves are free
-// with no quotas and no usage
-// counters (no paywall on anything that runs in the visitor's browser);
-// Pro funds development and brings early previews and priority help.
-// /api/pay/plan therefore reports the entitlements Pro actually adds, so
-// no paid entitlement is ever hidden from the plan table.
+// This site sells four tiers: Pro ($4.99/month or $49/year), Studio
+// ($9.99/month or $99/year) and the Bulk Pack ($6 one-time buy-out) — each
+// charged at purchase and covered by the refund guarantee: unhappy? Full
+// refund within 7 days of purchase. The tools themselves are free with no
+// quotas and no usage counters (no paywall on anything that runs in the
+// visitor's browser); the paid tiers fund development and add bulk
+// processing, Word .docx batch export (Studio) and the priority queue.
+// /api/pay/plan therefore reports the entitlements each tier actually adds,
+// so no paid entitlement is ever hidden from the plan table.
 import { WaffoPancake } from "@waffo/pancake-ts";
 
-const TIERS = {
-  pro: { tier: "pro", amountUsd: 4.99, currency: "USD" },
+export const TIERS = {
+  pro: { tier: "pro", amountUsd: 4.99, currency: "USD", period: "monthly", batchCap: 50, docx: false, priority: false },
+  "pro-annual": { tier: "pro-annual", amountUsd: 49, currency: "USD", period: "yearly", batchCap: 50, docx: false, priority: false },
+  studio: { tier: "studio", amountUsd: 9.99, currency: "USD", period: "monthly", batchCap: 200, docx: true, priority: true },
+  "studio-annual": { tier: "studio-annual", amountUsd: 99, currency: "USD", period: "yearly", batchCap: 200, docx: true, priority: true },
+  "bulk-pack": { tier: "bulk-pack", amountUsd: 6, currency: "USD", period: "onetime", batchCap: 50, docx: false, priority: false },
 };
 
 const PAY_HEADERS = {
@@ -103,8 +108,14 @@ function clientFor(env) {
 // the setup script records the ids in wrangler.toml vars (WAFFO_PRODUCT_PRO),
 // so the Worker never guesses one.
 function productIdFor(env, tier) {
-  if (tier === "pro") return env.WAFFO_PRODUCT_PRO || null;
-  return null;
+  const ids = {
+    pro: env.WAFFO_PRODUCT_PRO,
+    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL,
+    studio: env.WAFFO_PRODUCT_STUDIO,
+    "studio-annual": env.WAFFO_PRODUCT_STUDIO_ANNUAL,
+    "bulk-pack": env.WAFFO_PRODUCT_BULK_PACK,
+  };
+  return ids[tier] || null;
 }
 
 async function recordSiteEvent(env, name, path, props, sid) {
@@ -148,6 +159,31 @@ async function upsertPurchase(env, row) {
       row.status,
       row.amountUsd ?? null,
       row.periodEnd || null,
+      row.buyerEmail ? String(row.buyerEmail).slice(0, 300) : null,
+      row.lastEvent,
+      new Date().toISOString()
+    )
+    .run();
+}
+
+// A Bulk Pack credit: one row per (buyer, order), granted on the webhook's
+// purchase event, consumed atomically by /api/bulk/consume, voided on refund.
+async function upsertCredit(env, row) {
+  if (!env.DB) return;
+  await env.DB
+    .prepare(
+      `INSERT INTO shipsite_credits (buyer_identity, order_id, status, amount_usd, buyer_email, last_event, updated_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+       ON CONFLICT(buyer_identity, order_id) DO UPDATE SET
+         status = excluded.status, amount_usd = excluded.amount_usd,
+         buyer_email = coalesce(excluded.buyer_email, shipsite_credits.buyer_email),
+         last_event = excluded.last_event, updated_at = excluded.updated_at`
+    )
+    .bind(
+      String(row.buyerIdentity).slice(0, 80),
+      row.orderId ? String(row.orderId).slice(0, 128) : "credit",
+      row.status,
+      row.amountUsd ?? null,
       row.buyerEmail ? String(row.buyerEmail).slice(0, 300) : null,
       row.lastEvent,
       new Date().toISOString()
@@ -199,7 +235,8 @@ async function handleWebhook(request, env) {
   }
   const data = event.data || event.payload || event;
   const metadata = data.metadata || {};
-  const tier = TIERS[metadata.tier || metadata.shipsite_tier_id] ? (metadata.tier || "pro") : "pro";
+  const rawTier = metadata.tier || metadata.shipsite_tier_id || "pro";
+  const tier = TIERS[rawTier] ? rawTier : "pro";
   const buyerIdentity = metadata.buyer_identity || data.orderMerchantExternalId || data.order_merchant_external_id || null;
   const amountRaw = data.amountUsd ?? data.amount_usd ?? data.amount;
   const amountUsd = typeof amountRaw === "string" ? Number.parseFloat(amountRaw) : Number(amountRaw);
@@ -207,16 +244,29 @@ async function handleWebhook(request, env) {
   const orderId = data.orderId || data.order_id || null;
   const path = "/api/pay/webhook";
   if (buyerIdentity && /purchase|paid|renew|subscription/.test(type)) {
-    await upsertPurchase(env, {
-      buyerIdentity,
-      orderId,
-      tier,
-      status: /refund|cancel|churn/.test(type) ? "canceled" : "active",
-      amountUsd: Number.isFinite(amountUsd) ? amountUsd : TIERS[tier].amountUsd,
-      periodEnd: data.periodEnd || data.period_end || data.currentPeriodEnd || null,
-      buyerEmail,
-      lastEvent: type,
-    });
+    if (tier === "bulk-pack") {
+      // A Bulk Pack purchase grants one batch credit, not a subscription row:
+      // it must never overwrite an active subscription on the same buyer.
+      await upsertCredit(env, {
+        buyerIdentity,
+        orderId,
+        status: /refund|cancel|churn/.test(type) ? "void" : "active",
+        amountUsd: Number.isFinite(amountUsd) ? amountUsd : TIERS[tier].amountUsd,
+        buyerEmail,
+        lastEvent: type,
+      });
+    } else {
+      await upsertPurchase(env, {
+        buyerIdentity,
+        orderId,
+        tier,
+        status: /refund|cancel|churn/.test(type) ? "canceled" : "active",
+        amountUsd: Number.isFinite(amountUsd) ? amountUsd : TIERS[tier].amountUsd,
+        periodEnd: data.periodEnd || data.period_end || data.currentPeriodEnd || null,
+        buyerEmail,
+        lastEvent: type,
+      });
+    }
   } else if (buyerIdentity && /refund|cancel|expire|fail/.test(type)) {
     await upsertPurchase(env, { buyerIdentity, orderId, tier, status: "canceled", amountUsd: Number.isFinite(amountUsd) ? amountUsd : undefined, buyerEmail, lastEvent: type });
   }
@@ -235,7 +285,7 @@ async function handleWebhook(request, env) {
 
 export async function handlePayApi(request, env, url) {
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
-  if (!pathname.startsWith("/api/pay/")) return null;
+  if (!pathname.startsWith("/api/pay/") && !pathname.startsWith("/api/bulk/")) return null;
   const config = payConfig(env);
   const method = request.method;
 
@@ -249,7 +299,16 @@ export async function handlePayApi(request, env, url) {
       keysBound: config.keysBound,
       mode: config.mode,
       project: env.SHIPSITE_PROJECT_ID,
-      products: env.WAFFO_PRODUCT_PRO ? { pro: env.WAFFO_PRODUCT_PRO } : {},
+      products: {
+        pro: env.WAFFO_PRODUCT_PRO || null,
+        "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL || null,
+        studio: env.WAFFO_PRODUCT_STUDIO || null,
+        "studio-annual": env.WAFFO_PRODUCT_STUDIO_ANNUAL || null,
+        "bulk-pack": env.WAFFO_PRODUCT_BULK_PACK || null,
+      },
+      tiers: Object.fromEntries(
+        Object.entries(TIERS).map(([id, t]) => [id, { id, amountUsd: t.amountUsd, currency: t.currency, period: t.period }])
+      ),
       tier: { id: "pro", amountUsd: TIERS.pro.amountUsd, currency: TIERS.pro.currency },
     });
   }
@@ -283,11 +342,12 @@ export async function handlePayApi(request, env, url) {
       if (browserWants(request)) return payRedirect(new URL("/pricing/?billing=unknown-plan", url.origin).toString());
       return payJson({ ok: false, error: "unknown_plan" }, 404);
     }
-    // This site sells exactly one term: USD 4.99 per month. An explicit
-    // interval that is not monthly is refused, never silently charged as
-    // monthly (offline-checkout.json: wrong_interval).
-    const interval = (url.searchParams.get("period") || url.searchParams.get("interval") || "monthly").toLowerCase();
-    if (!["monthly", "month", "m", "1m"].includes(interval)) {
+    // The plan id carries the term; an explicit interval that contradicts it
+    // is refused, never silently charged on the wrong period
+    // (offline-checkout.json: wrong_interval).
+    const interval = (url.searchParams.get("period") || url.searchParams.get("interval") || "").toLowerCase();
+    const allowedIntervals = tier.period === "yearly" ? ["", "yearly", "year", "annual", "y", "12m"] : ["", "monthly", "month", "m", "1m"];
+    if (!allowedIntervals.includes(interval)) {
       if (browserWants(request)) return payRedirect(new URL("/pricing/?billing=unknown-plan", url.origin).toString());
       return payJson({ ok: false, error: "wrong_interval" }, 400);
     }
@@ -315,11 +375,25 @@ export async function handlePayApi(request, env, url) {
     const kept = keptPath(url.searchParams.get("from"), url.origin) || keptPath(request.headers.get("referer"), url.origin) || "/pricing/";
     cookies.push(returnCookie(url, kept));
     try {
+      // The $1 first-month hook is the platform's own way: a fixed-amount
+      // coupon (duration Once — one billing period) applied server-side only
+      // when this buyer identity has never purchased, so a returning or
+      // cancelled buyer never sees it again.
+      let couponId = tierId === "pro" ? env.WAFFO_COUPON_PRO_FIRST || null : null;
+      if (couponId && env.DB) {
+        try {
+          const prior = await env.DB.prepare("SELECT 1 AS bought FROM shipsite_purchases WHERE buyer_identity = ?1 LIMIT 1").bind(buyerIdentity).first();
+          if (prior) couponId = null;
+        } catch {
+          couponId = null;
+        }
+      }
       const result = await client.checkout.authenticated.create({
         productId,
         storeId: config.storeId,
         currency: tier.currency,
         buyerIdentity,
+        ...(couponId ? { couponId } : {}),
         orderMerchantExternalId: buyerIdentity,
         metadata: {
           shipsite_project_id: env.SHIPSITE_PROJECT_ID,
@@ -374,23 +448,78 @@ export async function handlePayApi(request, env, url) {
     let row = null;
     if (env.DB && identity) {
       if (sessionId) {
-        row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE order_id = ?1").bind(String(sessionId).slice(0, 128)).first();
-        if (row && row.buyer_identity !== identity) row = null;
+        const candidate = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE order_id = ?1").bind(String(sessionId).slice(0, 128)).first();
+        if (candidate && candidate.buyer_identity === identity) row = candidate;
       } else {
         row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE buyer_identity = ?1 AND status = 'active'").bind(identity).first();
       }
     }
-    const paid = Boolean(row && row.status === "active");
-    const freeLimits = { styles: 5, priority_support: false, early_previews: false };
-    const proLimits = { styles: 5, priority_support: true, early_previews: true };
+    let credits = 0;
+    if (env.DB && identity) {
+      const creditRow = await env.DB
+        .prepare("SELECT COUNT(*) AS n FROM shipsite_credits WHERE buyer_identity = ?1 AND status = 'active'")
+        .bind(identity)
+        .first();
+      credits = Number(creditRow?.n ?? 0);
+    }
+    // A subscription grants its tier's entitlements; unused Bulk Pack credits
+    // grant the bulk run they each cover. Studio is Pro plus the .docx batch
+    // export and the priority queue.
+    const tierId = row && row.status === "active" && TIERS[row.tier] && row.tier !== "bulk-pack" ? row.tier : null;
+    const tierInfo = tierId ? TIERS[tierId] : null;
+    const paid = Boolean(tierInfo) || credits > 0;
+    const batchCap = tierInfo ? tierInfo.batchCap : credits > 0 ? TIERS["bulk-pack"].batchCap : 0;
+    const freeLimits = { styles: 5, batch_cap: 0, docx_export: false, priority_queue: false };
+    const paidLimits = { styles: 5, batch_cap: batchCap, docx_export: Boolean(tierInfo?.docx), priority_queue: Boolean(tierInfo?.priority) };
     return payJson({
       paid,
-      plan: paid ? row.tier : null,
-      plans: { free: { limits: freeLimits }, pro: { limits: proLimits } },
-      limits: paid ? proLimits : freeLimits,
+      plan: tierId ?? (credits > 0 ? "bulk-pack" : null),
+      plans: {
+        free: { limits: freeLimits },
+        pro: { limits: { styles: 5, batch_cap: 50, docx_export: false, priority_queue: false } },
+        studio: { limits: { styles: 5, batch_cap: 200, docx_export: true, priority_queue: true } },
+      },
+      limits: paid ? paidLimits : freeLimits,
+      bulkCredits: credits,
       used: { generations: null, exports: null },
       session_id: row ? row.order_id : null,
     });
+  }
+
+  // POST /api/bulk/consume — the batch gate accepts either credential: an
+  // active Pro/Studio subscription runs unlimited capped batches; otherwise
+  // one Bulk Pack credit is consumed atomically for this run. Nothing is
+  // consumed when the visitor holds neither.
+  if (pathname === "/api/bulk/consume") {
+    if (method !== "POST") return payJson({ ok: false, error: "method_not_allowed" }, 405);
+    if (!env.DB) return payJson({ ok: false, error: "no_entitlement" }, 402);
+    const identity = buyerIdentityOf(request, url);
+    if (!identity) return payJson({ ok: false, error: "no_entitlement" }, 402);
+    const sub = await env.DB
+      .prepare("SELECT tier, status FROM shipsite_purchases WHERE buyer_identity = ?1 AND status = 'active' LIMIT 1")
+      .bind(identity)
+      .first();
+    if (sub && TIERS[sub.tier] && sub.tier !== "bulk-pack") {
+      return payJson({ ok: true, granted: "subscription", tier: sub.tier, batchCap: TIERS[sub.tier].batchCap, docx: TIERS[sub.tier].docx, priority: TIERS[sub.tier].priority });
+    }
+    const credit = await env.DB
+      .prepare("SELECT rowid FROM shipsite_credits WHERE buyer_identity = ?1 AND status = 'active' LIMIT 1")
+      .bind(identity)
+      .first();
+    if (credit) {
+      const consumed = await env.DB
+        .prepare("UPDATE shipsite_credits SET status = 'used', last_event = 'consumed', updated_at = ?2 WHERE rowid = ?1 AND status = 'active'")
+        .bind(credit.rowid, new Date().toISOString())
+        .run();
+      if (consumed && consumed.meta && consumed.meta.changes) {
+        const remaining = await env.DB
+          .prepare("SELECT COUNT(*) AS n FROM shipsite_credits WHERE buyer_identity = ?1 AND status = 'active'")
+          .bind(identity)
+          .first();
+        return payJson({ ok: true, granted: "credit", batchCap: TIERS["bulk-pack"].batchCap, docx: false, priority: false, remaining: Number(remaining?.n ?? 0) });
+      }
+    }
+    return payJson({ ok: false, error: "no_entitlement" }, 402);
   }
 
   if (pathname === "/api/pay/portal") {

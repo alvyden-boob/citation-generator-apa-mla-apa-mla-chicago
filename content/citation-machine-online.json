@@ -57,7 +57,7 @@
       "id": "differences",
       "anchors": ["field-confidence"],
       "title": "Honest differences from the brand machines people search for",
-      "body": "Citation machines tend to look alike and differ in what happens after the paste. Four differences decide whether the output can be trusted: If what you want is the same machine with even fewer distractions around it, the [no-ad citation generator](/citation-generator-no-ads/) runs the identical engine on a page that keeps nothing between your paste and the result.",
+      "body": "Citation machines tend to look alike and differ in what happens after the paste. Four differences decide whether the output can be trusted: If what you want is the same machine with even fewer distractions around it, the [citation generator no ads](/citation-generator-no-ads/) runs the identical engine on a page that keeps nothing between your paste and the result.",
       "items": [
         {
           "title": "No signup, no paywall",
