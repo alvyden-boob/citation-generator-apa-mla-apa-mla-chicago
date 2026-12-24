@@ -2,9 +2,10 @@
 
 // One paid plan card with the annual/monthly billing toggle the subscription
 // convention expects: annual selected by default (it is the cheaper deal and
-// carries the save badge), the CTA's checkout link following the selection.
-// Server-rendered first paint shows the annual price already selected, so the
-// year price is the first thing on the card.
+// carries the save badge). BOTH checkout anchors are in the HTML at all times,
+// one per billing period; the toggle only switches which one is hidden, so
+// every plan (monthly and annual alike) always has its own link, each
+// data-product matching its own checkout URL and its own price.
 
 import { useState } from "react";
 import { renderCopy } from "./Prose";
@@ -40,10 +41,13 @@ export default function PaidPlanCard({ plan }: { plan: PaidPlan }) {
   const [billing, setBilling] = useState<Billing>(defaultBilling);
   const price = billing === "annual" ? plan.annual : plan.monthly;
   const other = billing === "annual" ? plan.monthly : plan.annual;
-  // The checkout link names the tier the button actually charges (pro,
-  // pro-annual, studio, studio-annual); the data-product attribute must
-  // match that link, not the card's display id.
-  const checkoutPlan = /plan=([\w-]+)/.exec(price.href)?.[1] ?? plan.id;
+  // Each checkout anchor names the tier its own href charges (pro,
+  // pro-annual, studio, studio-annual); data-product derives from that same
+  // href, never from the card's display id.
+  const productFor = (href: string): string =>
+    /plan=([\w-]+)/.exec(href)?.[1] ?? plan.id;
+  const monthlyProduct = productFor(plan.monthly.href);
+  const annualProduct = productFor(plan.annual.href);
 
   const priceRow = (p: PlanPrice, strong: boolean) => (
     <>
@@ -104,9 +108,20 @@ export default function PaidPlanCard({ plan }: { plan: PaidPlan }) {
         <a
           className="ss-primary"
           data-shipsite-checkout
-          data-product={checkoutPlan}
-          href={price.href}
+          data-product={annualProduct}
+          href={plan.annual.href}
           rel="nofollow"
+          hidden={billing === "monthly" ? true : undefined}
+        >
+          Get {plan.name}
+        </a>
+        <a
+          className="ss-primary"
+          data-shipsite-checkout
+          data-product={monthlyProduct}
+          href={plan.monthly.href}
+          rel="nofollow"
+          hidden={billing === "annual" ? true : undefined}
         >
           Get {plan.name}
         </a>
