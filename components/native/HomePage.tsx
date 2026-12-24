@@ -6,10 +6,13 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 
-// The home page: the approved first screen (headline, lede, the two calls to
-// action), the citation workbench as the page's subject, then the approved
-// sections in content.sections order, the questions, and one closing line
-// back to the tool. Body prose renders through the shared copy renderer.
+// The home page: one compact H1 that reads as the tool's title, then the
+// citation workbench as the page's subject — the lede, calls to action,
+// account strip and transparency line all read below the tool. The approved
+// sections follow in content.sections order: the four steps beside the
+// study-desk photograph, then the formats prose and its table, the questions,
+// and one closing action back to the tool. Body prose renders through the
+// shared copy renderer.
 export default function HomePage({
   content,
   route,
@@ -31,16 +34,10 @@ export default function HomePage({
         <div className="shell">
           {/* Post-launch finding: at 1440 the first screen keeps one thing as
               its subject — a one-line headline directly under the header, then
-              the tool. The transparency line, badges and photo are moved below
-              the tool (not cut); the lede already read there. */}
+              the tool. The transparency line, badges, account strip and the
+              photograph sit below the tool (not cut). */}
           <section className="hero">
-            <h1 className="hero-title">{(() => { const h = content.h1; const i = h.indexOf("APA"); return i > 0 ? (<>{h.slice(0, i)}<span className="tint">{h.slice(i)}</span></>) : h; })()}</h1>
-            {/* One short hint after the H1 (owner request): what the visitor
-                does with this page's tool. The lede still reads below the tool,
-                so the first screen keeps the workbench as its subject. */}
-            {content.toolHint ? (
-              <p className="hero-lede">{renderCopy(content.toolHint)}</p>
-            ) : null}
+            <h1 className="hero-title">{content.h1}</h1>
           </section>
           <section className="tool-section" id="tool" aria-label={t.instrumentLabel}>
             <CitationWorkbench strings={t} />
@@ -79,9 +76,6 @@ export default function HomePage({
                 <span className="prov-chip prov-manual"><span className="prov-label">{t.heroProvBadgeTyped}</span><span className="prov-note">{t.heroProvTypedNote}</span></span>
               </div>
             </div>
-            <figure className="hero-photo">
-              <img src="/images/derived/hero-desk-photo.w960.webp" alt={t.heroPhotoAlt} />
-            </figure>
           </section>
           {content.sections.map((section) => {
             switch (section.id) {
@@ -92,67 +86,22 @@ export default function HomePage({
                     {section.body ? (
                       <p className="section-body">{renderCopy(section.body)}</p>
                     ) : null}
-                    <ol className="steps-grid">
-                      {(section.steps ?? []).map((step) => (
-                        <li className="step-card" key={step.title}>
-                          <h3>{step.title}</h3>
-                          <p>{renderCopy(step.body)}</p>
-                        </li>
-                      ))}
-                    </ol>
-                  </section>
-                );
-              case "styles":
-                return (
-                  <section className="styles-section" id={section.id} key={section.id}>
-                    <h2 className="section-h2">{section.title}</h2>
-                    <p className="section-body">{renderCopy(section.body)}</p>
-                    <div className="style-cards">
-                      {(section.items ?? []).map((item) => (
-                        <div className="style-card" key={item.title}>
-                          <h3>{item.title}</h3>
-                          <p>{renderCopy(item.body)}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </section>
-                );
-              case "why-this-one":
-                return (
-                  <section className="why-section" id={section.id} key={section.id}>
-                    <h2 className="section-h2">{section.title}</h2>
-                    <div className="why-grid">
-                      <div className="why-prose">
-                        {section.body ? <p>{renderCopy(section.body)}</p> : null}
-                        <ul className="why-points">
-                          {(section.items ?? []).map((item) => (
-                            <li key={item.title}>
-                              <span className="why-point-title">{item.title}</span>
-                              <span>{renderCopy(item.body)}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <figure className="why-media">
+                    {/* The four steps run down a 7-column col; the study-desk
+                        photograph sits beside them (span 5), full-width below
+                        on a phone — the plan's how-it-works row. */}
+                    <div className="steps-layout">
+                      <ol className="steps-grid">
+                        {(section.steps ?? []).map((step) => (
+                          <li className="step-card" key={step.title}>
+                            <h3>{step.title}</h3>
+                            <p>{renderCopy(step.body)}</p>
+                          </li>
+                        ))}
+                      </ol>
+                      <figure className="steps-media">
                         <img
-                          src="/images/derived/why-this-reading-room.w960.webp"
-                          alt={t.whyImageAlt}
-                          loading="lazy"
-                        />
-                      </figure>
-                    </div>
-                  </section>
-                );
-              case "accuracy":
-                return (
-                  <section className="accuracy-section" id={section.id} key={section.id}>
-                    <div className="accuracy-prose">
-                      <h2 className="section-h2">{section.title}</h2>
-                      <p>{renderCopy(section.body)}</p>
-                      <figure className="section-figure accuracy-figure">
-                        <img
-                          src="/images/derived/accuracy-checked-entries.w960.webp"
-                          alt={t.accuracyImageAlt}
+                          src="/images/derived/hero-desk-photo.w960.webp"
+                          alt={t.heroPhotoAlt}
                           loading="lazy"
                         />
                       </figure>
@@ -160,61 +109,15 @@ export default function HomePage({
                   </section>
                 );
               default:
-                /* A plain content section (the post-growth answers): heading
-                   and body, with pipe tables through the shared renderer. */
+                /* A plain content section (the formats prose and its manual
+                   table): heading and body, with pipe tables through the
+                   shared renderer. */
                 return (
                   <section className="section" id={section.id} key={section.id}>
                     <h2 className="section-h2">{section.title}</h2>
                     {section.body ? (
                       <div className="section-body">{renderCopyBlocks(section.body)}</div>
                     ) : null}
-                  </section>
-                );
-              case "generator":
-                return (
-                  /* The copy block below the tool carries the frozen
-                   `generator` anchor its internal links point at. */
-                  <section
-                    className="section generator-section"
-                    id={section.id}
-                    key={section.id}
-                  >
-                    <h2 className="section-h2">{section.title}</h2>
-                    <p className="section-body">{renderCopy(section.body)}</p>
-                    {/* Post-launch finding: the reading run that follows the
-                        tool held over a screen of plain text with nothing to
-                        land on. This table draws the product's own result —
-                        the same entry the generator builds — field by field,
-                        so every screen of the section has something the eye
-                        can rest on. The example values are the guide's real
-                        WHO fact-sheet entry, not a made-up record. */}
-                    <figure className="fields-figure">
-                      <table className="fields-table">
-                        <caption>The five fields, one entry: a web page in APA 7</caption>
-                        <thead>
-                          <tr><th scope="col">Field</th><th scope="col">Example</th></tr>
-                        </thead>
-                        <tbody>
-                          <tr><th scope="row">Author</th><td>World Health Organization</td></tr>
-                          <tr><th scope="row">Date</th><td>(2026, July 31)</td></tr>
-                          <tr><th scope="row">Title</th><td>Heat and health</td></tr>
-                          <tr><th scope="row">Site name</th><td>World Health Organization</td></tr>
-                          <tr><th scope="row">URL</th><td>https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health</td></tr>
-                        </tbody>
-                      </table>
-                      <figcaption>
-                        The same fields the generator fills — and labels Found,
-                        Assumed or Typed — assembled into the APA 7 entry the
-                        WHO heat-and-health fact sheet produces.
-                      </figcaption>
-                    </figure>
-                    {/* The three source-type marks (original icons) sit under
-                        the tool's copy: a quiet label of what the tool takes. */}
-                    <div className="source-icon-row">
-                      <span className="source-chip"><img src="/images/icons/source-website.svg" alt="Website icon" />{t.sourceWebsite}</span>
-                      <span className="source-chip"><img src="/images/icons/source-book.svg" alt="Book icon" />{t.sourceBook}</span>
-                      <span className="source-chip"><img src="/images/icons/source-journal.svg" alt="Journal article icon" />{t.sourceJournal}</span>
-                    </div>
                   </section>
                 );
             }

@@ -1,39 +1,25 @@
 {
-  "title": "Refunds & Cancellations – Citation Generator",
-  "description": "How to cancel a Pro or Studio plan or request a refund for a subscription or a one-time Bulk Export Pack on Citation Generator.",
-  "h1": "Refunds & Cancellations",
-  "heroText": "",
+  "title": "Refund Policy — Citation Generator",
+  "description": "Refund Policy for Citation Generator: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Citation Generator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a plan",
-      "body": "You can cancel a Pro or Studio subscription at any time from your account. Your plan stays active until the end of the period you already paid for, and no further charge is made."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 7 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "requesting-a-refund",
-      "title": "Requesting a refund",
-      "body": "Write to us through the form on the contact page with the email you paid with, the plan you bought and roughly when the payment went through, and we will review your request. If something did not work as this site promised, we make it right."
-    },
-    {
-      "id": "one-time-pack",
-      "title": "One-time purchases",
-      "body": "The Bulk Export Pack is a single payment, not a subscription, so nothing renews. If a pack did not do what you needed, write to us through the contact page and we will handle it the same way as a subscription refund request."
-    },
-    {
-      "id": "terms",
-      "title": "The full terms",
-      "body": "Payments, renewals and your rights as a buyer are set out in the Terms of Use, which governs everything above."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": "https://citationgeneratoronline.com/refund/",
-    "url": "https://citationgeneratoronline.com/refund/",
-    "name": "Refunds & Cancellations",
-    "publisher": {
-      "@id": "https://citationgeneratoronline.com/#organization"
-    }
+    "name": "Refund Policy",
+    "dateModified": "2026-12-24"
   }
 }
