@@ -1868,6 +1868,45 @@ li {
   color: color-mix(in srgb, currentColor 80%, transparent);
 }
 
+/* ---------- Billing switch on the paid plan cards ---------- */
+/* PaidPlanCard renders the annual/monthly switch as two buttons. The kit
+   draws the same switch for radio pairs as .ss-plan-periods; draw the same
+   pill tray here so the labels sit spaced inside it and the pressed option
+   reads as pressed (accent fill), not identical to the unselected one. */
+.ss-plan-billing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs, 4px);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 999px;
+}
+.ss-billing-option {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: color-mix(in srgb, currentColor 82%, transparent);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 14px;
+  min-height: 34px;
+  cursor: pointer;
+}
+.ss-billing-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ss-billing-option[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+}
+
 /* ---------- Free vs Pro comparison table ---------- */
 .pricing-compare-wrap {
   margin: 14px 0 0;
