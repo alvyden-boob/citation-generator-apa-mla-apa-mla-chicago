@@ -68,7 +68,7 @@
         },
         {
           "title": "Monthly or annual, your choice",
-          "body": "Annual works out to about $4.08 a month — 18% less than monthly. It is selected by default; switch before checkout if you prefer monthly."
+          "body": "Annual billing: $49 per year (save 18%). Monthly billing: $4.99 per month. Annual is selected by default; switch before checkout if you prefer monthly."
         }
       ]
     },
@@ -97,6 +97,10 @@
         {
           "title": "Everything in Pro",
           "body": "Found-vs-assumed labels, plain-text and rich-text export, early previews and priority help — at the bigger limit."
+        },
+        {
+          "title": "Monthly or annual, your choice",
+          "body": "Annual billing: $99 per year (save 17%). Monthly billing: $9.99 per month. Annual is selected by default; switch before checkout if you prefer monthly."
         }
       ]
     },
@@ -169,7 +173,7 @@
     {
       "question": "What does annual billing cost?",
       "answer": [
-        "Pro annual is $49 a year — about $4.08 a month, 18% less than monthly — and Studio annual is $99 a year, 17% less than monthly. Annual is selected by default on each plan card; switch to monthly before checkout if you prefer."
+        "Annual billing: $49 per year for Pro (save 18%) and $99 per year for Studio (save 17%). Monthly billing: $4.99 per month for Pro and $9.99 per month for Studio. Annual is selected by default on each plan card; switch to monthly before checkout if you prefer."
       ]
     },
     {
