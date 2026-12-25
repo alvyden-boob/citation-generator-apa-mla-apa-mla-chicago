@@ -39,6 +39,23 @@ const FIELD_KEYS: FieldKey[] = ["authors", "title", "container", "year", "volume
 
 type GenerateState = "empty" | "working" | "success" | "error";
 
+// The style select's option values are the spec ids visitors and QA set
+// (apa7/mla9); the formatter's StyleKey is the short form.
+const STYLE_VALUES: Record<StyleKey, string> = {
+  apa: "apa7",
+  mla: "mla9",
+  chicago: "chicago",
+  ieee: "ieee",
+  harvard: "harvard",
+};
+const STYLE_FROM_VALUE: Record<string, StyleKey> = {
+  apa7: "apa",
+  mla9: "mla",
+  chicago: "chicago",
+  ieee: "ieee",
+  harvard: "harvard",
+};
+
 type ResultData = { formatted: FormattedCitation; fields: SourceFields; provenance: FieldProvenance };
 
 const EMPTY_RAW: Record<FieldKey, string> = {
@@ -381,9 +398,14 @@ export function CitationWorkbench({
     // The title is required only when the lookup returned none (D01): an
     // identifier the recogniser cannot read, or a record without a title,
     // is what asks the visitor to type one.
+    // A completely empty paste box never reached the lookup (recognizeQuery
+    // answered "none"), so the honest error is "give me something to read",
+    // not "add a title" — the title error is for sources the recogniser
+    // resolved but that left no title behind.
     if (!nextRaw.title.trim()) {
+      const emptySource = queryText.trim() === "";
       setResult(null);
-      setNote("errorTitleMissing");
+      setNote(emptySource ? "errorEmptySource" : "errorTitleMissing");
       setState("error");
       reportError("missing_title");
       // The answer opens the field group and sits directly under the Title
@@ -411,11 +433,11 @@ export function CitationWorkbench({
   }
 
   function onSettingChange(next: string, which: "style" | "type") {
-    if (which === "style") setStyle(next as StyleKey);
+    if (which === "style") setStyle((STYLE_FROM_VALUE[next] ?? next) as StyleKey);
     else setSourceType(next as SourceTypeKey);
     if (result && !busyRef.current) {
       reportJob("adjust");
-      const st = which === "style" ? (next as StyleKey) : style;
+      const st = which === "style" ? ((STYLE_FROM_VALUE[next] ?? next) as StyleKey) : style;
       const ty = which === "type" ? (next as SourceTypeKey) : sourceType;
       const f = fieldsFromRaw(raw);
       if (f.title) {
@@ -687,13 +709,13 @@ export function CitationWorkbench({
         <form className="tool-form" onSubmit={(e) => { e.preventDefault(); void onGenerate(); }}>
           <div className="tc-input">
           <div>
-            <label className="field-label" htmlFor="input-query">{t.queryLabel}</label>
+            <label className="field-label" htmlFor="input-source">{t.queryLabel}</label>
             <input
-              id="input-query"
+              id="input-source"
               className="field input query-input"
               type="text"
-              data-tool-input="query"
-              data-field="query"
+              data-tool-input="source"
+              data-field="source"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.queryPlaceholder}
@@ -709,11 +731,11 @@ export function CitationWorkbench({
                           className="field select"
                           data-tool-input="style"
                           data-field="style"
-                          value={style}
+                          value={STYLE_VALUES[style]}
                           onChange={(e) => onSettingChange(e.target.value, "style")}
                         >
-                          <option value="apa">{t.styleApa}</option>
-                          <option value="mla">{t.styleMla}</option>
+                          <option value="apa7">{t.styleApa}</option>
+                          <option value="mla9">{t.styleMla}</option>
                           <option value="chicago">{t.styleChicago}</option>
                           <option value="ieee">{t.styleIeee}</option>
                           <option value="harvard">{t.styleHarvard}</option>

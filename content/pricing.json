@@ -1,159 +1,208 @@
 {
   "title": "Pricing – Citation Generator: Free Tool, Pro & Studio Bulk Export",
-  "description": "Single citations are free. Pro adds bulk export from $4.99/mo, Studio adds cloud-saved bibliographies, and a $9.99 pack buys 500 bulk citations that never expire.",
+  "description": "Single citations are free. Pro adds bulk export from $4.99/mo, Studio adds cloud-saved bibliographies, and a $6 pack buys a 50-source bulk run that never expires.",
   "h1": "Citation Generator pricing",
   "heroText": "One plan for every stage of writing: the free tool for single citations, Pro for a semester of deadlines, Studio for a thesis, and a one-time pack for finals week. Every paid option adds bulk export and saving on top of the same free generator — nothing that is free today is moved behind a paywall. The billing toggle opens on yearly, where both plans are cheaper.",
-  "ctas": [
+  "freePlan": {
+    "name": "Free",
+    "amount": "$0",
+    "period": "forever",
+    "features": [
+      {
+        "title": "Single citations",
+        "body": "APA 7, MLA 9 and Chicago in your browser — copy or download, no sign-up and no ads."
+      },
+      {
+        "title": "It stays free",
+        "body": "No account, no quota: nothing that is free today is moved behind a paywall."
+      }
+    ],
+    "cta": {
+      "label": "Use it now",
+      "href": "/"
+    }
+  },
+  "paidPlans": [
     {
-      "label": "Get Pro Annual",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro-annual"
+      "id": "pro",
+      "name": "Pro",
+      "featured": true,
+      "tagline": "For a semester of deadlines",
+      "monthly": {
+        "amount": "$4.99",
+        "period": "per month",
+        "href": "/api/pay/checkout?plan=pro"
+      },
+      "annual": {
+        "amount": "$49",
+        "period": "per year",
+        "href": "/api/pay/checkout?plan=pro-annual",
+        "save": "Save 18%"
+      },
+      "annualNote": "Annual is $49 a year — 18% less than the $4.99 monthly billing",
+      "hook": "New customers pay $0.99 for their first month, then $4.99/mo.",
+      "terms": "Unhappy? Full refund within 7 days of purchase.",
+      "spec": "Bulk processing runs after sign-in with the email you purchased with.",
+      "features": [
+        {
+          "title": "Bulk generation",
+          "body": "Paste up to 50 DOIs or ISBNs per run and export every citation formatted — plain text or rich text with hanging indents."
+        },
+        {
+          "title": "Nothing slips through",
+          "body": "Failed entries are listed with reasons, so you can fix them and re-run the batch."
+        }
+      ]
     },
     {
-      "label": "Get Pro Monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro"
+      "id": "studio",
+      "name": "Studio",
+      "tagline": "For a thesis or submission",
+      "monthly": {
+        "amount": "$9.99",
+        "period": "per month",
+        "href": "/api/pay/checkout?plan=studio"
+      },
+      "annual": {
+        "amount": "$99",
+        "period": "per year",
+        "href": "/api/pay/checkout?plan=studio-annual",
+        "save": "Save 17%"
+      },
+      "annualNote": "Annual is $99 a year — 17% less than the $9.99 monthly billing",
+      "terms": "Unhappy? Full refund within 7 days of purchase.",
+      "spec": "Bulk processing runs after sign-in with the email you purchased with.",
+      "features": [
+        {
+          "title": "Bigger batches",
+          "body": "Up to 200 sources per bulk run — four times the Pro cap."
+        },
+        {
+          "title": "Cloud bibliography",
+          "body": "Your bibliography is saved in the cloud and synced across your devices; switch a saved list between APA, MLA and Chicago in one click."
+        },
+        {
+          "title": "Word export",
+          "body": "Export your bulk results as a formatted Word .docx."
+        },
+        {
+          "title": "Priority queue",
+          "body": "Your bulk runs are processed ahead of Pro's."
+        }
+      ]
     },
     {
-      "label": "Get Studio Annual",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual"
-    },
-    {
-      "label": "Get Studio Monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio"
-    },
-    {
-      "label": "Buy Bulk Export Pack",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "bulk-pack"
-    },
-    {
-      "label": "Generate citations free",
-      "href": "/",
-      "primary": false
+      "id": "bulk-pack",
+      "name": "Bulk Export Pack",
+      "tagline": "Pay once, no subscription",
+      "price": {
+        "amount": "$6",
+        "period": "one time",
+        "href": "/api/pay/checkout?plan=bulk-pack"
+      },
+      "terms": "Unhappy? Full refund within 7 days of purchase.",
+      "features": [
+        {
+          "title": "One bulk run, no expiry",
+          "body": "A single bulk run of up to 50 DOIs or ISBNs that never expires — no subscription."
+        },
+        {
+          "title": "Pro's exports",
+          "body": "Plain-text and rich-text export with hanging indents; failed entries listed with reasons."
+        },
+        {
+          "title": "Works beside a subscription",
+          "body": "The bulk gate accepts either credential — an active subscription or an unused pack."
+        }
+      ]
     }
   ],
+  "grandfatherNote": "Existing $4.99/month Pro subscribers keep their price: current subscriptions are not raised, and nothing changes for them.",
   "sections": [
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Each card names the writer it fits; the table below compares what you get. Checkout is hosted and supports card, Apple Pay, Google Pay, Alipay and WeChat Pay.",
-      "items": [
-        {
-          "title": "Free — for one essay at a time",
-          "body": "$0. Single APA 7, MLA 9 and Chicago citations in your browser, copy or download, no sign-up and no ads. [Use it now](/)."
-        },
-        {
-          "title": "Pro — for a semester of deadlines",
-          "body": "$49 a year (save 18%) or $4.99 a month; new customers pay $0.99 for their first month, then $4.99/mo. Paste a whole reference list of DOIs or ISBNs and export it formatted."
-        },
-        {
-          "title": "Studio — for a thesis or submission",
-          "body": "$99 a year (save 17%) or $9.99 a month. Everything Pro does, and your bibliography lives in the cloud: keep writing on another device and switch style in one click."
-        },
-        {
-          "title": "Bulk Export Pack — pay once, no subscription",
-          "body": "$9.99 once for 500 bulk citations that never expire, working with or without a subscription. Built for the paper due this week."
-        }
-      ]
+      "body": "Each card names the writer it fits; the table below compares what you get. Checkout is hosted and supports card, Apple Pay, Google Pay, Alipay and WeChat Pay."
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
       "body": "Everything else — the generator, the three styles, single-citation copying — is identical on every row.",
-      "table": {
-        "caption": "Plan by plan",
-        "columns": [
-          "What you get",
-          "Free",
-          "Pro",
-          "Studio",
-          "Bulk Export Pack"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Single citations, copy and download",
-              "Yes",
-              "Yes",
-              "Yes",
-              "Yes"
-            ]
-          },
-          {
-            "cells": [
-              "Bulk citations per month",
-              "—",
-              "1,000",
-              "5,000",
-              "—"
-            ]
-          },
-          {
-            "cells": [
-              "Max sources per bulk paste",
-              "—",
-              "50",
-              "50",
-              "50"
-            ]
-          },
-          {
-            "cells": [
-              "Plain-text and rich-text export with hanging indents",
-              "—",
-              "Yes",
-              "Yes",
-              "Yes"
-            ]
-          },
-          {
-            "cells": [
-              "Failed entries listed with reasons",
-              "—",
-              "Yes",
-              "Yes",
-              "Yes"
-            ]
-          },
-          {
-            "cells": [
-              "Bibliography saved in the cloud, switch style in one click",
-              "—",
-              "—",
-              "Yes",
-              "—"
-            ]
-          },
-          {
-            "cells": [
-              "Bulk citations never expire",
-              "—",
-              "—",
-              "—",
-              "Yes"
-            ]
-          }
-        ],
-        "lastCheckedAt": "2026-12-24"
-      }
+      "compare": [
+        {
+          "row": "Single citations, copy and download",
+          "free": "Yes",
+          "pro": "Yes",
+          "studio": "Yes",
+          "bulk": "Yes"
+        },
+        {
+          "row": "Max sources per bulk run",
+          "free": "—",
+          "pro": "50",
+          "studio": "200",
+          "bulk": "50"
+        },
+        {
+          "row": "Plain-text and rich-text export with hanging indents",
+          "free": "—",
+          "pro": "Yes",
+          "studio": "Yes",
+          "bulk": "Yes"
+        },
+        {
+          "row": "Failed entries listed with reasons",
+          "free": "—",
+          "pro": "Yes",
+          "studio": "Yes",
+          "bulk": "Yes"
+        },
+        {
+          "row": "Bibliography saved in the cloud, switch style in one click",
+          "free": "—",
+          "pro": "—",
+          "studio": "Yes",
+          "bulk": "—"
+        },
+        {
+          "row": "Bulk citations never expire",
+          "free": "—",
+          "pro": "—",
+          "studio": "—",
+          "bulk": "Yes"
+        }
+      ]
     },
     {
-      "id": "faq",
+      "id": "billing",
       "title": "Billing questions",
       "body": "The billing questions visitors actually ask, answered as the terms state them."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does annual billing save money?",
+      "answer": "Pro annual is $49 a year — 18% less than the $4.99 monthly billing — and Studio annual is $99 a year, 17% less than the $9.99 monthly billing. Annual is selected by default on each plan card; switch to monthly before checkout if you prefer."
+    },
+    {
+      "question": "How do I cancel a subscription?",
+      "answer": "Anytime, from your account's billing page. You keep Pro or Studio until the end of the period you paid for."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Unhappy? Full refund within 7 days of purchase — contact us with the plan you bought and what happened."
+    },
+    {
+      "question": "I have a pack and then subscribe — do both count?",
+      "answer": "Yes. The bulk-export gate accepts either credential: an active subscription or an unused pack, and pack citations never expire."
+    },
+    {
+      "question": "Does paying change the free tool?",
+      "answer": "No. Single citations stay free, with no sign-up, no quota and no ads."
+    },
+    {
+      "question": "Who is the $0.99 first month for?",
+      "answer": "New customers on Pro: $0.99 for the first month, then $4.99/mo from the second month."
     }
   ],
   "schema": {
@@ -192,7 +241,7 @@
             "name": "Can I get a refund?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Refunds follow the refund policy; contact us with the plan you bought and what happened."
+              "text": "Unhappy? Full refund within 7 days of purchase — contact us with the plan you bought and what happened."
             }
           },
           {

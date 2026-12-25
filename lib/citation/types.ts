@@ -80,7 +80,8 @@ export type NoteKey =
   | "noteLongPaste"
   | "noteLookupUnavailable"
   | "noteAlreadyListed"
-  | "errorTitleMissing";
+  | "errorTitleMissing"
+  | "errorEmptySource";
 
 export type StageKey =
   | "stageCrossrefDoi"

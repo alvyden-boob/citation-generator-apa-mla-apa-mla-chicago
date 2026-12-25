@@ -226,6 +226,7 @@ export function BulkPanel({ style }: { style: StyleKey }) {
         id="bulk-input"
         className="field input bulk-input"
         data-bulk-input
+        data-tool-input="bulk"
         rows={8}
         value={input}
         disabled={running}

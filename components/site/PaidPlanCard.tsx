@@ -28,6 +28,9 @@ export type PaidPlan = {
    *  monthly/annual pair; they render inline, not through the toggle card. */
   price?: PlanPrice;
   annualDefault?: boolean;
+  /** The yearly-vs-monthly sentence shown under the annual price: the saving
+   *  is always stated against the monthly billing price it replaces. */
+  annualNote?: string;
   hook?: string;
   terms?: string;
   spec?: string;
@@ -68,6 +71,9 @@ export default function PaidPlanCard({ plan }: { plan: PaidPlan }) {
             ? `or ${other.amount} ${other.period}${other.save ? ` — ${other.save.toLowerCase()}` : ""}`
             : `or ${other.amount} ${other.period}`}
         </p>
+      ) : null}
+      {billing === "annual" && plan.annualNote ? (
+        <p className="ss-plan-altprice ss-plan-annualnote">{plan.annualNote}</p>
       ) : null}
       <div
         className="ss-plan-billing"
