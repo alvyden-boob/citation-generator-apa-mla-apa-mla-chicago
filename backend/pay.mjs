@@ -5,35 +5,22 @@
 // [env.production] live keys), never by which keys it finds.
 //
 // This site sells four tiers: Pro ($4.99/month or $49/year), Studio
-// ($9.99/month or $99/year — Studio adds cloud-saved bibliographies) and the
-// Bulk Pack ($9.99 one-time = 500 bulk citations that never expire) — each
+// ($9.99/month or $99/year) and the Bulk Pack ($6 one-time buy-out) — each
 // charged at purchase and covered by the refund guarantee: unhappy? Full
-// refund within 7 days of purchase. The free tool keeps no usage counters
-// (no paywall on anything that runs in the visitor's browser); the paid
-// tiers fund development and add a bulk citation allowance: Pro 1,000
-// citations a month, Studio 5,000, the Bulk Pack 500 one-time.
-// /api/pay/plan reports the entitlements each tier actually adds, so no paid
-// entitlement is ever hidden from the plan table.
+// refund within 7 days of purchase. The tools themselves are free with no
+// quotas and no usage counters (no paywall on anything that runs in the
+// visitor's browser); the paid tiers fund development and add bulk
+// processing, Word .docx batch export (Studio) and the priority queue.
+// /api/pay/plan therefore reports the entitlements each tier actually adds,
+// so no paid entitlement is ever hidden from the plan table.
 import { WaffoPancake } from "@waffo/pancake-ts";
-import { readSession } from "./auth.mjs";
-
-// Limits per the approved pricing contract (monetization/1.3). batchCap is
-// the most sources one bulk paste may hold; citationsPerMonth is the monthly
-// bulk citation allowance a subscription grants (counted per signed-in
-// account in the bulk_usage table); bibliography is Studio's cloud-saved
-// bibliographies entitlement; packCitations is what one Bulk Pack grants
-// once, never expiring.
-function currentMonth() {
-  const now = new Date();
-  return now.getUTCFullYear() + "-" + String(now.getUTCMonth() + 1).padStart(2, "0");
-}
 
 export const TIERS = {
-  pro: { tier: "pro", amountUsd: 4.99, currency: "USD", period: "monthly", batchCap: 50, citationsPerMonth: 1000, bibliography: false },
-  "pro-annual": { tier: "pro-annual", amountUsd: 49, currency: "USD", period: "yearly", batchCap: 50, citationsPerMonth: 1000, bibliography: false },
-  studio: { tier: "studio", amountUsd: 9.99, currency: "USD", period: "monthly", batchCap: 50, citationsPerMonth: 5000, bibliography: true },
-  "studio-annual": { tier: "studio-annual", amountUsd: 99, currency: "USD", period: "yearly", batchCap: 50, citationsPerMonth: 5000, bibliography: true },
-  "bulk-pack": { tier: "bulk-pack", amountUsd: 9.99, currency: "USD", period: "onetime", batchCap: 50, packCitations: 500 },
+  pro: { tier: "pro", amountUsd: 4.99, currency: "USD", period: "monthly", batchCap: 50, docx: false, priority: false },
+  "pro-annual": { tier: "pro-annual", amountUsd: 49, currency: "USD", period: "yearly", batchCap: 50, docx: false, priority: false },
+  studio: { tier: "studio", amountUsd: 9.99, currency: "USD", period: "monthly", batchCap: 200, docx: true, priority: true },
+  "studio-annual": { tier: "studio-annual", amountUsd: 99, currency: "USD", period: "yearly", batchCap: 200, docx: true, priority: true },
+  "bulk-pack": { tier: "bulk-pack", amountUsd: 6, currency: "USD", period: "onetime", batchCap: 50, docx: false, priority: false },
 };
 
 const PAY_HEADERS = {
@@ -180,22 +167,17 @@ async function upsertPurchase(env, row) {
 }
 
 // A Bulk Pack credit: one row per (buyer, order), granted on the webhook's
-// purchase event, consumed citation-by-citation by /api/bulk/consume, voided
-// on refund. A pack grants 500 citations (monetization/1.3). Rows written
-// before that change carry citations_total NULL and keep their old value of
-// one capped run (50 citations).
+// purchase event, consumed atomically by /api/bulk/consume, voided on refund.
 async function upsertCredit(env, row) {
   if (!env.DB) return;
-  const citationsTotal = Number(row.citationsTotal ?? TIERS["bulk-pack"].packCitations);
   await env.DB
     .prepare(
-      `INSERT INTO shipsite_credits (buyer_identity, order_id, status, amount_usd, buyer_email, last_event, updated_at, citations_total, citations_used)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 0)
+      `INSERT INTO shipsite_credits (buyer_identity, order_id, status, amount_usd, buyer_email, last_event, updated_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
        ON CONFLICT(buyer_identity, order_id) DO UPDATE SET
          status = excluded.status, amount_usd = excluded.amount_usd,
          buyer_email = coalesce(excluded.buyer_email, shipsite_credits.buyer_email),
-         last_event = excluded.last_event, updated_at = excluded.updated_at,
-         citations_total = coalesce(shipsite_credits.citations_total, excluded.citations_total)`
+         last_event = excluded.last_event, updated_at = excluded.updated_at`
     )
     .bind(
       String(row.buyerIdentity).slice(0, 80),
@@ -461,216 +443,81 @@ export async function handlePayApi(request, env, url) {
     // buyer identity and any private grant (a paid row, an order id) are read
     // solely from this device's buyer cookie. A session_id in the query alone
     // proves nothing and is honoured only when the cookie matches that order.
-    // A signed-in account's active purchase counts too: bulk always runs
-    // signed in, and the allowance is counted against the account.
     const identity = buyerIdentityOf(request, url);
     const sessionId = identity ? url.searchParams.get("session_id") : null;
-    const session = await readSession(request, env);
-    const email = session?.email ?? null;
     let row = null;
-    if (env.DB) {
-      if (identity) {
-        if (sessionId) {
-          const candidate = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE order_id = ?1").bind(String(sessionId).slice(0, 128)).first();
-          if (candidate && candidate.buyer_identity === identity) row = candidate;
-        } else {
-          row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE buyer_identity = ?1 AND status = 'active' AND tier != 'bulk-pack'").bind(identity).first();
-        }
-      }
-      if (!row && email) {
-        row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE lower(buyer_email) = ?1 AND status = 'active' AND tier != 'bulk-pack'").bind(email.toLowerCase()).first();
+    if (env.DB && identity) {
+      if (sessionId) {
+        const candidate = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE order_id = ?1").bind(String(sessionId).slice(0, 128)).first();
+        if (candidate && candidate.buyer_identity === identity) row = candidate;
+      } else {
+        row = await env.DB.prepare("SELECT * FROM shipsite_purchases WHERE buyer_identity = ?1 AND status = 'active'").bind(identity).first();
       }
     }
-    // Bulk Pack citations left, across every active pack: matching by device
-    // cookie (bought without signing in) or by the signed-in buyer email.
-    let packRemaining = 0;
-    if (env.DB && (identity || email)) {
-      try {
-        const creditRow = await env.DB
-          .prepare(
-            "SELECT COALESCE(SUM(COALESCE(citations_total, 50) - citations_used), 0) AS n FROM shipsite_credits " +
-              "WHERE status = 'active' AND (buyer_identity = ?1 OR lower(buyer_email) = ?2) " +
-              "AND citations_used < COALESCE(citations_total, 50)",
-          )
-          .bind(identity ?? "", email ? email.toLowerCase() : "")
-          .first();
-        packRemaining = Number(creditRow?.n ?? 0) || 0;
-      } catch {
-        // A fresh environment without the new credit columns still answers.
-      }
+    let credits = 0;
+    if (env.DB && identity) {
+      const creditRow = await env.DB
+        .prepare("SELECT COUNT(*) AS n FROM shipsite_credits WHERE buyer_identity = ?1 AND status = 'active'")
+        .bind(identity)
+        .first();
+      credits = Number(creditRow?.n ?? 0);
     }
-    // A subscription grants its tier's monthly citation allowance; a pack
-    // grants the citations it still holds. Studio is Pro plus cloud-saved
-    // bibliographies. Counters per the approved contract (monetization/1.3):
-    // Pro 1,000 citations a month, Studio 5,000, a pack 500 one-time.
+    // A subscription grants its tier's entitlements; unused Bulk Pack credits
+    // grant the bulk run they each cover. Studio is Pro plus the .docx batch
+    // export and the priority queue.
     const tierId = row && row.status === "active" && TIERS[row.tier] && row.tier !== "bulk-pack" ? row.tier : null;
     const tierInfo = tierId ? TIERS[tierId] : null;
-    const paid = Boolean(tierInfo) || packRemaining > 0;
-    let usedMonth = 0;
-    if (env.DB && tierInfo && email) {
-      try {
-        const usage = await env.DB.prepare("SELECT used FROM bulk_usage WHERE account = ?1 AND month = ?2").bind(email.toLowerCase(), currentMonth()).first();
-        usedMonth = Number(usage?.used ?? 0) || 0;
-      } catch {
-        // No usage table yet: report 0 used rather than failing the probe.
-      }
-    }
-    const batchCap = tierInfo ? tierInfo.batchCap : packRemaining > 0 ? TIERS["bulk-pack"].batchCap : 0;
-    const plans = {
-      free: {
-        name: "Free",
-        price: { amount_usd: 0, period: "none" },
-        limits: { styles: 5, bulk_citations_per_month: 0, single_citations_per_month: null, max_sources_per_bulk_paste: 0, cloud_saved_bibliographies: false },
-      },
-      pro: {
-        name: "Pro",
-        price: { amount_usd: 4.99, period: "monthly" },
-        intro_offer: { first_period_price_usd: 0.99, label: "$0.99 for your first month, then $4.99/mo" },
-        limits: { styles: 5, bulk_citations_per_month: 1000, max_sources_per_bulk_paste: 50, cloud_saved_bibliographies: false },
-      },
-      "pro-annual": {
-        name: "Pro Annual",
-        price: { amount_usd: 49, period: "yearly" },
-        limits: { styles: 5, bulk_citations_per_month: 1000, max_sources_per_bulk_paste: 50, cloud_saved_bibliographies: false },
-      },
-      studio: {
-        name: "Studio",
-        price: { amount_usd: 9.99, period: "monthly" },
-        limits: { styles: 5, bulk_citations_per_month: 5000, max_sources_per_bulk_paste: 50, cloud_saved_bibliographies: true, saved_list_style_switch: true },
-      },
-      "studio-annual": {
-        name: "Studio Annual",
-        price: { amount_usd: 99, period: "yearly" },
-        limits: { styles: 5, bulk_citations_per_month: 5000, max_sources_per_bulk_paste: 50, cloud_saved_bibliographies: true, saved_list_style_switch: true },
-      },
-      "bulk-pack": {
-        name: "Bulk Pack",
-        price: { amount_usd: 9.99, period: "onetime" },
-        limits: { styles: 5, bulk_citations: 500, max_sources_per_bulk_paste: 50, cloud_saved_bibliographies: false },
-      },
-    };
-    const paidLimits = {
-      styles: 5,
-      plan: tierId ?? "bulk-pack",
-      bulk_citations_per_month: tierInfo ? tierInfo.citationsPerMonth : 0,
-      used_this_month: usedMonth,
-      pack_citations_remaining: packRemaining,
-      max_sources_per_bulk_paste: batchCap,
-      cloud_saved_bibliographies: Boolean(tierInfo?.bibliography),
-    };
+    const paid = Boolean(tierInfo) || credits > 0;
+    const batchCap = tierInfo ? tierInfo.batchCap : credits > 0 ? TIERS["bulk-pack"].batchCap : 0;
+    const freeLimits = { styles: 5, batch_cap: 0, docx_export: false, priority_queue: false };
+    const paidLimits = { styles: 5, batch_cap: batchCap, docx_export: Boolean(tierInfo?.docx), priority_queue: Boolean(tierInfo?.priority) };
     return payJson({
       paid,
-      plan: tierId ?? (packRemaining > 0 ? "bulk-pack" : null),
-      // Contract schema (backend-contract.md):
-      tier: tierId,
-      bulk_monthly_limit: tierInfo ? tierInfo.citationsPerMonth : null,
-      bulk_used_month: usedMonth,
-      pack_credits: packRemaining > 0 ? packRemaining : null,
-      cloud_saved_bibliographies: Boolean(tierInfo?.bibliography),
-      plans,
-      limits: paid ? paidLimits : plans.free.limits,
-      bulkCredits: packRemaining > 0 ? 1 : 0,
+      plan: tierId ?? (credits > 0 ? "bulk-pack" : null),
+      plans: {
+        free: { limits: freeLimits },
+        pro: { limits: { styles: 5, batch_cap: 50, docx_export: false, priority_queue: false } },
+        studio: { limits: { styles: 5, batch_cap: 200, docx_export: true, priority_queue: true } },
+      },
+      limits: paid ? paidLimits : freeLimits,
+      bulkCredits: credits,
+      used: { generations: null, exports: null },
       session_id: row ? row.order_id : null,
     });
   }
 
   // POST /api/bulk/consume — the batch gate accepts either credential: an
-  // active Pro/Studio subscription first (its monthly citation allowance,
-  // counted in bulk_usage against the signed-in account), then Bulk Pack
-  // citations (a pack is 500 citations that never expire; rows written
-  // before that change hold one capped run of 50). Nothing is consumed when
-  // the visitor holds neither. `count` is the sources in this batch (1–50).
+  // active Pro/Studio subscription runs unlimited capped batches; otherwise
+  // one Bulk Pack credit is consumed atomically for this run. Nothing is
+  // consumed when the visitor holds neither.
   if (pathname === "/api/bulk/consume") {
     if (method !== "POST") return payJson({ ok: false, error: "method_not_allowed" }, 405);
     if (!env.DB) return payJson({ ok: false, error: "no_entitlement" }, 402);
-    // Bulk generation is a signed-in feature (owner decision): the allowance
-    // is counted against the account, never a bare device cookie.
     const identity = buyerIdentityOf(request, url);
-    const session = await readSession(request, env);
-    const email = session?.email ?? null;
-    if (!email) return payJson({ ok: false, error: "sign_in_required" }, 401);
-    let body = null;
-    try {
-      body = await request.json();
-    } catch {
-      body = null;
-    }
-    let count = Number(body?.count);
-    if (!Number.isFinite(count) || count < 1) count = 1;
-    if (count > 50) count = 50;
-    const account = email.toLowerCase();
-    const month = currentMonth();
-    // 1. An active subscription counts against its tier's monthly allowance.
+    if (!identity) return payJson({ ok: false, error: "no_entitlement" }, 402);
     const sub = await env.DB
-      .prepare("SELECT tier, status FROM shipsite_purchases WHERE lower(buyer_email) = ?1 AND status = 'active' AND tier != 'bulk-pack' LIMIT 1")
-      .bind(account)
+      .prepare("SELECT tier, status FROM shipsite_purchases WHERE buyer_identity = ?1 AND status = 'active' LIMIT 1")
+      .bind(identity)
       .first();
-    let overCap = null;
     if (sub && TIERS[sub.tier] && sub.tier !== "bulk-pack") {
-      const tierInfo = TIERS[sub.tier];
-      const usage = await env.DB.prepare("SELECT used FROM bulk_usage WHERE account = ?1 AND month = ?2").bind(account, month).first();
-      const used = Number(usage?.used ?? 0);
-      if (used + count <= tierInfo.citationsPerMonth) {
-        const updated = await env.DB
-          .prepare("INSERT INTO bulk_usage (account, month, used) VALUES (?1, ?2, ?3) ON CONFLICT(account, month) DO UPDATE SET used = used + ?3")
-          .bind(account, month, count)
-          .run();
-        if (updated) {
-          return payJson({
-            ok: true,
-            granted: "subscription",
-            tier: sub.tier,
-            citations: count,
-            monthlyLimit: tierInfo.citationsPerMonth,
-            usedMonth: used + count,
-            packRemaining: null,
-          });
-        }
-      } else {
-        overCap = { monthlyLimit: tierInfo.citationsPerMonth, usedMonth: used };
-      }
-      // Over the monthly allowance: fall through to pack citations if any.
+      return payJson({ ok: true, granted: "subscription", tier: sub.tier, batchCap: TIERS[sub.tier].batchCap, docx: TIERS[sub.tier].docx, priority: TIERS[sub.tier].priority });
     }
-    // 2. Bulk Pack citations: consume up to `count` across active credit
-    //    rows, atomically per row and guarded by the remaining citations.
-    const creditRows = await env.DB
-      .prepare(
-        "SELECT rowid, COALESCE(citations_total, 50) AS total, citations_used FROM shipsite_credits " +
-          "WHERE status = 'active' AND (buyer_identity = ?1 OR lower(buyer_email) = ?2) " +
-          "AND citations_used < COALESCE(citations_total, 50) ORDER BY rowid",
-      )
-      .bind(identity ?? "", account)
-      .all();
-    let granted = 0;
-    for (const creditRow of creditRows.results ?? []) {
-      if (granted >= count) break;
-      const available = Number(creditRow.total) - Number(creditRow.citations_used ?? 0);
-      const take = Math.min(available, count - granted);
-      if (take <= 0) continue;
+    const credit = await env.DB
+      .prepare("SELECT rowid FROM shipsite_credits WHERE buyer_identity = ?1 AND status = 'active' LIMIT 1")
+      .bind(identity)
+      .first();
+    if (credit) {
       const consumed = await env.DB
-        .prepare(
-          "UPDATE shipsite_credits SET citations_used = citations_used + ?2, " +
-            "status = CASE WHEN citations_used + ?2 >= COALESCE(citations_total, 50) THEN 'used' ELSE status END, " +
-            "last_event = 'consumed', updated_at = ?3 " +
-            "WHERE rowid = ?1 AND citations_used + ?2 <= COALESCE(citations_total, 50)",
-        )
-        .bind(creditRow.rowid, take, new Date().toISOString())
+        .prepare("UPDATE shipsite_credits SET status = 'used', last_event = 'consumed', updated_at = ?2 WHERE rowid = ?1 AND status = 'active'")
+        .bind(credit.rowid, new Date().toISOString())
         .run();
-      if (consumed?.meta?.changes) granted += take;
-    }
-    if (granted > 0) {
-      const remaining = await env.DB
-        .prepare(
-          "SELECT COALESCE(SUM(COALESCE(citations_total, 50) - citations_used), 0) AS n FROM shipsite_credits " +
-            "WHERE status = 'active' AND (buyer_identity = ?1 OR lower(buyer_email) = ?2) " +
-            "AND citations_used < COALESCE(citations_total, 50)",
-        )
-        .bind(identity ?? "", account)
-        .first();
-      return payJson({ ok: true, granted: "credit", citations: granted, packRemaining: Number(remaining?.n ?? 0) });
-    }
-    if (overCap) {
-      return payJson({ ok: false, error: "monthly_limit", monthlyLimit: overCap.monthlyLimit, usedMonth: overCap.usedMonth }, 402);
+      if (consumed && consumed.meta && consumed.meta.changes) {
+        const remaining = await env.DB
+          .prepare("SELECT COUNT(*) AS n FROM shipsite_credits WHERE buyer_identity = ?1 AND status = 'active'")
+          .bind(identity)
+          .first();
+        return payJson({ ok: true, granted: "credit", batchCap: TIERS["bulk-pack"].batchCap, docx: false, priority: false, remaining: Number(remaining?.n ?? 0) });
+      }
     }
     return payJson({ ok: false, error: "no_entitlement" }, 402);
   }
