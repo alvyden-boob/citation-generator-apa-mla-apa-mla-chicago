@@ -5,47 +5,62 @@ import { run as textTransform } from "./capability-ops/text-transform";
 export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
-    "title": "Write to the site",
-    "summary": "The contact form's message field with a live character count, delivered by the platform contact handler.",
+    "title": "Message the owner",
+    "summary": "The contact page's working message form; the message goes to the site owner.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
-        "count"
+        "trim"
       ],
       "sourceInput": "message"
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "The message goes to the site owner only.",
+    "privacyNote": "The message is delivered to the site owner; no newsletter or marketing use.",
     "inputs": [
+      {
+        "id": "name",
+        "kind": "text",
+        "label": "Your name",
+        "required": true
+      },
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Email",
+        "required": true
+      },
       {
         "id": "message",
         "kind": "text",
-        "label": "Your message",
+        "label": "Message",
         "required": true
       }
     ],
     "outputs": [
       {
-        "kind": "value",
-        "label": "Characters written"
+        "kind": "text",
+        "label": "Sent confirmation"
       }
     ],
     "states": {
-      "idle": "Form empty, character count 0",
-      "working": "Working…",
-      "success": "Status line confirms the message was sent",
-      "error": "Status line asks for the missing field",
-      "empty": "No result yet"
+      "idle": "Form ready",
+      "working": "Sending",
+      "success": "Message sent",
+      "error": "Sending failed, try again",
+      "empty": "Fill in name, email and message"
     },
     "validation": [
       {
-        "id": "msg-length",
-        "rule": "message must not be empty",
-        "message": "Write a few words so we can act on it."
+        "id": "required",
+        "rule": "name, email and message non-empty",
+        "message": "Please fill in your name, email and message."
       }
     ],
-    "limits": {},
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "One message per submission"
+    },
     "telemetry": [
       "contact-submit"
     ]

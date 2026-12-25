@@ -1,170 +1,140 @@
 {
-  "title": "Free Citation Generator – APA 7th Edition, MLA & Chicago | Free Online",
-  "description": "Free online citation generator for APA 7th edition, MLA 9 and Chicago. Paste a URL, DOI, ISBN or title and get a ready citation, no signup — your reference list stays in your own browser.",
-  "h1": "Free Citation Generator for APA, MLA & Chicago",
-  "heroText": "A free online APA 7th edition citation generator — and it does MLA 9 and Chicago too. Paste a link, DOI, ISBN or a few title words and get a finished citation; no account, and every field it fills is labelled.",
-  "toolHint": "Paste a URL, DOI or ISBN, choose APA 7, MLA 9 or Chicago, and check the Found, Assumed or Typed label on every field the lookup fills — then export your citation list.",
+  "title": "Free Citation Generator – APA 7, MLA 9 & Chicago, No Ads",
+  "description": "Paste a URL, DOI or ISBN and get a paste-ready citation in APA 7, MLA 9 or Chicago. Free, no sign-up, no ads — your source never leaves your browser.",
+  "h1": "Free Citation Generator",
+  "heroText": "Paste a website URL, a DOI, an ISBN or a few title words and this citation generator builds a paste-ready APA 7th edition, MLA 9 or Chicago entry in seconds. It runs entirely in your browser: nothing you paste is uploaded, and there is no sign-up, no quota and no ad between you and the copy button. Paste a source to try it, or [browse the citing guides](/how-to-cite/) if you want the rules behind the format.",
   "ctas": [
     {
-      "label": "Generate a citation now",
-      "href": "/#tool",
+      "label": "Generate a citation",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "How the generator works",
-      "href": "/#how-it-works",
+      "label": "See Pro bulk export",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "free-answer",
-      "title": "Can you use an online citation generator for free? The direct answer",
-      "body": "Yes. This is a free online citation generator: every citation, every supported source type and all five styles cost nothing, with no signup and no usage cap. Paste a URL, DOI, ISBN or a few title words and the finished entry is built in your browser, source after source — nothing is metered and nothing is behind a paywall. It works as an online citation maker too, when you would rather fill the fields by hand: type what you have, pick the style, and the same labelled entry comes out."
-    },
-    {
-      "id": "no-signup",
-      "title": "No signup, no account, no list of your sources",
-      "body": "Looking for a citation generator online with no signup? There is no account to create and no email to hand over — paste your source and the citation appears. The tool keeps no list of your sources on any server, either: the identifier you paste is used only for public metadata lookups, and the reference list lives in your own browser's storage. That is why there is nothing to log into here, and nothing of yours to delete from our side."
-    },
-    {
-      "id": "who-example",
-      "title": "A real example: one WHO web page, field by field",
-      "body": "Paste the WHO's heat-and-health fact sheet into the generator and five fields fill in, each labelled with where its value came from:\n\n| Field | What fills in | Label |\n| --- | --- | --- |\n| Author | World Health Organization | Found — the page's publisher record |\n| Date | (2026, July 31) | Found — the date on the page |\n| Title | Heat and health | Found — the page's own title |\n| Site name | World Health Organization | Assumed — read from the address when the record omits it |\n| URL | https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health | Typed — it is what you pasted |\n\nCheck each label against the page itself, correct anything in the manual fields, and generate again. A wrong guess cannot slip through unnoticed, because every field says whether it was found, assumed or typed by you."
-    },
-    {
-      "id": "saved-export",
-      "title": "Where your results are saved and how to export them",
-      "body": "**Saved in your own browser, as you build it.** Nothing is stored on a server, and a closed tab does not lose the entries you have already made.\n\nWhen the list is ready, press 'Export the list' and take it away in one of three formats:\n\n- **Plain text** — pastes straight into your document.\n- **BibTeX** — drops into LaTeX editors such as Overleaf.\n- **CSL JSON** — imports into reference managers such as Zotero.\n\nThe export runs on your device too — the list never leaves it except when you copy it out."
-    },
-    {
-      "id": "generator",
-      "title": "Cite a source",
-      "body": "One card does it all. The [How to Cite Sources](/how-to-cite/) guide explains what a complete entry needs for each source type."
-    },
-    {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Four steps.",
+      "title": "From pasted source to finished entry",
+      "body": "One input, one result, four short moves.",
       "steps": [
         {
           "title": "Paste your source",
-          "body": "A URL, DOI, ISBN or a few title words is enough — the tool looks the rest up in [Crossref](https://api.crossref.org/) and the [Open Library](https://openlibrary.org/)."
+          "body": "A URL, DOI, ISBN or a few title words. The tool detects what you gave it and looks the metadata up without an account."
         },
         {
-          "title": "Check the fields it found",
-          "body": "Every filled field is labelled found, assumed or you typed."
+          "title": "Check the found fields",
+          "body": "It fills what it found and labels what it assumed, so you fix the gaps before they reach your reference list."
         },
         {
           "title": "Pick your style",
-          "body": "APA, MLA or Chicago — the same fields re-render, with the in-text form beside the reference."
+          "body": "APA 7, MLA 9 or Chicago — one click each."
         },
         {
-          "title": "Build your reference list",
-          "body": "Entries stay in your browser; export the whole list as text, BibTeX or CSL JSON."
+          "title": "Copy and paste",
+          "body": "The finished entry is editable and copies with one click, with no watermark and no waiting."
         }
       ]
     },
     {
-      "id": "styles",
+      "id": "formats",
       "title": "Three styles, current editions",
-      "body": "Pick the style your assignment names from the Style menu — APA 7, MLA 9, Chicago, IEEE or Harvard — each at its current edition or manual.",
-      "items": [
-        {
-          "title": "APA 7",
-          "body": "Used in psychology, education and the social sciences. The in-text line reads (Author, Year)."
-        },
-        {
-          "title": "MLA 9",
-          "body": "Used in literature, languages and other humanities fields. Book titles are set in italics and article titles in quotation marks, and the in-text line carries the author and page, as in (Smith 12). The [MLA structure guide](/how-to-cite/mla-citation-structure/) lays each element out in order."
-        },
-        {
-          "title": "Chicago",
-          "body": "Used in history and the social sciences. The generator prints the note form, with the author-date in-text form beside it."
-        }
-      ]
-    },
-    {
-      "id": "why-this-one",
-      "title": "Why use this one",
-      "body": "Free, open about its guesses, and it keeps your work on your device. If your source is a web page, the guide to [how to cite a website](/how-to-cite/website/) shows what a complete entry needs before you paste. Prefer the same generator with nothing else on the page? The [citation generator no ads](/citation-generator-no-ads/) version runs the identical engine on a stripped-down page.",
-      "items": [
-        {
-          "title": "It shows its work",
-          "body": "[Scribbr](https://www.scribbr.com/citation/generator/) and [MyBib](https://www.mybib.com/) fill the fields for you; this generator does the same lookup and labels every field, so a wrong guess cannot slip through unnoticed."
-        },
-        {
-          "title": "Nothing to sign up for",
-          "body": "No account and no export cap — every citation, style and export is free, and the citation generator itself runs entirely in your browser, so there is nothing to meter or bill for."
-        },
-        {
-          "title": "Your list stays yours",
-          "body": "The reference list lives in your browser's storage, never on a server. The [privacy policy](/privacy/) says exactly what leaves your browser."
-        }
-      ]
-    },
-    {
-      "id": "accuracy",
-      "title": "Check before you hand it in",
-      "body": "A citation generator is a formatting aid, not a guarantee: records have gaps and style rules have exceptions, so check every filled field against your source before you submit. The [Terms of Use](/terms/) spell out that boundary. Spotted a citation that looks wrong? Tell us on the [contact page](/contact/) with the source you pasted and what you expected."
+      "body": "APA 7th edition, MLA 9 and Chicago cover nearly every style an essay or paper asks for. The [APA Style](https://apastyle.apa.org/) and [MLA Style Center](https://style.mla.org/) sites publish the official rules the tool formats against, and source metadata comes from [Crossref](https://www.crossref.org/) and Open Library.",
+      "table": {
+        "caption": "What each style is used for",
+        "columns": [
+          "Style",
+          "Typical use",
+          "Sources it handles"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "APA 7th edition",
+              "Psychology, education and most social-science courses",
+              "Websites, journals, books, DOIs, ISBNs"
+            ]
+          },
+          {
+            "cells": [
+              "MLA 9",
+              "Literature, languages and humanities essays",
+              "Websites, journals, books, titles"
+            ]
+          },
+          {
+            "cells": [
+              "Chicago",
+              "History and some humanities papers",
+              "Websites, journals, books, news articles"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account to use this online citation generator?",
-      "answer": "No. The generator runs with no signup: no registration, no email address, no usage cap. Paste a source, get the citation, export the list — every step happens in your browser."
+      "question": "Is the citation generator really free?",
+      "answer": "Yes. Single citations in APA 7, MLA 9 and Chicago are free with no sign-up and no ads. The paid plans add bulk export — pasting many DOIs or ISBNs at once — which is what [Pro and Studio](/pricing/) sell."
     },
     {
-      "question": "Is this citation generator really free?",
-      "answer": "Yes. Every citation, every supported source type and all five styles are free, with no signup and no export cap. The generator runs in your browser; the only requests it makes are the public metadata lookups themselves."
+      "question": "Is my source uploaded anywhere?",
+      "answer": "No. The tool looks up the metadata in your own browser, so what you paste never leaves your device. Only your account email and payment records exist on the server side, and only if you buy a plan."
     },
     {
-      "question": "What kinds of sources can I cite?",
-      "answer": "Websites, books and journal articles lead — the [book citation generator](/book-citation-generator/) takes an ISBN straight to a finished entry; newspaper articles, [YouTube videos](/how-to-cite/youtube-video/), [movies](/how-to-cite/movie/) and [theses](/how-to-cite/thesis/) are supported too. A pasted URL, DOI, ISBN or partial title fills the fields — anything the lookup misses you type into the manual fields. Every source type has its own worked guide; the [How to Cite a Website](/how-to-cite/website/) one covers the awkward cases."
-    },
-    {
-      "question": "Where is my reference list saved?",
-      "answer": "In your own browser's storage, on your own device. Nothing about your list reaches this site's servers, and clearing your browser data deletes it for good."
-    },
-    {
-      "question": "Can I export my references to other tools?",
-      "answer": "Yes. Pick a format — plain text, BibTeX or CSL JSON — press 'Export the list' and copy the output. CSL JSON imports into reference managers such as Zotero; BibTeX drops into LaTeX editors such as Overleaf; plain text pastes straight into your document."
-    },
-    {
-      "question": "What happens to what I paste?",
-      "answer": "The identifier you paste is used to fetch public bibliographic metadata, for example from Crossref, so the citation fields fill in. This site keeps no server-side copy of it and stores nothing that ties it to you."
-    },
-    {
-      "question": "Why does a field say 'assumed'?",
-      "answer": "The tool filled it without a metadata record behind it — usually from the web address or your paste. Treat it as a prompt to check against the source itself, correct it in the manual fields, and generate again."
+      "question": "What if a field is missing?",
+      "answer": "The result shows which fields it found and which it had to assume. You can edit any field before copying, so a wrong author or date never slips into your paper silently."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
+    "@type": "SoftwareApplication",
+    "name": "Citation Generator",
+    "url": "https://citationgeneratoronline.com/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web browser",
+    "description": "Free browser-based citation generator for APA 7, MLA 9 and Chicago.",
+    "offers": [
       {
-        "@type": "WebSite",
-        "url": "https://site.example/"
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD"
       },
       {
-        "@type": "Organization",
-        "url": "https://site.example/"
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "4.99",
+        "priceCurrency": "USD"
       },
       {
-        "@type": "SoftwareApplication",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "featureList": [
-          "APA 7 citations",
-          "MLA 9 citations",
-          "Chicago citations",
-          "BibTeX and CSL JSON export"
-        ]
+        "@type": "Offer",
+        "name": "Pro (yearly)",
+        "price": "49.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio",
+        "price": "9.99",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Studio (yearly)",
+        "price": "99.00",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "Bulk Export Pack",
+        "price": "9.99",
+        "priceCurrency": "USD"
       }
     ]
   }

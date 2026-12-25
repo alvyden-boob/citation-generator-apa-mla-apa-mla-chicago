@@ -62,9 +62,9 @@
 }
 
 .contact-form-card {
-  background: var(--surface, #fbfaf7);
-  border: 1px solid var(--edge, #c9cec4);
-  border-top: 3px solid var(--accent, #1d6a50);
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--edge, #c9d4d1);
+  border-top: 3px solid var(--accent, #0e6e5c);
   border-radius: 10px;
   padding: clamp(1.25rem, 3vw, 2rem);
 }
@@ -88,11 +88,11 @@
 .form-input {
   width: 100%;
   background: #ffffff;
-  border: 1px solid var(--edge-strong, #6e7d73);
+  border: 1px solid var(--edge-strong, #5f726c);
   border-radius: 6px;
   padding: 10px 12px;
   font: inherit;
-  color: var(--text, #16241e);
+  color: var(--text, #17272a);
   min-height: 44px;
 }
 
@@ -102,9 +102,9 @@
 }
 
 .form-input:focus-visible {
-  outline: 2px solid var(--accent, #1d6a50);
+  outline: 2px solid var(--accent, #0e6e5c);
   outline-offset: 1px;
-  border-color: var(--accent, #1d6a50);
+  border-color: var(--accent, #0e6e5c);
 }
 
 .form-status {
@@ -115,12 +115,12 @@
 }
 
 .form-status[data-kind="ok"] {
-  color: var(--accent, #1d6a50);
+  color: var(--accent, #0e6e5c);
   font-weight: 600;
 }
 
 .form-status[data-kind="error"] {
-  color: var(--annotation, #8a6a00);
+  color: var(--annotation, #3c4f4b);
   font-weight: 600;
 }
 
@@ -128,7 +128,7 @@
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.5;
-  color: var(--text-soft, #435146);
+  color: var(--text-soft, #2c3e3b);
 }
 
 .contact-guides .section-h2 {
@@ -145,7 +145,7 @@
    lands on, the sentence continues below it. */
 .guide-list li {
   margin: 0 0 0.75rem;
-  background: var(--surface, #fbfaf7);
+  background: var(--surface, #ffffff);
   border-radius: 10px;
   padding: 12px 16px;
 }
@@ -156,7 +156,7 @@
 }
 
 .guide-list span {
-  color: var(--text-soft, #435146);
+  color: var(--text-soft, #2c3e3b);
   line-height: 1.55;
 }
 

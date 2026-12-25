@@ -1,0 +1,108 @@
+{
+ "collection": "cite-guides",
+ "observedAt": "2026-12-24T16:49:51.777Z",
+ "recordCount": 14,
+ "records": [
+  {
+   "name": "Neutral: You present the author’s position neutrally, without any special emphasis.",
+   "fields": {
+    "example-sentence": "According to recent research, food services are responsible for one-third of anthropogenic greenhouse gas emissions.",
+    "signal-words-and-phrases": "According to, analyzes, asks, describes, discusses, explains, in the words of, notes, observes, points out, reports, writes"
+   },
+   "sourceUrl": "https://www.scribbr.com/citation/generator/"
+  },
+  {
+   "name": "Supportive: A position is taken in agreement with what came before.",
+   "fields": {
+    "example-sentence": "Recent research has confirmed Einstein’s theory of general relativity by observing light from behind a black hole.",
+    "signal-words-and-phrases": "Agrees, confirms, endorses, reinforces, promotes, supports"
+   },
+   "sourceUrl": "https://www.scribbr.com/citation/generator/"
+  },
+  {
+   "name": "Argumentative: A position is taken for or against something, with the implication that the debate is ongoing.",
+   "fields": {
+    "example-sentence": "Allen Ginsberg denies the importance of artistic revision …",
+    "signal-words-and-phrases": "Argues, contends, denies, insists, maintains"
+   },
+   "sourceUrl": "https://www.scribbr.com/citation/generator/"
+  },
+  {
+   "name": ".github/ workflows",
+   "fields": {
+    "name": ".github/ workflows"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "build",
+   "fields": {
+    "name": "build"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "samples",
+   "fields": {
+    "name": "samples"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "src",
+   "fields": {
+    "name": "src"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": ".gitignore",
+   "fields": {
+    "name": ".gitignore"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "Dockerfile",
+   "fields": {
+    "name": "Dockerfile"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "LICENSE",
+   "fields": {
+    "name": "LICENSE"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "Makefile",
+   "fields": {
+    "name": "Makefile"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "README.md",
+   "fields": {
+    "name": "README.md"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "compile.sh",
+   "fields": {
+    "name": "compile.sh"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  },
+  {
+   "name": "logo.png",
+   "fields": {
+    "name": "logo.png"
+   },
+   "sourceUrl": "https://github.com/nshan651/excite-cli"
+  }
+ ]
+}

@@ -6,14 +6,14 @@
    spacing scale, one button family. */
 
 :root {
-  --edge-strong: #6e7d73;
-  --ink-soft: #3d4a42;
-  --ink-mute: #4a5a50;
-  --band: #e3e8df;
-  --chip: #eff2ec;
-  --paper: #fffdf9;
-  --amber-wash: #f7efd8;
-  --amber-deep: #5e4700;
+  --edge-strong: #5f726c;
+  --ink-soft: #2c3e3b;
+  --ink-mute: #4d5f5f;
+  --band: #e6ebe9;
+  --chip: #edf1ef;
+  --paper: #ffffff;
+  --amber-wash: #eef1ef;
+  --amber-deep: #3c4f4b;
   /* One reading measure for every flow of body text on the site. */
   --measure: 660px;
 }
@@ -69,17 +69,17 @@ a.ss-primary:focus-visible {
 }
 
 a.ss-secondary {
-  border: 1px solid var(--edge-strong, #6e7d73);
+  border: 1px solid var(--edge-strong, #5f726c);
   background: var(--surface, var(--paper));
   color: var(--text, inherit);
 }
 
 a.ss-secondary:hover {
-  background: var(--chip, #eff2ec);
+  background: var(--chip, #edf1ef);
 }
 
 a.ss-secondary:focus-visible {
-  background: var(--chip, #eff2ec);
+  background: var(--chip, #edf1ef);
 }
 
 /* Links inside frozen reading copy are underlined, so they never rely
@@ -97,7 +97,7 @@ summary:focus-visible {
 }
 
 ::placeholder {
-  color: #66756b;
+  color: #4d5f5f;
   opacity: 1;
 }
 
@@ -194,6 +194,13 @@ summary:focus-visible {
   margin-left: auto;
 }
 
+/* The account control joins the header's right group: the single auto margin
+   sits before it, so [account, action] reach the right edge together and the
+   main action stays the far right. */
+.header-account ~ .header-action {
+  margin-left: 0;
+}
+
 /* ---------- buttons (recipe owns .btn-primary fill and states) ---------- */
 
 a.btn-primary,
@@ -225,11 +232,11 @@ a.btn-outline {
 
 .btn-outline:hover {
   border-color: var(--accent);
-  background: rgba(29, 106, 80, 0.07);
+  background: rgba(14, 110, 92, 0.07);
 }
 
 .btn-outline:active {
-  background: rgba(29, 106, 80, 0.14);
+  background: rgba(14, 110, 92, 0.14);
 }
 
 .btn-ghost {
@@ -247,7 +254,7 @@ a.btn-outline {
 
 .btn-ghost:hover {
   border-color: var(--accent);
-  background: rgba(29, 106, 80, 0.07);
+  background: rgba(14, 110, 92, 0.07);
 }
 
 .btn-quiet {
@@ -264,7 +271,7 @@ a.btn-outline {
 }
 
 .btn-quiet:hover {
-  color: #155540;
+  color: #0b5c4d;
 }
 
 /* ---------- fields (recipe owns shape; this fixes edge contrast) ---------- */
@@ -390,7 +397,7 @@ select.field.select {
   display: block;
   height: 6px;
   border-radius: 3px;
-  background: #dfe5dd;
+  background: #dde6e4;
   overflow: hidden;
 }
 
@@ -553,7 +560,7 @@ select.field.select {
 }
 
 .prov-manual .prov-label {
-  color: #56685c;
+  color: #4d5f5f;
 }
 
 /* ---------- reference list card ---------- */
@@ -611,7 +618,7 @@ select.field.select {
   margin-top: 16px;
   padding: 20px;
   background: #ffffff;
-  border: 1px solid var(--line, #dcd9cf);
+  border: 1px solid var(--line, #c9d4d1);
   border-radius: 8px;
   display: grid;
   gap: 12px;
@@ -624,7 +631,7 @@ select.field.select {
   font-family: inherit;
   font-size: 0.95rem;
 }
-.bulk-progress { color: var(--muted, #6b675c); }
+.bulk-progress { color: var(--muted, #4d5f5f); }
 .bulk-results { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
 .bulk-line.bulk-failed .ref-citation { color: #a83232; }
 
@@ -765,6 +772,48 @@ select.field.select {
   color: var(--ink-soft);
 }
 
+/* The four steps run down beside the study-desk photograph: the steps list
+   takes the wider column, the photo the narrower one; on a phone the photo
+   stacks below at full width. */
+.steps-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 16px 32px;
+  align-items: start;
+}
+
+.steps-layout .steps-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.steps-media {
+  margin: 0;
+}
+
+.steps-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-card, 10px);
+}
+
+@media (max-width: 960px) {
+  .steps-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps-layout .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .steps-layout .steps-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .style-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -825,7 +874,7 @@ select.field.select {
 .why-point-title {
   display: block;
   font-weight: 700;
-  color: var(--text, #16241e);
+  color: var(--text, #17272a);
 }
 
 .why-points span {
@@ -1035,7 +1084,7 @@ select.field.select {
 }
 
 .btn-quiet:hover {
-  color: #155540;
+  color: #0b5c4d;
 }
 
 .btn-quiet:focus-visible,
@@ -1077,7 +1126,7 @@ select.field.select {
   .menu-panel {
     display: block; position: absolute; top: 100%; left: 0; right: 0; z-index: 70;
     background: var(--surface); border-top: 1px solid var(--edge);
-    box-shadow: 0 16px 32px rgba(22, 36, 30, 0.16);
+    box-shadow: 0 16px 32px rgba(23, 39, 42, 0.16);
     padding: 10px clamp(16px, 4vw, 32px) 18px;
   }
   .menu-list { list-style: none; margin: 0; padding: 0; }
@@ -1225,18 +1274,18 @@ select.field.select {
    label must still read at AA contrast). Hover and active hold the quiet
    fill instead of deepening into the ready state. */
 .generate-btn[data-ready="false"] {
-  background: #1c624a;
-  color: #f4faf7;
+  background: #3d6f66;
+  color: #f1f4f3;
   cursor: pointer;
 }
 /* Hover must always read as hover (owner request orq_rpuj77bqz1): the quiet
    not-ready state deepens clearly on hover and darker still on press, and an
    inset ring marks hover in the ready state too. */
 .generate-btn[data-ready="false"]:hover {
-  background: #0e4433;
+  background: #17564b;
 }
 .generate-btn[data-ready="false"]:active {
-  background: #093222;
+  background: #0e4137;
 }
 .generate-btn:hover {
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.22);
@@ -1267,7 +1316,7 @@ select.field.select {
 
 /* JSON backup (owner request): export and import beside the list exports. */
 .backup-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
-.backup-hint { font-size: 13px; color: var(--ink-soft, var(--ink-muted, #5b6472)); margin: 8px 0 0; }
+.backup-hint { font-size: 13px; color: var(--ink-soft, var(--ink-muted, #4d5f5f)); margin: 8px 0 0; }
 .backup-import-label { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
 .backup-import-label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .backup-import-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
@@ -1413,7 +1462,7 @@ select.field.select {
   text-align: left;
   vertical-align: top;
   padding: 10px 14px;
-  border-bottom: 1px solid var(--edge, #c9cec4);
+  border-bottom: 1px solid var(--edge, #c9d4d1);
   /* Long unbreakable strings (a full fact-sheet URL, a DOI) set the table's
      min-content width past its container and pushed 11 elements past the
      viewport; cells may break anywhere so the table fits its wrapper. */
