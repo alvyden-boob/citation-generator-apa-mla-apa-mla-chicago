@@ -265,6 +265,18 @@ function signOutWithClear() {
 
 export async function handleAuthApi(request, env, url) {
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
+  if (pathname === "/api/auth/config" && (request.method === "GET" || request.method === "HEAD")) {
+    // Sign-in readiness for AccountArea's signed-out options fetch. This site
+    // runs its own passwordless Google OAuth client (no broker), so it is
+    // ready exactly when both Google client values are bound. Always answers
+    // JSON — never falls through to the static-asset handler, which has no
+    // /api/auth/config file (an HTML 404 on the Worker and a hard 500 in an
+    // assets-less smoke environment).
+    return authJson({
+      sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
+      email_link_ready: false,
+    });
+  }
   if (pathname === "/api/auth/session" && (request.method === "GET" || request.method === "HEAD")) return authSession(request, env);
   if (pathname === "/api/auth/google/start" && request.method === "GET") return googleStart(request, env, url);
   if (pathname === "/api/auth/google/callback" && request.method === "GET") return googleCallback(request, env, url);
