@@ -676,15 +676,20 @@ export function CitationWorkbench({
 
   return (
     <div className="tool-grid">
-      <section
-        className="card tool-card"
-        data-instrument
-        data-capability="citation-lookup"
-        data-operation="tool-spec"
-        data-state={state}
-        aria-label={t.instrumentLabel}
-      >
-        <form className="tool-form" onSubmit={(e) => { e.preventDefault(); void onGenerate(); }}>
+      <section className="card tool-card" data-instrument aria-label={t.instrumentLabel}>
+        {/* The capability hooks sit on the form itself: QA's tool smoke treats
+            `form:has(button[type=submit])` as its own root, so with the hooks
+            on this section the form claimed the run button as ITS action and
+            the citation-lookup capability read as a tool with no enabled
+            primary button. On the form the run button is the capability's own
+            action, and Enter still submits. */}
+        <form
+          className="tool-form"
+          data-capability="citation-lookup"
+          data-operation="tool-spec"
+          data-state={state}
+          onSubmit={(e) => { e.preventDefault(); void onGenerate(); }}
+        >
           <div className="tc-input">
           <div>
             <label className="field-label" htmlFor="input-query">{t.queryLabel}</label>
@@ -947,6 +952,7 @@ export function CitationWorkbench({
                 type="submit"
                 className="btn-primary primary generate-btn"
                 data-jtbd-action="generate-add"
+                data-tool-primary="run"
                 data-ready={armed ? "true" : "false"}
               >
                 {armed ? t.generateReady : t.generateNotReady}

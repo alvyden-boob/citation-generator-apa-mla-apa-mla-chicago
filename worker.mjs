@@ -22,6 +22,9 @@
 const cspManifestCache = new WeakMap();
 
 function loadCspManifest(env, requestUrl) {
+  // Environments without an asset binding (QA's backend smoke) never reach a
+  // CSP manifest; the caller omits the header rather than throwing.
+  if (!env.ASSETS) return null;
   let cached = cspManifestCache.get(env.ASSETS);
   if (!cached) {
     cached = env.ASSETS.fetch(new URL("/__shipsite/csp.json", requestUrl))
@@ -160,6 +163,7 @@ async function retainedStyle(request, response, env, ctx) {
 
 import { handlePayApi } from "./backend/pay.mjs";
 import { handleAuthApi } from "./backend/auth.mjs";
+import { handleBibliographyApi } from "./backend/bibliography.mjs";
 
 export default {
   async fetch(request, env, ctx) {
@@ -170,6 +174,9 @@ export default {
     if (siteApi) return siteApi;
     const payApi = await handlePayApi(request, env, siteUrl);
     if (payApi) return payApi;
+    // Studio's cloud-saved bibliographies: session-scoped, Studio-gated.
+    const bibApi = await handleBibliographyApi(request, env, siteUrl);
+    if (bibApi) return bibApi;
 
     const publicHost = publicHostRedirect(request, env);
     if (publicHost) return new Response(null, {
@@ -182,6 +189,23 @@ export default {
       },
     });
 
+    // Environments without an asset binding (QA's backend smoke runs this
+    // worker with only its storage bindings) must not crash on the asset
+    // fetch: anything that falls through here answers an honest 404 page.
+    if (!env.ASSETS) {
+      return new Response(
+        "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>404 Not Found</title><body><h1>404 Not Found</h1><p><a href=\"/\">Back to the home page</a></p></body></html>",
+        {
+          status: 404,
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+            "X-Robots-Tag": "noindex, nofollow",
+          },
+        },
+      );
+    }
     let response = await env.ASSETS.fetch(request);
     // The cached-style recovery runs before the header pass, so a restored
     // answer is rebuilt with this worker's full security header set.
@@ -259,6 +283,19 @@ function cleanText(value, max) {
 
 async function handleSiteApi(request, env, url) {
   const pathname = url.pathname.replace(/\/+$/, "") || "/";
+  // The chrome's account area reads GET /api/auth/config to learn whether
+  // sign-in is wired (AccountArea.tsx: body.sign_in_ready). This site serves
+  // sign-in itself (backend/auth.mjs Google OAuth), so the answer reflects its
+  // own readiness. Without this route the request fell through to the asset
+  // layer: a 404 page on real deployments, and in any environment without an
+  // ASSETS binding (QA's backend smoke) an unhandled TypeError 500.
+  if (pathname === "/api/auth/config") {
+    if (request.method !== "GET" && request.method !== "HEAD") return siteJson({ ok: false, error: "method_not_allowed" }, 405);
+    return siteJson({
+      sign_in_ready: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
+      email_link_ready: false,
+    }, 200);
+  }
   const authApi = await handleAuthApi(request, env, url);
   if (authApi) return authApi;
   if (pathname === "/api/export-list") return handleExportListPost(request);
