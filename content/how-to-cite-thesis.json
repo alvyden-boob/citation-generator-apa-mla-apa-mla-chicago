@@ -1,8 +1,8 @@
 {
-  "title": "How to Cite a Thesis or Dissertation in APA & MLA | Citation Generator",
-  "description": "Cite a thesis or dissertation in APA 7 and MLA 9: the square-bracket labels, published versus unpublished, repository URLs and DOIs, with examples.",
+  "title": "How to Cite a Thesis or Dissertation in APA, MLA & Chicago | Citation Generator",
+  "description": "Cite a thesis or dissertation in APA 7, MLA 9 and Chicago: the degree labels, book-type versus journal-type theses, repository URLs and DOIs, with worked examples.",
   "h1": "How to Cite a Thesis or Dissertation",
-  "heroText": "A thesis citation looks like a book's until the label: doctoral dissertation or master's thesis, whether it was published, and where a reader can get a copy. The APA 7 and MLA 9 shapes below cover both cases, and a thesis with a DOI can be pasted straight into the free citation generator on the home page for an editable entry.",
+  "heroText": "A thesis citation looks like a book's until the label: doctoral dissertation or master's thesis, whether it was published, and where a reader can get a copy. The APA 7, MLA 9 and Chicago shapes below cover both cases; a thesis with a DOI can be pasted straight into the free citation generator on the home page for an editable entry, and the [citation guides hub](/how-to-cite/) links every source-type guide on the site.",
   "ctas": [
     {
       "label": "Cite a thesis now",
@@ -19,7 +19,7 @@
     {
       "id": "apa-thesis-entry",
       "title": "APA 7 entry",
-      "body": "APA puts the degree and institution in square brackets after the title, and the [APA Style examples page](https://apastyle.apa.org/style-grammar-guidelines/references/examples) shows the dissertation shapes alongside other works. The worked examples below use invented sample data: Tanaka is not a real author, and example.edu is a placeholder address.",
+      "body": "APA puts the degree and institution in square brackets after the title, and the [APA Style examples page](https://apastyle.apa.org/style-grammar-guidelines/references/examples) shows the dissertation shapes alongside other works. A book-type thesis — the unpublished copy in a university archive, or one issued as a monograph with an ISBN — keeps the degree label in square brackets; a journal-type thesis, whose published version came out as a journal article, is cited as that article. The worked examples below use invented sample data: Tanaka and Alvarez are not real authors, and example.edu is a placeholder address.",
       "items": [
         {
           "title": "Author, year, title, label",
@@ -32,13 +32,17 @@
         {
           "title": "A worked example",
           "body": "Tanaka, R. (2022). Reading habits of second-language students [Doctoral dissertation, University of Wellington]. Example Institutional Repository, https://example.edu/theses/tanaka-2022."
+        },
+        {
+          "title": "A journal-type thesis",
+          "body": "When the dissertation was published as an article, cite the article: Alvarez, M. (2019). Classroom code-switching in bilingual programs. Journal of Applied Linguistics, 8(2), 112–131. https://doi.org/10.5555/123456789."
         }
       ]
     },
     {
       "id": "mla-thesis-entry",
       "title": "MLA 9 entry",
-      "body": "MLA labels the work as a dissertation and treats the university as the institution behind it, in the element order this site's [MLA citation structure guide](/how-to-cite/mla-citation-structure/) lays out. The [MLA Style Center's dissertation guidance](https://style.mla.org/citing-dissertations/) uses the same element order.",
+      "body": "MLA labels the work as a dissertation and treats the university as the institution behind it, in the element order this site's [MLA citation structure guide](/how-to-cite/mla-citation-structure/) lays out. The [MLA Style Center's dissertation guidance](https://style.mla.org/citing-dissertations/) uses the same element order. A book-type thesis — unpublished, or issued as a monograph — keeps the dissertation label; a journal-type thesis, published as an article, is cited as the article instead.",
       "items": [
         {
           "title": "Title, label, institution, year",
@@ -51,6 +55,29 @@
         {
           "title": "A worked example",
           "body": "\"Reading Habits of Second-Language Students.\" PhD dissertation, University of Wellington, 2022. Example Institutional Repository, www.example.edu/theses/tanaka-2022. Accessed 14 March 2023."
+        },
+        {
+          "title": "A journal-type thesis",
+          "body": "If the dissertation came out as an article, cite the article: Alvarez, Marta. \"Classroom Code-Switching in Bilingual Programs.\" Journal of Applied Linguistics, vol. 8, no. 2, 2019, pp. 112–31, https://doi.org/10.5555/123456789."
+        }
+      ]
+    },
+    {
+      "id": "chicago-thesis-entry",
+      "title": "Chicago 17 (notes-bibliography) entry",
+      "body": "Chicago treats a dissertation like a book: the note carries the title in quotation marks and the degree, university and year in parentheses, while the bibliography flips the name and drops the parentheses. The [Chicago Manual of Style guide at Purdue OWL](https://owl.purdue.edu/owl/research_and_citation/chicago_manual_17th_edition/cmos_formatting_and_style_guide/chicago_manual_of_style_17th_edition.html) walks through these notes-bibliography shapes. A thesis published as an article is cited as the article; a copy retrieved from a database adds the database name and the DOI or URL. The sample data below are invented for illustration, as throughout this guide.",
+      "items": [
+        {
+          "title": "Book-type: unpublished thesis",
+          "body": "Note: Rachel Tanaka, \"Reading Habits of Second-Language Students\" (PhD diss., University of Wellington, 2022), 87. Bibliography: Tanaka, Rachel. \"Reading Habits of Second-Language Students.\" PhD diss., University of Wellington, 2022."
+        },
+        {
+          "title": "Retrievable copy: add the DOI to note and bibliography",
+          "body": "Note: Rachel Tanaka, \"Reading Habits of Second-Language Students\" (PhD diss., University of Wellington, 2022), https://doi.org/10.5555/987654321. Bibliography: Tanaka, Rachel. \"Reading Habits of Second-Language Students.\" PhD diss., University of Wellington, 2022. https://doi.org/10.5555/987654321."
+        },
+        {
+          "title": "A repeat note",
+          "body": "After the first full note, Chicago shortens to the author, a shortened title and the page: Tanaka, \"Reading Habits,\" 93."
         }
       ]
     },
@@ -110,6 +137,14 @@
       "answer": "Yes. Paste the DOI into the free citation generator and it resolves the record, shows which fields it confirmed and which it assumed, and returns an editable APA 7 or MLA 9 entry. A thesis without a DOI can still be built by hand from the shapes above."
     },
     {
+      "question": "How do I cite a thesis in Chicago style?",
+      "answer": "Chicago uses a footnote plus a bibliography entry. The note reads Rachel Tanaka, \"Reading Habits of Second-Language Students\" (PhD diss., University of Wellington, 2022), 87, and the bibliography flips the name: Tanaka, Rachel. \"Reading Habits of Second-Language Students.\" PhD diss., University of Wellington, 2022. Add the DOI or URL when you retrieved the copy online."
+    },
+    {
+      "question": "Should I cite the thesis itself or the article published from it?",
+      "answer": "Cite what you actually read. If the dissertation was later published as a journal article, all three styles treat it as a journal-type source and you cite the article; an unpublished or database copy keeps the book-type shape with the degree label. Book-type versus journal-type is about where your copy lives, not about the degree earned."
+    },
+    {
       "question": "How do I cite a thesis in the text?",
       "answer": "The same as any source: author and year in APA, author and page when quoting in MLA. A dissertation is long, so quote sparingly and prefer the author's own summary pages over long verbatim passages."
     }
@@ -152,6 +187,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Paste the DOI into the free citation generator and it resolves the record, shows which fields it confirmed and which it assumed, and returns an editable APA 7 or MLA 9 entry. A thesis without a DOI can still be built by hand from the shapes above."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cite a thesis in Chicago style?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Chicago uses a footnote plus a bibliography entry. The note reads Rachel Tanaka, \"Reading Habits of Second-Language Students\" (PhD diss., University of Wellington, 2022), 87, and the bibliography flips the name: Tanaka, Rachel. \"Reading Habits of Second-Language Students.\" PhD diss., University of Wellington, 2022. Add the DOI or URL when you retrieved the copy online."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I cite the thesis itself or the article published from it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cite what you actually read. If the dissertation was later published as a journal article, all three styles treat it as a journal-type source and you cite the article; an unpublished or database copy keeps the book-type shape with the degree label. Book-type versus journal-type is about where your copy lives, not about the degree earned."
             }
           },
           {
