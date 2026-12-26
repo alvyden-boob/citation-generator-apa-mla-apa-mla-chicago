@@ -3,7 +3,7 @@
    visual language (surface fill, green top tab, fields with a visible edge). */
 
 .legal-hero {
-  padding: clamp(2.5rem, 6vw, 4rem) 0 1.25rem;
+  padding: 30px 0 1.25rem;
 }
 
 .legal-title {
@@ -173,7 +173,7 @@
 
 /* turn-4 tuning: one section rhythm with the home page, calmer guide lists */
 
-.legal-section { padding: 44px 0 10px; }
+.legal-section { padding: 30px 0 10px; }
 .guide-list li { line-height: 1.5; }
 .guide-list strong { line-height: 1.5; }
 .guide-list span { line-height: 1.5; }
