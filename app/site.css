@@ -1219,6 +1219,15 @@ select.field.select {
 .tool-card .capability-actions { align-self: start; }
 .tc-input { align-content: center; }
 .row-two > div:nth-child(3) { grid-column: 1 / -1; }
+@media (max-width: 640px) {
+  /* flex items keep content width by default (min-width: auto); without
+     these the long brand text pushes the Menu button past the viewport
+     edge on a 320px phone. The brand wraps instead of overflowing. */
+  .site-header .brand { min-width: 0; line-height: 1.25; }
+  .site-header .brand-name { min-width: 0; overflow-wrap: anywhere; }
+  .site-header .menu-btn { flex-shrink: 0; white-space: nowrap; }
+}
+
 @media (max-width: 480px) {
   .site-header .brand-name { font-size: 15.5px; }
   .site-header .header-row { gap: 10px; }
