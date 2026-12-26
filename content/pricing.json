@@ -37,9 +37,9 @@
         "amount": "$49",
         "period": "per year",
         "href": "/api/pay/checkout?plan=pro-annual",
-        "save": "Save 18%"
+        "save": "Save 18% vs monthly"
       },
-      "annualNote": "Annual is $49 a year — 18% less than the $4.99 monthly billing",
+      "annualNote": "Annual is $49 a year — 18% less than the regular $4.99 monthly billing. With the $0.99 first month, a first year of monthly billing costs $55.88, so annual still saves $6.88 in year one.",
       "hook": "New customers pay $0.99 for their first month, then $4.99/mo.",
       "terms": "Unhappy? Full refund within 7 days of purchase.",
       "spec": "Bulk processing runs after sign-in with the email you purchased with.",
@@ -67,9 +67,9 @@
         "amount": "$99",
         "period": "per year",
         "href": "/api/pay/checkout?plan=studio-annual",
-        "save": "Save 17%"
+        "save": "Save 17% vs monthly"
       },
-      "annualNote": "Annual is $99 a year — 17% less than the $9.99 monthly billing",
+      "annualNote": "Annual is $99 a year — 17% less than the regular $9.99 monthly billing",
       "terms": "Unhappy? Full refund within 7 days of purchase.",
       "spec": "Bulk processing runs after sign-in with the email you purchased with.",
       "features": [
@@ -182,7 +182,7 @@
   "faq": [
     {
       "question": "How does annual billing save money?",
-      "answer": "Pro annual is $49 a year — 18% less than the $4.99 monthly billing — and Studio annual is $99 a year, 17% less than the $9.99 monthly billing. Annual is selected by default on each plan card; switch to monthly before checkout if you prefer."
+      "answer": "Pro annual is $49 a year — 18% less than the regular $4.99 monthly billing — and Studio annual is $99 a year, 17% less than the regular $9.99 monthly billing. With the $0.99 first-month offer, a first year of Pro on monthly billing costs $55.88, so annual still saves $6.88 in year one. Annual is selected by default on each plan card; switch to monthly before checkout if you prefer."
     },
     {
       "question": "How do I cancel a subscription?",

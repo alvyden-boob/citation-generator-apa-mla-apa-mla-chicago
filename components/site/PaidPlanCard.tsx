@@ -87,7 +87,7 @@ export default function PaidPlanCard({ plan }: { plan: PaidPlan }) {
           aria-pressed={billing === "annual"}
           onClick={() => setBilling("annual")}
         >
-          Annual {plan.annual.amount}/yr{plan.annual.save ? ` · ${plan.annual.save}` : ""}
+          Annual {plan.annual.amount}/yr
         </button>
         <button
           type="button"
