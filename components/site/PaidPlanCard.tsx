@@ -15,6 +15,16 @@ export type PlanPrice = {
   period: string;
   href: string;
   save?: string;
+  /** First-period intro price ($0.99 first month): the card's big figure,
+   *  with the regular price struck through beside it. */
+  intro?: { amount: string; period: string };
+  /** The line under an intro price ("then $4.99/mo"). */
+  then?: string;
+  /** The monthly equivalent of a yearly price — shown as the card's big
+   *  figure, so the deal reads against the monthly plan it replaces. */
+  perMonth?: string;
+  /** The billing note under a yearly plan's monthly figure ("billed $49 yearly"). */
+  billed?: string;
 };
 
 export type PaidPlan = {
@@ -28,10 +38,6 @@ export type PaidPlan = {
    *  monthly/annual pair; they render inline, not through the toggle card. */
   price?: PlanPrice;
   annualDefault?: boolean;
-  /** The yearly-vs-monthly sentence shown under the annual price: the saving
-   *  is always stated against the monthly billing price it replaces. */
-  annualNote?: string;
-  hook?: string;
   terms?: string;
   spec?: string;
   features?: { title: string; body: string }[];
@@ -52,29 +58,42 @@ export default function PaidPlanCard({ plan }: { plan: PaidPlan }) {
   const monthlyProduct = productFor(plan.monthly.href);
   const annualProduct = productFor(plan.annual.href);
 
-  const priceRow = (p: PlanPrice, strong: boolean) => (
-    <>
-      <span className="ss-plan-amount">{p.amount}</span>
-      <span className="ss-plan-period">{p.period}</span>
-      {strong && p.save ? <span className="ss-plan-save">{p.save}</span> : null}
-    </>
-  );
+  // The card's big figure is what the visitor compares: an annual plan shows
+  // its monthly equivalent, a first-month intro price shows the amount the
+  // buyer pays today with the regular price struck through beside it (the
+  // struck price keeps its own leading space, so the two never read as one).
+  const priceRow = (p: PlanPrice) => {
+    if (p.intro) {
+      return (
+        <>
+          <span className="ss-plan-amount">{p.intro.amount}</span>
+          <span className="ss-plan-period">{p.intro.period}</span>
+          <s className="ss-plan-regular"> {p.amount}</s>
+        </>
+      );
+    }
+    return (
+      <>
+        <span className="ss-plan-amount">{p.perMonth ?? p.amount}</span>
+        <span className="ss-plan-period">{p.perMonth ? "/mo" : p.period}</span>
+      </>
+    );
+  };
 
   return (
     <div className="ss-plan" data-featured={plan.featured ? "" : undefined} data-shipsite-paywall data-plan-id={plan.id}>
       <h3 className="ss-plan-name">{plan.name}</h3>
       {plan.tagline ? <p className="ss-plan-tagline">{plan.tagline}</p> : null}
-      <div className="ss-plan-price">{priceRow(price, true)}</div>
-      {other ? (
-        <p className="ss-plan-altprice">
-          {other.period === "per year"
-            ? `or ${other.amount} ${other.period}${other.save ? ` — ${other.save.toLowerCase()}` : ""}`
+      <div className="ss-plan-price">{priceRow(price)}</div>
+      <p className="ss-plan-altprice">
+        {price.intro
+          ? price.then
+          : billing === "annual"
+            ? [price.save, price.billed ?? `or ${other.amount} ${other.period}`]
+                .filter(Boolean)
+                .join(" · ")
             : `or ${other.amount} ${other.period}`}
-        </p>
-      ) : null}
-      {billing === "annual" && plan.annualNote ? (
-        <p className="ss-plan-altprice ss-plan-annualnote">{plan.annualNote}</p>
-      ) : null}
+      </p>
       <div
         className="ss-plan-billing"
         role="group"
@@ -98,7 +117,6 @@ export default function PaidPlanCard({ plan }: { plan: PaidPlan }) {
           Monthly {plan.monthly.amount}/mo
         </button>
       </div>
-      {plan.hook ? <p className="ss-plan-hook">{plan.hook}</p> : null}
       {plan.terms ? <p className="ss-plan-terms">{plan.terms}</p> : null}
       <ul className="ss-plan-features">
         {(plan.features ?? []).map((item) => (

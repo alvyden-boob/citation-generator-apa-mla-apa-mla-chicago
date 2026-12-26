@@ -72,7 +72,21 @@ export type PageSection = {
   compare?: { row: string; free: string; pro: string; studio?: string; bulk?: string }[];
 };
 
-export type PlanPrice = { amount: string; period: string; href: string; save?: string };
+export type PlanPrice = {
+  amount: string;
+  period: string;
+  href: string;
+  save?: string;
+  /** First-period intro price ($0.99 first month): the card's big figure,
+   *  with the regular price struck through beside it. */
+  intro?: { amount: string; period: string };
+  /** The line under an intro price ("then $4.99/mo"). */
+  then?: string;
+  /** The monthly equivalent of a yearly price — shown as the card's big figure. */
+  perMonth?: string;
+  /** The billing note under a yearly plan's monthly figure ("billed $49 yearly"). */
+  billed?: string;
+};
 
 export type PageFreePlan = {
   name: string;
@@ -107,7 +121,6 @@ export type PageContent = {
     annual?: PlanPrice;
     price?: PlanPrice;
     annualDefault?: boolean;
-    hook?: string;
     terms?: string;
     spec?: string;
     features?: { title: string; body: string }[];

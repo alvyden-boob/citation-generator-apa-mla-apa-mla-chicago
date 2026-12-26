@@ -45,5 +45,5 @@
   --text-lead: var(--type-lead);
 
   --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+  --radius-control: 8px;
 }

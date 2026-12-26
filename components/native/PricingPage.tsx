@@ -86,7 +86,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                     {bulkPlan.tagline ? <p className="ss-plan-tagline">{bulkPlan.tagline}</p> : null}
                     <div className="ss-plan-price">
                       <span className="ss-plan-amount">{bulkPlan.price.amount}</span>
-                      <span className="ss-plan-period">{bulkPlan.price.period}</span>
+                      <span className="ss-plan-period">{" "}{bulkPlan.price.period}</span>
                     </div>
                     {bulkPlan.terms ? <p className="ss-plan-terms">{bulkPlan.terms}</p> : null}
                     <ul className="ss-plan-features">

@@ -1154,7 +1154,7 @@ select.field.select {
 }
 .tc-actions { grid-area: actions; min-width: 0; }
 .capability-actions { grid-area: actions; margin: 0; min-width: 0; }
-.generate-btn { width: 100%; min-height: 48px; }
+.generate-btn { width: 100%; min-height: 48px; border-radius: var(--radius-control); }
 .tc-fields { grid-area: fields; align-self: start; display: grid; gap: 8px; min-width: 0; }
 .tc-fields[hidden] { display: none; }
 .fields-heading {
@@ -1965,6 +1965,11 @@ li {
 .ss-plan-terms {
   font-size: 13px;
   color: var(--text-quiet);
+}
+.ss-plan-regular {
+  color: var(--text-quiet);
+  font-size: 14px;
+  margin-left: 4px;
 }
 .ss-plan-save {
   padding: 2px 10px;
