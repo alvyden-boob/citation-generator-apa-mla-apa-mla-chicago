@@ -19,8 +19,8 @@
     {
       "id": "apa-thesis-entry",
       "title": "APA 7 entry",
-      "body": "APA puts the degree and institution in square brackets after the title, and the [APA Style examples page](https://apastyle.apa.org/style-grammar-guidelines/references/examples) shows the dissertation shapes alongside other works.",
-      "steps": [
+      "body": "APA puts the degree and institution in square brackets after the title, and the [APA Style examples page](https://apastyle.apa.org/style-grammar-guidelines/references/examples) shows the dissertation shapes alongside other works. The worked examples below use invented sample data: Tanaka is not a real author, and example.edu is a placeholder address.",
+      "items": [
         {
           "title": "Author, year, title, label",
           "body": "Author surname and initials, the year in parentheses, the title in italics, then [Doctoral dissertation, University Name] or [Master's thesis, University Name]."
@@ -31,15 +31,15 @@
         },
         {
           "title": "A worked example",
-          "body": "Tanaka, R. (2022). Reading habits of second-language students [Doctoral dissertation, University of Wellington]. Example Repository, then the DOI shown on the repository's record page."
+          "body": "Tanaka, R. (2022). Reading habits of second-language students [Doctoral dissertation, University of Wellington]. Example Institutional Repository, https://example.edu/theses/tanaka-2022."
         }
       ]
     },
     {
       "id": "mla-thesis-entry",
       "title": "MLA 9 entry",
-      "body": "MLA labels the work as a dissertation and treats the university as the institution behind it, in the element order this site's [MLA citation structure guide](/how-to-cite/mla-citation-structure/) lays out.",
-      "steps": [
+      "body": "MLA labels the work as a dissertation and treats the university as the institution behind it, in the element order this site's [MLA citation structure guide](/how-to-cite/mla-citation-structure/) lays out. The [MLA Style Center's dissertation guidance](https://style.mla.org/citing-dissertations/) uses the same element order.",
+      "items": [
         {
           "title": "Title, label, institution, year",
           "body": "\"Reading Habits of Second-Language Students.\" PhD dissertation, University of Wellington, 2022. Use PhD dissertation or MA thesis, never both degrees at once."
@@ -47,6 +47,25 @@
         {
           "title": "Published versions",
           "body": "When the thesis was published as a book or appeared in a database, treat the book or database as the container and cite it the way you would that type of source."
+        },
+        {
+          "title": "A worked example",
+          "body": "\"Reading Habits of Second-Language Students.\" PhD dissertation, University of Wellington, 2022. Example Institutional Repository, www.example.edu/theses/tanaka-2022. Accessed 14 March 2023."
+        }
+      ]
+    },
+    {
+      "id": "repository-thesis",
+      "title": "Citing a thesis from a repository (ProQuest, institutional)",
+      "body": "A copy sitting in ProQuest or a university's own institutional repository is retrievable, so it takes the published shape. APA names the database or repository after the square-bracket label — and stops at the DOI when the record carries one — while MLA makes the repository the container the dissertation lives in.",
+      "items": [
+        {
+          "title": "From ProQuest",
+          "body": "APA: Tanaka, R. (2022). Reading habits of second-language students [Doctoral dissertation, University of Wellington]. ProQuest Dissertations Publishing. MLA: \"Reading Habits of Second-Language Students.\" PhD dissertation, University of Wellington, 2022. ProQuest Dissertations & Theses, www.proquest.com/docview/1234567890."
+        },
+        {
+          "title": "From an institutional repository",
+          "body": "APA: Tanaka, R. (2022). Reading habits of second-language students [Doctoral dissertation, University of Wellington]. Example Institutional Repository, https://example.edu/theses/tanaka-2022. MLA: \"Reading Habits of Second-Language Students.\" PhD dissertation, University of Wellington, 2022. Example Institutional Repository, www.example.edu/theses/tanaka-2022."
         }
       ]
     },
@@ -60,6 +79,21 @@
         "credit": "Pixabay via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/library-high-angle-photro-159775/"
       }
+    },
+    {
+      "id": "in-text-thesis",
+      "title": "In-text citation for a thesis",
+      "body": "In the body of your paper a thesis behaves like any other source: APA runs on author and year, MLA on author and page.",
+      "items": [
+        {
+          "title": "APA 7",
+          "body": "(Tanaka, 2022) — surname and year in parentheses. When you quote directly, add the page: (Tanaka, 2022, p. 87)."
+        },
+        {
+          "title": "MLA 9",
+          "body": "(Tanaka 87) — surname and page number, with no comma and no p. The Works Cited entry names the university and the repository."
+        }
+      ]
     }
   ],
   "faq": [
