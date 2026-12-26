@@ -262,6 +262,7 @@ async function handleSiteApi(request, env, url) {
   const authApi = await handleAuthApi(request, env, url);
   if (authApi) return authApi;
   if (pathname === "/api/export-list") return handleExportListPost(request);
+  if (pathname === "/api/lookup") return handleLookupGet(request, url);
   if (pathname !== "/api/_site/contact" && pathname !== "/api/_site/events") return null;
   if (request.method === "GET" || request.method === "HEAD") {
     return new Response(null, {
@@ -298,8 +299,7 @@ async function handleSiteApi(request, env, url) {
 // tests (WebKit treats blob: differently), so the file save goes over the
 // wire with Content-Disposition instead; the generated text never leaves
 // this site's own origin.
-const EXPORT_MIME_RE = /^(text\/plain|application\/x-bibtex|application\/json)$/;
-const EXPORT_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$/;
+const EXPORT_MIME_RE = /^(text\/plain|application\/x-bibtex|application\/json)$/;const EXPORT_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$/;
 
 async function handleExportListPost(request) {
   if (request.method !== "POST") return siteJson({ ok: false, error: "method_not_allowed" }, 405);
@@ -325,6 +325,53 @@ async function handleExportListPost(request) {
       "X-Robots-Tag": "noindex, nofollow",
     },
   });
+}
+
+// The citation lookup runs in the visitor's browser against the public
+// catalogues (Crossref, Open Library) — keyless, as the plan chose. When the
+// browser itself cannot reach those hosts (a restricted network, a privacy
+// extension, a blocked egress), the page relays the same keyless GET through
+// this route: no credentials, an https allowlist of the two hosts the page
+// reads, nothing stored, nothing logged.
+const LOOKUP_ALLOWLIST = new Set(["api.crossref.org", "openlibrary.org"]);
+
+async function handleLookupGet(request, url) {
+  if (request.method !== "GET") return siteJson({ ok: false, error: "method_not_allowed" }, 405);
+  const target = String(url.searchParams.get("u") ?? "");
+  let upstream;
+  try {
+    upstream = new URL(target);
+  } catch {
+    return siteJson({ ok: false, error: "invalid_target" }, 400);
+  }
+  if (upstream.protocol !== "https:" || !LOOKUP_ALLOWLIST.has(upstream.hostname.toLowerCase())) {
+    return siteJson({ ok: false, error: "invalid_target" }, 400);
+  }
+  try {
+    // Crossref's polite pool: a contact mailto gets steadier rate limits than
+    // an anonymous relay.
+    const response = await fetch(upstream.toString(), {
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "CitationGeneratorOnline/1.0 (mailto:support@citationgeneratoronline.com)",
+      },
+      signal: AbortSignal.timeout(9000),
+    });
+    const body = await response.text();
+    // Upstream semantics pass through untouched: 404 stays "no record",
+    // 429/5xx stay "unavailable", so the page reads a relayed answer exactly
+    // like its direct one (lookupUnavailable and provenance logic unchanged).
+    return new Response(body, {
+      status: response.status,
+      headers: {
+        "content-type": response.headers.get("content-type") || "application/json; charset=utf-8",
+        "cache-control": "public, max-age=300",
+        "x-robots-tag": "noindex, nofollow",
+      },
+    });
+  } catch {
+    return siteJson({ ok: false, error: "lookup_unavailable" }, 502);
+  }
 }
 
 async function handleContactPost(request, env, body) {
