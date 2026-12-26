@@ -1206,6 +1206,13 @@ select.field.select {
   .site-header .header-action { display: none; }
 }
 
+/* phone: brand + menu only; the sign-in control stays reachable in the
+   menu panel (AccountArea layout="list"), so the header row never
+   overflows the viewport. */
+@media (max-width: 640px) {
+  .site-header .header-account { display: none; }
+}
+
 /* turn-6d: balanced bottom row; the start button hugs the selects;
    URL/DOI takes its own full row; phone brand fits beside Menu. */
 .tool-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
