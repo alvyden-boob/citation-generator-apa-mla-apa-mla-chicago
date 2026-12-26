@@ -43,7 +43,31 @@ function lookupUnavailable(error: unknown): boolean {
   return error instanceof TypeError || /lookup-timeout|http-(429|5\d\d)/.test(message);
 }
 
-async function fetchJson(url: string, attempt = 0): Promise<unknown> {
+async function fetchJson(url: string, attempt = 0, viaRelay = false): Promise<unknown> {
+  // The lookup stays browser-side and keyless as the plan chose it. But a
+  // visitor's browser can be walled off from the open catalogues (a restricted
+  // network, a privacy extension, an offline CDN route): such a fetch fails
+  // fast as a network error and the citation would always stop on the
+  // empty-title error. When the browser cannot reach the catalogue itself,
+  // the same keyless GET is relayed once through this site's own /api/lookup
+  // worker route, which holds no credentials and stores nothing. The direct
+  // browser request is always tried first, so the normal path never changes.
+  try {
+    return await fetchJsonDirect(url, attempt);
+  } catch (error) {
+    if (viaRelay || !lookupUnavailable(error)) throw error;
+    const relay = await withTimeout(
+      fetch(`/api/lookup?u=${encodeURIComponent(url)}`, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(LOOKUP_TIMEOUT_MS + 4000),
+      }),
+    );
+    if (!relay.ok) throw new Error(`http-${relay.status}`);
+    return await relay.json();
+  }
+}
+
+async function fetchJsonDirect(url: string, attempt: number): Promise<unknown> {
   // Both the connection and the body read are bounded: a service that accepts
   // the request but stalls the body must never hang the generate step, or the
   // visitor is left in "working" forever with nothing to export.
@@ -68,12 +92,6 @@ async function fetchJson(url: string, attempt = 0): Promise<unknown> {
 // Crossref's polite pool: requests that carry a contact mailto get steadier
 // rate limits than anonymous ones.
 const CROSSREF_MAILTO = "mailto=support%40citationgeneratoronline.com";
-
-function isLookupUnavailable(error: unknown): boolean {
-  if (error instanceof TypeError) return true; // network failure
-  const message = error instanceof Error ? error.message : "";
-  return /lookup-timeout|http-(429|5\d\d)/.test(message);
-}
 
 type CrossrefAuthor = { given?: string; family?: string; name?: string };
 type CrossrefWork = {

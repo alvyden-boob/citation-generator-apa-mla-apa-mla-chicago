@@ -917,10 +917,12 @@ select.field.select {
 }
 
 .faq-list {
+  /* One reading measure across the page: the FAQ answers run on the same
+     --measure as every other paragraph, so right edges do not jump. */
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px 32px;
-  max-width: 1080px;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  max-width: var(--measure);
 }
 
 .faq-item h3 {
@@ -1925,7 +1927,7 @@ li {
 .account-access-hint,
 .account-access p[role="status"] {
   margin: 8px 0 0;
-  max-width: 72ch;
+  max-width: var(--measure);
   color: color-mix(in srgb, currentColor 75%, transparent);
 }
 .account-access-signout {
