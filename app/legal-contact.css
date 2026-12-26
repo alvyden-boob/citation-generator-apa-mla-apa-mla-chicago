@@ -32,6 +32,10 @@
 .legal-col {
   max-width: var(--measure);
   margin-inline: auto;
+  /* The shell lays these columns out as flex items; without a floor of 0
+     the column inherits a wide child's min-content (a table inside an
+     .ss-scroll wrapper) and refuses to shrink on a 320px phone. */
+  min-inline-size: 0;
 }
 
 .legal-col .section-h2 {

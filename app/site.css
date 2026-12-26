@@ -349,6 +349,10 @@ select.field.select {
   padding: 26px 24px 22px;
 }
 
+/* The single-citation capability surface is a marker wrapper only: it adds
+   no layout box, so the tool-card grid areas inside it are untouched. */
+.single-citation-surface { display: contents; }
+
 .tool-form {
   display: grid;
   gap: 14px;
@@ -1217,6 +1221,27 @@ select.field.select {
   .site-header .header-row { gap: 10px; }
 }
 
+/* turn-6d, narrowest phones (build gate, phone-320): brand + account + menu
+   must all stay on the one header row at 320px. The brand shrinks and its
+   name truncates instead of pushing the row wider than the screen, the
+   account control keeps a capped, wrapping width, and the menu button keeps
+   its place at the right edge; nothing is hidden. */
+@media (max-width: 26rem) {
+  .site-header .header-row { gap: 8px; }
+  .site-header .brand { min-width: 0; font-size: 14px; gap: 6px; }
+  .site-header .brand-name {
+    font-size: 13px; min-width: 0; max-width: 100%;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .site-header .header-account { min-width: 0; }
+  .site-header .header-account > * { min-width: 0; }
+  .site-header .header-account > :is([data-shipsite-google-login], [data-shipsite-retry-config], button[aria-expanded]) {
+    box-sizing: border-box; max-width: 7rem; justify-content: center;
+    text-align: center; white-space: normal; overflow-wrap: anywhere;
+  }
+  .site-header .menu-btn { flex: none; }
+}
+
 @media (max-width: 960px) {
   .tool-card {
     grid-template-columns: minmax(0, 1fr);
@@ -2062,6 +2087,27 @@ li {
 .ss-billing-option[aria-pressed="true"] {
   background: var(--accent);
   color: var(--on-accent, #fff);
+}
+
+/* ---------- Scrollable tables (the frame's .ss-scroll contract) ----------
+   frame.css styles .ss-scroll's position and measure but gives it no
+   overflow rule, so a wider table stretches the page past the screen.
+   Carry the scroll contract here, as one shared rule: a table wider than
+   the page scrolls inside its .ss-scroll wrapper instead of stretching
+   every ancestor. */
+.ss-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  /* A scroll container still contributes its content's min-content to its
+     ancestors' intrinsic sizing, so a wide table inside a flex column
+     (fit-content width via margin-inline auto) stretches the whole column
+     past a 320px phone. Inline-size containment cuts that contribution:
+     the wrapper sizes to its available width and the table scrolls. */
+  contain: inline-size;
+}
+.ss-scroll > table {
+  min-inline-size: 100%;
 }
 
 /* ---------- Free vs Pro comparison table ---------- */

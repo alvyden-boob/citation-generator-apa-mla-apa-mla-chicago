@@ -706,6 +706,16 @@ export function CitationWorkbench({
         data-state={state}
         aria-label={t.instrumentLabel}
       >
+        {/* Single-citation tool surface: the one lookup form, its progress and
+            its result. display:contents keeps the tool-card grid areas working
+            (the wrapper contributes no layout box, the named areas below it
+            stay where they were). */}
+        <div
+          className="single-citation-surface"
+          data-capability="single-citation"
+          data-operation="tool-spec"
+          data-state={state}
+        >
         <form className="tool-form" onSubmit={(e) => { e.preventDefault(); void onGenerate(); }}>
           <div className="tc-input">
           <div>
@@ -1029,6 +1039,7 @@ export function CitationWorkbench({
             </p>
           </div>
         )}
+        </div>
           {/* The reference list renders only once it has entries (first-screen
               remedy): the empty list showed a "Your reference list"
               disclosure action on every first screen. */}
