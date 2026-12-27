@@ -1,0 +1,97 @@
+{
+  "title": "APA Format Citation Generator – Free APA 7th Edition",
+  "description": "Free APA 7th edition citation generator for websites, books and journal articles. Full APA reference and in-text citation side by side, paste-ready.",
+  "h1": "APA Format Citation Generator — Free APA 7th Edition",
+  "heroText": "Paste a URL, DOI or ISBN into the generator below — it opens preset to APA 7th edition, no style-picking needed — and it hands back the full reference entry and the author-date in-text citation side by side, ready to copy. The sections below show worked examples for each source type and the formatting rules APA applies to the list they belong in, so you can check the output against them before it goes into your paper.",
+  "ctas": [
+    {
+      "label": "Generate your APA citation",
+      "href": "/apa-format-citation-generator/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "generate-your-apa-7-citation",
+      "title": "Generate your APA 7 citation",
+      "body": "The generator on this page is the site's browser tool with the style picker already set to APA 7. Paste a URL, DOI or ISBN, check the fields it fills in — author, year, title and the rest come from your source — and copy the reference it generates. It runs entirely in your browser, needs no sign-up, and it's free with no ads, the same clean setup our [/citation-generator-no-ads/](/citation-generator-no-ads/) page exists for."
+    },
+    {
+      "id": "reference-and-in-text-together",
+      "title": "The reference entry and the in-text citation, together",
+      "body": "APA cites in two places, and a citation isn't finished until both match. The generator shows them side by side for every source, so what you paste into the reference list and what you drop into the sentence always agree.",
+      "items": [
+        {
+          "title": "The reference entry",
+          "body": "The full entry that goes in your reference list at the end of the paper: author, year in parentheses, title, and the source information — publisher, journal details or URL."
+        },
+        {
+          "title": "The in-text citation",
+          "body": "The author-date form APA uses inside the sentence: (Rivera, 2023) after a claim, or Rivera (2023) when you name the author in the sentence itself."
+        }
+      ]
+    },
+    {
+      "id": "what-apa-format-means",
+      "title": "What \"APA format\" means for your citations",
+      "body": "APA format isn't just the punctuation inside each entry — three rules govern how the finished reference list looks on the page.",
+      "items": [
+        {
+          "title": "Hanging indent",
+          "body": "Every reference is flush left on its first line, and every line after that is indented half an inch. Your word processor's hanging-indent setting does this; the copy-paste entry keeps the text in the right order so the setting can apply."
+        },
+        {
+          "title": "Alphabetical order",
+          "body": "The reference list is sorted by the first author's surname. An entry with no author sorts by the first word of its title, ignoring \"A\" and \"The\"."
+        },
+        {
+          "title": "Italics for titles",
+          "body": "Book titles and journal names are italicised; article and webpage titles are not, and are written in sentence case — only the first word and proper nouns capitalised."
+        }
+      ]
+    },
+    {
+      "id": "apa-7-examples",
+      "title": "Worked examples, one per source type",
+      "body": "Each example below is the shape the generator's output takes for that source. Compare your result against the matching one to self-check before you paste.",
+      "items": [
+        {
+          "title": "Website",
+          "body": "Lee, J. (2025, March 18). How tide pools form. Coastal Science Weekly. https://example.com/tide-pools — In-text: (Lee, 2025)."
+        },
+        {
+          "title": "Book",
+          "body": "Nguyen, T. (2024). Reading the sky: A history of navigation. Harbor Press. — In-text: (Nguyen, 2024). Note the italicised title and that no city is needed before the publisher in APA 7."
+        },
+        {
+          "title": "Journal article",
+          "body": "Rivera, M., & Chen, S. (2023). Sleep and memory consolidation in students. Journal of Learning Science, 18(2), 145–160. https://doi.org/10.1000/abc123 — In-text: (Rivera & Chen, 2023). The journal name and volume are italicised; the issue number is not."
+        }
+      ]
+    },
+    {
+      "id": "other-styles-and-guides",
+      "title": "Other styles and trickier sources",
+      "body": "If the assignment later switches formats, the same generator on our home page produces MLA 9 and Chicago — change the style setting instead of retyping anything. And when the source itself is the tricky part, the source guides walk it through: APA treats a film as having a director in the author position, for instance, which our guide on [how to cite a movie](/how-to-cite/movie/) covers step by step."
+    },
+    {
+      "id": "cite-your-source-now",
+      "title": "Cite your first source now",
+      "body": "The generator at the top of this page is already set to APA 7. Paste your URL, DOI or ISBN, glance over the fields, and copy the citation it generates."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does APA 7 still use \"Retrieved from\" before a URL?",
+      "answer": "No. The 7th edition dropped the phrase. A retrieval date is only added for content designed to change over time, like a continuously updated page, written as \"Retrieved March 18, 2025, from\" before the URL."
+    },
+    {
+      "question": "What if my source has no author or no date?",
+      "answer": "The title moves into the author position, and the entry alphabetises by that title. For a missing date, use (n.d.) in both the reference entry and the in-text citation."
+    },
+    {
+      "question": "Is the in-text citation different when I quote directly?",
+      "answer": "Yes — a direct quote also carries the page: (Rivera, 2023, p. 152). Paraphrases need only author and date."
+    }
+  ]
+}

@@ -26,6 +26,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/apa-format-citation-generator/": StyleGeneratorPage,
   "/about/": AboutPage,
   "/book-citation-generator/": StyleGeneratorPage,
   "/citation-generator-no-ads/": StyleGeneratorPage,

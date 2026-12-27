@@ -658,6 +658,17 @@
       "copyContractRef": "copy:1eb6a70f7e59b1d221addb2c95781df8747f75a5564c45134a0ef2aae0682be2",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/apa-format-citation-generator/",
+      "contentKey": "apa-format-citation-generator",
+      "role": "tool_variant",
+      "title": "APA Format Citation Generator – Free APA 7th Edition",
+      "description": "Free APA 7th edition citation generator for websites, books and journal articles. Full APA reference and in-text citation side by side, paste-ready.",
+      "index": true,
+      "navLabel": "APA Format Generator",
+      "lastModified": "2026-12-27",
+      "canonical": "/apa-format-citation-generator/"
     }
   ],
   "nav": [
@@ -3015,6 +3026,10 @@
         {
           "label": "Generator",
           "href": "/"
+        },
+        {
+          "label": "APA Format Generator",
+          "href": "/apa-format-citation-generator/"
         },
         {
           "label": "IEEE Citation Generator",
