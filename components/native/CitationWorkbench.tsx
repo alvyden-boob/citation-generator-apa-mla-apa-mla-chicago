@@ -964,6 +964,34 @@ export function CitationWorkbench({
               </div>
             </div>
           </div>
+          <div className="capability-actions fold-actions">
+            {result && (
+              <button type="button" className="btn-ghost" data-tool-action="share-citation" onClick={() => void shareCitation()}>
+                {shared ? t.sharedButton : t.shareButton}
+              </button>
+            )}
+            <button type="button" className="btn-ghost btn-small" data-tool-action="backup-export" onClick={exportBackup}>
+              {t.backupExportButton}
+            </button>
+            <label className="btn-ghost btn-small backup-import-label">
+              {t.backupImportButton}
+              <input
+                type="file"
+                accept="application/json,.json"
+                className="backup-import-input"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) void importBackup(file);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+            {list.length > 0 && (
+              <button type="button" className="btn-quiet" data-tool-action="clear-list" onClick={clearList}>
+                {t.clearList}
+              </button>
+            )}
+          </div>
           </div>
             <div className="capability-actions">
               {/* The run button is the tool's one primary action and keeps the
@@ -1003,9 +1031,6 @@ export function CitationWorkbench({
               <button type="button" className="btn-ghost" data-tool-action="copy-citation-rich" onClick={() => void copyRichText()}>
                 {richCopied ? t.richCopiedButton : t.copyRichButton}
               </button>
-              <button type="button" className="btn-ghost" data-tool-action="share-citation" onClick={() => void shareCitation()}>
-                {shared ? t.sharedButton : t.shareButton}
-              </button>
             </div>
             <p className="citation-full">
               {result.formatted.runs.map((run, i) =>
@@ -1034,9 +1059,6 @@ export function CitationWorkbench({
                 })}
               </ul>
             </div>
-            <p className="tool-hint" data-shipsite-review-prompt>
-              Did this citation help? <a href="/contact/">Tell us what worked or what to fix</a> — we read every message.
-            </p>
           </div>
         )}
         </div>
@@ -1074,24 +1096,6 @@ export function CitationWorkbench({
                 >
                   {list.length ? t.exportReady : t.exportEmpty}
                 </button>
-              </div>
-              <div className="capability-actions backup-controls">
-                <button type="button" className="btn-ghost btn-small" data-tool-action="backup-export" onClick={exportBackup}>
-                  {t.backupExportButton}
-                </button>
-                <label className="btn-ghost btn-small backup-import-label">
-                  {t.backupImportButton}
-                  <input
-                    type="file"
-                    accept="application/json,.json"
-                    className="backup-import-input"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) void importBackup(file);
-                      e.target.value = "";
-                    }}
-                  />
-                </label>
               </div>
               {list.length > 0 && (
                 <p className="tool-hint backup-hint">{t.backupLeaveWarning}</p>
@@ -1141,11 +1145,6 @@ export function CitationWorkbench({
                 ))
               )}
             </div>
-            {list.length > 0 && (
-              <button type="button" className="btn-quiet clear-list" data-tool-action="clear-list" onClick={clearList}>
-                {t.clearList}
-              </button>
-            )}
             </div>
           </div>
           </>
@@ -1186,6 +1185,11 @@ export function CitationWorkbench({
         >
           {t.moreOptionsLabel}
         </button>
+        {state === "success" && result && (
+          <p className="tool-hint" data-shipsite-review-prompt>
+            Did this citation help? <a href="/contact/">Tell us what worked or what to fix</a> — we read every message.
+          </p>
+        )}
         <p className="example-credit" data-shipsite-example-credit data-shipsite-proof>
           {t.exampleCredit}
         </p>
