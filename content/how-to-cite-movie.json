@@ -73,7 +73,7 @@
     },
     {
       "question": "Can the tool find the film's details from a title?",
-      "answer": "Yes. Paste the title, or a link to its page on a streaming or film database site, into the free citation generator. It resolves the metadata, marks anything it could not confirm, and returns an editable APA 7, MLA 9 or Chicago entry. Check the director's name spelling, since databases vary."
+      "answer": "Yes. Paste the title, or a link to its page on a streaming or film database site, into the free citation generator. It resolves the metadata, marks anything it could not confirm, and returns an editable APA 7, MLA 9 or Chicago entry. Check the director's name spelling, since databases vary. For the APA shapes in one place, the [APA format citation generator](/apa-format-citation-generator/) opens the same tool already set to APA 7."
     },
     {
       "question": "Where do subtitles or an alternate version go?",
