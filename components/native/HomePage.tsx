@@ -53,9 +53,9 @@ export default function HomePage({
                 keeps the input, the two settings and the generate button. */}
             <div className="tool-ctas">
               {primaryCta ? (
-                <a className="btn-primary" href={primaryCta.href}>
+                <ToolAnchor className="btn-primary" href={primaryCta.href}>
                   {primaryCta.label}
-                </a>
+                </ToolAnchor>
               ) : null}
               {secondaryCta ? (
                 <a className="btn-quiet" href={secondaryCta.href}>
