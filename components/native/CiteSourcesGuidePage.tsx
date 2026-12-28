@@ -1,4 +1,5 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { ToolAnchor } from "../site/ToolAnchor";
 import { renderCopy, renderCopyBlocks } from "../site/Prose";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageContent } from "../../lib/content";
@@ -184,9 +185,9 @@ export default function CiteSourcesGuidePage({
         <section className="closing-section" aria-label={t.closingLine}>
           <div className="shell closing-row">
             <p className="closing-line">{t.closingLine}</p>
-            <a className="btn-primary" href="/#tool">
+            <ToolAnchor className="btn-primary" href="/#tool">
               {t.closingCta}
-            </a>
+            </ToolAnchor>
           </div>
         </section>
       </main>

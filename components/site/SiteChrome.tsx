@@ -11,6 +11,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
 import { PageViewTracker } from "./PageViewTracker";
 import { AccountArea } from "../AccountArea";
+import { handleToolAnchorClick } from "../../lib/focus-tool";
 
 type NavLink = { label: string; href: string };
 
@@ -86,7 +87,7 @@ export function SiteHeader({
           </ul>
         </nav>
         <AccountArea className="header-account" />
-        <a className="btn-outline header-action" href="/#tool">
+        <a className="btn-outline header-action" href="/#tool" onClick={handleToolAnchorClick}>
           {t.headerAction}
         </a>
         <button
@@ -139,7 +140,14 @@ export function SiteHeader({
             ))}
           </ul>
           <AccountArea layout="list" />
-          <a className="btn-primary menu-action" href="/#tool" onClick={() => setMenuOpen(false)}>
+          <a
+            className="btn-primary menu-action"
+            href="/#tool"
+            onClick={(event) => {
+              setMenuOpen(false);
+              handleToolAnchorClick(event);
+            }}
+          >
             {t.headerAction}
           </a>
       </nav>

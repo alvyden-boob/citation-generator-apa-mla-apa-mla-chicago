@@ -1,4 +1,5 @@
 import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { ToolAnchor, ToolHashFocus } from "../site/ToolAnchor";
 import { renderCopy, renderCopyBlocks } from "../site/Prose";
 import { CitationWorkbench } from "./CitationWorkbench";
 import AccountAccess from "../site/AccountAccess";
@@ -30,6 +31,9 @@ export default function HomePage({
     <>
       <SkipLink config={config} />
       <SiteHeader config={config} currentPath={route.path} />
+      {/* A load or navigation landing on #tool puts the caret in the tool's
+          source input (finding chg_ux_bc626d669fe766ec). */}
+      <ToolHashFocus />
       <main id="main">
         <div className="shell">
           {/* Post-launch finding: at 1440 the first screen keeps one thing as
@@ -144,9 +148,9 @@ export default function HomePage({
             <p className="closing-line">{t.closingLine}</p>
             {/* The page's last action: the tool's own verb, pointing at the tool
                 above (QA closing-entry: the closing action stays on this page). */}
-            <a className="btn-primary" href="#tool">
+            <ToolAnchor className="btn-primary" href="#tool">
               {t.closingCta}
-            </a>
+            </ToolAnchor>
           </div>
         </section>
       </main>
