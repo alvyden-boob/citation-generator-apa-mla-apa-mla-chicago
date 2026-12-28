@@ -15,7 +15,7 @@
   --amber-wash: #eef1ef;
   --amber-deep: #3c4f4b;
   /* One reading measure for every flow of body text on the site. */
-  --measure: 660px;
+  --measure: 620px;
 }
 
 /* ---------- base ---------- */
@@ -1152,6 +1152,11 @@ select.field.select {
   display: grid; gap: 12px 24px; padding: 20px clamp(16px, 2.4vw, 26px) 18px;
   grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
   grid-template-areas: "head head" "input fields" "actions fields" "result fields" "export export";
+  /* The whole tool reads as one card: the JSX carries a .card class, the
+     recipe sheet never styles it, so the surface lives here. */
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--edge, #c9d4d1);
+  border-radius: 10px;
 }
 .tool-form { display: contents; }
 .tc-input { grid-area: input; display: grid; gap: 10px; align-content: start; min-width: 0; }
@@ -1162,7 +1167,11 @@ select.field.select {
   .tc-selects { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
 }
 .tc-actions { grid-area: actions; min-width: 0; }
-.capability-actions { grid-area: actions; margin: 0; min-width: 0; }
+/* Scoped to the tool card: this class is also reused on the contact form's
+   button row, where a bare grid-area named "actions" (no such area exists
+   there) forced implicit tracks that crushed the single-column form and
+   flattened .form-note to 0px wide. */
+.tool-card .capability-actions { grid-area: actions; margin: 0; min-width: 0; }
 .generate-btn { width: 100%; min-height: 48px; }
 .tc-fields { grid-area: fields; align-self: start; display: grid; gap: 8px; min-width: 0; }
 .tc-fields[hidden] { display: none; }
@@ -1429,17 +1438,44 @@ select.field.select {
    list and the section table (the nine MLA elements), both inside the
    reading measure, the table through the shared copy-table style. */
 ol.guide-steps {
+  list-style: none;
+  counter-reset: guide-steps;
   margin: 14px 0 0;
-  padding-left: 1.4rem;
+  padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 12px;
+}
+/* Each step is its own small card with a round step number, so a stack of
+   long steps scans instead of reading as one wall. */
+ol.guide-steps > li {
+  counter-increment: guide-steps;
+  position: relative;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--edge, #c9d4d1);
+  border-radius: 10px;
+  padding: 13px 16px 12px 52px;
+}
+ol.guide-steps > li::before {
+  content: counter(guide-steps);
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--chip, #edf1ef);
+  color: var(--accent, #1e6e4e);
+  font: 700 13.5px var(--font-body, sans-serif);
 }
 ol.guide-steps h3 {
   margin: 0;
-  font-size: clamp(18px, 2vw, 22px);
+  font-size: 16.5px;
 }
 ol.guide-steps .section-body {
-  max-width: var(--measure);
+  max-width: none;
+  margin-top: 4px;
 }
 .guide-table {
   margin-top: 14px;

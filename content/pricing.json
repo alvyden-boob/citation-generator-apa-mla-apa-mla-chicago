@@ -122,7 +122,7 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Each card names the writer it fits; the table below compares what you get. Checkout is hosted and supports card, Apple Pay, Google Pay, Alipay and WeChat Pay."
+      "body": "Each card names the writer it fits; the table below compares what you get. Checkout is hosted and supports card, Apple Pay, Google Pay, Alipay and WeChat Pay.\n\n| If you want to | The plan that fits |\n| --- | --- |\n| Cite a handful of sources, no account needed | Free — every single-citation feature, right in your browser |\n| One batch of up to 50 sources, now and then | Bulk Export Pack — $6 once, never expires |\n| Batch up to 50 sources all term | Pro — $4.99/mo or $49/yr |\n| Batch up to 200, export Word .docx, jump the queue | Studio — $9.99/mo or $99/yr |"
     },
     {
       "id": "comparison",

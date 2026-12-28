@@ -27,7 +27,7 @@
     {
       "id": "apa-7-changed-the-rule",
       "title": "The 7th edition changed the rule",
-      "body": "APA 6th asked for a retrieval date on every online source. The 7th edition dropped it: because web archives now preserve pages, the date you found a stable source no longer matters to the reader. It kept the date only for content designed to change, which is why older papers you read may include it more often than new ones.",
+      "body": "APA 6th asked for a retrieval date on every online source. The 7th edition dropped it, as the [APA Style guidelines on retrieval dates](https://apastyle.apa.org/style-grammar-guidelines/references/retrieval-dates) explain: because web archives now preserve pages, the date you found a stable source no longer matters to the reader. It kept the date only for content designed to change, which is why older papers you read may include it more often than new ones.",
       "steps": [
         {
           "title": "Check for an archive",
@@ -46,7 +46,7 @@
     {
       "id": "other-styles",
       "title": "MLA and Chicago handle it differently",
-      "body": "MLA 9 makes the access date optional, for online sources with no publication date, written accessed 18 Mar. 2025. Chicago asks for an access date on website entries in its notes and bibliography system. So the answer depends on the style you were assigned, not just on the source.",
+      "body": "MLA 9 makes the access date optional for [online sources with no publication date](https://style.mla.org/works-cited-a-quick-guide/), written accessed 18 Mar. 2025. Chicago asks for an access date on website entries in its [notes and bibliography system](https://www.chicagomanualofstyle.org/tools_citationguide.html). So the answer depends on the style you were assigned, not just on the source.",
       "steps": [
         {
           "title": "MLA 9",

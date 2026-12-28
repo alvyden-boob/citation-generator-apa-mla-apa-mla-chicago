@@ -46,7 +46,7 @@
       "items": [
         {
           "title": "Title, label, institution, year",
-          "body": "\"Cycling Infrastructure and Commuter Choice.\" MA thesis, University of Toronto, 2021. Use PhD dissertation or MA thesis, never both degrees at once."
+          "body": "\"Election Timing and Turnout in Municipal Politics.\" MA thesis, University of Leeds, 2020. Use PhD dissertation or MA thesis, never both degrees at once."
         },
         {
           "title": "Published versions",
@@ -92,7 +92,7 @@
         },
         {
           "title": "From an institutional repository",
-          "body": "APA: Iyer, S. (2023). Flood-memory mapping in riverside neighborhoods [Doctoral dissertation, University of Waterloo]. Example Institutional Repository, https://example.edu/theses/iyer-2023. MLA: \"Flood-Memory Mapping in Riverside Neighborhoods.\" PhD dissertation, University of Waterloo, 2023. Example Institutional Repository, www.example.edu/theses/iyer-2023."
+          "body": "APA: Iyer, S. (2023). Flood-memory mapping in riverside neighborhoods [Doctoral dissertation, University of Waterloo]. https://doi.org/10.5555/2468101214 — a repository record with a DOI ends at the DOI, and the repository name drops out. MLA: \"Flood-Memory Mapping in Riverside Neighborhoods.\" PhD dissertation, University of Waterloo, 2023. Example Institutional Repository, www.example.edu/theses/iyer-2023."
         }
       ]
     },
