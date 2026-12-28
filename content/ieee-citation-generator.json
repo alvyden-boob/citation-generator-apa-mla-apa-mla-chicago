@@ -60,8 +60,8 @@
             "cells": [
               "In-text marker",
               "[1]",
-              "(Author, 2025)",
-              "(Author 45)"
+              "(Author, Year)",
+              "(Author, Page)"
             ],
             "status": "working",
             "recordKey": "ieee-vs-general-marker",

@@ -71,7 +71,7 @@
       },
       "annualNote": "Billed once a year instead of month to month.",
       "terms": "",
-      "spec": "Bulk processing runs after sign-in with the email you purchased with.",
+      "spec": "The 200-source cap and Word export come with monthly and annual Studio alike.",
       "features": [
         {
           "title": "Bigger batches",
@@ -194,7 +194,7 @@
     },
     {
       "question": "I have a pack and then subscribe — do both count?",
-      "answer": "Yes. The bulk-export gate accepts either credential: an active subscription or an unused pack, and pack citations never expire."
+      "answer": "Yes — they sit side by side. A run under an active subscription draws on the subscription and leaves the pack untouched, so the pack stays yours to spend whenever you like."
     },
     {
       "question": "Does paying change the free tool?",
@@ -249,7 +249,7 @@
             "name": "I have a pack and then subscribe — do both count?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The bulk-export gate accepts either credential: an active subscription or an unused pack, and pack citations never expire."
+              "text": "Yes — a subscription run leaves the pack untouched, so the pack stays yours to spend whenever you like."
             }
           },
           {

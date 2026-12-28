@@ -83,7 +83,7 @@
               "MLA 9",
               "Access date",
               "Optional, for undated online sources",
-              "Accessed 18 Mar. 2025"
+              "Accessed Day Month Year"
             ],
             "status": "working",
             "recordKey": "mla-access-date-rule",
@@ -98,7 +98,7 @@
               "Chicago",
               "Access date",
               "Website entries in notes and bibliography",
-              "Accessed March 18, 2025"
+              "Accessed Month Day, Year"
             ],
             "status": "working",
             "recordKey": "chicago-access-date-rule",
@@ -129,7 +129,7 @@
     },
     {
       "question": "Does the generator add the retrieval date automatically?",
-      "answer": "It fills the publication date from the page's metadata and produces an APA 7 entry without a retrieval date, since most sources you paste are stable. You can edit any field before copying, so adding one takes a second."
+      "answer": "It fills the publication date from the page's metadata and produces an APA 7 entry without a retrieval date, since most sources you paste are stable. The generator never writes a retrieval date it cannot confirm — a date it is unsure of arrives marked as assumed, for you to check and finish."
     }
   ],
   "schema": {

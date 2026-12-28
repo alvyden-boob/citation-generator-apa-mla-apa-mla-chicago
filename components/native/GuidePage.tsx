@@ -37,6 +37,43 @@ function itemSection(section: GuideSection) {
           ))}
         </div>
       ) : null}
+      {section.steps?.length ? (
+        <ol className="guide-steps">
+          {section.steps.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <div className="section-body">{renderCopyBlocks(step.body)}</div>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {section.table ? (
+        <div className="ss-scroll guide-table">
+          <table className="copy-table">
+            {section.table.caption ? (
+              <caption className="table-caption">{section.table.caption}</caption>
+            ) : null}
+            <thead>
+              <tr>
+                {section.table.columns.map((cell, ci) => (
+                  <th key={ci} scope="col">
+                    {renderCopy(cell)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {(section.table.rows ?? []).map((row, ri) => (
+                <tr key={ri}>
+                  {row.cells.map((cell, ci) => (
+                    <td key={ci}>{renderCopy(cell)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
       {section.image ? (
         <figure className="section-figure guide-figure">
           <img src={section.image.src} alt={section.image.alt} loading="lazy" />
