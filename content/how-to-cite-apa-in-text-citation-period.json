@@ -1,6 +1,6 @@
 {
   "title": "APA In-Text Citation: Before or After the Period? | Citation Generator",
-  "description": "Where the period goes in an APA in-text citation: the rule, wrong-vs-right example sentences, narrative citations, and what changes with ? and ! endings.",
+  "description": "Where the period goes in an APA in-text citation: the rule, wrong-vs-right example sentences, narrative citations, and what changes with ?/! endings.",
   "h1": "APA In-Text Citations: Before or After the Period?",
   "heroText": "A parenthetical in-text citation in APA 7 goes before the sentence's final period. The citation belongs to the sentence it documents, so the sentence closes after the citation, not before it. This page shows the rule in action, a wrong-versus-right comparison you can check your own sentences against, the narrative-citation variant, and what happens when the sentence ends in a question mark or an exclamation point.",
   "ctas": [
@@ -32,18 +32,18 @@
       "items": [
         {
           "title": "✗ Wrong — period before the citation",
-          "body": "Social media use correlates with reduced sleep quality among adolescents. (Patel, 2021)\n\nThe period ends the sentence before the citation appears, leaving the citation stranded outside the sentence it documents. A grader reads this as a formatting error."
+          "body": "Mindfulness apps reduce test anxiety in college students. (Okafor, 2020)\n\nThe period ends the sentence before the citation appears, leaving the citation stranded outside the sentence it documents. A grader reads this as a formatting error."
         },
         {
           "title": "✓ Right — period after the citation",
-          "body": "Social media use correlates with reduced sleep quality among adolescents (Patel, 2021).\n\nThe citation sits inside the sentence, and the period closes after the closing parenthesis. This is the APA 7 form."
+          "body": "Mindfulness apps reduce test anxiety in college students (Okafor, 2020).\n\nThe citation sits inside the sentence, and the period closes after the closing parenthesis. This is the APA 7 form."
         }
       ]
     },
     {
       "id": "narrative-citations",
       "title": "Narrative citations sit differently",
-      "body": "When you weave the author's name into the sentence itself, the year travels with the name in parentheses, and the period closes the sentence as it normally would — after the sentence's own last word. The citation has effectively been absorbed into the sentence, so nothing sits between it and the period except any page number the quotation needs.\n\nOne worked narrative example:\n\n> Patel (2021) found that social media use correlated with reduced sleep quality among adolescents.\n\nNotice the difference in shape: in a narrative citation the year follows the author's name mid-sentence, while in a parenthetical citation both author and year sit together before the period. Both are correct APA 7; the choice is rhetorical, not grammatical. Use the narrative form when the author is part of your argument (\"Patel argues…\") and the parenthetical form when the source merely backs your claim."
+      "body": "When you weave the author's name into the sentence itself, the year travels with the name in parentheses, and the period closes the sentence as it normally would — after the sentence's own last word. The citation has effectively been absorbed into the sentence, so nothing sits between it and the period except any page number the quotation needs.\n\nOne worked narrative example:\n\n> Rivera (2022) found that spaced repetition improved long-term recall in nursing students.\n\nNotice the difference in shape: in a narrative citation the year follows the author's name mid-sentence, while in a parenthetical citation both author and year sit together before the period. Both are correct APA 7; the choice is rhetorical, not grammatical. Use the narrative form when the author is part of your argument (\"Patel argues…\") and the parenthetical form when the source merely backs your claim."
     },
     {
       "id": "question-and-exclamation",
@@ -52,7 +52,7 @@
       "items": [
         {
           "title": "Sentence ends in a period",
-          "body": "The citation goes before the period, as everywhere on this page: …among adolescents (Patel, 2021). The period always wins the final position."
+          "body": "The citation goes before the period, as everywhere on this page: …test anxiety dropped across all three cohorts (Okafor, 2020). The period always wins the final position."
         },
         {
           "title": "Sentence ends in a question mark",
