@@ -92,6 +92,16 @@ export function renderCopyBlocks(text: string): ReactNode {
           ))}
         </ol>
       );
+    } else if (lines.every((line) => line.startsWith("> "))) {
+      // A run of "> " lines is a quoted example sentence: blockquote.copy-quote
+      // in site.css styles it as the site's example pull-quote.
+      out.push(
+        <blockquote key={`quote-${bi}`} className="copy-quote">
+          {lines.map((line, li) => (
+            <p key={li}>{renderCopy(line.slice(2))}</p>
+          ))}
+        </blockquote>,
+      );
     } else if (lines.every((line) => line.startsWith("- "))) {
       out.push(
         <ul key={`ul-${bi}`}>

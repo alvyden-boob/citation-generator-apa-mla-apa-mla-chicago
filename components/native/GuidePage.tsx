@@ -121,6 +121,19 @@ export default function GuidePage({
                   {primaryCta.label}
                 </ToolAnchor>
               ) : null}
+              {(content.ctas ?? [])
+                .filter((cta) => !cta.primary)
+                .map((cta) =>
+                  cta.href.startsWith("/#") ? (
+                    <ToolAnchor key={cta.label} className="btn-ghost" href={cta.href}>
+                      {cta.label}
+                    </ToolAnchor>
+                  ) : (
+                    <a key={cta.label} className="btn-ghost" href={cta.href}>
+                      {cta.label}
+                    </a>
+                  ),
+                )}
             </div>
             {content.hero ? (
               <figure className="section-figure guide-hero-figure">
