@@ -1,0 +1,92 @@
+{
+  "title": "APA In-Text Citation: Before or After the Period? | Citation Generator",
+  "description": "Where the period goes in an APA in-text citation: the rule, wrong-vs-right example sentences, narrative citations, and what changes with ? and ! endings.",
+  "h1": "APA In-Text Citations: Before or After the Period?",
+  "heroText": "A parenthetical in-text citation in APA 7 goes before the sentence's final period. The citation belongs to the sentence it documents, so the sentence closes after the citation, not before it. This page shows the rule in action, a wrong-versus-right comparison you can check your own sentences against, the narrative-citation variant, and what happens when the sentence ends in a question mark or an exclamation point.",
+  "ctas": [
+    {
+      "label": "Check a citation in the generator",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Browse all citation guides",
+      "href": "/how-to-cite/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-rule",
+      "title": "The rule: citation first, period last",
+      "body": "In APA 7th edition, a parenthetical citation sits inside the sentence it documents. Because the citation is part of the sentence, the sentence's final period comes after the closing parenthesis, not before it. The period ends the whole sentence, citation included.\n\nOne correct example, labeled APA 7th edition:\n\n> Social media use correlates with reduced sleep quality among adolescents (Patel, 2021).\n\nEverything a reader needs is inside the parentheses — the author's surname and the year — and the period closes the sentence after them. If you remember nothing else: the parentheses are words in your sentence, and punctuation always follows the words."
+    },
+    {
+      "id": "why-the-placement-is-fixed",
+      "title": "Why the period always comes after",
+      "body": "The placement is not a typographical whim; it follows from what the citation is. A parenthetical citation is a grammatical component of your sentence — like a clause or a phrase — documenting the claim you just made. The sentence's ending punctuation therefore belongs after it, because that punctuation closes everything you wrote, including the citation.\n\nPutting the period first would end the sentence before its documentation arrived, splitting the claim from its source. APA 7 fixes the order for every parenthetical citation, at every position where the sentence ends: there is no variant of the parenthetical case where the period moves. Once you know the rule, you can apply it without checking."
+    },
+    {
+      "id": "wrong-vs-right",
+      "title": "Wrong vs. right at a glance",
+      "body": "The mistake usually happens when editing: you add a citation to an already-punctuated sentence and leave the old period where it was. Compare the two versions below — this side-by-side correction is the fastest way to check your own draft.",
+      "items": [
+        {
+          "title": "✗ Wrong — period before the citation",
+          "body": "Social media use correlates with reduced sleep quality among adolescents. (Patel, 2021)\n\nThe period ends the sentence before the citation appears, leaving the citation stranded outside the sentence it documents. A grader reads this as a formatting error."
+        },
+        {
+          "title": "✓ Right — period after the citation",
+          "body": "Social media use correlates with reduced sleep quality among adolescents (Patel, 2021).\n\nThe citation sits inside the sentence, and the period closes after the closing parenthesis. This is the APA 7 form."
+        }
+      ]
+    },
+    {
+      "id": "narrative-citations",
+      "title": "Narrative citations sit differently",
+      "body": "When you weave the author's name into the sentence itself, the year travels with the name in parentheses, and the period closes the sentence as it normally would — after the sentence's own last word. The citation has effectively been absorbed into the sentence, so nothing sits between it and the period except any page number the quotation needs.\n\nOne worked narrative example:\n\n> Patel (2021) found that social media use correlated with reduced sleep quality among adolescents.\n\nNotice the difference in shape: in a narrative citation the year follows the author's name mid-sentence, while in a parenthetical citation both author and year sit together before the period. Both are correct APA 7; the choice is rhetorical, not grammatical. Use the narrative form when the author is part of your argument (\"Patel argues…\") and the parenthetical form when the source merely backs your claim."
+    },
+    {
+      "id": "question-and-exclamation",
+      "title": "When the sentence ends in ? or !",
+      "body": "There are three ways a sentence can end, and the citation's position changes for two of them.",
+      "items": [
+        {
+          "title": "Sentence ends in a period",
+          "body": "The citation goes before the period, as everywhere on this page: …among adolescents (Patel, 2021). The period always wins the final position."
+        },
+        {
+          "title": "Sentence ends in a question mark",
+          "body": "When your sentence is a question, the question mark closes the sentence and the citation comes before it — unless the question mark is part of the quoted source title, in which case it stays inside the quotation marks and no second mark is added. Example: Does screen time actually affect adolescent sleep (Patel, 2021)? The question is yours, so your punctuation ends the sentence."
+        },
+        {
+          "title": "Sentence ends in an exclamation point",
+          "body": "The same logic applies to an exclamation point: it belongs to your sentence, so the citation precedes it. Example: The effect was far larger than expected (Patel, 2021)! One sentence-ending mark, after the citation, never two."
+        }
+      ]
+    },
+    {
+      "id": "mla-and-chicago",
+      "title": "MLA and Chicago agree",
+      "body": "Good news if you write across departments: MLA 9 and Chicago's author-date system place parenthetical citations the same way — before the sentence's final period. The rule you just learned transfers across all three styles, so you only need to rehearse it once. What differs between the styles is not the placement but the contents of the parentheses and the order of elements in the full entry; for MLA, the [element order guide](/how-to-cite/mla-citation-structure/) walks through that sequence element by element."
+    },
+    {
+      "id": "check-your-sentence",
+      "title": "Check your sentence in the generator",
+      "body": "The fastest way to settle a doubtful citation is to generate its paired reference-list entry and compare. Take a real, reusable example source — paste this into the citation generator on the home page:\n\n> Patel, R. (2021). Social media and adolescent sleep: A longitudinal study. Journal of Youth Studies, 18(4), 512–529.\n\nChoose APA 7 and the generator returns the formatted entry whose in-text form is (Patel, 2021) — exactly the citation used in the examples above. Seeing the entry and the in-text form together makes it obvious which period goes where. When you are ready to try it, the free citation generator is one click away; no sign-up needed.\n\nFor the full entry that sits on your References page — and for [when an APA entry needs a retrieval date and when it does not](/how-to-cite/apa-access-date/) — the citation guides cover each piece separately."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where does the citation go if my sentence quotes something inside quotation marks?",
+      "answer": "The citation follows the closing quotation marks and comes before the period: One reviewer called the findings \"surprisingly consistent\" (Patel, 2021). The period still closes the sentence after the citation, not inside the quotation marks."
+    },
+    {
+      "question": "What if a comma comes next instead of a period?",
+      "answer": "The same principle holds: sentence punctuation follows the citation. If the sentence continues with a clause set off by a comma, the comma comes after the closing parenthesis: The effect was small (Patel, 2021), but it grew over time."
+    },
+    {
+      "question": "Can I cite two sources in one sentence?",
+      "answer": "Yes. Put both citations in a single set of parentheses before the period, ordered alphabetically by author and separated by a semicolon: Sleep effects were replicated across cohorts (Nguyen, 2019; Patel, 2021)."
+    }
+  ]
+}

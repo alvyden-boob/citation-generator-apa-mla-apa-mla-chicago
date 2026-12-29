@@ -145,7 +145,7 @@
     {
       "id": "works-cited-page",
       "title": "The Works Cited page and the hanging indent",
-      "body": "Entries are collected alphabetically by the first element — usually the author's surname — on a page headed Works Cited, with a bibliography reserved for Chicago's consulted-sources list. Each MLA entry is set with a hanging indent: the first line flush left and every following line indented half an inch. Word processors do this with a paragraph setting rather than the tab key, and Pro bulk export on the pricing page returns rich text with the hanging indent already applied.",
+      "body": "Entries are collected alphabetically by the first element — usually the author's surname — on a page headed Works Cited, with a bibliography reserved for Chicago's consulted-sources list. Each MLA entry is set with a hanging indent: the first line flush left and every following line indented half an inch. Word processors do this with a paragraph setting rather than the tab key, and Pro bulk export on the pricing page returns rich text with the hanging indent already applied. When you then cite that source in your running text, the [in-text citation placement guide](/how-to-cite/apa-in-text-citation-period/) shows where the sentence's period goes around the parenthetical.",
       "steps": [
         {
           "title": "Alphabetise by the first element",

@@ -111,7 +111,7 @@
     {
       "id": "how-the-tool-fills-dates",
       "title": "Let the generator fill the dates",
-      "body": "Paste a URL into the free citation generator on our home page and it reads the page's metadata: publication date when the source has one, and it leaves the retrieval date out of APA entries unless the source is the changing kind. You can add or edit any field before copying the result."
+      "body": "Paste a URL into the free citation generator on our home page and it reads the page's metadata: publication date when the source has one, and it leaves the retrieval date out of APA entries unless the source is the changing kind. You can add or edit any field before copying the result. Once the entry is settled, the related guide on [in-text citation placement](/how-to-cite/apa-in-text-citation-period/) shows where the citation sits against the sentence's final period."
     }
   ],
   "faq": [
