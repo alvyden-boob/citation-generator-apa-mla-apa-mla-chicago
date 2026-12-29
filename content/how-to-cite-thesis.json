@@ -1,6 +1,6 @@
 {
   "title": "How to Cite a Thesis or Dissertation in APA, MLA & Chicago | Citation Generator",
-  "description": "Cite a thesis or dissertation in APA 7, MLA 9 and Chicago: the degree labels, book-type versus journal-type theses, repository URLs and DOIs, with worked examples.",
+  "description": "Cite a thesis or dissertation in APA 7, MLA 9 and Chicago: the degree labels, book-type versus journal-type theses, repository URLs and DOIs, citing chapters by page range, and the mistakes to avoid, with worked examples.",
   "h1": "How to Cite a Thesis or Dissertation",
   "heroText": "A thesis citation looks like a book's until the label: doctoral dissertation or master's thesis, whether it was published, and where a reader can get a copy. The APA 7, MLA 9 and Chicago shapes below cover both cases; a thesis with a DOI can be pasted straight into the free citation generator on the home page for an editable entry, and the [citation guides hub](/how-to-cite/) links every source-type guide on the site.",
   "ctas": [
@@ -121,6 +121,76 @@
           "body": "(Okafor 14) — surname and page number, with no comma and no p. The Works Cited entry names the university and the repository."
         }
       ]
+    },
+    {
+      "id": "thesis-chapters",
+      "title": "Citing chapters: a chapter of an edited book, and a chapter of a thesis",
+      "body": "Two different \"chapters\" come up around theses, and they are cited differently. A chapter of an edited book is its own work with its own author, inside a container edited by someone else. A chapter of a thesis is simply a page range inside one long work, so the chapter never appears in the reference list — only the page numbers in your in-text citation or note point a reader to it. All sample data below are invented, as throughout this guide.",
+      "items": [
+        {
+          "title": "APA 7: a chapter in an edited book",
+          "body": "Nguyen, T. (2021). Field notes from shrinking harbours. In K. Brandt & P. Osei (Eds.), Coastal livelihoods in transition (pp. 44–71). Harbour Press. In the text, cite the chapter author, not the editors: (Nguyen, 2021, p. 58)."
+        },
+        {
+          "title": "MLA 9: a chapter in an edited book",
+          "body": "Nguyen, Thao. \"Field Notes from Shrinking Harbours.\" Coastal Livelihoods in Transition, edited by Kirsten Brandt and Patrick Osei, Harbour Press, 2021, pp. 44–71. In the text: (Nguyen 58)."
+        },
+        {
+          "title": "Chicago: a chapter in an edited book",
+          "body": "Note: Thao Nguyen, \"Field Notes from Shrinking Harbours,\" in Coastal Livelihoods in Transition, ed. Kirsten Brandt and Patrick Osei (Harbour Press, 2021), 58. Bibliography: Nguyen, Thao. \"Field Notes from Shrinking Harbours.\" In Coastal Livelihoods in Transition, edited by Kirsten Brandt and Patrick Osei, 44–71. Harbour Press, 2021."
+        },
+        {
+          "title": "A chapter of the thesis itself",
+          "body": "A thesis's own chapters are not separate works, so the reference entry stays the one full thesis entry from the sections above; the chapter shows up only in the citation: APA (Tanaka, 2022, pp. 87–102), MLA (Okafor 87–102), Chicago note …Quota Regimes\" (PhD diss., University of Bergen, 2020), 87–102."
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Common mistakes with thesis citations",
+      "body": "Most thesis-citation errors come from mixing the styles' habits or from citing a copy the reader cannot reach. The table pairs each mistake with the fix; every example uses the invented sample data from the sections above.",
+      "table": {
+        "caption": "Thesis-citation mistakes and their fixes",
+        "columns": ["Mistake", "What to write instead"],
+        "rows": [
+          {
+            "cells": [
+              "Quoting without a page: (Tanaka, 2022) for a direct quotation",
+              "A thesis is paginated, so every quotation carries a page: (Tanaka, 2022, p. 87) in APA, (Okafor 87) in MLA, 87 in the Chicago note."
+            ]
+          },
+          {
+            "cells": [
+              "Using APA's square brackets in MLA: \"… [Doctoral dissertation],\"",
+              "MLA runs the label into the entry with commas: \"PhD dissertation, University of Waterloo, 2023.\" Square brackets belong to APA only."
+            ]
+          },
+          {
+            "cells": [
+              "Two degree labels at once: \"PhD doctoral dissertation\" or \"Doctoral PhD diss.\"",
+              "One label per entry: [Doctoral dissertation] in APA, PhD dissertation in MLA, PhD diss. in a Chicago note."
+            ]
+          },
+          {
+            "cells": [
+              "Citing the published article when you actually read the repository copy (or the reverse)",
+              "Cite the copy you consulted. If you read the dissertation PDF, the entry is the thesis entry with the repository and URL; if you read the article, the entry is a plain journal-article entry."
+            ]
+          },
+          {
+            "cells": [
+              "Adding a retrieval date to a stable repository copy",
+              "APA retrieval dates are for content designed to change (a live database page, a continuously updated draft). A final thesis PDF in a repository takes a plain URL or DOI, no \"Retrieved from … on …\"."
+            ]
+          },
+          {
+            "cells": [
+              "Listing a thesis chapter in the reference list as its own entry",
+              "A thesis's own chapters are not separate works. The reference list carries the single thesis entry; the chapter is located by page number in the text or note."
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [

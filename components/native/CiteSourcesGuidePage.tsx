@@ -140,6 +140,37 @@ export default function CiteSourcesGuidePage({
                      paragraph. */
                   <div className="section-body">{renderCopyBlocks(section.body)}</div>
                 ) : null}
+                {section.table ? (
+                  /* The hub's own directory (the "Guides by source type"
+                     table) renders through the same table block as the other
+                     guides', so every source-type row the copy carries is on
+                     the page and linked, not left in the JSON. */
+                  <div className="ss-scroll guide-table">
+                    <table className="copy-table">
+                      {section.table.caption ? (
+                        <caption className="table-caption">{section.table.caption}</caption>
+                      ) : null}
+                      <thead>
+                        <tr>
+                          {section.table.columns.map((cell, ci) => (
+                            <th key={ci} scope="col">
+                              {renderCopy(cell)}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {(section.table.rows ?? []).map((row, ri) => (
+                          <tr key={ri}>
+                            {row.cells.map((cell, ci) => (
+                              <td key={ci}>{renderCopy(cell)}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
                 {section.items?.length ? (
                   <div className="style-cards">
                     {section.items.map((item) => {
