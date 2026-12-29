@@ -29,6 +29,33 @@ function itemSection(section: GuideSection) {
       {section.body ? (
         <div className="section-body">{renderCopyBlocks(section.body)}</div>
       ) : null}
+      {section.table ? (
+        <div className="ss-scroll guide-table">
+          <table className="copy-table">
+            {section.table.caption ? (
+              <caption className="table-caption">{section.table.caption}</caption>
+            ) : null}
+            <thead>
+              <tr>
+                {section.table.columns.map((cell, ci) => (
+                  <th key={ci} scope="col">
+                    {renderCopy(cell)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {(section.table.rows ?? []).map((row, ri) => (
+                <tr key={ri}>
+                  {row.cells.map((cell, ci) => (
+                    <td key={ci}>{renderCopy(cell)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
       {section.items?.length ? (
         <div className="style-cards guide-cards">
           {section.items.map((item) => (

@@ -67,7 +67,7 @@
         "rows": [
           {
             "cells": [
-              "Website",
+              "[Website](/how-to-cite/website/)",
               "Full APA and MLA entry, missing author or date, citing a whole site"
             ],
             "status": "working",
@@ -77,7 +77,7 @@
           },
           {
             "cells": [
-              "YouTube video",
+              "[YouTube video](/how-to-cite/youtube-video/)",
               "Channel names, upload dates, timestamp in-text references"
             ],
             "status": "working",
@@ -87,7 +87,7 @@
           },
           {
             "cells": [
-              "Movie",
+              "[Movie](/how-to-cite/movie/)",
               "Directors, production companies, streaming versions"
             ],
             "status": "working",
@@ -97,7 +97,7 @@
           },
           {
             "cells": [
-              "News article",
+              "[News article](/how-to-cite/news-article-citation/)",
               "Full dates, page sections, wire-service stories"
             ],
             "status": "working",
@@ -107,7 +107,7 @@
           },
           {
             "cells": [
-              "Thesis or dissertation",
+              "[Thesis or dissertation](/how-to-cite/thesis/)",
               "Dissertation labels, published versus unpublished, DOIs"
             ],
             "status": "working",
@@ -117,13 +117,33 @@
           },
           {
             "cells": [
-              "MLA element order",
+              "[MLA element order](/how-to-cite/mla-citation-structure/)",
               "The nine elements and their fixed sequence in every MLA 9 entry"
             ],
             "status": "working",
             "recordKey": "guide-mla-structure",
             "observedAt": "2026-12-24",
             "sourceUrl": "https://citationgeneratoronline.com/how-to-cite/mla-citation-structure/"
+          },
+          {
+            "cells": [
+              "[APA access date](/how-to-cite/apa-access-date/)",
+              "When an APA entry needs a retrieval date, and when it does not"
+            ],
+            "status": "working",
+            "recordKey": "guide-apa-access-date",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://citationgeneratoronline.com/how-to-cite/apa-access-date/"
+          },
+          {
+            "cells": [
+              "[Bluebook (law)](/how-to-cite/bluebook/)",
+              "Law-school format for cases, statutes, articles and web pages"
+            ],
+            "status": "working",
+            "recordKey": "guide-bluebook",
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://citationgeneratoronline.com/how-to-cite/bluebook/"
           }
         ],
         "lastCheckedAt": "2026-12-24"
