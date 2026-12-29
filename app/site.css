@@ -1427,12 +1427,36 @@ select.field.select {
 }
 /* GuidePage structural extras shared by the guide pages: a numbered step
    list and the section table (the nine MLA elements), both inside the
-   reading measure, the table through the shared copy-table style. */
+   reading measure, the table through the shared copy-table style. Each
+   step carries its own number badge so a stack of steps scans as
+   separate units instead of one wall of text (QA route-8 advisory). */
 ol.guide-steps {
   margin: 14px 0 0;
-  padding-left: 1.4rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: guide-step;
   display: grid;
-  gap: 10px;
+  gap: 16px;
+}
+ol.guide-steps > li {
+  counter-increment: guide-step;
+  position: relative;
+  padding-left: 44px;
+}
+ol.guide-steps > li::before {
+  content: counter(guide-step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 28px;
+  text-align: center;
 }
 ol.guide-steps h3 {
   margin: 0;
