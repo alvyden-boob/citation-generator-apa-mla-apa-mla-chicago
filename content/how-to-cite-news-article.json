@@ -68,6 +68,140 @@
           "body": "Cite a press release as its own type, naming the issuing organisation as the author, the release title, and the date it was issued. Mark it [Press release] in APA."
         }
       ]
+    },
+    {
+      "id": "chicago-notes-bibliography",
+      "title": "Chicago newspaper entry (notes-bibliography)",
+      "body": "Chicago's notes-bibliography style cites a newspaper article in up to three places: a numbered footnote the first time, a shortened note after that, and — when the paper is central to your argument — a bibliography entry. The shape comes straight from the [Chicago Manual of Style's citation guide](https://www.chicagomanualofstyle.org/tools_citationguide.html), and three choices decide whether a Chicago newspaper citation reads right: Chicago drops a leading \"The\" from a newspaper's name, adds the city in parentheses when the name alone doesn't say where the paper is published, and leaves most newspaper page numbers out, because morning and evening editions of the same paper paginate differently.",
+      "steps": [
+        {
+          "title": "The first footnote",
+          "body": "Ngozi Okafor, \"City Votes to Expand Night Bus Routes,\" Metro Ledger (Dayton, OH), November 3, 2025, https://metrolledger.com/night-bus-vote/. Every element is separated by a comma, the headline sits in quotation marks with Chicago's headline-style capitalisation, and the date runs month, day, year. An online story ends with the URL instead of a page."
+        },
+        {
+          "title": "The shortened note",
+          "body": "Every later note shortens to the surname, a clipped headline, and a page if you quoted one: Okafor, \"Night Bus Routes.\" Repeating the full note at every citation is the most common Chicago mistake in student papers — the shortened form is the style's own rule, not a shortcut."
+        },
+        {
+          "title": "The bibliography entry, when you need one",
+          "body": "Okafor, Ngozi. \"City Votes to Expand Night Bus Routes.\" Metro Ledger (Dayton, OH), November 3, 2025. https://metrolledger.com/night-bus-vote/. The surname flips to the front, the headline keeps its quotation marks, and the paper's name stays in order rather than inverting like a book publisher. Many Chicago assignments cite newspapers only in notes; check whether a bibliography is required before you add the entry."
+        },
+        {
+          "title": "The print page, when the page matters",
+          "body": "If you quote a line from the print copy, Chicago keeps it short: add the page at the end of the note, after the date — \"City Votes to Expand Night Bus Routes,\" Metro Ledger (Dayton, OH), November 3, 2025, A1. Section letters survive, and there is no \"p.\" before the number, which is the habit APA leaves behind."
+        }
+      ]
+    },
+    {
+      "id": "chicago-author-date",
+      "title": "Chicago newspaper entry (author-date)",
+      "body": "Chicago's author-date style moves the year up behind the author and cites the article in parentheses in your sentence instead of a footnote — but the full day-level date still appears in the reference list entry, because a newspaper article's date is a day, not just a year. This is where author-date most often gets mistaken for APA: APA writes (Okafor, 2025) with a comma, Chicago author-date writes (Okafor 2025) with none. No comma, and no semicolon, is the single check that separates the two systems on the page.",
+      "steps": [
+        {
+          "title": "The reference list entry",
+          "body": "Okafor, Ngozi. 2025. \"City Votes to Expand Night Bus Routes.\" Metro Ledger (Dayton, OH), November 3, 2025. https://metrolledger.com/night-bus-vote/. The year sits immediately after the author for alphabetising; the newspaper's full date follows its name. The entry is not year-inverted the way an APA reference is — the rest of the date does not disappear."
+        },
+        {
+          "title": "The in-text citation",
+          "body": "(Okafor 2025) covers most uses. Add a locator only when you quote: (Okafor 2025, para. 3) for an online story with no pages, or (Okafor 2025, A1) when you have the print page in hand."
+        },
+        {
+          "title": "A story with no named reporter",
+          "body": "The headline takes the author's place in both halves of the system. In text it shortens to its own first words in quotation marks: (\"City Votes\" 2025). In the reference list the entry begins with the headline, alphabetised under C: \"City Votes to Expand Night Bus Routes.\" 2025. Metro Ledger (Dayton, OH), November 3, 2025. https://metrolledger.com/night-bus-vote/."
+        }
+      ]
+    },
+    {
+      "id": "chicago-worked-example",
+      "title": "Worked example: the same Guardian story in both Chicago shapes",
+      "body": "One pasted article, four deliverables, and the differences are all Chicago's own. Take a typical shape of story — a named reporter's piece on the Guardian's site — and follow it from what you paste to what you check before copying. Three checks cover the output: the Guardian's leading \"The\" is gone from every entry, the headline has been turned to headline-style capitals, and the date reads June 12, 2025 in month-day order even though the page itself prints 12 June 2025.",
+      "table": {
+        "caption": "One Guardian story through both Chicago styles",
+        "columns": [
+          "What you produce",
+          "The entry, as Chicago prints it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "What you paste in",
+              "The article's URL — theguardian.com/uk-news/2025/jun/12/tube-strike-third-day — with the page open: reporter Priya Patel, headline \"Tube strike enters third day as talks resume\", dated 12 June 2025."
+            ]
+          },
+          {
+            "cells": [
+              "Notes-bibliography: first footnote",
+              "Priya Patel, \"Tube Strike Enters Third Day as Talks Resume,\" Guardian, June 12, 2025, https://www.theguardian.com/uk-news/2025/jun/12/tube-strike-third-day/."
+            ]
+          },
+          {
+            "cells": [
+              "Notes-bibliography: bibliography entry",
+              "Patel, Priya. \"Tube Strike Enters Third Day as Talks Resume.\" Guardian, June 12, 2025. https://www.theguardian.com/uk-news/2025/jun/12/tube-strike-third-day/."
+            ]
+          },
+          {
+            "cells": [
+              "Author-date: reference list entry",
+              "Patel, Priya. 2025. \"Tube Strike Enters Third Day as Talks Resume.\" Guardian, June 12, 2025. https://www.theguardian.com/uk-news/2025/jun/12/tube-strike-third-day/."
+            ]
+          },
+          {
+            "cells": [
+              "Author-date: in-text citation",
+              "(Patel 2025), or (Patel 2025, para. 4) when you quote a line and the online story has no page numbers."
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "The one date that changes nothing",
+          "body": "Both shapes print the same date because Chicago never moves a newspaper's date out of the entry: notes-bibliography keeps it after the paper's name, author-date keeps it there too and repeats the year behind the author. If your two entries disagree on the date, one of them has been edited by hand — re-paste rather than patch."
+        }
+      ]
+    },
+    {
+      "id": "chicago-access-dates",
+      "title": "Access dates: when Chicago asks for one",
+      "body": "Chicago does not ask for an access date on a dated, published article: the publication date identifies the copy, and the URL finds it. You add an access date only when the page has no publication date or when its content changes under your link — a live-updates page is the news case. The form is \"accessed March 4, 2026\", and it sits immediately before the URL:",
+      "items": [
+        {
+          "title": "The live-updates case",
+          "body": "Priya Patel, \"Live Updates: Budget Vote by the Commons,\" Guardian, June 12, 2025, accessed March 4, 2026, https://www.theguardian.com/politics/live/2025/jun/12/budget-vote-commons-live. A rolling page's publication date stamps when it began, not what you read; the access date fixes the version, and your sentence can name which part you used."
+        },
+        {
+          "title": "No publication date at all",
+          "body": "Undated archival pieces and database-only copies are the other honest use: with nothing to point at, the day you consulted the source becomes the last locator you can give. Use the day you actually opened the page — an invented or copied access date is a false record, and it is the one Chicago element you cannot derive from the article itself."
+        },
+        {
+          "title": "When a checker or instructor wants one anyway",
+          "body": "APA 7 does not require a retrieval date for a stable newspaper article either, and MLA 9 dropped the practice; the [APA access-date guide](/how-to-cite/apa-access-date/) explains that case. If your course or publisher still demands one in Chicago, place it before the URL and never after it — \"Accessed\" following the address is the misplacement reviewers flag most."
+        }
+      ]
+    },
+    {
+      "id": "chicago-generator",
+      "title": "Paste your link into the generator",
+      "body": "The fastest route to a checked Chicago newspaper citation is the [free citation generator](/) on the home page: paste the article's link, and it returns an editable entry in APA 7, MLA 9 and Chicago at once, so the same paste serves papers in different styles.",
+      "steps": [
+        {
+          "title": "Copy the article's own address",
+          "body": "Take the URL from the article's page, never from a search-results page or a reader frame — the citation has to point at the newspaper, as the FAQ below notes for every style."
+        },
+        {
+          "title": "Paste it and pick Chicago",
+          "body": "The generator fills the labelled fields it can and marks what it could not, so a wire-service byline or a missing reporter is visible before anything is copied."
+        },
+        {
+          "title": "Check the three Chicago-specific fields",
+          "body": "The paper's name without its leading \"The\", the city in parentheses for a local title, and the headline in headline-style capitals — the three choices the sections above explain. Edit in place if the generator's guess needs it."
+        },
+        {
+          "title": "Copy the entry you need",
+          "body": "Take the bibliography line or the footnote form, and switch the style selector when another paper in your project needs APA or MLA — no second paste required."
+        }
+      ]
     }
   ],
   "faq": [
