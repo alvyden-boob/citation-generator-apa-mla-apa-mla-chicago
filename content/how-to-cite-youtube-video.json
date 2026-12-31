@@ -53,7 +53,7 @@
     {
       "id": "timestamps-and-channels",
       "title": "Timestamps and whole channels",
-      "body": "Quoting a spoken moment means pointing your reader at the exact second it happens, and both styles have a way to do that without a page number.",
+      "body": "Quoting a spoken moment means pointing your reader at the exact second it happens, and both styles have a way to do that without a page number.\n\n| Style | The timestamp form | Example |\n| --- | --- | --- |\n| MLA 9 | Hours, minutes and seconds after the quote, treated like a page number for time-based media | (23:40-45) |\n| APA 7 | Minutes and seconds in parentheses, repeated for every new quoted moment | (CrashCourse, 2023, 12:45) |",
       "items": [
         {
           "title": "Timestamps in MLA",

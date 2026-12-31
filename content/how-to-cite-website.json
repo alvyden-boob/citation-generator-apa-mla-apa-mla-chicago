@@ -52,7 +52,18 @@
           "title": "A worked example",
           "body": "Lee, Jamie. \"How Sleep Affects Memory.\" Sleep Science Journal, 12 Mar. 2025, followed by the page URL."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The MLA 9 website entry, element by element",
+        "columns": ["Element", "Where MLA 9 puts it"],
+        "rows": [
+          { "cells": ["Author", "Surname first; with no person, the site or organisation takes the slot"] },
+          { "cells": ["Page title", "In quotation marks, after the author"] },
+          { "cells": ["Container", "The website name, in italics"] },
+          { "cells": ["Date", "Day month year the page was published or updated"] },
+          { "cells": ["URL", "Last, without https://, optional but commonly kept"] }
+        ]
+      }
     },
     {
       "id": "missing-fields",

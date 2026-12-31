@@ -48,7 +48,7 @@ a.ss-secondary {
   min-block-size: var(--ss-control, 40px);
   padding-block: var(--space-3xs, 6px);
   padding-inline: var(--space-m, 16px);
-  border-radius: var(--radius-control, 8px);
+  border-radius: var(--radius-control, 6px);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -350,6 +350,11 @@ select.field.select {
 
 .tool-card {
   padding: 26px 24px 22px;
+  /* One card for the whole tool (QA route-1 instrument-cohesion): the workbench's
+     controls sit inside this single box with a visible edge on every width. */
+  background: var(--surface);
+  border: 1px solid var(--edge, #c9d4d1);
+  border-radius: var(--radius-card, 10px);
 }
 
 /* The single-citation capability surface is a marker wrapper only: it adds
@@ -939,6 +944,29 @@ select.field.select {
   margin: 0;
   font-size: 15.5px;
   color: var(--ink-soft);
+  /* A reading measure of 45-90 characters; at --measure a long answer ran
+     past 90 characters a line. */
+  max-width: 60ch;
+}
+
+/* A guide hero with no tool beside or under it reads as one column: centre
+   it (the legal-hero composition) instead of pinning it to the shell's left
+   edge with an empty half beside it. */
+.guide-hero:not(:has(.tool-section)) .hero-title,
+.guide-hero:not(:has(.tool-section)) .hero-lede {
+  margin-inline: auto;
+}
+
+.guide-hero:not(:has(.tool-section)) .hero-ctas {
+  justify-content: center;
+}
+
+/* A long unbreakable URL or DOI in guide prose must not push the page wider
+   than its viewport on small screens. */
+.guide-section,
+.faq-item,
+.guide-hero {
+  overflow-wrap: break-word;
 }
 
 /* A FAQ answer that carries a copy table needs the full row — a
@@ -1163,7 +1191,7 @@ select.field.select {
 }
 .tc-actions { grid-area: actions; min-width: 0; }
 .capability-actions { grid-area: actions; margin: 0; min-width: 0; }
-.generate-btn { width: 100%; min-height: 48px; }
+.generate-btn { width: 100%; min-height: 48px; border-radius: var(--radius-control, 6px); }
 .tc-fields { grid-area: fields; align-self: start; display: grid; gap: 8px; min-width: 0; }
 .tc-fields[hidden] { display: none; }
 .fields-heading {
@@ -1442,6 +1470,12 @@ ol.guide-steps > li {
   counter-increment: guide-step;
   position: relative;
   padding-left: 44px;
+  /* Each step is its own card (QA route-8 page-order): the number badge and
+     bold lead phrase read as separate scannable units, not one wall of text. */
+  padding: 14px 18px 12px 44px;
+  background: var(--surface);
+  border: 1px solid var(--edge, #c9d4d1);
+  border-radius: var(--radius-card, 10px);
 }
 ol.guide-steps > li::before {
   content: counter(guide-step);
@@ -1548,12 +1582,13 @@ ol.guide-steps .section-body {
   overflow-wrap: anywhere;
 }
 
-/* The label column holds the field names ("Site name"); on a 390px screen
-   the value column squeezed it to 84px and broke a term across two lines.
-   The first column keeps room for its longest term on one line. */
+/* The label column holds the field names ("Site name", "Notes-bibliography:
+   first footnote"); on a 390px screen the value column squeezed it to 84px
+   and broke a term across two lines. The first column keeps room for its
+   longest term on one line. */
 .copy-table th:first-child,
 .copy-table td:first-child {
-  min-width: 112px;
+  min-width: 180px;
 }
 
 .copy-table th {
@@ -2191,6 +2226,9 @@ li {
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  /* Tier names ("Bulk Pack") keep their two words on one line (QA route-2
+     word-per-line): the value cells are short, so the header gives them room. */
+  white-space: nowrap;
 }
 .pricing-compare tbody th {
   font-weight: 600;

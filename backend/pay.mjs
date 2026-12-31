@@ -84,6 +84,10 @@ function returnCookie(url, path) {
   return `${RETURN_COOKIE}=${encodeURIComponent(path)}; Path=/; Max-Age=${60 * 60}; SameSite=Lax${secureFor(url) ? "; Secure" : ""}`;
 }
 
+// Last hosted checkout the provider actually returned for this Worker
+// (diagnostic: the durable copy lives in the checkout_started event row).
+let lastCheckout = null;
+
 // The environment decides which key pair and which store the Worker charges
 // with: preview takes the test keys and the test store, production the live
 // ones. Never by finding whichever key happens to be set.
@@ -100,8 +104,17 @@ function clientFor(env) {
   const config = payConfig(env);
   if (!config.keysBound) return null;
   // storeId pins every call this client makes to this site's own store, so
-  // test and live alike can never target another merchant store.
-  return new WaffoPancake({ merchantId: config.merchantId, privateKey: config.privateKey, storeId: config.storeId });
+  // test and live alike can never target another merchant store. environment
+  // declares the mode explicitly (sent as X-Environment on customer-session
+  // requests), so a test-key request can never land on the legacy sandbox
+  // checkout host: the provider then answers with the store's own v2
+  // one-page checkout.
+  return new WaffoPancake({
+    merchantId: config.merchantId,
+    privateKey: config.privateKey,
+    storeId: config.storeId,
+    environment: config.mode === "test" ? "test" : "prod",
+  });
 }
 
 // productId comes from the Waffo product this environment's store carries;
@@ -295,10 +308,34 @@ export async function handlePayApi(request, env, url) {
   }
 
   if (pathname === "/api/pay/status") {
+    // The checkout host the provider actually returned on this deployment's
+    // last hosted checkout: read from the latest checkout_started event row
+    // (durable, survives isolates), falling back to this isolate's copy.
+    let lastCheckoutReported = lastCheckout;
+    if (env.DB) {
+      try {
+        const row = await env.DB.prepare("SELECT props, occurred_at FROM shipsite_events WHERE name = 'checkout_started' ORDER BY occurred_at DESC LIMIT 1").first();
+        const props = row?.props ? JSON.parse(row.props) : null;
+        if (props?.checkout_host) {
+          lastCheckoutReported = {
+            host: props.checkout_host,
+            version: props.checkout_version || null,
+            mode: props.checkout_mode || null,
+            storeId: props.checkout_store_id || null,
+            at: row.occurred_at,
+          };
+        }
+      } catch {
+        // a status probe must never fail on a missing table or row
+      }
+    }
     return payJson({
       keysBound: config.keysBound,
+      provider: "waffo",
       mode: config.mode,
+      storeId: config.storeId,
       project: env.SHIPSITE_PROJECT_ID,
+      checkout: lastCheckoutReported,
       products: {
         pro: env.WAFFO_PRODUCT_PRO || null,
         "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL || null,
@@ -346,7 +383,12 @@ export async function handlePayApi(request, env, url) {
     // is refused, never silently charged on the wrong period
     // (offline-checkout.json: wrong_interval).
     const interval = (url.searchParams.get("period") || url.searchParams.get("interval") || "").toLowerCase();
-    const allowedIntervals = tier.period === "yearly" ? ["", "yearly", "year", "annual", "y", "12m"] : ["", "monthly", "month", "m", "1m"];
+    const allowedIntervals =
+      tier.period === "yearly"
+        ? ["", "yearly", "year", "annual", "y", "12m"]
+        : tier.period === "onetime"
+          ? ["", "onetime", "one-time", "one_time", "once"]
+          : ["", "monthly", "month", "m", "1m"];
     if (!allowedIntervals.includes(interval)) {
       if (browserWants(request)) return payRedirect(new URL("/pricing/?billing=unknown-plan", url.origin).toString());
       return payJson({ ok: false, error: "wrong_interval" }, 400);
@@ -391,6 +433,11 @@ export async function handlePayApi(request, env, url) {
       const result = await client.checkout.authenticated.create({
         productId,
         storeId: config.storeId,
+        // Declare the v2 one-page checkout explicitly: a request that lands
+        // in test mode without it can be answered with the legacy
+        // checkout-sandbox.waffo.ai host instead of this store's own hosted
+        // checkout. mode itself is declared on the client (environment).
+        checkoutVersion: "v2",
         currency: tier.currency,
         buyerIdentity,
         ...(couponId ? { couponId } : {}),
@@ -403,7 +450,18 @@ export async function handlePayApi(request, env, url) {
         },
       });
       if (!result?.checkoutUrl) throw new Error("no_checkout_url");
-      await recordSiteEvent(env, "checkout_started", kept, { tier: tierId, amount_usd: tier.amountUsd }, buyerIdentity);
+      // Keep the checkout host the provider actually returned, so
+      // GET /api/pay/status can report the connected provider, project,
+      // store and checkout host QA is asked to confirm.
+      let checkoutHost = null;
+      try {
+        checkoutHost = new URL(result.checkoutUrl).host;
+      } catch {
+        // unparseable checkout URL: recorded as null, the redirect still works
+      }
+      const checkoutVersion = result.checkoutVersion || null;
+      lastCheckout = { host: checkoutHost, version: checkoutVersion, mode: config.mode, storeId: config.storeId, at: new Date().toISOString() };
+      await recordSiteEvent(env, "checkout_started", kept, { tier: tierId, amount_usd: tier.amountUsd, checkout_host: checkoutHost, checkout_version: checkoutVersion, checkout_mode: config.mode, checkout_store_id: config.storeId }, buyerIdentity);
       return payRedirect(result.checkoutUrl, cookies);
     } catch (error) {
       // The provider's real failure reason goes to the checkout_failed event

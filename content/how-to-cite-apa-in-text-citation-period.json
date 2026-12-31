@@ -1,8 +1,8 @@
 {
-  "title": "APA In-Text Citation: Before or After the Period? | Citation Generator",
-  "description": "Where the period goes in an APA in-text citation: the rule, wrong-vs-right example sentences, narrative citations, and what changes with ?/! endings.",
+  "title": "APA In-Text Citation: Before or After the Period?",
+  "description": "Where the period goes in an APA in-text citation: the rule, wrong-vs-right example sentences, narrative citations, and what changes with ? and ! endings.",
   "h1": "APA In-Text Citations: Before or After the Period?",
-  "heroText": "A parenthetical in-text citation in APA 7 goes before the sentence's final period. The citation belongs to the sentence it documents, so the sentence closes after the citation, not before it. This page shows the rule in action, a wrong-versus-right comparison you can check your own sentences against, the narrative-citation variant, and what happens when the sentence ends in a question mark or an exclamation point.",
+  "heroText": "A parenthetical in-text citation in APA 7 goes before the sentence's final period. The citation belongs to the sentence it documents, so the sentence closes after the citation, not before it. This page shows the rule in action, a wrong-versus-right comparison you can check your own sentences against, the narrative-citation variant, and what happens when the sentence ends in a question mark or an exclamation point. Ask the APA in text citation before period question and the answer stays the same: the citation is part of your sentence, so your sentence's own closing mark comes last.",
   "ctas": [
     {
       "label": "Check a citation in the generator",
@@ -18,16 +18,16 @@
     {
       "id": "the-rule",
       "title": "The rule: citation first, period last",
-      "body": "In APA 7th edition, a parenthetical citation sits inside the sentence it documents. Because the citation is part of the sentence, the sentence's final period comes after the closing parenthesis, not before it. The period ends the whole sentence, citation included.\n\nOne correct example, labeled APA 7th edition:\n\n> Social media use correlates with reduced sleep quality among adolescents (Patel, 2021).\n\nEverything a reader needs is inside the parentheses — the author's surname and the year — and the period closes the sentence after them. If you remember nothing else: the parentheses are words in your sentence, and punctuation always follows the words."
+      "body": "In APA 7th edition, a parenthetical citation sits inside the sentence it documents. Because the citation is part of the sentence, the sentence's final period comes after the closing parenthesis, not before it. The period ends the whole sentence, citation included.\n\nOne correct example, labeled APA 7th edition:\n\n> Social media use correlates with reduced sleep quality among adolescents (Patel, 2021).\n\nEverything a reader needs is inside the parentheses — the author's surname and the year — and the period closes the sentence after them. If you remember nothing else: the parentheses are words in your sentence, and punctuation always follows the words. The Publication Manual states the same placement for every parenthetical in-text citation, at every spot in a paragraph where the sentence stops. So the APA in-text citation before period order holds for every ordinary parenthetical citation, in every section of your paper."
     },
     {
       "id": "why-the-placement-is-fixed",
       "title": "Why the period always comes after",
-      "body": "The placement is not a typographical whim; it follows from what the citation is. A parenthetical citation is a grammatical component of your sentence — like a clause or a phrase — documenting the claim you just made. The sentence's ending punctuation therefore belongs after it, because that punctuation closes everything you wrote, including the citation.\n\nPutting the period first would end the sentence before its documentation arrived, splitting the claim from its source. APA 7 fixes the order for every parenthetical citation, at every position where the sentence ends: there is no variant of the parenthetical case where the period moves. Once you know the rule, you can apply it without checking."
+      "body": "The placement is not a typographical whim; it follows from what the citation is. A parenthetical citation is a grammatical component of your sentence — like a clause or a phrase — documenting the claim you just made. The sentence's ending punctuation therefore belongs after it, because that punctuation closes everything you wrote, including the citation.\n\nPutting the period first would end the sentence before its documentation arrived, splitting the claim from its source. APA 7 fixes the order for every parenthetical citation, at every position where the sentence ends: there is no variant of the parenthetical case where the period moves. Once you know the rule, you can apply it without checking. Typesetters and style editors treat the citation exactly as they treat a parenthetical remark: whatever punctuation closes the sentence sits outside the closing parenthesis."
     },
     {
       "id": "wrong-vs-right",
-      "title": "Wrong vs. right at a glance",
+      "title": "APA in-text citation before period: wrong vs. right at a glance",
       "body": "The mistake usually happens when editing: you add a citation to an already-punctuated sentence and leave the old period where it was. Compare the two versions below — this side-by-side correction is the fastest way to check your own draft.",
       "items": [
         {
@@ -43,7 +43,7 @@
     {
       "id": "narrative-citations",
       "title": "Narrative citations sit differently",
-      "body": "When you weave the author's name into the sentence itself, the year travels with the name in parentheses, and the period closes the sentence as it normally would — after the sentence's own last word. The citation has effectively been absorbed into the sentence, so nothing sits between it and the period except any page number the quotation needs.\n\nOne worked narrative example:\n\n> Rivera (2022) found that spaced repetition improved long-term recall in nursing students.\n\nNotice the difference in shape: in a narrative citation the year follows the author's name mid-sentence, while in a parenthetical citation both author and year sit together before the period. Both are correct APA 7; the choice is rhetorical, not grammatical. Use the narrative form when the author is part of your argument (\"Patel argues…\") and the parenthetical form when the source merely backs your claim."
+      "body": "When you weave the author's name into the sentence itself, the year travels with the name in parentheses, and the period closes the sentence as it normally would — after the sentence's own last word. The citation has effectively been absorbed into the sentence, so nothing sits between it and the period except any page number the quotation needs.\n\nOne worked narrative example:\n\n> Rivera (2022) found that spaced repetition improved long-term recall in nursing students.\n\nNotice the difference in shape: in a narrative citation the year follows the author's name mid-sentence, while in a parenthetical citation both author and year sit together before the period. Both are correct APA 7; the choice is rhetorical, not grammatical. Use the narrative form when the author is part of your argument (\"Patel argues…\") and the parenthetical form when the source merely backs your claim. A writer drilled in the APA in text citation before period habit sometimes tries to force this form into the same slot; the two forms split the job instead, and the closing mark still comes last."
     },
     {
       "id": "question-and-exclamation",
@@ -65,9 +65,191 @@
       ]
     },
     {
+      "id": "sentence-endings-table",
+      "title": "Every ending, one table",
+      "body": "The table below condenses the whole page into one lookup: find the mark your sentence ends with, and read where the in-text citation goes. Use it while proofreading a finished draft, section by section; read it as the APA in text citation before period lookup for whichever mark actually ends your sentence.",
+      "table": {
+        "caption": "APA 7 citation placement by sentence-ending punctuation",
+        "columns": [
+          "Sentence ends in",
+          "Citation position",
+          "Example",
+          "Why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Period",
+              "Before the period",
+              "…reduced sleep quality (Patel, 2021).",
+              "The citation is part of the sentence, so the period closes after it."
+            ]
+          },
+          {
+            "cells": [
+              "Question mark (your question)",
+              "Before the mark",
+              "…affect adolescent sleep (Patel, 2021)?",
+              "Your question's closing mark ends the whole sentence."
+            ]
+          },
+          {
+            "cells": [
+              "Exclamation point",
+              "Before the mark",
+              "…far larger than expected (Patel, 2021)!",
+              "Same principle: one ending mark, placed last."
+            ]
+          },
+          {
+            "cells": [
+              "Question mark inside a quoted title",
+              "Mark stays inside the quotation marks",
+              "Does \"Why Do Teens Sleep Less?\" replicate?",
+              "The mark belongs to the source's title, not your sentence."
+            ]
+          },
+          {
+            "cells": [
+              "Block quotation of 40+ words",
+              "After the block's final punctuation",
+              "…the passage ends. (Patel, 2021, p. 517)",
+              "A freestanding block closes itself; the citation follows outside."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "locators-and-quotes",
+      "title": "Direct quotations: the page number travels with the year",
+      "body": "A quotation — as opposed to a paraphrase — must carry a locator in the in-text citation, and that locator always sits inside the same parentheses as the author and year, before the closing parenthesis. The period still comes last, after everything. The locator is part of the citation, so the placement rule never changes for it: whatever the sentence ends with, the citation and its locator finish before that mark.",
+      "items": [
+        {
+          "title": "Page or page range",
+          "body": "(Patel, 2021, p. 512) for one page; (Patel, 2021, pp. 512–513) for a range. The abbreviations stay lowercase, and the period after \"p.\" sits inside the parentheses where it belongs."
+        },
+        {
+          "title": "Unpaginated web sources",
+          "body": "When the document has no page numbers, count paragraphs: (Patel, 2021, para. 6). If headings mark the way, name the section and the paragraph under it: (Patel, 2021, Results section, para. 4)."
+        },
+        {
+          "title": "Audiovisual sources",
+          "body": "Timestamps replace pages for video and audio: (Patel, 2021, 12:34) points a reader to the exact minute. The timestamp takes the locator slot; nothing moves outside the parentheses."
+        },
+        {
+          "title": "Narrative form with a locator",
+          "body": "Rivera (2022, p. 88) reported the strongest effect in the youngest cohort. Here the locator follows the year at the name, and the sentence's own period still closes the line — nothing is added after it."
+        }
+      ]
+    },
+    {
+      "id": "block-quotations",
+      "title": "Block quotations are the one exception",
+      "body": "A quotation of forty or more words becomes a freestanding block: indented, without quotation marks, set off from your paragraph. APA 7 turns the placement rule around for this one shape — the block's own final punctuation stays with the quoted material, and the citation follows the last punctuation mark. This is the single case where an APA in-text citation lands after a period, and it is the one exception a writer memorizing the APA in-text citation before period rule has to add to the list.\n\n> Adolescents in the highest-use quartile slept, on average, forty-one minutes less than their peers, and the deficit persisted across every semester measured. (Patel, 2021, p. 517)\n\nIf your prose continues after the block, carry on as a new sentence; if the block ends your paragraph, the citation is the paragraph's last element. Either way you do not add a second period after the parenthetical — the block's period already did that work."
+    },
+    {
+      "id": "mid-sentence",
+      "title": "Citations in the middle of a sentence",
+      "body": "An in-text citation can land anywhere the borrowed idea appears, and the same principle carries it through: the citation closes before whatever punctuation follows the clause it supports. Before a comma, a semicolon, or a colon, the citation finishes first — the APA in-text citation before period rule is just the most common case of that wider order.\n\n> The effect was small at baseline (Patel, 2021), but it widened across follow-up visits.\n\nNotice the comma sits outside the closing parenthesis — the citation is finished, and the sentence continues on its way. Two claims from two sources inside one sentence take two citations, each hugging the clause it documents: One cohort gained sleep (Okafor, 2020) while the other lost it (Rivera, 2022), a divergence the authors attribute to workload. Nothing here permits stacking punctuation: never write (Patel, 2021)., with a stray mark trailing the parenthesis."
+    },
+    {
+      "id": "multiple-authors",
+      "title": "What goes inside the parentheses",
+      "body": "The placement rule never changes, but the contents of the parentheses do, and each variant keeps the same before-the-period order. These are the forms you will meet most often in an APA 7 draft.",
+      "items": [
+        {
+          "title": "Two authors",
+          "body": "Both names, joined by an ampersand in the parenthetical form: (Nguyen & Okafor, 2019). In the narrative form, spell out and: Nguyen and Okafor (2019) interviewed sixty participants."
+        },
+        {
+          "title": "Three or more authors",
+          "body": "First author's surname plus et al., from the very first citation: (Chen et al., 2018). Et al. is an abbreviation, but no period follows it inside the citation — the comma before the year, then the closing parenthesis, then the sentence's own mark."
+        },
+        {
+          "title": "Group authors",
+          "body": "An organization is cited by its name: (World Health Organization [WHO], 2023) the first time, with the abbreviation introduced in square brackets; afterwards (WHO, 2023) keeps the citation short."
+        },
+        {
+          "title": "No author at all",
+          "body": "Move the shortened title into the author slot, in quotation marks for an article or italics for a standalone work: (\"Sleep Deficits,\" 2021). The period still closes after the parenthesis, unchanged."
+        },
+        {
+          "title": "Same author, same year",
+          "body": "When one author published twice in one year, lowercase letters after the year separate the works: (Patel, 2021a) and (Patel, 2021b), with the letters assigned by the alphabetical order of the titles in your reference list. Both entries and both citations must carry the same letter."
+        }
+      ]
+    },
+    {
+      "id": "multiple-works",
+      "title": "Several sources in one parenthesis",
+      "body": "When one sentence leans on several sources at once, APA 7 keeps them together in a single set of parentheses, ordered alphabetically by first author's surname and separated by semicolons — never commas, which would blur against the commas inside each citation.\n\n> Sleep effects were replicated across cohorts (Nguyen, 2019; Patel, 2021; Rivera, 2022).\n\nThe single closing parenthesis still precedes the sentence's period, and the whole stack counts as one citation: nothing between it and the final mark. Alphabetize within the parentheses even when your prose mentions the authors in a different order — the reference list's order wins, so a reader can trace each surname to its entry without hunting."
+    },
+    {
+      "id": "paraphrase-vs-quote",
+      "title": "Paraphrase and quotation share the placement",
+      "body": "Whether you restated the idea in your own words or lifted the wording verbatim, the in-text citation occupies the same slot: before the sentence's final period. What changes is the locator. APA 7 requires a page, paragraph, or timestamp for quotations and encourages one for paraphrases of a specific passage — a long report paraphrased in general terms needs no page, while a single finding lifted from page 512 is easier to verify with one.\n\nThe practical consequence for your draft: the placement question never depends on how you used the source. Decide paraphrase or quotation for accuracy and attribution reasons; the period's position follows the citation either way. The APA in text citation before period placement is identical for both, which is why one rehearsal covers every draft you write."
+    },
+    {
+      "id": "secondary-sources",
+      "title": "Secondary sources and personal communications",
+      "body": "Two special cases still obey the placement rule, and both add words inside the parentheses that surprise writers the first time they meet them.\n\nA secondary source — something you read about in another work — names both: (Rivera, 2018, as cited in Patel, 2021). Only the source you actually read, Patel, appears in the reference list. The phrase as cited in travels inside the parentheses, and the period still closes outside.\n\nA personal communication — an interview, an email, a lecture — is cited in text only: (R. Patel, personal communication, March 3, 2021). It gets initials and the full date, and it never receives a reference entry. Despite the longer parenthesis, the sentence's own punctuation still comes after the citation, exactly as the base rule says."
+    },
+    {
+      "id": "tables-and-figures",
+      "title": "Tables and figures: the citation moves below",
+      "body": "When the borrowed material is a table or a figure rather than a sentence, APA 7 moves the credit to a note beneath the item instead of into your running text. Adapted from, followed by the source, sits in the note: Note. Adapted from Social media and adolescent sleep, by R. Patel, 2021, Journal of Youth Studies, 18(4), 512–529.\n\nIn the body text you would still refer to the table with an in-text citation if the sentence itself makes a claim from it: Table 2 shows the sleep deficit by quartile (Patel, 2021). The period follows the parenthesis here too — the note's separate placement never licenses a period-first citation in the running prose."
+    },
+    {
+      "id": "reference-list-match",
+      "title": "Check the citation against its reference entry",
+      "body": "The in-text citation is half of a pair: every citation must match exactly one entry in the reference list, on the first author's surname and the year. The fastest verification is to generate the full entry from the real source and read the two halves side by side. The free citation generator on the home page does this from the source's real details — paste this worked example in:\n\n> Patel, R. (2021). Social media and adolescent sleep: A longitudinal study. Journal of Youth Studies, 18(4), 512–529.\n\nChoose APA 7 and the generator returns the formatted entry whose in-text form is (Patel, 2021) — the same surname and year the examples above use. Now verify the pair: the entry's first surname is Patel and the citation's is Patel; the entry's year is 2021 and the citation's is 2021; the entry sits alphabetically under P in your list. If any of the three differ, the pair is broken and the citation will read as an error to a grader.\n\nLimits worth knowing: the generator builds the entry from what you paste, so a truncated title or a missing year produces an entry your citation cannot match; always re-read the generated surname and year against the actual source before trusting the pair.",
+      "steps": [
+        {
+          "title": "1. Input the real source",
+          "body": "Paste the article's details — author, year, title, journal, volume, pages, DOI — into the generator and choose APA 7. Real input beats a remembered shape: the year you carry in your head is the one most often wrong."
+        },
+        {
+          "title": "2. Read the generated entry",
+          "body": "The output shows the full References-page entry. Its first surname and its year in parentheses are the two words your in-text citation must repeat."
+        },
+        {
+          "title": "3. Verify the pair, then place the period",
+          "body": "Match surname to surname and year to year, place (Patel, 2021) inside your sentence, and set the period after the closing parenthesis. A mismatch means the entry or the citation needs correcting before the placement even matters."
+        }
+      ]
+    },
+    {
       "id": "mla-and-chicago",
-      "title": "MLA and Chicago agree",
-      "body": "Good news if you write across departments: MLA 9 and Chicago's author-date system place parenthetical citations the same way — before the sentence's final period. The rule you just learned transfers across all three styles, so you only need to rehearse it once. What differs between the styles is not the placement but the contents of the parentheses and the order of elements in the full entry; for MLA, the [element order guide](/how-to-cite/mla-citation-structure/) walks through that sequence element by element."
+      "title": "MLA and Chicago agree (mostly)",
+      "body": "Good news if you write across departments: MLA 9 and Chicago's author-date system place parenthetical citations the same way — before the sentence's final period. The rule you just learned transfers across all three styles, so you only need to rehearse it once. What differs between the styles is not the placement but the contents of the parentheses and the order of elements in the full entry; for MLA, the [element order guide](/how-to-cite/mla-citation-structure/) walks through that sequence element by element.\n\nOne genuine exception exists: Chicago's notes-bibliography style does not use parenthetical citations at all. It puts a superscript note number after the punctuation of the clause the note supports — the number follows the period or comma, which looks like the opposite rule until you see that the note number is not a citation but a pointer to a footnote. If your instructor asked for footnotes, the period-first arrangement of a parenthetical citation never applies."
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting the placement in your own draft",
+      "body": "These are the five recurring ways the placement goes wrong in real drafts, with the fix for each. Work through them during a final proofread, one screen at a time. Four of the five trace to one root: the APA in text citation before period habit applied without checking which mark actually ends the sentence.",
+      "items": [
+        {
+          "title": "The stranded period inside the quotation marks",
+          "body": "\"Surprisingly consistent.\" (Patel, 2021) is doubled punctuation around one sentence. Correct: the citation follows the closing quotation marks, and the period comes after it — \"surprisingly consistent\" (Patel, 2021)."
+        },
+        {
+          "title": "The locator left outside",
+          "body": "(Patel, 2021, p. 512). written as (Patel, 2021). p. 512 puts the page number in your prose where a reader expects words. The locator belongs inside the parentheses with the author and year."
+        },
+        {
+          "title": "The ampersand in narrative prose",
+          "body": "Nguyen & Okafor (2019) interviewed… reads as a formatting slip: the ampersand belongs inside parentheses only. Narrative text spells out and — Nguyen and Okafor (2019)."
+        },
+        {
+          "title": "Et al. applied to two authors",
+          "body": "(Nguyen et al., 2019) is wrong when the work has exactly two authors; et al. starts at three. Two names belong in the citation in full, every time they appear."
+        },
+        {
+          "title": "The double mark after a question",
+          "body": "Does screen time matter? (Patel, 2021) puts two sentence-ending marks in one line. Your question's mark closes the sentence, after the citation: Does screen time matter (Patel, 2021)?"
+        }
+      ]
     },
     {
       "id": "check-your-sentence",
@@ -76,6 +258,10 @@
     }
   ],
   "faq": [
+    {
+      "question": "What is the APA in text citation before period rule in one sentence?",
+      "answer": "The citation belongs inside the sentence it documents, so it closes before the sentence's final punctuation: Spaced retrieval beat massed study across all four cohorts (Rivera, 2022). One closing mark, after the parenthesis, and the same order holds for paraphrases, quotations with page numbers, and narrative citations alike."
+    },
     {
       "question": "Where does the citation go if my sentence quotes something inside quotation marks?",
       "answer": "The citation follows the closing quotation marks and comes before the period: One reviewer called the findings \"surprisingly consistent\" (Patel, 2021). The period still closes the sentence after the citation, not inside the quotation marks."
@@ -87,6 +273,18 @@
     {
       "question": "Can I cite two sources in one sentence?",
       "answer": "Yes. Put both citations in a single set of parentheses before the period, ordered alphabetically by author and separated by a semicolon: Sleep effects were replicated across cohorts (Nguyen, 2019; Patel, 2021)."
+    },
+    {
+      "question": "Does the rule change when my word processor auto-corrects the quotation marks?",
+      "answer": "No. Straight or curly quotation marks make no difference to placement: the citation still follows the closing mark and precedes the period. Curly quotes are a typography preference of the software; APA 7 cares only that the citation sits inside the sentence and the sentence-ending punctuation comes last."
+    },
+    {
+      "question": "Do I repeat the citation every time I mention the same source?",
+      "answer": "Yes, in APA 7 each sentence drawing on the source carries its own in-text citation, and each one keeps the same placement — before the sentence's final period. Repetition never shortens the citation (except a group author's abbreviation after its first spelling out), and the period follows every occurrence."
+    },
+    {
+      "question": "Is the citation ever written after the period on purpose?",
+      "answer": "Only once: with a block quotation of forty or more words, the block's own final punctuation stays inside the quoted material and the citation follows it. Everywhere else — parenthetical, narrative, quotation, paraphrase — an APA in-text citation precedes the sentence's ending mark."
     }
   ]
 }
