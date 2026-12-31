@@ -107,6 +107,45 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                   </div>
                 ) : null}
               </div>
+              {/* Post-launch advice (route-2 page-order): after the plan
+                  cards' spec prose, give the eye one tier summary to land on
+                  before the prose sections begin. */}
+              <div className="ss-scroll ss-plan-glance">
+                <table className="pricing-compare">
+                  <thead>
+                    <tr>
+                      <th scope="col">Plan</th>
+                      <th scope="col">Price</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {freePlan ? (
+                      <tr>
+                        <th scope="row">{freePlan.name}</th>
+                        <td>
+                          {freePlan.amount} {freePlan.period}
+                        </td>
+                      </tr>
+                    ) : null}
+                    {subscriptionPlans.map((plan) => (
+                      <tr key={plan.id}>
+                        <th scope="row">{plan.name}</th>
+                        <td>
+                          {plan.annual.amount} {plan.annual.period}
+                        </td>
+                      </tr>
+                    ))}
+                    {bulkPlan ? (
+                      <tr>
+                        <th scope="row">{bulkPlan.name}</th>
+                        <td>
+                          {bulkPlan.price.amount} {bulkPlan.price.period}
+                        </td>
+                      </tr>
+                    ) : null}
+                  </tbody>
+                </table>
+              </div>
               {content.grandfatherNote ? (
                 <div className="legal-col">
                   <p className="section-body legal-body" data-grandfathered>{renderCopy(content.grandfatherNote)}</p>

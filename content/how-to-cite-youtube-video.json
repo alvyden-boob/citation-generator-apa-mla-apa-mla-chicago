@@ -57,11 +57,11 @@
       "items": [
         {
           "title": "Timestamps in MLA",
-          "body": "In the text, add the range in hours, minutes and seconds after the quote: (23:40-45). MLA treats the timestamp like a page number for time-based media."
+          "body": "In the text, add the range in hours, minutes and seconds after the quote. MLA treats the timestamp like a page number for time-based media.\n\n| What you are quoting | MLA 9 in-text | APA 7 in-text |\n| --- | --- | --- |\n| A spoken moment in the video | (23:40-45) | (CrashCourse, 2023, 12:45) |"
         },
         {
           "title": "Timestamps in APA",
-          "body": "APA uses minutes and seconds in parentheses: (CrashCourse, 2023, 12:45). Repeat the pattern every time you quote a new moment from the same video."
+          "body": "APA puts minutes and seconds in parentheses after the author and year. Repeat the pattern every time you quote a new moment from the same video."
         },
         {
           "title": "Citing the channel itself",

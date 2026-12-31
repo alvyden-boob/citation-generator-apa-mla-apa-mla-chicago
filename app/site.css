@@ -349,6 +349,10 @@ select.field.select {
 }
 
 .tool-card {
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #c9d4d1);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(23, 39, 42, 0.06);
   padding: 26px 24px 22px;
 }
 
@@ -2188,6 +2192,7 @@ li {
   vertical-align: top;
 }
 .pricing-compare thead th {
+  white-space: nowrap;
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -2198,3 +2203,5 @@ li {
 .pricing-compare td:nth-child(3) {
   font-weight: 600;
 }
+
+.ss-plan-glance { margin-top: 16px; }

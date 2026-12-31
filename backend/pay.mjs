@@ -374,6 +374,12 @@ export async function handlePayApi(request, env, url) {
     cookies.push(buyerCookie(url, buyerIdentity));
     const kept = keptPath(url.searchParams.get("from"), url.origin) || keptPath(request.headers.get("referer"), url.origin) || "/pricing/";
     cookies.push(returnCookie(url, kept));
+    // A unique merchant reference for this one order, generated before the
+    // redirect and persisted with the checkout_started event: the buyer
+    // identity is stable across orders and must never double as the order id.
+    const refBytes = new Uint8Array(12);
+    crypto.getRandomValues(refBytes);
+    const merchantRef = "ord" + Array.from(refBytes, (b) => b.toString(16).padStart(2, "0")).join("");
     try {
       // The $1 first-month hook is the platform's own way: a fixed-amount
       // coupon (duration Once — one billing period) applied server-side only
@@ -393,17 +399,24 @@ export async function handlePayApi(request, env, url) {
         storeId: config.storeId,
         currency: tier.currency,
         buyerIdentity,
+        // checkoutVersion "v2" selects the hosted one-page checkout of the
+        // connected Pancake integration. Absent (or "v1") the gateway falls
+        // back to the legacy sandbox checkout host, which is not this store's
+        // checkout page.
+        checkoutVersion: "v2",
+        successUrl: `${url.origin}/api/pay/return?ref=${merchantRef}`,
         ...(couponId ? { couponId } : {}),
-        orderMerchantExternalId: buyerIdentity,
+        orderMerchantExternalId: merchantRef,
         metadata: {
           shipsite_project_id: env.SHIPSITE_PROJECT_ID,
           shipsite_tier_id: tierId,
           buyer_identity: buyerIdentity,
+          order_ref: merchantRef,
           tier: tierId,
         },
       });
       if (!result?.checkoutUrl) throw new Error("no_checkout_url");
-      await recordSiteEvent(env, "checkout_started", kept, { tier: tierId, amount_usd: tier.amountUsd }, buyerIdentity);
+      await recordSiteEvent(env, "checkout_started", kept, { tier: tierId, amount_usd: tier.amountUsd, order_ref: merchantRef, session_id: result.sessionId || null }, buyerIdentity);
       return payRedirect(result.checkoutUrl, cookies);
     } catch (error) {
       // The provider's real failure reason goes to the checkout_failed event
