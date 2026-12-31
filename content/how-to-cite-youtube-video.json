@@ -68,6 +68,11 @@
           "body": "To cite a channel rather than one video, treat its profile page as a webpage: the channel name as author and title, YouTube as site, the channel URL at the end."
         }
       ]
+    },
+    {
+      "id": "related",
+      "title": "Related guides",
+      "body": "Related guide: [How to Cite a Movie (APA, MLA, Chicago)](/how-to-cite/movie/) — directors, production companies and streaming versions."
     }
   ],
   "faq": [
