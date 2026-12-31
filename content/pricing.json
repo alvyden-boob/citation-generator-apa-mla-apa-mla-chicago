@@ -34,12 +34,13 @@
         "href": "/api/pay/checkout?plan=pro"
       },
       "annual": {
-        "amount": "$49",
-        "period": "per year",
+        "amount": "$4.08",
+        "period": "per month",
         "href": "/api/pay/checkout?plan=pro-annual",
-        "save": "Save 18% vs monthly"
+        "save": "Save 18% vs monthly",
+        "button": "49"
       },
-      "annualNote": "Annual billing is the card's featured price.",
+      "annualNote": "Billed $49 yearly.",
       "hook": "New customers pay $0.99 for their first month, then $4.99/mo.",
       "terms": "Unhappy? Full refund within 7 days of purchase.",
       "spec": "Bulk processing runs after sign-in with the email you purchased with.",
@@ -64,12 +65,13 @@
         "href": "/api/pay/checkout?plan=studio"
       },
       "annual": {
-        "amount": "$99",
-        "period": "per year",
+        "amount": "$8.25",
+        "period": "per month",
         "href": "/api/pay/checkout?plan=studio-annual",
-        "save": "Save 17% vs monthly"
+        "save": "Save 17% vs monthly",
+        "button": "99"
       },
-      "annualNote": "Billed once a year instead of month to month.",
+      "annualNote": "Billed $99 yearly.",
       "terms": "",
       "spec": "The 200-source cap and Word export come with monthly and annual Studio alike.",
       "features": [
@@ -122,7 +124,7 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Each card names the writer it fits; the table below compares what you get. Checkout is hosted and supports card, Apple Pay, Google Pay, Alipay and WeChat Pay."
+      "body": "Each card names the writer it fits; the table below compares what you get. Checkout is hosted and supports card, Apple Pay, Google Pay, Alipay and WeChat Pay.\n\n| Plan | What it costs | What it buys |\n| --- | --- | --- |\n| Free | $0, forever | The full single-citation generator, all three styles, no sign-in |\n| Pro | $4.99 a month, or $49 a year | Bulk runs of up to 50 sources per run |\n| Studio | $9.99 a month, or $99 a year | Bulk runs of up to 200 sources, Word .docx export, priority queue |\n| Bulk Pack | $6 once | One bulk run of up to 50 sources that never expires |"
     },
     {
       "id": "comparison",
@@ -182,7 +184,7 @@
   "faq": [
     {
       "question": "How does annual billing save money?",
-      "answer": "Each paid card shows its yearly price with the saving versus monthly billing beside it. With the $0.99 first-month offer, a first year of Pro on monthly billing costs $55.88, so annual still saves $6.88 in year one. Annual is selected by default on each plan card; switch to monthly before checkout if you prefer."
+      "answer": "Each paid card shows the yearly plan as its monthly equivalent with the saving versus monthly billing beside it. With the $0.99 first-month offer, a first year of Pro on monthly billing costs $55.88, so annual still saves $6.88 in year one. Annual is selected by default on each plan card; switch to monthly before checkout if you prefer."
     },
     {
       "question": "How do I cancel a subscription?",

@@ -53,7 +53,7 @@
     {
       "id": "wire-and-no-author",
       "title": "Wire stories and missing reporters",
-      "body": "Agency copy and unsigned pieces are common in news, and both styles have settled answers rather than improvisation.",
+      "body": "Agency copy and unsigned pieces are common in news, and both styles have settled answers rather than improvisation.\n\n| Case | The settled answer |\n| --- | --- |\n| Wire-service story | The agency — Reuters, the Associated Press — is the author, even if a local paper printed it |\n| No named reporter | The headline starts the entry, in APA plainly and in MLA in quotation marks, with the paper's name right after |\n| Press release | Its own type: issuing organisation as author, release title, issue date, [Press release] in APA |",
       "items": [
         {
           "title": "Wire-service stories",
@@ -72,7 +72,7 @@
     {
       "id": "chicago-notes-bibliography",
       "title": "Chicago newspaper entry (notes-bibliography)",
-      "body": "Chicago's notes-bibliography style cites a newspaper article in up to three places: a numbered footnote the first time, a shortened note after that, and — when the paper is central to your argument — a bibliography entry. The shape comes straight from the [Chicago Manual of Style's citation guide](https://www.chicagomanualofstyle.org/tools_citationguide.html), and three choices decide whether a Chicago newspaper citation reads right: Chicago drops a leading \"The\" from a newspaper's name, adds the city in parentheses when the name alone doesn't say where the paper is published, and leaves most newspaper page numbers out, because morning and evening editions of the same paper paginate differently.",
+      "body": "Chicago's notes-bibliography style cites a newspaper article in up to three places: a numbered footnote the first time, a shortened note after that, and — when the paper is central to your argument — a bibliography entry. The shape comes straight from the [Chicago Manual of Style's citation guide](https://www.chicagomanualofstyle.org/tools_citationguide.html).\n\nThree choices decide whether a Chicago newspaper citation reads right: Chicago drops a leading \"The\" from a newspaper's name, adds the city in parentheses when the name alone doesn't say where the paper is published, and leaves most newspaper page numbers out, because morning and evening editions of the same paper paginate differently.",
       "steps": [
         {
           "title": "The first footnote",
@@ -95,7 +95,7 @@
     {
       "id": "chicago-author-date",
       "title": "Chicago newspaper entry (author-date)",
-      "body": "Chicago's author-date style moves the year up behind the author and cites the article in parentheses in your sentence instead of a footnote — but the full day-level date still appears in the reference list entry, because a newspaper article's date is a day, not just a year. This is where author-date most often gets mistaken for APA: APA writes (Okafor, 2025) with a comma, Chicago author-date writes (Okafor 2025) with none. No comma, and no semicolon, is the single check that separates the two systems on the page.",
+      "body": "Chicago's author-date style moves the year up behind the author and cites the article in parentheses in your sentence instead of a footnote — but the full day-level date still appears in the reference list entry, because a newspaper article's date is a day, not just a year.\n\nThis is where author-date most often gets mistaken for APA: APA writes (Okafor, 2025) with a comma, Chicago author-date writes (Okafor 2025) with none. No comma, and no semicolon, is the single check that separates the two systems on the page.",
       "steps": [
         {
           "title": "The reference list entry",
@@ -164,7 +164,7 @@
     {
       "id": "chicago-access-dates",
       "title": "Access dates: when Chicago asks for one",
-      "body": "Chicago does not ask for an access date on a dated, published article: the publication date identifies the copy, and the URL finds it. You add an access date only when the page has no publication date or when its content changes under your link — a live-updates page is the news case. The form is \"accessed March 4, 2026\", and it sits immediately before the URL:",
+      "body": "Chicago does not ask for an access date on a dated, published article: the publication date identifies the copy, and the URL finds it. You add an access date only when the page has no publication date or when its content changes under your link — a live-updates page is the news case. The form is \"accessed March 4, 2026\", and it sits immediately before the URL.\n\n| Case | Does Chicago want an access date? | Where it goes |\n| --- | --- | --- |\n| Dated, published article | No — the publication date identifies the copy | — |\n| No publication date at all | Yes | Immediately before the URL |\n| Live-updates page | Yes | Immediately before the URL |",
       "items": [
         {
           "title": "The live-updates case",

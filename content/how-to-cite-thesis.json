@@ -60,12 +60,23 @@
           "title": "A journal-type thesis",
           "body": "The same article in MLA order: Alvarez, Marta. \"Classroom Code-Switching in Bilingual Programs.\" Journal of Applied Linguistics, vol. 8, no. 2, 2019, pp. 112–31, https://doi.org/10.5555/123456789."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The MLA 9 dissertation entry, element by element",
+        "columns": ["Element", "Where MLA 9 puts it"],
+        "rows": [
+          { "cells": ["Title", "In quotation marks"] },
+          { "cells": ["Degree label", "Run into the entry with commas — MA thesis or PhD dissertation, never square brackets or both degrees at once"] },
+          { "cells": ["Institution", "The university, treated as the institution behind the work"] },
+          { "cells": ["Year", "Last, after the institution"] },
+          { "cells": ["Published copy", "The book or database becomes the container"] }
+        ]
+      }
     },
     {
       "id": "chicago-thesis-entry",
       "title": "Chicago 17 (notes-bibliography) entry",
-      "body": "Chicago treats a dissertation like a book: the note carries the title in quotation marks and the degree, university and year in parentheses, while the bibliography flips the name and drops the parentheses. The [Chicago Manual of Style guide at Purdue OWL](https://owl.purdue.edu/owl/research_and_citation/chicago_manual_17th_edition/cmos_formatting_and_style_guide/chicago_manual_of_style_17th_edition.html) walks through these notes-bibliography shapes. A copy retrieved from a database adds the database name and the DOI or URL, in the note and the bibliography alike. The sample data below are invented for illustration, as throughout this guide.",
+      "body": "Chicago treats a dissertation like a book: the note carries the title in quotation marks and the degree, university and year in parentheses, while the bibliography flips the name and drops the parentheses. The [Chicago Manual of Style guide at Purdue OWL](https://owl.purdue.edu/owl/research_and_citation/chicago_manual_17th_edition/cmos_formatting_and_style_guide/chicago_manual_of_style_17th_edition.html) walks through these notes-bibliography shapes.\n\nA copy retrieved from a database adds the database name and the DOI or URL, in the note and the bibliography alike. The sample data below are invented for illustration, as throughout this guide.",
       "items": [
         {
           "title": "Book-type: unpublished thesis",
@@ -212,7 +223,7 @@
     },
     {
       "question": "Should I cite the thesis itself or the article published from it?",
-      "answer": "Cite the copy you actually read. When both are on hand, the article is usually the stronger source — it is peer-reviewed and carries final pagination — while the dissertation copy is the one to cite when the article omits the thesis framing you need. The worked examples above show both shapes side by side. Book-type versus journal-type is about where your copy lives, not about the degree earned."
+      "answer": "Cite the copy you actually read. When both are on hand, the article is usually the stronger source — it is peer-reviewed and carries final pagination — while the dissertation copy is the one to cite when the article omits the thesis framing you need. The worked examples above show both shapes side by side. Book-type versus journal-type is about where your copy lives, not about the degree earned.\n\n| What you read | What you cite |\n| --- | --- |\n| The article only | The article — peer-reviewed, with final pagination |\n| Only the dissertation framing you need | The dissertation |\n| Both on hand | Usually the article; the missing thesis framing is the exception |"
     },
     {
       "question": "How do I cite a thesis in the text?",
@@ -272,7 +283,7 @@
             "name": "Should I cite the thesis itself or the article published from it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cite the copy you actually read. When both are on hand, the article is usually the stronger source — it is peer-reviewed and carries final pagination — while the dissertation copy is the one to cite when the article omits the thesis framing you need. The worked examples above show both shapes side by side. Book-type versus journal-type is about where your copy lives, not about the degree earned."
+              "text": "Cite the copy you actually read. When both are on hand, the article is usually the stronger source — it is peer-reviewed and carries final pagination — while the dissertation copy is the one to cite when the article omits the thesis framing you need. The worked examples above show both shapes side by side. Book-type versus journal-type is about where your copy lives, not about the degree earned.\n\n| What you read | What you cite |\n| --- | --- |\n| The article only | The article — peer-reviewed, with final pagination |\n| Only the dissertation framing you need | The dissertation |\n| Both on hand | Usually the article; the missing thesis framing is the exception |"
             }
           },
           {

@@ -15,6 +15,9 @@ export type PlanPrice = {
   period: string;
   href: string;
   save?: string;
+  /** What this period charges per cycle, shown in the billing switch when the
+   *  big figure is a per-month equivalent ("49" for a $49-yearly annual). */
+  button?: string;
 };
 
 export type PaidPlan = {
@@ -67,8 +70,8 @@ export default function PaidPlanCard({ plan }: { plan: PaidPlan }) {
       <div className="ss-plan-price">{priceRow(price, true)}</div>
       {other ? (
         <p className="ss-plan-altprice">
-          {other.period === "per year"
-            ? `or ${other.amount} ${other.period}${other.save ? ` — ${other.save.toLowerCase()}` : ""}`
+          {other === plan.annual
+            ? `or ${plan.annual.button ?? plan.annual.amount} per year${plan.annual.save ? ` — ${plan.annual.save.toLowerCase()}` : ""}`
             : `or ${other.amount} ${other.period}`}
         </p>
       ) : null}
@@ -87,7 +90,7 @@ export default function PaidPlanCard({ plan }: { plan: PaidPlan }) {
           aria-pressed={billing === "annual"}
           onClick={() => setBilling("annual")}
         >
-          Annual {plan.annual.amount}/yr
+          Annual {plan.annual.button ?? plan.annual.amount}/yr
         </button>
         <button
           type="button"
