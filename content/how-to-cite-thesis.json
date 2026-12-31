@@ -46,7 +46,7 @@
       "items": [
         {
           "title": "Title, label, institution, year",
-          "body": "\"Cycling Infrastructure and Commuter Choice.\" MA thesis, University of Toronto, 2021. Use PhD dissertation or MA thesis, never both degrees at once."
+          "body": "Quotation marks around the title, then the label, the university and the year, each set off by a comma — and only one label per entry: PhD dissertation or MA thesis, never both degrees at once. The worked example below shows the shape in a full entry."
         },
         {
           "title": "Published versions",
@@ -117,6 +117,36 @@
         "credit": "Pixabay via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/library-high-angle-photro-159775/"
       }
+    },
+    {
+      "id": "foreign-language-thesis",
+      "title": "Citing a thesis whose title is in another language",
+      "body": "Cite the title in the language it was written in — a translation never replaces the original. Both APA and MLA add an English translation in square brackets after the original title so your reader can see what the work is about: APA places it before the degree label, MLA after the quoted title. Everything else in the entry follows the shapes already on this page, and the sample data are invented.",
+      "items": [
+        {
+          "title": "APA 7, translation in brackets",
+          "body": "García, L. (2021). El comercio de pescado en puertos gallegos [The fish trade in Galician ports] [Master's thesis, University of Santiago de Compostela]."
+        },
+        {
+          "title": "MLA 9, translation after the title, in brackets",
+          "body": "García, Lucía. \"El Comercio de Pescado en Puertos Gallegos\" [The Fish Trade in Galician Ports]. MA thesis, University of Santiago de Compostela, 2021."
+        }
+      ]
+    },
+    {
+      "id": "chicago-author-date-thesis",
+      "title": "Chicago author-date for a thesis",
+      "body": "The notes-bibliography shapes above are the ones history and humanities writers use most, but Chicago's other system, author-date, cites a thesis from a reference list instead: the year moves up beside the name, and the in-text citation is surname, year and page — for example (Lindqvist 2020, 87). The [Purdue OWL Chicago guide](https://owl.purdue.edu/owl/research_and_citation/chicago_manual_17th_edition/cmos_formatting_and_style_guide/chicago_manual_of_style_17th_edition.html) in this page's first section covers both systems in full.",
+      "items": [
+        {
+          "title": "Reference-list shape",
+          "body": "Surname, First name. Year. \"Title of Thesis.\" PhD diss., University Name. DOI or stable URL if the repository gives one."
+        },
+        {
+          "title": "Where author-date is at home",
+          "body": "Author-date is the system of the sciences and social sciences, so it is the form to use when your department follows scientific citation practice; the notes-bibliography sections above serve history and humanities programmes."
+        }
+      ]
     },
     {
       "id": "in-text-thesis",
