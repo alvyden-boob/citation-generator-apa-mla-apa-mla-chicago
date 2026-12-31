@@ -251,7 +251,7 @@
             "name": "I have a pack and then subscribe — do both count?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes — a subscription run leaves the pack untouched, so the pack stays yours to spend whenever you like."
+              "text": "Yes — they sit side by side. A run under an active subscription draws on the subscription and leaves the pack untouched, so the pack stays yours to spend whenever you like."
             }
           },
           {
