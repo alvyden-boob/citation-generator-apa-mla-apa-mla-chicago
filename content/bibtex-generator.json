@@ -1,0 +1,161 @@
+{
+  "title": "BibTeX Generator — Free .bib Entries, No Ads, No Sign-Up",
+  "description": "Turn a website, book or journal article into a ready BibTeX entry in your browser. Free .bib generator — no ads, no sign-up, nothing leaves your device.",
+  "h1": "BibTeX Generator – Website, Book & Journal Article to .bib",
+  "heroText": "A bibtex generator turns the source in front of you — a website URL, a book ISBN or title, a journal article DOI — into a ready @entry you can paste straight into your .bib file. Paste the source into the tool below: it looks up the details in your browser, fills the fields, and hands you a formatted BibTeX entry for LaTeX, Overleaf or any software that reads .bib files. It is free, with no sign-up and no ads, and nothing you paste leaves your device. The sections below show a worked sample for all three source types, the four steps from paste to copy, and what to check before you paste the entry into your document.",
+  "ctas": [
+    {
+      "label": "Cite a DOI instead",
+      "href": "/doi-citation-generator/"
+    },
+    {
+      "label": "See how to cite a website",
+      "href": "/how-to-cite/website/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-bibtex-is",
+      "title": "What BibTeX is, and who uses it",
+      "body": "BibTeX is the reference system that LaTeX documents use. Instead of typing and formatting every reference by hand, you keep a .bib file next to your document, with one entry per source. LaTeX reads that file when it compiles and turns each entry into a correctly formatted citation and reference-list line, in whatever style the document's class or package specifies. The slow part is writing the entries themselves: getting the field names, the punctuation and the braces right for every source. A bibtex generator does that field work for you, so the entry you paste into the file is already shaped correctly. The people who need it are anyone writing in LaTeX — thesis and paper writers in the sciences, mathematics, computer science and engineering, often through Overleaf — and developers whose scripts or applications consume .bib data. If your document lives in Word or Google Docs, you do not need BibTeX at all: the APA, MLA and Chicago outputs of the main tool on the homepage are the formats your assignment wants.",
+      "items": [
+        {
+          "title": "The @entry and the cite key",
+          "body": "Every entry starts with an @, a type and a key: @article{einstein1905, ...}. The key is the short label you use in your text when you write \\cite{einstein1905}. The generator builds a key from the author and year of your source; it is ordinary text, so you can rename it if you prefer your own scheme — just keep it unique within the file."
+        },
+        {
+          "title": "The fields",
+          "body": "Inside the entry, each line pairs a field name with a value in braces: author, title, year, journal or publisher, doi, url. Which fields a type requires is fixed by the format, which is why consulting the manual for every source is slow. The bibtex generator fills the fields from the source you paste, so you check them instead of typing them."
+        },
+        {
+          "title": "Who reads .bib files",
+          "body": "LaTeX and Overleaf read the file when your document compiles. Reference managers and bibliography scripts also import and export the format, which is why developers often need a single correct entry rather than a formatted citation: the entry is data, and the styling happens downstream."
+        }
+      ]
+    },
+    {
+      "id": "bibtex-examples",
+      "title": "BibTeX examples for every source type on this page",
+      "body": "The tool produces one of three entry types depending on what you paste: a website URL gives an @misc entry, a book ISBN or title gives @book, and a journal article DOI gives @article. The samples below show what a finished entry of each type looks like, so you can hold your own output next to it and check it at a glance — the entry type, the field names, the braces around every value and the punctuation between fields. Two details are worth knowing before you compare. Titles are wrapped in double braces when the capitalisation must be preserved exactly, which is also how a corporate author like an organisation name is protected. And a web address lives in the howpublished field inside \\url{...}, so LaTeX treats it as a clickable link rather than typesetting it as ordinary text.",
+      "items": [
+        {
+          "title": "@misc — a website",
+          "body": "Pasting a website URL produces this shape:\n\n@misc{nasa2022,\n  author = {NASA},\n  title = {{James Webb Space Telescope Overview}},\n  howpublished = {\\url{https://science.nasa.gov/mission/webb/}},\n  year = {2022}\n}\n\nThe howpublished field carries the URL, and the double braces around the title keep the capital letters as typed."
+        },
+        {
+          "title": "@book — a book",
+          "body": "Pasting an ISBN or the book's title produces this shape:\n\n@book{knuth1984,\n  author = {Knuth, Donald E.},\n  title = {The TeXbook},\n  publisher = {Addison-Wesley},\n  year = {1984},\n  address = {Reading, MA}\n}\n\nThe publisher and year come from the book's metadata; the address field is the publisher's location."
+        },
+        {
+          "title": "@article — a journal article with DOI",
+          "body": "Pasting a DOI produces this shape:\n\n@article{einstein1905,\n  author = {Einstein, Albert},\n  title = {{Zur Elektrodynamik bewegter K{\"o}rper}},\n  journal = {Annalen der Physik},\n  year = {1905},\n  volume = {322},\n  number = {10},\n  pages = {891--921},\n  doi = {10.1002/andp.19053221004}\n}\n\nThe journal details — volume, number, page range and the doi itself — come from the article's record."
+        }
+      ]
+    },
+    {
+      "id": "how-to-generate",
+      "title": "From paste to .bib entry in four moves",
+      "body": "Generating an entry takes four moves, and the same four moves cover all three source types. First, paste your source into the generator at the top of this page: the web address of a page, the ISBN or title of a book, or the DOI of a journal article. Second, check what comes back — the engine finds what the source itself declares and assumes where a source is silent, so give the fields a read before you trust them. Third, the bibtex generator renders the entry in the correct type for the source, with the fields laid out as in the samples above. Fourth, copy the entry and paste it into your .bib file, below the entries already there. That is the whole loop; nothing else is required between paste and paste-in.",
+      "items": [
+        {
+          "title": "Move 1: paste your source",
+          "body": "One paste, any of the three forms. You do not pick an entry type yourself — the source you paste decides whether the output is @misc, @book or @article."
+        },
+        {
+          "title": "Move 2: check the fields",
+          "body": "The engine shows which fields it found and which it had to assume. A missing author or date is the usual thing to catch here; the next section explains how to fix each."
+        },
+        {
+          "title": "Move 3: the entry generates",
+          "body": "The formatted entry appears in the tool, laid out like the samples in the examples section. Read it once against the matching sample before you copy."
+        },
+        {
+          "title": "Move 4: copy into your .bib file",
+          "body": "Copy the whole entry, braces and all, and paste it into the .bib file beside your document. Compile, and the new source is citable by its key."
+        }
+      ]
+    },
+    {
+      "id": "check-and-fix-fields",
+      "title": "Found fields, assumed fields, and how to fix them",
+      "body": "A lookup can only read what the source declares. From a URL, the engine can find the page title and the site name; the named author and the publication date are often absent from the page itself, so those fields may come back empty or assumed. From an ISBN or a book title, the metadata is usually complete — author, title, publisher, year — because books carry that record formally. From a DOI, the article's record supplies the journal, volume, number, pages and the doi. Every entry is editable before you copy it, so a wrong field never has to slip through into your .bib file: click the field, type the correction, and the entry updates.",
+      "items": [
+        {
+          "title": "No author found",
+          "body": "Many web pages are published by organisations rather than named people. Type the organisation into the author field, and wrap it in double braces — {{NASA}} — so LaTeX does not treat it as a first and last name."
+        },
+        {
+          "title": "Missing publication date",
+          "body": "If a page shows no date, the year field may be left for you to fill. Use the date on the page itself; if none exists, many writers use the access year. Fill what you know before copying."
+        },
+        {
+          "title": "Accented characters",
+          "body": "Names like K{\"o}rper or Str{\"o}m are written with escaped accents so LaTeX renders them correctly. The bibtex generator writes these escapes for you; if you edit a name by hand, keep the escape form."
+        },
+        {
+          "title": "Title capitalisation",
+          "body": "BibTeX lowercases titles by default in many styles, which can flatten proper nouns like Webb or TeX. The double braces around a title lock the capitalisation as typed — the samples above all use them."
+        }
+      ]
+    },
+    {
+      "id": "free-and-private",
+      "title": "Free, ad-free, and local to your browser",
+      "body": "This bibtex generator is free to use, and free means free: no sign-up, no account, no ads, and no upgrade popups interrupting the four moves above. It also runs locally. The lookup and the entry generation happen in your own browser — the URL, ISBN or DOI you paste is processed on your device and is never sent to a server, stored, or seen by anyone but you. That is the difference between a local tool and a cloud one: there is nothing uploaded and nothing retained. You can paste a draft's sources one after another, close the tab, and leave no record behind.",
+      "items": [
+        {
+          "title": "What free covers here",
+          "body": "Every entry this page generates is free, with no cap on how many you make in a session and no step that asks you to register first. The tool's whole job — paste, check, generate, copy — is available without an account."
+        },
+        {
+          "title": "What stays on your device",
+          "body": "The pasted source, the fields it fills and the finished entry all live in your browser tab. Nothing is transmitted to a cloud service during generation, so the entry you copy is the only copy that exists."
+        }
+      ]
+    },
+    {
+      "id": "which-output-do-you-need",
+      "title": "BibTeX or a styled citation: which do you need?",
+      "body": "The output you need follows the document you are writing. If the document is LaTeX — a thesis, a paper, an Overleaf project — you want the .bib entries this page makes. If the document is a Word or Google Docs assignment, you want a styled citation instead, and the main citation generator on the homepage (/) produces APA 7, MLA 9 and Chicago for the same source types. The two outputs come from the same paste-a-source engine, so it is only the finish that differs. If your starting point is a journal article and you also need its APA version, the DOI citation generator (/doi-citation-generator/) builds that from the same DOI. If it is a book you are citing in a styled list, the book citation generator (/book-citation-generator/) is the matching entry point. And if you are still deciding how a web source should be cited at all, the guide on how to cite a website (/how-to-cite/website/) walks through the rules before you generate."
+    },
+    {
+      "id": "generate-your-entry",
+      "title": "Generate your first entry",
+      "body": "Everything above reduces to one action: paste a source and let the tool do the formatting. The bibtex generator at the top of this page is set and ready — paste a website URL, an ISBN or a DOI, check the fields it fills, and copy the finished entry into your .bib file. If you want to see the shape of the output first, scroll back to the samples for @misc, @book and @article, then generate your own and compare them side by side."
+    },
+    {
+      "id": "when-a-lookup-comes-up-short",
+      "title": "When a lookup comes up short",
+      "body": "Sometimes an entry comes back with a gap: an author the page never names, or a year the site does not display. That is the boundary of what the source itself declares, not a failure of the bibtex generator — and each gap has a straightforward fix. Paste the full URL including https:// rather than a truncated link, because the engine reads what the live page declares. For a book, give the ISBN instead of the title so the exact edition is matched. For a journal article, paste the DOI, which carries the complete metadata in one identifier. If a field is still missing after that, it stays editable in the rendered entry, and the section above on found and assumed fields shows how to finish it."
+    },
+    {
+      "id": "worked-case-doi-to-article",
+      "title": "A worked case: from DOI to @article",
+      "body": "Here is a worked case for the source researchers handle most. Paste a journal article's DOI — the identifier printed on the paper's first page — and the bibtex generator returns an @article with the journal title, volume, issue, page range and year already placed in their fields. Run two quick checks before you copy: the author order against the paper's byline, and the year against the final publication date rather than an online-first date. The entry is then ready for your .bib file as-is. If you also need the same article as a styled APA, MLA or Chicago reference rather than a @entry, the DOI citation generator at /doi-citation-generator/ produces that from the same paste."
+    },
+    {
+      "id": "edit-any-field-before-copy",
+      "title": "Edit any field before you copy",
+      "body": "Every entry the bibtex generator produces is plain text, so nothing about it is locked. Click into the rendered @entry and change what needs changing — a capitalization in a title, a missing publisher, an edition number — and copy the corrected entry straight into your .bib file. This is the safety net that keeps a wrong field from slipping through: the engine flags what it inferred rather than found, a quick read of the entry catches any poor guess, and fixing one character never requires running the lookup again."
+    },
+    {
+      "id": "limits-of-the-lookup",
+      "title": "What the lookup can and cannot read",
+      "body": "A browser-side lookup has honest limits worth knowing before you paste. This bibtex generator reads only what the source page or the DOI registry declares — it cannot invent an author a website omits, and it cannot reach metadata that sits behind a login or a paywall. A personal blog with no byline returns an entry with the author field left for you to complete; a book with no ISBN at hand is still matched by title. For thin website metadata, the how-to-cite a website guide at /how-to-cite/website/ shows which fields to look for on the page itself, and the book citation generator at /book-citation-generator/ handles the title-only case end to end."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need LaTeX installed to use this generator?",
+      "answer": "No. The generator runs in any browser and produces plain text — the entry itself. You can paste that text into an Overleaf project or a local .bib file; nothing on your machine needs to be installed to generate it."
+    },
+    {
+      "question": "Will these entries work with biblatex as well as classic BibTeX?",
+      "answer": "Yes. biblatex is a newer LaTeX package that reads the same .bib file format, and the three entry types produced here — @misc, @book and @article — are standard types that both classic BibTeX and biblatex understand."
+    },
+    {
+      "question": "Can I put several entries in one .bib file?",
+      "answer": "Yes, and that is the normal way: a .bib file holds as many entries as you have sources, one after another. Generate each source separately and paste each entry below the previous one. The only rule is that every cite key must be unique within the file, so rename a duplicated key before compiling."
+    }
+  ]
+}

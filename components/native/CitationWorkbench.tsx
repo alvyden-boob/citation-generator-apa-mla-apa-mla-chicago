@@ -32,7 +32,7 @@ import type {
 } from "../../lib/citation/types";
 import { EMPTY_FIELDS } from "../../lib/citation/types";
 
-type ExportFormat = "plain" | "bibtex" | "csljson" | "copy";
+export type ExportFormat = "plain" | "bibtex" | "csljson" | "copy";
 type UiStringKey = keyof UiStrings;
 
 const FIELD_KEYS: FieldKey[] = ["authors", "title", "container", "year", "volume", "issue", "pages", "url-doi", "date", "channel", "degree", "database"];
@@ -176,6 +176,7 @@ export function CitationWorkbench({
   initialStyle,
   initialSourceType,
   initialQuery,
+  initialExportFormat,
 }: {
   strings: UiStrings;
   initialStyle?: StyleKey;
@@ -183,6 +184,8 @@ export function CitationWorkbench({
   initialSourceType?: SourceTypeKey;
   /** Preset the query input for an identifier-specific page (a ?q= URL param still overrides it). */
   initialQuery?: string;
+  /** Preset the export-format select for a format-specific page (the select stays visible, so the visitor can switch). */
+  initialExportFormat?: ExportFormat;
 }) {
   const [query, setQuery] = useState(initialQuery ?? "");
   const [style, setStyle] = useState<StyleKey>(initialStyle ?? "apa");
@@ -197,7 +200,7 @@ export function CitationWorkbench({
   const [copied, setCopied] = useState(false);
   const [shared, setShared] = useState(false);
   const [list, setList] = useState<ListEntry[]>([]);
-  const [format, setFormat] = useState<ExportFormat>("plain");
+  const [format, setFormat] = useState<ExportFormat>(initialExportFormat ?? "plain");
   const [exportBlock, setExportBlock] = useState<string | null>(null);
   const [exportStatus, setExportStatus] = useState<
     "exportCopiedStatus" | "exportEmpty" | "exportSavedTxt" | "exportSavedBib" | "exportSavedJson" | null

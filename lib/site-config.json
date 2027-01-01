@@ -680,6 +680,17 @@
       "navLabel": "APA In-Text Citation Placement",
       "lastModified": "2026-12-29",
       "canonical": "/how-to-cite/apa-in-text-citation-period/"
+    },
+    {
+      "path": "/bibtex-generator/",
+      "contentKey": "bibtex-generator",
+      "role": "tool_variant",
+      "title": "BibTeX Generator — Free .bib Entries, No Ads, No Sign-Up",
+      "description": "Turn a website, book or journal article into a ready BibTeX entry in your browser. Free .bib generator — no ads, no sign-up, nothing leaves your device.",
+      "index": true,
+      "navLabel": "BibTeX Generator",
+      "lastModified": "2027-01-01",
+      "canonical": "/bibtex-generator/"
     }
   ],
   "nav": [
@@ -3061,6 +3072,10 @@
         {
           "label": "DOI Citation Generator",
           "href": "/doi-citation-generator/"
+        },
+        {
+          "label": "BibTeX Generator",
+          "href": "/bibtex-generator/"
         },
         {
           "label": "No-Ads Version",
