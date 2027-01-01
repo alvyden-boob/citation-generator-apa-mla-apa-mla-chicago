@@ -46,7 +46,7 @@
     {
       "id": "how-the-isbn-lookup-works",
       "title": "How the ISBN lookup works",
-      "body": "Type an ISBN into the generator and it queries open book catalogs in your browser, then shows which fields came back and which it had to assume — an ISBN returns the edition's real metadata, while a title search may match several books and asks you to pick. Either way the citation stays editable before you copy. Pasting a list of ISBNs for a bibliography, with failures reported with reasons, is the Pro plan's job."
+      "body": "Type an ISBN into the generator and it queries open book catalogs in your browser, then shows which fields came back and which it had to assume — an ISBN returns the edition's real metadata, while a title search may match several books and asks you to pick. Either way the citation stays editable before you copy. Pasting a list of ISBNs for a bibliography, with failures reported with reasons, is the Pro plan's job. The same engine exports what it finds as a .bib entry too: the [BibTeX generator](/bibtex-generator/) writes the @book record straight from the catalog lookup for a LaTeX bibliography."
     }
   ],
   "faq": [

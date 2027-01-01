@@ -2,6 +2,7 @@ import LongTailGuide from "./LongTailGuide";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import type { StyleKey, SourceTypeKey } from "../../lib/citation/types";
+import type { ExportFormat } from "./CitationWorkbench";
 
 // The style-specific generator pages (/ieee-citation-generator/,
 // /harvard-citation-generator/) and the tool-variant landing
@@ -29,6 +30,14 @@ const queryByRoute: Record<string, string> = {
   "/doi-citation-generator/": "10.1002/qj.49710845502",
 };
 
+// The BibTeX page opens the same engine's export-format select preset to
+// BibTeX, so a finished list lands as @entries ready for the .bib file; the
+// select itself stays visible beside the preset, so the visitor can still
+// switch to plain text or CSL JSON. Every other page keeps the plain default.
+const exportFormatByRoute: Record<string, ExportFormat> = {
+  "/bibtex-generator/": "bibtex",
+};
+
 export default function StyleGeneratorPage({
   content,
   route,
@@ -41,6 +50,7 @@ export default function StyleGeneratorPage({
   const workbenchStyle: StyleKey = styleByRoute[route.path] ?? "apa";
   const workbenchSourceType = sourceTypeByRoute[route.path];
   const workbenchQuery = queryByRoute[route.path];
+  const workbenchExportFormat = exportFormatByRoute[route.path];
   // The citation machine page's approved copy names its questions section
   // "FAQ"; the other tool pages keep the shared heading.
   const faqHeading = route.path === "/citation-machine-online/" ? "FAQ" : undefined;
@@ -54,6 +64,7 @@ export default function StyleGeneratorPage({
       workbenchStyle={workbenchStyle}
       workbenchSourceType={workbenchSourceType}
       workbenchQuery={workbenchQuery}
+      workbenchExportFormat={workbenchExportFormat}
       faqHeading={faqHeading}
     />
   );

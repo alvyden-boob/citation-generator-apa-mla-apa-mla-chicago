@@ -46,7 +46,7 @@
     {
       "id": "why-the-doi-first",
       "title": "Why citing the DOI first pays off",
-      "body": "A database URL only works where your reader has that database; a DOI resolves for anyone, from anywhere, to the publisher's copy of the record. It is also the field that makes bulk work possible: the Pro plan accepts up to 50 pasted DOIs at once because a DOI identifies the record unambiguously, while free-text titles sometimes match several papers. The IEEE guide on our IEEE page treats the DOI as required for journal articles for the same reason."
+      "body": "A database URL only works where your reader has that database; a DOI resolves for anyone, from anywhere, to the publisher's copy of the record. It is also the field that makes bulk work possible: the Pro plan accepts up to 50 pasted DOIs at once because a DOI identifies the record unambiguously, while free-text titles sometimes match several papers. The IEEE guide on our IEEE page treats the DOI as required for journal articles for the same reason. If your destination is a LaTeX document rather than a styled reference list, the [BibTeX generator](/bibtex-generator/) exports the same resolved record as a ready-made .bib entry."
     }
   ],
   "faq": [

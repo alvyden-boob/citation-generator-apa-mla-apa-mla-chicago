@@ -2,6 +2,7 @@ import { SkipLink, SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { renderCopy, renderCopyBlocks } from "../site/Prose";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { CitationWorkbench } from "./CitationWorkbench";
+import type { ExportFormat } from "./CitationWorkbench";
 import type { PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import type { StyleKey, SourceTypeKey } from "../../lib/citation/types";
@@ -87,6 +88,7 @@ export default function LongTailGuide({
   workbenchStyle,
   workbenchSourceType,
   workbenchQuery,
+  workbenchExportFormat,
   closingHref,
   faqHeading,
 }: {
@@ -98,6 +100,8 @@ export default function LongTailGuide({
   workbenchSourceType?: SourceTypeKey;
   /** Preset the workbench's query input for an identifier-specific page. */
   workbenchQuery?: string;
+  /** Preset the workbench's export-format select for a format-specific page. */
+  workbenchExportFormat?: ExportFormat;
   /** Where the closing action points; pages with their own tool point at it. */
   closingHref?: string;
   /** The FAQ heading override; unset keeps the shared "Frequently asked questions". */
@@ -124,6 +128,12 @@ export default function LongTailGuide({
   // copy calls the section "generator" keep that id, the no-ads landing
   // variant's copy links "#tool" and its tool section renders as id="tool".
   const toolSectionId = toolNote?.id ?? "generator";
+  // The tool page's closing section renders once, at the end of the body, by
+  // its stable id — wherever the copy order puts it; every other section keeps
+  // its body order, including the sections that come after it in the copy.
+  const closingSection = content.sections.find(
+    (section) => section.id === "generate-your-entry",
+  );
   return (
     <>
       <SkipLink config={config} />
@@ -171,6 +181,7 @@ export default function LongTailGuide({
                 initialStyle={workbenchStyle}
                 initialSourceType={workbenchSourceType}
                 initialQuery={workbenchQuery}
+                initialExportFormat={workbenchExportFormat}
               />
               <p className="hero-lede tool-lede">{renderCopy(content.heroText)}</p>
               {primaryCta ? (
@@ -227,6 +238,9 @@ export default function LongTailGuide({
                 </section>
               );
             }
+            if (closingSection && section.id === closingSection.id) {
+              return null;
+            }
             return itemSection(section);
           })}
 
@@ -245,6 +259,8 @@ export default function LongTailGuide({
               ))}
             </div>
           </section>
+
+          {closingSection ? itemSection(closingSection) : null}
         </div>
         <section className="closing-section" aria-label={t.closingLine}>
           <div className="shell closing-row">
