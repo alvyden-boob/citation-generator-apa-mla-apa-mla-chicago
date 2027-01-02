@@ -5,6 +5,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
+import Apa7thGenGeneratorPage from "./Apa7thGenGeneratorPage";
 import AboutPage from "./AboutPage";
 import StyleGeneratorPage from "./StyleGeneratorPage";
 import ContactPage from "./ContactPage";
@@ -26,6 +27,7 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/apa-7th-gen-citation-generator/": Apa7thGenGeneratorPage,
   "/apa-format-citation-generator/": StyleGeneratorPage,
   "/bibtex-generator/": StyleGeneratorPage,
   "/about/": AboutPage,
