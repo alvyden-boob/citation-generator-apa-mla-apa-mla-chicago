@@ -57,7 +57,7 @@
     {
       "id": "guides-by-source",
       "title": "Guides by source type",
-      "body": "Each guide shows the exact entry shape for APA and MLA, works through a filled-in example, and covers the questions that source type raises, such as missing authors or in-text citation form.",
+      "body": "Each guide shows the exact entry shape for APA and MLA, works through a filled-in example, and covers the questions that source type raises, such as missing authors or in-text citation form. If you are writing for a law course, the [how to cite in bluebook](/how-to-cite/bluebook/) guide covers the Bluebook form for cases, statutes and articles.",
       "table": {
         "caption": "Where to find the entry shape and a worked example for each common source",
         "columns": [
@@ -162,7 +162,7 @@
     {
       "id": "generate-instead",
       "title": "Let the tool do the assembling",
-      "body": "Reading the rule once is worth it; typing every field by hand each time is not. Paste a URL, DOI or ISBN into the [free citation generator](/) and you get an APA 7, MLA 9 or Chicago entry you can edit and copy, with any field the lookup could not confirm clearly marked. Pro bulk turns up to 50 DOIs or ISBNs at once into entries in your chosen style.",
+      "body": "Reading the rule once is worth it; typing every field by hand each time is not. Paste a URL, DOI or ISBN into the [free citation generator](/) and you get an APA 7, MLA 9 or Chicago entry you can edit and copy, with any field the lookup could not confirm clearly marked. Pro bulk turns up to 50 DOIs or ISBNs at once into entries in your chosen style. If you would rather skip the site chrome entirely, the [citation generator no ads](/citation-generator-no-ads/) page is the same tool on a bare page.",
       "image": {
         "src": "/images/how-it-works-cards.png",
         "alt": "Study cards laid out on a desk beside a laptop",
