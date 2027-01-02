@@ -1,0 +1,86 @@
+{
+  "title": "APA 7th Gen Citation Generator — Free APA 7th Edition Tool",
+  "description": "Free APA 7th gen citation generator for the APA 7th edition: paste a URL, DOI or ISBN and get the full reference and the in-text citation side by side, ready to copy. No ads, no sign-up.",
+  "h1": "APA 7th Gen Citation Generator — Free, No Ads",
+  "heroText": "This APA 7th gen citation generator opens preset to APA 7th edition — \"7th gen\" being the shorthand many course pages use for the seventh edition — and turns one pasted URL, DOI or ISBN into the full reference entry and the author–date in-text citation side by side, ready to copy. It runs entirely in your browser, so nothing you paste is uploaded, and there is no sign-up, no quota and no ad in front of the copy button. Three real APA 7th edition examples below — a book, a journal article and a webpage — show the exact shape your result takes.",
+  "ctas": [
+    {
+      "label": "Generate your APA 7th gen citation",
+      "href": "/apa-7th-gen-citation-generator/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "generate-your-apa-7th-gen-citation",
+      "title": "Generate your APA 7th gen citation",
+      "body": "The generator on this page is the site's browser tool with the style picker already set to APA 7th edition. Paste a URL, DOI or ISBN, check the fields it fills in — author, year, title and the rest come from your source — and copy the reference it generates. Every field is labelled found or assumed, so a wrong author or date never slips into your paper silently, and the full entry and the in-text citation arrive together so the two always agree."
+    },
+    {
+      "id": "what-apa-7th-gen-means",
+      "title": "What \"APA 7th gen\" means",
+      "body": "\"7th gen\" is shorthand for the seventh generation of the APA Publication Manual — in other words, **APA 7th edition**, the current edition, which replaced the 6th in 2019. There is no separate \"gen\" style: an APA 7th gen citation is exactly the same thing as an APA 7th edition citation, and the generator on this page formats against those rules. This page keeps the \"7th gen\" wording because that is how many course pages and forums phrase it; the same tool is preset to APA 7 on our [APA format citation generator](/apa-format-citation-generator/), which follows the \"APA format\" phrasing instead — use whichever page you searched for, and for MLA 9 or Chicago the [home generator](/) switches style in one click."
+    },
+    {
+      "id": "apa-7th-edition-examples",
+      "title": "Worked APA 7th edition examples",
+      "body": "Three real sources — one book, one journal article, one webpage — written exactly as APA 7th edition sets them in the reference list, italics included, with the in-text form after each. Compare your generator output against the matching example before you paste it into your paper.",
+      "items": [
+        {
+          "title": "Book",
+          "body": "Kahneman, D. (2011). *Thinking, fast and slow*. Farrar, Straus and Giroux. — In-text: (Kahneman, 2011). APA 7th edition needs no city before the publisher, and the book title sits in sentence case in italics."
+        },
+        {
+          "title": "Journal article",
+          "body": "Green, C. S., & Bavelier, D. (2003). Action video game modifies visual attention. *Nature, 423*(6939), 534–537. https://doi.org/10.1038/nature01647 — In-text: (Green & Bavelier, 2003). The journal name and volume are italicised together; the issue number and page range are not, and the DOI is written as a full https://doi.org/ URL."
+        },
+        {
+          "title": "Webpage",
+          "body": "Merriam-Webster. (n.d.). Citation. In *Merriam-Webster.com dictionary*. https://www.merriam-webster.com/dictionary/citation — In-text: (Merriam-Webster, n.d.). A page with no visible date takes (n.d.) in the reference and the in-text citation, and an organisational author takes the organisation's name in the author position."
+        }
+      ]
+    },
+    {
+      "id": "what-changed-in-the-7th-edition",
+      "title": "What changed in the 7th edition",
+      "body": "If your last paper was cited under APA 6, these are the differences you will notice first in the 7th:",
+      "items": [
+        {
+          "title": "No more \"Retrieved from\"",
+          "body": "A plain URL follows the source details directly. A retrieval date is added only for content designed to change over time, written as \"Retrieved March 18, 2025, from\" before the URL."
+        },
+        {
+          "title": "No publisher city",
+          "body": "Book entries list the publisher's name only; the place of publication was dropped in the 7th edition."
+        },
+        {
+          "title": "DOIs as full links",
+          "body": "A DOI is written as a full https://doi.org/… URL, the same form in print and online."
+        },
+        {
+          "title": "Up to twenty authors, shorter in-text",
+          "body": "A reference entry can list up to twenty authors, and any work with three or more authors shortens to \"et al.\" in the in-text citation from its first appearance."
+        }
+      ]
+    },
+    {
+      "id": "cite-your-source-now",
+      "title": "Cite your first source now",
+      "body": "The generator at the top of this page is already set to APA 7th edition. Paste your URL, DOI or ISBN, glance over the found and assumed fields, and copy the finished entry. If you searched the \"APA format\" phrasing, the [APA format citation generator](/apa-format-citation-generator/) is the same tool under that name, and the [home generator](/) adds MLA 9 and Chicago with a style switch."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is \"APA 7th gen\" a different style from APA 7th edition?",
+      "answer": "No. \"Gen\" is short for generation, and the seventh generation of the Publication Manual is the seventh edition. The citation rules are identical, so the reference you copy from this page is the same one any APA 7th edition generator would build."
+    },
+    {
+      "question": "How is this page different from the APA format citation generator page?",
+      "answer": "Only in wording. Both pages run the same browser tool preset to APA 7th edition — this one matches the \"7th gen\" phrasing and that one matches the \"APA format\" phrasing, and the footer on every page links between the two. Whichever you searched, the finished citation is the same."
+    },
+    {
+      "question": "Can the generator cite in APA 6th edition?",
+      "answer": "No — it formats against the 7th edition, the current one. If your course still requires APA 6, the differences to hand-fix are the ones above: add \"Retrieved from\" before plain URLs, put the publisher's city back, and cap the author list at seven."
+    }
+  ]
+}

@@ -691,6 +691,17 @@
       "navLabel": "BibTeX Generator",
       "lastModified": "2027-01-01",
       "canonical": "/bibtex-generator/"
+    },
+    {
+      "path": "/apa-7th-gen-citation-generator/",
+      "contentKey": "apa-7th-gen-citation-generator",
+      "role": "tool_variant",
+      "title": "APA 7th Gen Citation Generator — Free APA 7th Edition Tool",
+      "description": "Free APA 7th gen citation generator for the APA 7th edition: paste a URL, DOI or ISBN and get the full reference and the in-text citation side by side, ready to copy. No ads, no sign-up.",
+      "index": true,
+      "navLabel": "APA 7th Gen Generator",
+      "lastModified": "2027-01-06",
+      "canonical": "/apa-7th-gen-citation-generator/"
     }
   ],
   "nav": [
@@ -3052,6 +3063,10 @@
         {
           "label": "APA Format Generator",
           "href": "/apa-format-citation-generator/"
+        },
+        {
+          "label": "APA 7th Gen Generator",
+          "href": "/apa-7th-gen-citation-generator/"
         },
         {
           "label": "IEEE Citation Generator",
